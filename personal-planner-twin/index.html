@@ -4613,9 +4613,36 @@
       return basket.length > 0 || !!(typeof bpResult !== "undefined" && bpResult) ||
         plantingEntries().length > 0 || alwaysCrewTotal() > 0 || Object.keys(facExtra).length > 0;
     }
+    /* Strip line group 6: a planting standing in the plan behind
+       a module or detector gate she has not met (player's catch,
+       Nov 28, 2026: Quick Agave planted at 26 plots and counted
+       while Ecological Lv 9 sat locked until RV 21). The strategy
+       finder no longer recommends these at all; this line covers
+       any that still stand — a crop she added by hand — and says
+       plainly that it cannot be grown yet, instead of letting its
+       harvest ride along in the totals unremarked. */
+    function gatedPlantingLines(){
+      var lines = [], seen = {};
+      plantingEntries().forEach(function(e){
+        if(seen[e.name]) return;
+        var it = ITEMS[e.name];
+        if(!it) return;
+        var mgl = moduleGateLock(it);
+        if(mgl){
+          seen[e.name] = true;
+          lines.push(e.name + " — can't grow this yet: needs " + moduleDisplayName(mgl.module) + " Lv " + mgl.need + ", yours Lv " + mgl.have + (mgl.rv ? " (that level unlocks at RV " + mgl.rv + ")" : "") + " — take it off in What you're growing until then");
+          return;
+        }
+        if(it.detGate && (moduleLevels.resource || 0) < it.detGate){
+          seen[e.name] = true;
+          lines.push(e.name + " — can't gather this yet: needs Resource Detector Lv " + it.detGate + ", yours Lv " + (moduleLevels.resource || 0) + " — take it off in What you're growing until then");
+        }
+      });
+      return lines;
+    }
     function planCheckIssues(){
       var lines = [];
-      [chainCheckLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines].forEach(function(fn){
+      [chainCheckLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines, gatedPlantingLines].forEach(function(fn){
         try { fn().forEach(function(l){ lines.push(l); }); } catch(e){ /* one check failing never silences the rest */ }
       });
       return lines;
@@ -8884,6 +8911,28 @@
       var fac = ITEMS[name].facility;
       return fac + " plantings are already at your Step 1 cap of " + facCount(fac) + (facCount(fac) === 1 ? " plot" : " plots") + " — take a plot off another " + fac + " planting, or raise the " + fac + " count in Step 1.";
     }
+    /* Room a hand-added crop can still grow into: the land's free
+       plots, plus the plots the strategy plan's plant-and-sell
+       filler (its "coins" raw picks — spare-land filler by
+       definition) is sitting on on that land. Her hand planting
+       displaces filler when she raises it, and the strategy
+       rebuild then fills around her count (findBestPlan claims
+       hand plantings before the filler), so the total still never
+       passes the Step 1 cap. Basket and strategy-recipe plantings
+       are never displaceable — only the filler is. */
+    function manualRoomLeft(name){
+      var it = ITEMS[name];
+      if(!it || (it.facility !== "Farmland" && it.facility !== "Woodland")) return 0;
+      var room = plotRoomLeft(name);
+      if(typeof bpResult !== "undefined" && bpResult && bpResult.rawPicks){
+        bpResult.rawPicks.forEach(function(p){
+          if(p.goal !== "coins") return;
+          var pit = ITEMS[p.name];
+          if(pit && pit.facility === it.facility) room += p.plots;
+        });
+      }
+      return room;
+    }
     function applyPlotCut(e, cut){
       if(cut <= 0) return;
       if(e.src === "basket") layoutAutoAdj[e.name] = (layoutAutoAdj[e.name] || 0) - cut;
@@ -10756,8 +10805,11 @@
         if(layoutPicks[n]) delete layoutPicks[n];
         else {
           /* Adding a plot is a + step: it stops at the Step 1 land
-             cap like every other + (hard cap, Nov 24, 2026). */
-          if(plotRoomLeft(n) <= 0){ toast(capToastFor(n)); return; }
+             cap like every other + (hard cap, Nov 24, 2026) — with
+             one exception: it may claim a plot the strategy plan's
+             plant-and-sell filler is sitting on, because her hand
+             plantings claim land before that filler (manualRoomLeft). */
+          if(manualRoomLeft(n) <= 0){ toast(capToastFor(n)); return; }
           layoutPicks[n] = 1;
         }
         refreshAfterPlotChange();
@@ -10943,7 +10995,12 @@
          picker above). */
       scope.querySelectorAll("[data-manual-inc]").forEach(function(btn){ btn.addEventListener("click", function(){
         var n = btn.getAttribute("data-manual-inc");
-        if(plotRoomLeft(n) <= 0){ toast(capToastFor(n)); return; }
+        /* Her count wins over the strategy plan's plant-and-sell
+           filler: raising a hand-added crop may take a plot the
+           filler is sitting on (manualRoomLeft), and the rebuild
+           fills around her new count. The hard cap itself never
+           moves — basket and recipe plantings are never displaced. */
+        if(manualRoomLeft(n) <= 0){ toast(capToastFor(n)); return; }
         layoutPicks[n] = (layoutPicks[n] || 0) + 1;
         refreshAfterPlotChange();
       }); });
@@ -10959,13 +11016,13 @@
          planting total over its Step 1 count is clamped to the
          largest value that fits, with a note that the cap was hit.
          Typing a smaller number is always allowed. */
-      function wirePlotInput(attr, current, apply){
+      function wirePlotInput(attr, current, apply, roomFn){
         scope.querySelectorAll("[" + attr + "]").forEach(function(inp){
           inp.addEventListener("change", function(){
             var n = inp.getAttribute(attr);
             var v = parseInt(inp.value, 10);
             if(isNaN(v) || v < 0){ renderLayout(); return; }
-            var allowed = Math.max(0, current(n) + plotRoomLeft(n));
+            var allowed = Math.max(0, current(n) + (roomFn ? roomFn(n) : plotRoomLeft(n)));
             if(v > allowed){
               v = allowed;
               toast(n + " set to " + v + (v === 1 ? " plot" : " plots") + " — the cap was hit: your " + ITEMS[n].facility + " count in Step 1 is " + facCount(ITEMS[n].facility) + " and the rest is already planted.");
@@ -10980,7 +11037,7 @@
       wirePlotInput("data-manual-input", function(n){ return layoutPicks[n] || 0; }, function(n, v){
         if(v <= 0) delete layoutPicks[n]; else layoutPicks[n] = v;
         renderLayoutPicker();
-      });
+      }, manualRoomLeft);
     }
     function zeroedHtml(zeroed, bp){
       if(!zeroed.length) return "";
@@ -11030,7 +11087,7 @@
           var count = '<span class="adj-wrap"><button type="button" class="adj-btn" ' + dp + '-dec="' + escA(n) + '" aria-label="One fewer ' + escA(n) + ' plot">−</button>' +
             '<input type="number" class="plot-input" ' + dp + '-input="' + escA(n) + '" value="' + c + '" min="0" step="1" inputmode="numeric" aria-label="Plots of ' + escA(n) + ' — type how many to grow" />' +
             '<span class="adj-count">plots</span>' +
-            '<button type="button" class="adj-btn" ' + dp + '-inc="' + escA(n) + '" aria-label="One more ' + escA(n) + ' plot"' + (plotRoomLeft(n) <= 0 ? " disabled" : "") + '>+</button></span>';
+            '<button type="button" class="adj-btn" ' + dp + '-inc="' + escA(n) + '" aria-label="One more ' + escA(n) + ' plot"' + (((mode === "manual" ? manualRoomLeft(n) : plotRoomLeft(n)) <= 0) ? " disabled" : "") + '>+</button></span>';
           var adj = auto ? (adjs[n] || 0) : 0;
           var yours = (auto && adj !== 0 && bases[n] !== undefined)
             ? ' <span class="verdict v-mix">✋ set by you</span> <span class="src">planner counted ' + bases[n] + (bases[n] === 1 ? " plot" : " plots") + '</span> <button type="button" class="adj-reset" ' + dp + '-reset="' + escA(n) + '" aria-label="Reset ' + escA(n) + ' to the planner count of ' + bases[n] + '">↺ reset</button>'
@@ -11042,7 +11099,7 @@
           if(it.moduleGate){
             var mgl2 = moduleGateLock(it);
             mgSpan = mgl2
-              ? ' <span class="verdict v-lock">🔒 needs Ecological Module Lv ' + it.moduleGate + " · still counted</span>"
+              ? ' <span class="verdict v-lock">🔒 needs Ecological Module Lv ' + it.moduleGate + " · can't grow yet — see Plan Check</span>"
               : ' <span class="src">🧩 Ecological Module Lv ' + it.moduleGate + " met</span>";
           }
           (it.facility === "Farmland" ? farmRows : woodRows).push('<div class="zb-row" style="justify-content:space-between;border-bottom:1px solid #e7dcf5;padding:5px 0"><span>' + label + (lk ? ' <span class="verdict v-lock">🔒 needs ' + esc(it.facility) + " Lv " + lk.need + " · still counted</span>" : "") + mgSpan + yours + "</span><span>" + count + "</span></div>");
@@ -11585,6 +11642,20 @@
       var it = ITEMS[name];
       if(!it) return false;
       if(lockInfo(it)) return false;
+      /* A module gate is a hard gate for a recommendation, exactly
+         like a facility row (player's catch, Nov 28, 2026): a
+         Premium, Advanced or Quick entry whose Kitchen, Crafting
+         or Ecological Module level the player has not reached
+         cannot be made or grown at all, so the strategy finder
+         must never pick it or anything whose chain runs through
+         it — Quick Agave (Ecological Lv 9, RV 21) was being
+         recommended and counted at RV 18 with Ecological Lv 8.
+         The same holds for a Resource Detector gate on a Quick
+         gather. The basket still plans a recipe she picked
+         herself ahead, flagged; only what the planner itself
+         recommends is held to this. */
+      if(moduleGateLock(it)) return false;
+      if(it.detGate && (moduleLevels.resource || 0) < it.detGate) return false;
       if(it.kind === "grow" && name === "Premium Wheat" && !modulesOwned.premiumWheat) return false;
       if(it.kind !== "craft") return true;
       seen = seen || {};
@@ -11787,6 +11858,21 @@
       });
       var farmLeft = Math.max(0, facCount("Farmland") - basketFarmUsed - farmUsed);
       var woodLeft = Math.max(0, facCount("Woodland") - basketWoodUsed - woodUsed);
+      /* Her hand-added crops claim their plots before the
+         plant-and-sell filler below fills what is left (player's
+         catch, Nov 28, 2026): the phantom Quick Agave filler ate
+         her whole Farmland budget, so the regular Agave she had
+         added by hand could not be raised past 1 plot. Hand
+         plantings are hers; the filler is only ever "whatever is
+         left", so it fills around them, never over them. */
+      if(typeof layoutPicks !== "undefined"){
+        Object.keys(layoutPicks).forEach(function(n){
+          var it = ITEMS[n];
+          if(!it || it.kind !== "grow" || !(layoutPicks[n] > 0)) return;
+          if(it.facility === "Farmland") farmLeft = Math.max(0, farmLeft - layoutPicks[n]);
+          else if(it.facility === "Woodland") woodLeft = Math.max(0, woodLeft - layoutPicks[n]);
+        });
+      }
       var rawPicks = [];
       function bestRaw(fac){
         var best = null, bestProfit = 0;
@@ -11794,15 +11880,44 @@
           var it = ITEMS[n];
           if(it.kind !== "grow" || it.facility !== fac) return;
           if(lockInfo(it) || SELL[n] === undefined || SEED_PRICE[it.seed] === undefined) return;
+          /* Never recommend a planting behind a gate she has not
+             met (player's catch, Nov 28, 2026): Quick Agave needs
+             Ecological Module Lv 9 — RV 21 — so at Ecological Lv 8
+             it cannot be planted at all, however much it would
+             earn. It used to win this pick on profit alone and
+             fill every spare Farmland plot, harvest counted. */
+          if(moduleGateLock(it)) return;
+          if(it.detGate && (moduleLevels.resource || 0) < it.detGate) return;
           if(n === "Premium Wheat" && !modulesOwned.premiumWheat) return;
           var profit = effYld(it) * SELL[n] - SEED_PRICE[it.seed];
           if(profit > bestProfit){ bestProfit = profit; best = n; }
         });
         return best;
       }
+      /* The most profitable planting on a land that a module or
+         detector gate shuts out, when it would have beaten the
+         best plantable pick: named in the plan's flags so the
+         gap is stated, never silently planted or counted. */
+      function gatedBestRaw(fac){
+        var allowed = bestRaw(fac), allowedProfit = 0;
+        if(allowed) allowedProfit = effYld(ITEMS[allowed]) * SELL[allowed] - SEED_PRICE[ITEMS[allowed].seed];
+        var best = null, bestProfit = allowedProfit, bestLock = null;
+        Object.keys(ITEMS).forEach(function(n){
+          var it = ITEMS[n];
+          if(it.kind !== "grow" || it.facility !== fac) return;
+          if(lockInfo(it) || SELL[n] === undefined || SEED_PRICE[it.seed] === undefined) return;
+          if(n === "Premium Wheat" && !modulesOwned.premiumWheat) return;
+          var lk = moduleGateLock(it);
+          if(!lk && it.detGate && (moduleLevels.resource || 0) < it.detGate) lk = { module:"resource", need:it.detGate, have:moduleLevels.resource || 0, rv:moduleUnlockRv("resource", it.detGate) };
+          if(!lk) return;
+          var profit = effYld(it) * SELL[n] - SEED_PRICE[it.seed];
+          if(profit > bestProfit){ bestProfit = profit; best = n; bestLock = lk; }
+        });
+        return best ? { name:best, lock:bestLock } : null;
+      }
       function woodTreePick(){
         var order = ["Cocoa", "Orange Flower", "Coconut"];
-        for(var i = 0; i < order.length; i++){ if(!lockInfo(ITEMS[order[i]])) return order[i]; }
+        for(var i = 0; i < order.length; i++){ if(!lockInfo(ITEMS[order[i]]) && !moduleGateLock(ITEMS[order[i]])) return order[i]; }
         return null;
       }
       function plotPass(gid){
@@ -11819,8 +11934,19 @@
           if(woodLeft > 0){ var bw = bestRaw("Woodland"); if(bw){ rawPicks.push({ name:bw, plots:woodLeft, goal:"coins" }); woodLeft = 0; } }
         }
       }
+      var spareFarmBefore = farmLeft, spareWoodBefore = woodLeft;
       if(strategy === "goals") bpGoalOrder.forEach(function(gid){ if(bpGoalOn[gid]) plotPass(gid); });
       plotPass("coins");
+      /* A gate-blocked planting that would have won a spare land
+         is named here, with the level it needs and the RV that
+         level unlocks at, instead of being planted and counted
+         (player's catch, Nov 28, 2026). */
+      [["Farmland", spareFarmBefore], ["Woodland", spareWoodBefore]].forEach(function(pair){
+        if(!(pair[1] > 0)) return;
+        var gb = gatedBestRaw(pair[0]);
+        if(!gb) return;
+        goalNotes.push("Left out on purpose: " + gb.name + " would earn the most on your spare " + pair[0] + ", but you can't grow it yet — it needs " + moduleDisplayName(gb.lock.module) + " Lv " + gb.lock.need + " (yours Lv " + gb.lock.have + ")" + (gb.lock.rv ? ", and that level unlocks at RV " + gb.lock.rv : "") + ". It is not planted and not counted anywhere in this plan; the spare plots grow the best crop you can grow instead.");
+      });
 
       var finalSell = 0;
       Object.keys(chosen).forEach(function(n){ if(SELL[n] !== undefined) finalSell += SELL[n] * chosen[n]; });
