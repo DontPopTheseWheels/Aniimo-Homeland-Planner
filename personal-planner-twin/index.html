@@ -2167,20 +2167,39 @@
        inside coverage. A copy that cannot fit inside the drawn
        coverage is not drawn scattered outside it: it is counted in
        the line under the picture instead. The front edge carries
-       the same FRONT banner as the main board. */
+       the same FRONT banner as the main board.
+       The generator's own 2 × 2 and each pole's own 1.5 × 1.5 are
+       occupied ground (player's rule, Nov 28, 2026: things can't
+       overlap, and the generator and poles take space too): both
+       are marked taken before anything packs, occupancy rounds
+       OUTWARD at the half-square grid, so a body sitting at a
+       quarter-square offset still reserves every half-cell it
+       touches, poles are only placed on spots checked clear of
+       the generators and of each other, and a pole with no clear
+       spot is left undrawn and counted under the picture rather
+       than drawn on top of anything. */
     function emodeSvg(pp){
       var W = 36, H = 27;
       var occ = [];
       for(var oy = 0; oy < H * 2; oy++){ var orow = []; for(var ox = 0; ox < W * 2; ox++) orow.push(false); occ.push(orow); }
+      /* Occupancy rounds OUTWARD (floor the start, ceil the end):
+         a body at a quarter-square offset — a pole straddling a
+         coverage edge sits at .25 / .75 offsets — reserves every
+         half-cell it touches. Rounding to the NEAREST half-cell
+         (the old way) shaved a quarter off such a body, and the
+         packer then slid facilities into the shaved quarter, so
+         pieces drew overlapping the pole. Bodies on whole or half
+         squares (the generators, every facility) mark exactly the
+         same cells under either rule. */
       function eFree(x, y, w, h){
         if(x < 0 || y < 0 || x + w > W || y + h > H) return false;
-        var x2 = Math.round(x * 2), y2 = Math.round(y * 2), w2 = Math.round(w * 2), h2 = Math.round(h * 2);
-        for(var j = y2; j < y2 + h2; j++) for(var i = x2; i < x2 + w2; i++) if(occ[j][i]) return false;
+        var x0 = Math.floor(x * 2), y0 = Math.floor(y * 2), x1 = Math.ceil((x + w) * 2), y1 = Math.ceil((y + h) * 2);
+        for(var j = y0; j < y1; j++) for(var i = x0; i < x1; i++) if(occ[j][i]) return false;
         return true;
       }
       function eMark(x, y, w, h){
-        var x2 = Math.round(x * 2), y2 = Math.round(y * 2), w2 = Math.round(w * 2), h2 = Math.round(h * 2);
-        for(var j = y2; j < y2 + h2; j++) for(var i = x2; i < x2 + w2; i++) occ[j][i] = true;
+        var x0 = Math.floor(x * 2), y0 = Math.floor(y * 2), x1 = Math.ceil((x + w) * 2), y1 = Math.ceil((y + h) * 2);
+        for(var j = y0; j < y1; j++) for(var i = x0; i < x1; i++) occ[j][i] = true;
       }
       /* Generators across the middle, each with its 11 × 11. */
       var covers = []; /* {x,y,w,h,kind} powered areas, in board squares */
@@ -2191,24 +2210,44 @@
         var gx = genStartX + g * 4, gy = genY;
         covers.push({ x:gx + 1 - 5.5, y:gy + 1 - 5.5, w:11, h:11, kind:"gen" });
         eMark(gx, gy, 2, 2);
-        pieces.push({ name:"Crackle Generator", x:gx, y:gy, w:2, h:2, col:["#f6cf8b","#c98f2e"], tip:"Crackle Generator — makes the grid's power, Lv " + pp.genLvl + " cap " + fmt(pp.perGen) + " · 1 Lightning Aniimo works it · covers 11 × 11 around itself" });
+        pieces.push({ name:"Crackle Generator", x:gx, y:gy, w:2, h:2, col:["#f6cf8b","#c98f2e"], tip:"Crackle Generator — makes the grid's power, Lv " + pp.genLvl + " cap " + fmt(pp.perGen) + " · 1 Lightning Aniimo works it · covers 11 × 11 around itself · its own 2 × 2 is occupied ground: nothing is drawn over it" });
       }
-      /* Poles overlapping the first generator's coverage edge, each
-         stretching a 7 × 7 further out — right side first, then left. */
-      var poleSpots = [
-        { x:covers[0].x + covers[0].w - 0.75, y:genY + 0.25 },
-        { x:covers[0].x - 0.75, y:genY + 0.25 },
-        { x:covers[0].x + covers[0].w - 0.75, y:genY - 4 },
-        { x:covers[0].x - 0.75, y:genY + 4.5 },
-        { x:covers[0].x + covers[0].w - 0.75, y:genY + 4.5 },
-        { x:covers[0].x - 0.75, y:genY - 4 }
-      ];
-      for(var p = 0; p < pp.poles && p < poleSpots.length; p++){
-        var ps = poleSpots[p];
-        var px = Math.max(0, Math.min(W - 1.5, ps.x)), py = Math.max(0, Math.min(H - 1.5, ps.y));
+      /* Poles straddling a generator's coverage edge, each
+         stretching a 7 × 7 further out — right side first, then
+         left, the first generator's edges first, exactly as
+         before. A pole's own 1.5 × 1.5 is occupied ground too,
+         so a spot is only used when eFree says the pole's whole
+         body fits there clear of everything already down: the
+         old fixed spots were read off the FIRST generator's
+         coverage alone and, with two or three generators out,
+         the first spot landed on the next generator's 2 × 2 and
+         the pole drew on top of it. A pole with no clear spot
+         anywhere is not drawn at all — it is counted and named
+         under the picture instead of overlapping anything. */
+      var poleSpots = [];
+      covers.forEach(function(cv){
+        poleSpots.push(
+          { x:cv.x + cv.w - 0.75, y:genY + 0.25 },
+          { x:cv.x - 0.75, y:genY + 0.25 },
+          { x:cv.x + cv.w - 0.75, y:genY - 4 },
+          { x:cv.x - 0.75, y:genY + 4.5 },
+          { x:cv.x + cv.w - 0.75, y:genY + 4.5 },
+          { x:cv.x - 0.75, y:genY - 4 },
+          { x:cv.x + cv.w / 2 - 0.75, y:cv.y - 0.75 },
+          { x:cv.x + cv.w / 2 - 0.75, y:cv.y + cv.h - 0.75 }
+        );
+      });
+      var polesSkipped = 0;
+      for(var p = 0; p < pp.poles; p++){
+        var spot = null;
+        for(var si = 0; si < poleSpots.length && !spot; si++){
+          if(eFree(poleSpots[si].x, poleSpots[si].y, 1.5, 1.5)) spot = poleSpots[si];
+        }
+        if(!spot){ polesSkipped++; continue; }
+        var px = spot.x, py = spot.y;
         covers.push({ x:px + 0.75 - 3.5, y:py + 0.75 - 3.5, w:7, h:7, kind:"pole" });
         eMark(px, py, 1.5, 1.5);
-        pieces.push({ name:"Crackle Power Pole", x:px, y:py, w:1.5, h:1.5, col:["#cdeef5","#4a9ab5"], tip:"Crackle Power Pole — makes no power of its own; it relays the grid, covering 7 × 7, and only passes power on because it overlaps an already-powered area" });
+        pieces.push({ name:"Crackle Power Pole", x:px, y:py, w:1.5, h:1.5, col:["#cdeef5","#4a9ab5"], tip:"Crackle Power Pole — makes no power of its own; it relays the grid, covering 7 × 7, and only passes power on because it overlaps an already-powered area. Its own 1.5 × 1.5 is occupied ground: nothing is drawn over it" });
       }
       function inCover(cx, cy){
         return covers.some(function(c){ return cx >= c.x && cx <= c.x + c.w && cy >= c.y && cy <= c.y + c.h; });
@@ -2251,7 +2290,7 @@
       out += '<rect x="0" y="' + H + '" width="' + W + '" height="3.6" fill="#3d2a47"/>';
       out += '<text x="' + (W / 2) + '" y="' + (H + 2.75) + '" text-anchor="middle" font-size="2.1" font-weight="800" fill="#ffffff" letter-spacing="2">▼ FRONT ▼</text>';
       out += '</svg>';
-      return { svg:out, unplaced:unplaced };
+      return { svg:out, unplaced:unplaced, polesSkipped:polesSkipped };
     }
     /* The full panel in the Power & E-Mode section, plus the swap note
        inside the Team Helper: both read the one decision above. */
@@ -2318,9 +2357,12 @@
             em.unplaced.forEach(function(n){ uc[n] = (uc[n] || 0) + 1; });
             unTxt = ' ' + Object.keys(uc).map(function(n){ return esc(n) + " ×" + uc[n]; }).join(", ") + ' could not fit inside the drawn coverage — in game, squeeze them against the cluster edge and stretch a pole to them, or leave those copies on their Aniimo.';
           }
+          if(em.polesSkipped){
+            unTxt += ' ' + em.polesSkipped + (em.polesSkipped === 1 ? " Power Pole" : " Power Poles") + ' could not be drawn without landing on a generator or another pole, so ' + (em.polesSkipped === 1 ? "it is" : "they are") + ' left out of the picture — in game, stand ' + (em.polesSkipped === 1 ? "it" : "them") + ' on clear ground that overlaps a powered area, never on top of the generator or a machine.';
+          }
           return '<p style="margin-top:12px"><strong>📐 Suggested E-Mode layout — power only, drawn from this call:</strong> ' + (pp.poles === 0 ? 'the switched-on machines sit together inside the generator\'s 11 × 11 (the gold area) — one cluster, <strong>no Power Poles at all</strong>. ' : 'most switched-on machines sit inside the generator\'s 11 × 11 (the gold area), and <strong>' + pp.poles + (pp.poles === 1 ? " Power Pole stretches" : " Power Poles stretch") + '</strong> the grid further (the teal 7 × 7 areas) — each pole overlaps an already-powered area, because a pole only passes power on that way. ') + 'The generator is 2 × 2 and takes 1 Lightning Aniimo: use a strong Lightning Aniimo so it runs at its Lv ' + pp.genLvl + ' cap of ' + fmt(pp.perGen) + '. ' + (pp.gensOwned > pp.gens ? 'Your other ' + (pp.gensOwned - pp.gens) + (pp.gensOwned - pp.gens === 1 ? " generator stays" : " generators stay") + ' in storage — more generators would only spend more Lightning Aniimo for headroom this plan cannot use. ' : '') + (pp.polesOwned > pp.poles ? 'The rest of your ' + pp.polesOwned + ' poles stay in storage too. ' : '') + '<strong>' + ((typeof eModeOn !== "undefined" && eModeOn) ? "⚡ E-Mode is ON: the Suggested Layout clusters these same machines inside this same coverage." : "⚡ E-Mode is OFF: this picture is the suggestion only — your layouts stay Aniimo-run until you flip the toggle in Step 5.") + '</strong></p>' +
           '<div class="emode-board">' + em.svg + '</div>' +
-          '<p class="src" style="margin-top:8px">Gold = a Crackle Generator\'s 11 × 11 coverage · Teal = a Power Pole\'s 7 × 7 coverage · every switched-on facility is drawn at its true size, inside a powered area. The board\'s front edge is labelled FRONT along the bottom, same as the main Suggested Layout. Hover or tap any piece and it names itself.' + unTxt + '</p>';
+          '<p class="src" style="margin-top:8px">Gold = a Crackle Generator\'s 11 × 11 coverage · Teal = a Power Pole\'s 7 × 7 coverage · every switched-on facility is drawn at its true size, inside a powered area. The generator\'s own 2 × 2 and each pole\'s own 1.5 × 1.5 are occupied ground, so nothing is ever drawn over them. The board\'s front edge is labelled FRONT along the bottom, same as the main Suggested Layout. Hover or tap any piece and it names itself.' + unTxt + '</p>';
         })() +
         (leftOut.length ? '<p style="margin-top:8px"><strong>Left on Aniimo on purpose:</strong> ' + leftOut.join("; ") + '.</p>' : '') +
         '<p style="margin-top:8px">' + powerSkipText(pp) + '</p>' +
@@ -12820,14 +12862,29 @@
       }
       return st;
     }
+    /* The universal no-overlap rule (player's rule, widened
+       Nov 28, 2026): EVERY facility's true footprint is occupied
+       ground on this board, exactly as on the E-Mode picture —
+       no two pieces may ever be drawn overlapping. Occupancy
+       therefore rounds OUTWARD (floor the start, ceil the end),
+       the same rule the E-Mode picture's packer uses, so a body
+       at any offset reserves every half-cell it touches and a
+       placement is only ever accepted on cells wholly clear.
+       Every start and size this board uses is a whole or half
+       square, where outward rounding marks exactly the same
+       cells nearest-rounding did, so no existing layout moves;
+       the rule is what now guarantees it. A piece that fits
+       nowhere is never stacked onto another: it stays off the
+       board and is named, with its reason, in the still-to-place
+       lines under the board. */
     function suggMark(st, x, y, w, h){
-      var x2 = Math.round(x * 2), y2 = Math.round(y * 2), w2 = Math.round(w * 2), h2 = Math.round(h * 2);
-      for(var j = y2; j < y2 + h2; j++) for(var i = x2; i < x2 + w2; i++) st.occ[j][i] = true;
+      var x0 = Math.floor(x * 2), y0 = Math.floor(y * 2), x1 = Math.ceil((x + w) * 2), y1 = Math.ceil((y + h) * 2);
+      for(var j = y0; j < y1; j++) for(var i = x0; i < x1; i++) st.occ[j][i] = true;
     }
     function suggFree(st, x, y, w, h){
       if(x < 0 || y < 0 || x + w > 20 || y + h > 15) return false;
-      var x2 = Math.round(x * 2), y2 = Math.round(y * 2), w2 = Math.round(w * 2), h2 = Math.round(h * 2);
-      for(var j = y2; j < y2 + h2; j++) for(var i = x2; i < x2 + w2; i++) if(st.occ[j][i]) return false;
+      var x0 = Math.floor(x * 2), y0 = Math.floor(y * 2), x1 = Math.ceil((x + w) * 2), y1 = Math.ceil((y + h) * 2);
+      for(var j = y0; j < y1; j++) for(var i = x0; i < x1; i++) if(st.occ[j][i]) return false;
       return true;
     }
     function suggFind(st, w, h){
@@ -13571,7 +13628,7 @@
       if(res.mismatches.length){
         html += '<div class="note note-warn"><h4>Count check found a problem</h4><p>' + res.mismatches.map(esc).join("<br />") + "</p></div>";
       } else {
-        html += '<p style="margin-top:10px"><strong>Count check:</strong> ' + (parts.length ? parts.join(" · ") : "no facilities set yet") + '. Nothing was placed past your counts.</p>';
+        html += '<p style="margin-top:10px"><strong>Count check:</strong> ' + (parts.length ? parts.join(" · ") : "no facilities set yet") + '. Nothing was placed past your counts, and nothing on this board overlaps: every facility stands on its own true footprint, and a piece that cannot fit without touching another is never stacked on top of one — it is named under Still to place by hand instead.</p>';
       }
       html += '<p style="margin-top:10px"><span class="sugg-off-sw" aria-hidden="true"></span><strong>On and off, live:</strong> this board rebuilds itself every time anything changes — RV level, Step 1 counts, basket, strategy, goals, Always pins, copies added or taken back in Step 5, a copy set to Off there, crops added or removed — and the marks are worked out from the plan as it stands at that moment. A piece your current plan is using draws in its full colour. A piece that is placed but <strong>not</strong> being used stays on the board in its place, faded with a dashed outline and marked <strong>OFF</strong>: that covers copies past the number your plan runs, a copy you switched off in Step 5, a Hatchinator while no Aniipod Maker is running, and a Storage Unit on a plot where nothing is on. <strong>Farmland and Woodland spots are never marked off:</strong> an unplanted field or woodland is not off — it is simply empty and available — so land always draws in its full colour, and its tip and plot line say what grows there or that it is empty for now. Change anything and the off pieces switch on — or on pieces switch off — on the redraw; only lowering a Step 1 count takes a facility off the board. Hover or tap any piece and its tip says whether it is on or off, and why.</p>';
       html += '<p style="margin-top:10px">The basket and recipe steps decide what to grow and what to cook. This layout just keeps the farm and the cooking together for orders.</p>';
