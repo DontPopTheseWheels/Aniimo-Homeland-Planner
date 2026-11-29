@@ -637,7 +637,7 @@
         </div>
 
         <div id="powerPanel" aria-live="polite" style="margin-top:16px"></div>
-        <p class="src" style="margin-top:16px">Call read? <a href="#growing">Next: What you're growing, below ↓</a> The same call is printed inside your basket plan and your strategy plan, on each facility's block in Step 5, and as a swap note in your crew in Step 6 — one decision, everywhere it matters.</p>
+        <p class="src" style="margin-top:16px">Call read? <a href="#growing">Next: What you're growing, below ↓</a> The same call is printed inside your basket plan and your strategy plan, on each facility's block in Step 5, and in your crew in Step 6 — where, with ⚡ E-Mode on, the switched machines carry no Aniimo and the generator Aniimo stand in the list — one decision, everywhere it matters.</p>
       </section>
 
       <div class="pawdiv" aria-hidden="true">🐾 🐾 🐾</div>
@@ -730,7 +730,7 @@
           <button type="button" class="chip" id="layoutEmodeBtn" aria-pressed="false">⚡ E-Mode: Off</button>
         </div>
         <p class="src" id="layoutModeNote" style="margin-top:6px"></p>
-        <p class="src" style="margin-top:6px">⚡ <strong>E-Mode toggle:</strong> <strong>On</strong> means you are following the planner's power suggestion (see <a href="#power">⚡ Power &amp; E-Mode</a>) — the Suggested Layout then clusters the switched-on facilities inside Generator / Power Pole coverage and the power call, the main layout and the drawn E-Mode picture all read as a grid in use. <strong>Off</strong> (how it starts) means facilities are laid out as Aniimo-run: no E-Mode clustering anywhere, and the power call stays a suggestion you are not following.</p>
+        <p class="src" style="margin-top:6px">⚡ <strong>E-Mode toggle:</strong> <strong>On</strong> means you are following the planner's power suggestion (see <a href="#power">⚡ Power &amp; E-Mode</a>) — the Suggested Layout then clusters the switched-on facilities inside Generator / Power Pole coverage and the power call, the main layout and the drawn E-Mode picture all read as a grid in use, <strong>and your crew in Step 6 staffs the grid, not the switched machines</strong>: every facility the call switches loses its Aniimo post (it stands in the list as a ⚡ E-Mode row at 0 heads), and one Lightning Aniimo per generator the call puts out stands in the list instead. <strong>Off</strong> (how it starts) means facilities are laid out and staffed as Aniimo-run: no E-Mode clustering anywhere, no generator posts, and the power call stays a suggestion you are not following.</p>
         <p class="src" style="margin-top:6px">🌡️ Climate rates: <strong>100%</strong> at a crop's own temperature step, <strong>80%</strong> one step off, <strong>50%</strong> two off, <strong>20%</strong> further <span class="verdict v-mix">single source: Aniimax</span>. A lower rate shows only when crops share a zone set to a different temperature.</p>
 
         <div id="layoutOut"></div>
@@ -916,7 +916,7 @@
           <li><strong>Seeds to have ready (While you're away):</strong> crops keep replanting on their own as long as seeds last (player-confirmed). The list is the layout's planted plots per crop times the grow rounds that fit in the hours typed, rounds rounded up, using the grow times already in this planner's data. A crop with no verified grow time is listed as not verified instead of counted. Magical Wonder Night seeds ride along in the same list at 4 Weird Jelly Beans per seed, with a combined bean total when both event crops are planted, and their one-round bean cost (plots × 4) shows even with no hours typed. Beans are display only: no Home Coin figure counts them.</li>
           
           <li><strong>Power headroom (caps and copies fixed Nov 7, 2026):</strong> power unlocks at <strong>RV 12</strong> (Power Module Lv 1; <a href="https://aniimotools.dev/systems/homeland/rv-levels/">AniimoTools, RV Levels</a> and <a href="https://aniiland.wintira.win/guides/rv-level-roadmap">Aniiland's RV roadmap</a> agree), and generator levels follow the module: Lv 1 at RV 12, Lv 2 at RV 14, Lv 3 at RV 16, Lv 4 at RV 18, Lv 5 at RV 20. Draw (<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3806795108">Steam Community RV/Homeland Guide</a>): a building on E-mode costs <strong>15 × its level</strong>; Mine, Well, Aniipod Maker and Dance Pad Polisher cost <strong>30 × level</strong>. Plan outputs count the buildings each plan runs, at the levels entered in Step 1; Farmland and Woodland plots draw nothing. Supply per Crackle Generator by its level: <strong>Lv 1 = 600, Lv 2 = 800, Lv 3 = 1000, Lv 4 = 1200, Lv 5 = 1500</strong> (AniimoTools' generator page and the game-data extraction agree). Generator copies: <strong>1 before RV 15, 2 from RV 15, 3 from RV 18</strong>. Fill from RV level uses the right copy count for the picked RV. Spare power raises grid speed up to <strong>120%</strong>; over the total supply, everything on the grid slows below 100%. Power zone sizes stay as measured: Crackle Generator covers 11 × 11, Power Pole covers 7 × 7 (the older 22 × 22 / 14 × 14 figures were the same zones counted in half-square cells).</li>
-          <li><strong>Power &amp; E-Mode — the planner decides (player's ask, Nov 27, 2026):</strong> what the pieces do is from the game's own help texts via aniimo.guide, cross-checked with the extracted game data (the lookup the player was shown the same day): the Crackle Generator makes the grid's supply but needs <strong>one Lightning Aniimo working it</strong>, its output capped by its level; the Crackle Power Pole is a relay only — no power of its own, it stretches the grid and must overlap an already-powered area; from RV 12 a processing facility inside the grid can run in <strong>E-Mode</strong> on a timer instead of an Aniimo. The decision rules are the planner's own, stated in the Power &amp; E-Mode section and applied identically in the basket plan, the strategy plan, the Step 5 facility blocks, the Step 6 crew note, the Power panel and the Suggested Layout note: only the twelve processing facilities (Carousel Mill, Crafting Table, Woodworking Bench, Chimney Kiln, Blazing Stove, Simmering Pot, Claw Game Cooker, Jukebox Dryer, Pickling Jar, Joy Wheel Loom, Phonolfactory Table, Bouncy Brew Keg) can be switched; copies are taken cheapest-draw first under the fewest generators that hold them and never past supply; a grid is only recommended when copies switched minus generators out nets at least 2 Aniimo; Mines, Wells, Aniipod Makers and Dance Pad Polishers are never switched (30 × level — the standing player advice is never to E-Mode Mines or the Well), gather posts are never switched (their family gates need an Aniimo standing there), and climate units, fields and passive pieces are never switched. Poles follow the cluster rule: switched-on machines sit inside their generator's 11 × 11, so a call needs no poles unless the switched-on set spans more than five facility kinds, and then only ⌈(kinds − 5) / 3⌉, at most 6 — a placement heuristic of the planner's, flagged as such, never the Step 1 count. The generator count and level the call may use are the Step 1 boxes (what she has — the level entered in the Lv box beside the Generator count since Nov 28, 2026, filled to the RV ladder's cap and flagged when typed above it); generators and poles beyond the call stay in storage. The Put out list still shows the all-Aniimo crew; the power swap is printed as its own note in Step 6 (generator Aniimo on, switched machines' Aniimo off, net change and the Bud Tickets those Aniimo earn at home at the verified Step 7 rates) rather than rewriting the crew totals. The old all-on power line — every building counted as if on E-Mode, warning of a slowdown nobody chose — is retired; the all-on draw survives only as the contrast figure inside each call. No exact speed percentage is computed from headroom: the game states only that spare power speeds the grid up to 120% at most, so the call names headroom bands in words and invents no formula.</li>
+          <li><strong>Power &amp; E-Mode — the planner decides (player's ask, Nov 27, 2026):</strong> what the pieces do is from the game's own help texts via aniimo.guide, cross-checked with the extracted game data (the lookup the player was shown the same day): the Crackle Generator makes the grid's supply but needs <strong>one Lightning Aniimo working it</strong>, its output capped by its level; the Crackle Power Pole is a relay only — no power of its own, it stretches the grid and must overlap an already-powered area; from RV 12 a processing facility inside the grid can run in <strong>E-Mode</strong> on a timer instead of an Aniimo. The decision rules are the planner's own, stated in the Power &amp; E-Mode section and applied identically in the basket plan, the strategy plan, the Step 5 facility blocks, the Step 6 crew note, the Power panel and the Suggested Layout note: only the twelve processing facilities (Carousel Mill, Crafting Table, Woodworking Bench, Chimney Kiln, Blazing Stove, Simmering Pot, Claw Game Cooker, Jukebox Dryer, Pickling Jar, Joy Wheel Loom, Phonolfactory Table, Bouncy Brew Keg) can be switched; copies are taken cheapest-draw first under the fewest generators that hold them and never past supply; a grid is only recommended when copies switched minus generators out nets at least 2 Aniimo; Mines, Wells, Aniipod Makers and Dance Pad Polishers are never switched (30 × level — the standing player advice is never to E-Mode Mines or the Well), gather posts are never switched (their family gates need an Aniimo standing there), and climate units, fields and passive pieces are never switched. Poles follow the cluster rule: switched-on machines sit inside their generator's 11 × 11, so a call needs no poles unless the switched-on set spans more than five facility kinds, and then only ⌈(kinds − 5) / 3⌉, at most 6 — a placement heuristic of the planner's, flagged as such, never the Step 1 count. The generator count and level the call may use are the Step 1 boxes (what she has — the level entered in the Lv box beside the Generator count since Nov 28, 2026, filled to the RV ladder's cap and flagged when typed above it); generators and poles beyond the call stay in storage. With ⚡ E-Mode OFF the Put out list shows the all-Aniimo crew and the power call is printed as a suggestion note in Step 6. With E-Mode ON (player's catch, Nov 29, 2026 — the crew kept staffing switched machines like the Carousel Mill and Simmering Pot while they sat in the generator area) the crew itself follows the call: every facility the call switches in full loses its Aniimo post in every crew mode and stands in the Put out list as a ⚡ E-Mode row at 0 heads, one Lightning Aniimo per generator the call puts out stands in the list instead (locked to its post, never hauling), and the crew totals, the Home &amp; Bud Tickets split and the Plan Check all read from those same picks — the Step 6 note then just states the net change and the Bud Tickets those Aniimo earn at home at the verified Step 7 rates. The old all-on power line — every building counted as if on E-Mode, warning of a slowdown nobody chose — is retired; the all-on draw survives only as the contrast figure inside each call. No exact speed percentage is computed from headroom: the game states only that spare power speeds the grid up to 120% at most, so the call names headroom bands in words and invents no formula.</li>
           <li><strong>Family gates are hard requirements (deep-dive audit, Nov 7, 2026):</strong> Sea Salt and Quick Sea Salt need the Susuta family; Pearl and Quick Pearl need Shelly; Aromathyst and Quick Aromathyst need Dewy; Wool and Quick Wool need Nimbi; Petals needs Iris; Star needs Celestis; Scales and Quick Scales need Flutternym. Sweet Cone needs Sugar and Gold-Speck Cap needs Coinwisp, each labelled <span class="verdict v-mix">single-source</span> wherever shown. The recipe picker shows each gated recipe's family need, the Team Helper's crew slot for a gated recipe reads as a family-only requirement (for example "Leisure worker, Susuta family ONLY"), and copied plan text lists the family requirement lines. Jello, Premium Jello, Dye and Dried Flowers eat Petals, which only the Iris family makes; Woolen Yarn eats Wool, which only the Nimbi family makes: when a plan includes one of these and the input is not also being made in the plan, the plan warns that it depends on that family's production. No unlock RV is stated for Quick Pearl: that figure is unresolved.</li>
           <li><strong>Climate and light gates on recipes (audit, Nov 7, 2026):</strong> Scales and Quick Scales are hard-gated on Light: the plan must include a Sunlamp covering the Floral Windmill in Step 5 · Add & Adjust, and the plan warns if it is missing. Pearl and Quick Pearl want Warmth +1: without Heat Furnace coverage of the Sandcastle they run at 80%, and the adjusted per-hour figure is shown, labelled. Star wants Cool -1: 80% without Cooling Unit coverage. Sweet Cone wants Cold -2: 50% without. Gold-Speck Cap wants Warmth +1: 80% without.</li>
           <li><strong>Storage Units take no worker (audit, Nov 7, 2026):</strong> Storage Units are passive. They have no crew slot, no crew count and no worker-based power math, and they never appear in the crew.</li>
@@ -2265,6 +2265,36 @@
       } catch(e){ /* the panel falls back to whatever was gathered */ }
       return fw;
     }
+    /* The crew-side read of the power call (player's catch, Nov 29,
+       2026: the Team Helper kept staffing the Carousel Mill — and
+       the Simmering Pot — while E-Mode was ON and both sat inside
+       the generator area in the E-Mode picture). The call and the
+       crew were two halves that never talked: powerPlan decided
+       which machines run on the timer, but pickCrew staffed every
+       machine anyway and the Power section's note told her to swap
+       the posts by hand in game. Now, when the ⚡ E-Mode toggle is
+       ON and the call says build the grid, this helper hands the
+       crew the same decision: which facilities are switched (all
+       their working copies), and how many Crackle Generators the
+       grid takes. A facility is only "switched" for crew purposes
+       when the call switches EVERY working copy of it — a partly
+       switched facility keeps its Aniimo post for the copies still
+       running on an Aniimo. When the toggle is OFF, or the call is
+       no grid, this returns null and the crew is Aniimo-run exactly
+       as before. General by construction: it reads pp.chosen, so
+       ANY facility the call switches — Mill, Pot, or any other —
+       loses its staffing the same way. */
+    function eModeCrewInfo(){
+      if(typeof eModeOn === "undefined" || !eModeOn) return null;
+      try {
+        var fw = currentPlanWorking();
+        var pp = powerPlan(fw);
+        if(!pp || !pp.use || !pp.chosen.length) return null;
+        var switched = {};
+        pp.chosen.forEach(function(c){ switched[facCanon(c.f)] = c; });
+        return { pp:pp, working:fw, switched:switched };
+      } catch(e){ return null; }
+    }
     /* ============ Drawn E-Mode layout (player's ask, Nov 28, 2026) ============
        A power-only suggested layout picture, drawn in the same style
        as the Suggested Layout board (grass, quarter-square grid, true
@@ -2428,7 +2458,7 @@
         } else if(typeof eModeOn !== "undefined" && !eModeOn){
           teamNote.innerHTML = '<div class="note note-info"><h4>⚡ E-Mode is Off — this crew runs Aniimo-run</h4><p>The planner\'s power call <em>suggests</em> a grid for this plan (' + pp.chosen.map(function(c){ return "<strong>" + esc(c.f) + "</strong> ×" + c.copies; }).join(", ") + '), but the <strong>⚡ E-Mode toggle in Step 5 is Off</strong>, so this crew stands exactly as shown — every Aniimo on their machine, nobody moved to a generator. Flip E-Mode on in Step 5 if you follow the call, and this note, the layout and the E-Mode picture all switch to the grid together. <a href="#power">Power &amp; E-Mode ↓</a></p></div>';
         } else {
-          teamNote.innerHTML = '<div class="note note-teal"><h4>⚡ If you follow the power call</h4><p>Put <strong>' + pp.gens + ' Lightning Aniimo</strong> on the ' + (pp.gens === 1 ? "Crackle Generator" : "Crackle Generators") + ' (they stay at that post and never haul), and take the Aniimo off the switched-on machines: ' + pp.chosen.map(function(c){ return "<strong>" + esc(c.f) + "</strong> ×" + c.copies; }).join(", ") + '. Net crew change: <strong>' + pp.net + ' fewer Aniimo on production</strong> — those ' + pp.net + ' can live at home instead, earning Bud Tickets (120 a day each if regular, more with Sparkling or Prismana tags). The Put out list above still shows the all-Aniimo crew; swap these posts in game. <a href="#power">Power &amp; E-Mode ↓</a></p></div>';
+          teamNote.innerHTML = '<div class="note note-teal"><h4>⚡ E-Mode is On — this crew already follows the power call</h4><p>The Put out list above is built on the grid: <strong>' + pp.gens + ' Lightning Aniimo</strong> stand on the ' + (pp.gens === 1 ? "Crackle Generator" : "Crackle Generators") + ' (they stay at that post and never haul), and the switched-on machines — ' + pp.chosen.map(function(c){ return "<strong>" + esc(c.f) + "</strong> ×" + c.copies; }).join(", ") + ' — have <strong>no Aniimo at all</strong>: each stands in the list as a ⚡ E-Mode row at 0 heads, running on the timer inside the generator area. Net crew change: <strong>' + pp.net + ' fewer Aniimo on production</strong> — those ' + pp.net + ' can live at home instead, earning Bud Tickets (120 a day each if regular, more with Sparkling or Prismana tags). Nothing to swap by hand: the list already reads the way the grid runs. <a href="#power">Power &amp; E-Mode ↓</a></p></div>';
         }
       }
       if(!panel) return;
@@ -4701,6 +4731,7 @@
       var bad = {};
       picks.posts.forEach(function(p){
         if(p.animal >= 0) return;
+        if(p.kind === "emode-off") return; /* switched to E-Mode: no Aniimo needed, by the call */
         if(p.kind === "uncounted" && p.facility) bad[p.facility] = "no Aniimo job is verified for it, so nobody can be named to staff it";
         else if(p.kind === "slot"){
           var fs = (p.assigns || []).map(function(bf){ return bf.facility; }).join(", ");
@@ -4904,6 +4935,14 @@
     var alwaysPins = {};
     var alwaysList = [];
     var alwaysPlanCrew = null;
+    /* How many Always posts the crew on show actually staffs: the
+       pin total, unless ⚡ E-Mode is ON and the power call switches
+       a pinned facility in full — then that pin staffs nobody (it
+       runs on the timer) and renderTeam records the staffed count
+       here so the Step 1 totals line splits Always / Plan / Total
+       from the same picks the Put out list shows. Null = no crew
+       on show yet, read the pin total. */
+    var alwaysStaffedLast = null;
     function alwaysJob(f){ return (typeof FAC_JOB !== "undefined" && FAC_JOB[facCanon(f)]) || null; }
     /* Climate units are NEVER pinnable (player's ask, Nov 15, 2026):
        Cooling Unit, Heat Furnace and Sunlamp are unpinned from Always
@@ -4948,7 +4987,7 @@
     function writeAlwaysTotals(){
       var el = document.getElementById("alwaysTotalsLine");
       if(!el) return;
-      var a = alwaysCrewTotal();
+      var a = (alwaysPlanCrew !== null && alwaysStaffedLast !== null) ? alwaysStaffedLast : alwaysCrewTotal();
       var cap = aniimoCapFor(userRV);
       var capTxt = cap !== null ? " of " + cap : "";
       if(alwaysPlanCrew === null){
@@ -4961,6 +5000,7 @@
     }
     function setAlwaysPlanCrew(n){
       alwaysPlanCrew = (n === null || n === undefined) ? null : Math.max(0, n);
+      if(alwaysPlanCrew === null) alwaysStaffedLast = null;
       writeAlwaysTotals();
     }
     function renderAlways(){
@@ -5460,6 +5500,45 @@
       function isStayThere(f){ return !!(f && STAY_THERE[facCanon(f)]); }
       var stayLocked = {}; /* idx -> true: Aniimo locked to a stay-there post */
       function lockStay(p){ if(p && p.animal >= 0 && p.facility && isStayThere(p.facility)) stayLocked[p.animal] = true; }
+      /* E-Mode (player's catch, Nov 29, 2026): when the toggle is ON
+         and the power call builds a grid, every facility the call
+         switches — all its working copies — gets NO Aniimo post at
+         all, in every crew mode: no fac post, no Minimum slot
+         assignment, no Always post, no placed or uncounted post.
+         Its Aniimo stays in the pool for everything else (and can
+         no longer be paired or shared onto another machine from a
+         switched post that no longer exists — the "covered by
+         Magmarex, also on Simmering Pot" line was exactly that).
+         One ⚡ E-Mode note post per switched facility stands in the
+         list instead, at 0 heads, so the list says plainly why
+         there is nobody to put out there. The grid's own posts —
+         one Lightning Aniimo per Crackle Generator the call puts
+         out — are added below, before the machine posts, and their
+         Aniimo are locked like a stay-there post: a generator
+         Aniimo stays at its generator, covers nothing else, and
+         never hauls (it is a utility post, as the Hauling row
+         already says). A facility the call switches only PARTLY
+         keeps its post for the copies still on an Aniimo. */
+      var eInfo = (typeof eModeCrewInfo === "function") ? eModeCrewInfo() : null;
+      function eFullySwitched(f){
+        if(!eInfo || !f) return false;
+        var c = eInfo.switched[facCanon(f)];
+        if(!c) return false;
+        var w = eInfo.working[facCanon(f)];
+        if(!(w > 0)) w = c.of || c.copies;
+        return c.copies >= w;
+      }
+      var eOffSeen = {};
+      function noteEmodeOff(f, job){
+        if(!eInfo || !f) return;
+        var cf = facCanon(f);
+        if(eOffSeen[cf]) return;
+        eOffSeen[cf] = true;
+        var c = eInfo.switched[cf];
+        var p = addPost({ kind:"emode-off", facility:cf, job:job || (typeof FAC_JOB !== "undefined" ? FAC_JOB[cf] : null) || null });
+        p.emodeCopies = c ? c.copies : 0;
+        p.emodeOf = c ? (c.of || c.copies) : 0;
+      }
       /* Per-copy production for the production-ruled stations (every
          facility whose data carries family tags: Sandcastle, Dewy
          House, Nimbus Bed, Starfall Hammock, Floral Windmill): the
@@ -5532,8 +5611,13 @@
         lockStay(p);
         return p;
       }
-      /* Always staffed first, one post per pinned copy. */
+      /* Always staffed first, one post per pinned copy. A pinned
+         facility the power call switches in full (E-Mode ON) is the
+         one exception: the switch wins, because the call's working
+         copies already include the pin — it runs on the timer, so
+         no Always post is created for it. */
       (team.always || []).forEach(function(al){
+        if(eFullySwitched(al.facility)){ noteEmodeOff(al.facility, al.job); return; }
         for(var i = 0; i < al.count; i++){
           var p = addPost({ kind:"always", facility:al.facility, job:al.job || null, noJob:!al.job });
           p.production = copyProduction(al.facility, i);
@@ -5557,6 +5641,7 @@
           if(isStayThere(fa.facility) !== stayOnly) return;
           var pl = team.placed[fa.facility];
           if(!pl) return;
+          if(eFullySwitched(fa.facility)){ noteEmodeOff(fa.facility, fa.job); return; }
           for(var i = 0; i < pl.count; i++){
             var p = addPost({ kind:"placed", facility:fa.facility, job:fa.job, req:crewReqLvl(fa.job, fa.facility), trait:FAC_TRAIT[fa.facility] || null });
             /* Placed copies follow the Always-covered copies of the
@@ -5568,9 +5653,31 @@
         });
       }
       addPlacedPosts(true);
+      /* The grid's own posts (E-Mode ON only): one Lightning Aniimo
+         per Crackle Generator the call puts out, picked here —
+         after Always and the stay-there posts, before the machine
+         posts — and locked like a stay-there post, so its Aniimo
+         is never paired, shared, reused for planting, or counted
+         as Hauling cover (a utility post never covers). Without
+         these posts the crew would claim the grid's Aniimo savings
+         without ever putting out the Aniimo the generators need. */
+      if(eInfo){
+        for(var gi = 0; gi < eInfo.pp.gens; gi++){
+          var gp = addPost({ kind:"emode-gen", facility:"Crackle Generator", job:"Lightning", req:crewReqLvl("Lightning", "Crackle Generator"), trait:FAC_TRAIT["Crackle Generator"] || null });
+          tryPick(gp);
+          if(gp.animal >= 0) stayLocked[gp.animal] = true;
+        }
+      }
       /* Facility posts. Best: one post per facility, with pairing.
-         Minimum: shared slots per job under the 80% rule. */
-      var facList = Object.keys(team.byFac).map(function(f){ return team.byFac[f]; });
+         Minimum: shared slots per job under the 80% rule.
+         Facilities the power call switches in full (E-Mode ON) are
+         filtered out HERE, before either mode builds its posts, so
+         no mode can staff them: Best gets no fac post to pair from,
+         and Minimum's slots never list them as assignments. */
+      var facList = Object.keys(team.byFac).map(function(f){ return team.byFac[f]; }).filter(function(bf){
+        if(eFullySwitched(bf.facility)){ noteEmodeOff(bf.facility, bf.job); return false; }
+        return true;
+      });
       facList.sort(function(a, b){
         var d = JOB_ORDER.indexOf(a.job) - JOB_ORDER.indexOf(b.job);
         return d !== 0 ? d : a.facility.localeCompare(b.facility);
@@ -5736,8 +5843,10 @@
          the facility posts, so their Aniimo were never available
          to the machines. */
       addPlacedPosts(false);
-      /* Stations with no verified job: a head each, nobody named. */
+      /* Stations with no verified job: a head each, nobody named.
+         A fully switched one (E-Mode ON) needs no head either. */
       Object.keys(team.uncounted || {}).sort().forEach(function(f){
+        if(eFullySwitched(f)){ noteEmodeOff(f, null); return; }
         addPost({ kind:"uncounted", facility:f, job:null, noJob:true });
       });
       /* Planting: covered, with no extra head, when a plan worker
@@ -5832,7 +5941,9 @@
       }
       function totalHeads(){
         var seen = {}, unfilled = 0;
-        posts.forEach(function(p){ if(p.animal >= 0) seen[p.animal] = true; else unfilled++; });
+        /* An ⚡ E-Mode note post (emode-off) is not a head and not
+           an unfilled post: the facility runs on the timer. */
+        posts.forEach(function(p){ if(p.kind === "emode-off") return; if(p.animal >= 0) seen[p.animal] = true; else unfilled++; });
         return Object.keys(seen).length + unfilled;
       }
       function distinctCount(){
@@ -5904,7 +6015,7 @@
       posts.forEach(function(p){ if(p.animal >= 0){ (byAnimal[p.animal] = byAnimal[p.animal] || []).push(p); } });
       return { mode:mode, posts:posts, byAnimal:byAnimal, hauling:hauling,
         distinct:distinctCount(), totalHeads:totalHeads(),
-        unfilled:posts.filter(function(p){ return p.animal < 0; }).length,
+        unfilled:posts.filter(function(p){ return p.animal < 0 && p.kind !== "emode-off"; }).length,
         plantingCovered:!!(plantPost && plantPost.covered),
         plantingAnimal:plantPost && plantPost.animal >= 0 ? plantPost.animal : -1,
         landAnimal:landPost && landPost.animal >= 0 ? landPost.animal : -1 };
@@ -6018,6 +6129,8 @@
         where = assignHtml({ facility:"Mine", items:currentMinePicks().assignments }, "Earth", a ? animalAbility(a, "Earth") : null);
       } else if(p.kind === "placed"){
         where = assignHtml({ facility:p.facility, items:facilityPlanItems(p.facility) }, p.job, a ? animalAbility(a, p.job) : null) + (climate ? " · any level" : "");
+      } else if(p.kind === "emode-gen"){
+        where = assignHtml({ facility:"Crackle Generator", items:[] }, p.job, a ? animalAbility(a, p.job) : null) + " · runs the E-Mode grid — this Aniimo stays at the generator and never hauls";
       } else if(p.bf){
         where = assignHtml(p.bf, p.job, a ? animalAbility(a, p.job) : null);
       } else {
@@ -6040,6 +6153,17 @@
       }
       if(extraCell) where += extraCell;
       return '<tr data-heads="' + heads + '" tabindex="0" data-tip="' + escA(tip) + '"><td>' + marker + "<strong>" + label + "</strong><br />" + pickSubHtml(p) + "</td><td>" + traitCell + "</td><td>" + where + "</td></tr>";
+    }
+    /* The ⚡ E-Mode note row for a fully switched facility: 0 heads,
+       no Aniimo named — the facility sits inside the Crackle
+       Generator's area and runs on the timer, so there is nobody
+       to put out there. It stands in the list so the missing
+       staffing line reads as a decision, not an omission. */
+    function emodeOffRowHtml(p){
+      var tip = p.facility + " is switched to E-Mode by the planner's power call: it sits inside the Crackle Generator's 11 × 11 and runs on the timer instead of an Aniimo, so no Aniimo is put out for it while ⚡ E-Mode is on. Flip E-Mode off in Step 5 and its Aniimo post comes back.";
+      return '<tr data-heads="0" tabindex="0" data-tip="' + escA(tip) + '"><td><strong>⚡ E-Mode</strong><br /><span class="src">No Aniimo to put out — runs on the timer</span></td><td><span class="src">No Aniimo needed</span></td><td>' +
+        assignHtml({ facility:p.facility, items:facilityPlanItems(p.facility) }, p.job, null) +
+        " · switched to E-Mode (" + p.emodeCopies + " of " + p.emodeOf + (p.emodeOf === 1 ? " copy" : " copies") + ") — inside the generator area, so it runs on power, not on an Aniimo</td></tr>";
     }
     /* Minimum put-out rows: one row per shared individual, naming
        the Aniimo and every job and facility it covers; one row per
@@ -6700,6 +6824,17 @@
           lines.push(postRowHtml(p, picks));
         });
       }
+      /* ⚡ E-Mode posts (toggle ON only): the generator Aniimo are
+         real heads in this list, and each fully switched facility
+         gets its 0-head note row, in both crew modes. */
+      picks.posts.forEach(function(p){
+        if(p.kind !== "emode-gen") return;
+        lines.push(postRowHtml(p, picks));
+      });
+      picks.posts.forEach(function(p){
+        if(p.kind !== "emode-off") return;
+        lines.push(emodeOffRowHtml(p));
+      });
       lines = lines.concat(putOutFarmLines(team.uncounted, includeAllUncounted));
       lines = lines.concat(putOutPlacedLines(team, picks));
       /* Planting: the Grass Aniimo picked for field work, named —
@@ -6734,7 +6869,7 @@
       return '<div class="putout"><h3>' + esc(opts.title || "🐾 Put out — the one staff list") + '</h3>' +
         '<p class="putout-total">Put out ' + totalHeads + " Aniimo</p>" +
         (capLine ? '<p class="putout-cap">' + capLine + "</p>" : "") +
-        '<p class="putout-cap">Always crew: ' + alwaysCrewTotal() + " · Plan crew: " + Math.max(0, totalHeads - alwaysCrewTotal()) + " · Total: " + totalHeads + (capNow !== null ? " of " + capNow : "") + "</p>" +
+        '<p class="putout-cap">Always crew: ' + picks.posts.filter(function(p){ return p.kind === "always"; }).length + " · Plan crew: " + Math.max(0, totalHeads - picks.posts.filter(function(p){ return p.kind === "always"; }).length) + " · Total: " + totalHeads + (capNow !== null ? " of " + capNow : "") + "</p>" +
         '<p class="src" style="margin:0 0 10px">Every Aniimo for this plan is in this one list, counted once. Nothing else on this page adds more.</p>' +
         teamTable(lines.join("")) + "</div>";
     }
@@ -6891,6 +7026,7 @@
     }
     function renderTeam(){
       hideTip();
+      alwaysStaffedLast = null; /* rebuilt from this render's picks below */
       syncFacExtras();
       var area = document.getElementById("teamArea");
       if(!area) return;
@@ -6988,6 +7124,14 @@
          hidden only when even Minimum is over the cap. */
       var bestHidden = overBest && !fittedPicks;
       var alwaysTotal = alwaysCrewTotal();
+      /* Always posts actually staffed in these picks: the pin total,
+         unless ⚡ E-Mode is ON and the power call switches a pinned
+         facility in full — those pins staff nobody, so every split
+         below (and the Step 1 totals line) counts staffed posts,
+         not pins. Identical in every mode: Always posts are built
+         the same way in Best, Minimum and fitted. */
+      var alwaysStaffed = picksMin.posts.filter(function(p){ return p.kind === "always"; }).length;
+      alwaysStaffedLast = alwaysStaffed;
       if(bBtn){
         bBtn.disabled = bestHidden;
         bBtn.title = fittedPicks ? "Best, fitted to your RV " + userRV + " limit: " + fittedSize + " of " + cap + " Aniimo"
@@ -6997,11 +7141,11 @@
       if(mBtn){ mBtn.disabled = overMin; mBtn.title = overMin ? "Minimum needs " + minSize + " Aniimo, over your RV " + userRV + " limit of " + cap : ""; }
       if(overBest && overMin){
         if(note) note.textContent = "Neither crew fits RV " + userRV + ", so no plan crew is shown: a crew you cannot put out is not a plan. The Always crew below is never trimmed.";
-        setAlwaysPlanCrew(minSize - alwaysTotal);
+        setAlwaysPlanCrew(minSize - alwaysStaffed);
         area.innerHTML = '<div class="note note-warn"><h4>No plan crew fits RV ' + userRV + ' yet</h4><p>' +
-          "Always crew: <strong>" + alwaysTotal + "</strong> · Plan crew: <strong>" + (minSize - alwaysTotal) + "</strong> at Minimum (Best plan crew: " + (bestSize - alwaysTotal) + ") · Total: <strong>" + minSize + "</strong>. " + aniimoCapText(userRV) + ", so the plan side does not fit in the " + Math.max(0, cap - alwaysTotal) + " places the Always crew leaves, and no plan crew is shown. " +
+          "Always crew: <strong>" + alwaysStaffed + "</strong> · Plan crew: <strong>" + (minSize - alwaysStaffed) + "</strong> at Minimum (Best plan crew: " + (bestSize - alwaysStaffed) + ") · Total: <strong>" + minSize + "</strong>. " + aniimoCapText(userRV) + ", so the plan side does not fit in the " + Math.max(0, cap - alwaysStaffed) + " places the Always crew leaves, and no plan crew is shown. " +
           "The Always list is never trimmed: only the plan side is cut. To fix it: take recipes out of the basket, switch strategy, or level the RV up first.</p></div>" +
-          (alwaysTotal > 0 ? '<div class="putout"><h3>📌 Always crew · never trimmed</h3>' + teamTable(putOutAlwaysLines(team, picksMin).join("")) + "</div>" : "");
+          (alwaysStaffed > 0 ? '<div class="putout"><h3>📌 Always crew · never trimmed</h3>' + teamTable(putOutAlwaysLines(team, picksMin).join("")) + "</div>" : "");
         renderZones({ mode:"nofit" });
         renderHome();
         return;
@@ -7013,7 +7157,7 @@
       var picks = teamMode === "best" ? (fittedPicks || picksBest) : picksMin;
       var effMode = teamMode === "best" ? (fittedPicks ? "fitted" : "best") : "minimum";
       teamSize = picks.totalHeads;
-      setAlwaysPlanCrew(teamSize - alwaysTotal);
+      setAlwaysPlanCrew(teamSize - alwaysStaffed);
       /* The products this crew actually works, for the family note:
          gated items among the team's facilities and placed posts. */
       var teamGross = {};
@@ -7186,6 +7330,7 @@
         (zoneBld[z] = zoneBld[z] || []).push(bld[f]);
       });
       picks.posts.forEach(function(p){
+        if(p.kind === "emode-off") return; /* switched: nobody stands there, no ability drawn */
         var z = zoneIdForPost(p);
         (zonePosts[z] = zonePosts[z] || []).push(p);
       });
@@ -7298,14 +7443,15 @@
       syncEmodeBtn();
       /* One state, everywhere the plan assumes a grid: the power
          call panel (and its drawn E-Mode picture), the main layout,
-         the crew swap note (through renderTeam's power note) and
-         the Suggested Layout all rebuild from the same toggle. */
+         the crew itself (renderTeam rebuilds its posts from the
+         same call: switched machines unstaffed, generator Aniimo
+         in) and the Suggested Layout all rebuild from the toggle. */
       if(typeof renderPowerPanel === "function") renderPowerPanel();
       renderLayout(); renderTeam();
       if(typeof renderSuggestedLayout === "function") renderSuggestedLayout();
       if(typeof renderPlan === "function") renderPlan();
       if(typeof refreshStrategyPlan === "function") refreshStrategyPlan();
-      toast(eModeOn ? "⚡ E-Mode ON — you are following the power suggestion: layouts now cluster the switched-on facilities inside Generator / Pole coverage." : "⚡ E-Mode OFF — facilities are laid out Aniimo-run; the power call is a suggestion only.");
+      toast(eModeOn ? "⚡ E-Mode ON — you are following the power suggestion: layouts cluster the switched-on facilities inside Generator / Pole coverage, and your crew staffs the generators instead of the switched machines." : "⚡ E-Mode OFF — facilities are laid out and staffed Aniimo-run; the power call is a suggestion only.");
     });
 
     /* ============ Step 1: facility & module inputs ============ */
@@ -10636,12 +10782,16 @@
            carries the same takes-turns sentence.) */
         var qHere = queuedMap[f] || [];
         if(facList.length && qHere.length) prodTxt += ". " + takesTurnsText(qHere);
+        /* ⚡ E-Mode ON and the call switches every copy out on this
+           block: the Aniimo row must not promise a crew post that
+           the crew no longer creates (player's catch, Nov 29, 2026). */
+        var emodeFullBlock = (typeof eModeOn !== "undefined" && eModeOn && ppL.use && ppChosen[f] && working > 0 && ppChosen[f].copies >= working);
         blocks.push('<div class="fac-block"><h4>' + esc(f) + (pinC > 0 ? ' <span class="always-badge">Always</span>' : "") + (extra > 0 ? ' <span class="verdict v-mix">+' + extra + ' added by you</span>' : "") + '</h4><div class="zb-rows">' +
           '<div class="zb-row"><span class="zb-k">Count</span><span>' + (pinC > 0 ? working + " working · " + pinC + " Always pinned · plan uses " + planC + " · of " + ownedC + " owned" : countLine(f, planC, ownedC)) + '</span></div>' +
           (facSizeText(f) ? '<div class="zb-row"><span class="zb-k">Size</span><span>' + facSizeText(f) + ' tiles each</span></div>' : "") +
           '<div class="zb-row"><span class="zb-k">Deploy</span><span>' + facStepperHtml(f, working, floorC, ownedC) + '</span></div>' +
           '<div class="zb-row"><span class="zb-k">Producing</span><span>' + esc(prodTxt) + '</span></div>' +
-          '<div class="zb-row"><span class="zb-k">Aniimo</span><span>' + (worker ? (planC > 0 ? "1 " + esc(worker) + " Aniimo post for this facility in your crew below" + (extra > 0 ? "; added copies with a job pick share that post and count in your crew and power" : "") : "Its job pick below puts a " + esc(worker) + " Aniimo post for this facility in your crew, and the copy counts in your power and totals") : 'Worker <span class="verdict v-mix">not verified yet</span>') + '</span></div>' +
+          '<div class="zb-row"><span class="zb-k">Aniimo</span><span>' + (emodeFullBlock ? "⚡ <strong>None — E-Mode is on and the power call switches " + (working === 1 ? "this copy" : "all " + working + " copies") + ":</strong> it runs on the timer inside the generator area, so there is no Aniimo post for it in your crew below — it stands there as a ⚡ E-Mode row at 0 heads" : (worker ? (planC > 0 ? "1 " + esc(worker) + " Aniimo post for this facility in your crew below" + (extra > 0 ? "; added copies with a job pick share that post and count in your crew and power" : "") : "Its job pick below puts a " + esc(worker) + " Aniimo post for this facility in your crew, and the copy counts in your power and totals") : 'Worker <span class="verdict v-mix">not verified yet</span>')) + '</span></div>' +
           eModeRowHtml(f) +
           '<div class="zb-row"><span class="zb-k">Why</span><span>' + (pinC > 0 && planC <= 0 ? "Pinned in Always staffed in Step 1: it stays out and staffed even when no recipe uses it" : planC > 0 ? "This plan uses it, so it is out: only as many copies as the plan needs, plus any you add" : "You put this out yourself from the add-a-facility list below; the plan does not need it") + '</span></div>' +
           queueRowsHtml(f, false) +
@@ -10658,7 +10808,7 @@
       var minesBlock = mineSetupHtml(currentMinePicks());
       if(!blocks.length) return minesBlock + addPanel;
       return '<h3 class="layout-sec-head">🏭 Facilities out in this layout</h3><p class="sec-sub" style="margin:8px 0 0">' +
-        "Facilities marked Always come first: pinned in Step 1, out and staffed whether or not a recipe uses them. After them, only the facilities this plan uses are out. Only as many copies as the plan needs. Never every copy you own. Each one used has 1 Aniimo in your crew below." +
+        "Facilities marked Always come first: pinned in Step 1, out and staffed whether or not a recipe uses them. After them, only the facilities this plan uses are out. Only as many copies as the plan needs. Never every copy you own. Each one used has 1 Aniimo in your crew below — unless ⚡ E-Mode is on and the power call switches it: then it runs on the timer, its block's Aniimo row says so, and it stands in the crew as a ⚡ E-Mode row with nobody to put out." +
         '<br />⛏️ <strong>Mines are set in one place only</strong> — there is no separate Mines step any more, and the Mine card above carries no picks: the Set your Mines block below, after these blocks, carries the material pick for every Mine out, with the plan\'s Mines marked used by this plan and pre-set to the plan\'s materials — changeable there like any other Mine\'s pick. The card only shows what each Mine is bringing in from those picks.' +
         '<br />The coloured circle on an Aniimo row is that skill, in its game colour. The number inside is the Aniimo level. Climate machines show "any" instead of a number: the level of the Aniimo running one does not matter. A gold ring means the plan counts on that facility\'s personality bonus (+20%). Tap or hover the row for more, with the strongest known Aniimo as a hint.' +
         "<br />Use − and + on a block to add copies you own, or take back copies you added. The plan's count is the floor. Your Step 1 count is the top. Added copies are marked added by you. They are staffed in your crew and counted in your power.<br /><strong>Climate units are the exception:</strong> on a Cooling Unit, Heat Furnace or Sunlamp block, − keeps going below the plan's count and takes a unit away — the layout re-covers its plots with one fewer zone and the plan re-settles at the lower count, and + hands a taken-away unit back before it adds copies.<br />Change your basket or strategy and added copies reset to the plan's counts.<br /><strong>Every copy on a block has its own recipe pick</strong> — the plan's copies too, not just ones you added. Change any copy to a different recipe the facility can make, or set it to <strong>Off — not running</strong> to leave that copy idle: an off copy stays out but makes and gathers nothing, and the block's tally skips it.<br />A pick you set by hand on a copy above is yours: it stays on that copy when the plan rebuilds — the plan's own assignment only fills copies you have not set — until you change it yourself or start fresh." +
