@@ -692,7 +692,7 @@
       <!-- ================= WHAT YOU'RE GROWING ================= -->
       <section id="growing">
         <div class="sec-head"><span class="sec-num">After Step 4</span><h2>🌱 What You're Growing</h2></div>
-        <p class="sec-sub">Every planting in your whole plan, in <strong>one list in one place</strong>: the crops your basket needs, the crops your strategy plan adds, and any crops you add by hand — grouped by where they came from, with <strong>one set of totals</strong> for all of them together, held against your Step 1 Farmland and Woodland counts. Set how many plots of each you grow with its − and + buttons (or type the number between them): <strong>your number wins</strong> over the planner's count — basket counts drive the basket plan, strategy counts drive the strategy plan — and the layout in Step 5 and your crew rebuild from your counts on the spot. <strong>The caps are hard:</strong> plantings can never pass your Step 1 counts — + stops at the cap, a typed number over it is set to the most that fits, and lowering a Step 1 land count below what's planted trims the plantings over the new cap (the planner's own plantings first, then yours, largest first) and names every cut in a note beside the totals. Your counts live only while this page is open.</p>
+        <p class="sec-sub">Every planting in your whole plan, in <strong>one list in one place</strong>: the crops your basket needs, the crops your strategy plan adds, and any crops you add by hand — grouped by where they came from, with <strong>one set of totals</strong> for all of them together, held against your Step 1 Farmland and Woodland counts. Set how many plots of each you grow with its − and + buttons (or type the number between them): <strong>your number wins</strong> over the planner's count — basket counts drive the basket plan, strategy counts drive the strategy plan — and the layout in Step 5 and your crew rebuild from your counts on the spot. <strong>The caps are hard:</strong> plantings can never pass your Step 1 counts — and each crop is also capped by the plots at its own level: a crop only grows on a plot at its level or above, so with Woodland split 8 at Lv 6 + 10 at Lv 5, a Lv 6 crop like Cocoa caps at 8 plots even though you have 18 Woodland in all. + stops at the cap, a typed number over it is set to the most that fits, and lowering a Step 1 land count (or a plot level in a split) below what's planted trims the plantings over the new cap (the planner's own plantings first, then yours, largest first) and names every cut in a note beside the totals. Your counts live only while this page is open.</p>
         <div id="growingOut"></div>
 
         <div class="card" style="margin-top:16px">
@@ -2753,6 +2753,63 @@
       if(lvl === main) return null;
       return { n:n, lvl:lvl, rest:total - n, mainLvl:main, total:total };
     }
+    /* Per-level plot counts for a land (player's catch, Nov 29,
+       2026): a crop can only grow on a plot at its own row level
+       or above, so plot caps are per level, not just per land.
+       She has 18 Woodland — 8 at Lv 6 and 10 at Lv 5 — so at most
+       8 plots of a Woodland Lv 6 crop (Cocoa, Orange Flower) can
+       stand at once, however many Woodland she has in all; the
+       old caps counted all 18 against Cocoa and suggested 9.
+       landLevelGroups reads the Step 1 split groups: group A at
+       the main Lv box's level, group B at its split level; with
+       no split, every plot stands at the Lv box's level. */
+    function landLevelGroups(fac){
+      fac = facCanon(fac);
+      var total = facCount(fac);
+      if(total <= 0) return [];
+      var sp = facSplit[fac];
+      if(!sp) return [{ lvl:Math.max(0, facLevelMain(fac) || 0), n:total }];
+      var b = Math.max(0, Math.min(sp.n || 0, total));
+      var groups = [];
+      if(total - b > 0) groups.push({ lvl:Math.max(0, facLevelMain(fac) || 0), n:total - b });
+      if(b > 0) groups.push({ lvl:Math.max(0, sp.lvl || 0), n:b });
+      return groups;
+    }
+    /* How many of a land's plots stand at minLvl or above. */
+    function plotsAtOrAbove(fac, minLvl){
+      return landLevelGroups(fac).reduce(function(a, g){ return a + (g.lvl >= minLvl ? g.n : 0); }, 0);
+    }
+    /* The tightest per-level cap bearing on one crop, given a
+       counts map ({crop: plots}) of what already stands on its
+       land: for every level L up to the crop's own row, the
+       plantings of crops at L or above must fit inside the plots
+       at L or above. Returns { room, lvl, cap, used } for the
+       tightest L — the L=1 test is the land's total cap, so this
+       one result carries the total and the level caps together. */
+    function cropLevelBinding(name, counts){
+      var it = ITEMS[name];
+      if(!it || it.kind !== "grow") return null;
+      var fac = it.facility;
+      if(fac !== "Farmland" && fac !== "Woodland") return null;
+      var best = null;
+      for(var L = 1; L <= Math.max(1, it.lvl); L++){
+        var used = 0;
+        Object.keys(counts || {}).forEach(function(n){
+          var ci = ITEMS[n];
+          if(ci && ci.facility === fac && ci.lvl >= L) used += counts[n] || 0;
+        });
+        var cap = plotsAtOrAbove(fac, L);
+        var room = cap - used;
+        if(!best || room < best.room) best = { room:room, lvl:L, cap:cap, used:used };
+      }
+      return best;
+    }
+    /* Plots of `name` that can still be planted on top of the
+       counts map, under the total and per-level caps together. */
+    function cropLevelRoom(name, counts){
+      var b = cropLevelBinding(name, counts);
+      return b ? b.room : 0;
+    }
     /* The adding line under a split's boxes, in her format:
        "16 at Lv 5 + 2 at Lv 6 = 18". Group A first (the main Lv
        box), then group B, then the total the planner counts.
@@ -2764,7 +2821,7 @@
       var total = facCount(f);
       var b = Math.max(0, Math.min(sp.n || 0, total));
       var a = total - b;
-      return a + " at Lv " + facLevelMain(f) + " + " + b + " at Lv " + Math.max(0, sp.lvl || 0) + " = " + total + " total. Plans read the higher level for what this facility can make; Buy Next counts only the copies at the lower level as left to upgrade.";
+      return a + " at Lv " + facLevelMain(f) + " + " + b + " at Lv " + Math.max(0, sp.lvl || 0) + " = " + total + " total. Plans read the higher level for what this facility can make; Buy Next counts only the copies at the lower level as left to upgrade. On the two lands the counts also cap plantings per level: a crop takes only plots at its own level or above, so a Lv 6 crop can never be planted on more plots than stand at Lv 6.";
     }
     /* Short form of the same adding line, for totals displays. */
     function splitTotalText(f){
@@ -3009,10 +3066,39 @@
         var pf = plotsFor(gross);
         var f1 = (farmCap > 0 && pf.farm > farmCap) ? farmCap / pf.farm : 1;
         var f2 = (woodCap > 0 && pf.wood > woodCap) ? woodCap / pf.wood : 1;
-        var f = Math.min(f1, f2);
+        /* Per-level plot caps (Nov 29, 2026): a crop also fits
+           only inside the plots at its own row level or above —
+           with 8 Woodland at Lv 6 and 10 at Lv 5, Cocoa (a Lv 6
+           crop) fits 8 plots, not the 18 the total alone allowed.
+           The same scaling that fits the plan inside the land
+           totals fits it inside every level cap too. A level with
+           no plot at or above it at all is skipped, the way a land
+           count of 0 is: the basket still plans a locked crop
+           ahead, flagged, rather than scaling the plan to zero. */
+        var f3 = 1, lvlBind = [];
+        ["Farmland", "Woodland"].forEach(function(fac){
+          var byLvl = {};
+          Object.keys(pf.plots).forEach(function(n){
+            var ci = ITEMS[n];
+            if(ci && ci.facility === fac) byLvl[ci.lvl] = (byLvl[ci.lvl] || 0) + pf.plots[n];
+          });
+          var lvls = Object.keys(byLvl).map(function(k){ return +k; }).sort(function(a, b){ return a - b; });
+          var cum = 0, caps = {};
+          for(var li = lvls.length - 1; li >= 0; li--){ cum += byLvl[lvls[li]]; caps[lvls[li]] = cum; }
+          lvls.forEach(function(L){
+            var capL = plotsAtOrAbove(fac, L);
+            if(capL > 0 && caps[L] > capL){
+              var r = capL / caps[L];
+              if(r < f3){ f3 = r; lvlBind = [fac + " Lv " + L + " plots"]; }
+              else if(Math.abs(r - f3) < 1e-9) lvlBind.push(fac + " Lv " + L + " plots");
+            }
+          });
+        });
+        var f = Math.min(f1, f2, f3);
         if(f >= 1) break;
-        if(f1 < 1 && limits.indexOf("Farmland plots") === -1) limits.push("Farmland plots");
-        if(f2 < 1 && limits.indexOf("Woodland plots") === -1) limits.push("Woodland plots");
+        if(f1 < 1 && f1 <= f3 && limits.indexOf("Farmland plots") === -1) limits.push("Farmland plots");
+        if(f2 < 1 && f2 <= f3 && limits.indexOf("Woodland plots") === -1) limits.push("Woodland plots");
+        if(f3 < 1 && f3 <= f1 && f3 <= f2) lvlBind.forEach(function(lbl){ if(limits.indexOf(lbl) === -1) limits.push(lbl); });
         scale *= f;
         Object.keys(seed).forEach(function(k){ seed[k] *= f; });
         gross = expandAmounts(seed);
@@ -4643,9 +4729,10 @@
         var ey = effYld(it);
         if(!(needQty > 0) || !ey) return;
         var plotsNeeded = Math.ceil(needQty / ey - 1e-9);
-        var totals = plantingTotals();
-        var used = it.facility === "Farmland" ? totals.farm : totals.wood;
-        var spare = facCount(it.facility) - used;
+        /* Room under the total and per-level caps together: a
+           chain-added planting of a Lv 6 crop fits only inside
+           the plots standing at Lv 6 or above. */
+        var spare = cropLevelRoom(ing, plantingCountsMap());
         if(plotsNeeded > 0 && plotsNeeded <= spare){
           layoutPicks[ing] = (layoutPicks[ing] || 0) + plotsNeeded;
           chainAutoAdded[ing] = (chainAutoAdded[ing] || 0) + plotsNeeded;
@@ -4699,6 +4786,23 @@
       var farmCap = facCount("Farmland"), woodCap = facCount("Woodland");
       if(t.farm > farmCap) lines.push("Farmland plantings total " + t.farm + (t.farm === 1 ? " plot" : " plots") + " but Step 1 counts " + farmCap + " Farmland — over the cap");
       if(t.wood > woodCap) lines.push("Woodland plantings total " + t.wood + (t.wood === 1 ? " plot" : " plots") + " but Step 1 counts " + woodCap + " Woodland — over the cap");
+      /* Per-level caps (Nov 29, 2026): plantings of crops at a
+         level can never pass the plots standing at that level or
+         above — 9 Cocoa on 8 Lv 6 Woodland is over, even when the
+         18-plot Woodland total is not. */
+      var countsMap = plantingCountsMap();
+      ["Farmland", "Woodland"].forEach(function(fac){
+        var lvls = {};
+        Object.keys(countsMap).forEach(function(n){ var ci = ITEMS[n]; if(ci && ci.facility === fac) lvls[ci.lvl] = true; });
+        Object.keys(lvls).map(function(k){ return +k; }).sort(function(a, b){ return b - a; }).forEach(function(L){
+          if(L <= 1) return;
+          var capL = plotsAtOrAbove(fac, L);
+          if(capL <= 0 || capL >= facCount(fac)) return;
+          var usedL = 0, namesL = [];
+          Object.keys(countsMap).forEach(function(n){ var ci = ITEMS[n]; if(ci && ci.facility === fac && ci.lvl >= L){ usedL += countsMap[n]; if(countsMap[n] > 0 && ci.lvl === L) namesL.push(n); } });
+          if(usedL > capL) lines.push(fac + " Lv " + L + " plantings (" + namesL.sort().join(", ") + ") total " + usedL + (usedL === 1 ? " plot" : " plots") + " but Step 1 has only " + capL + " " + fac + (capL === 1 ? " plot" : " plots") + " at Lv " + L + " or above — over the level cap: a Lv " + L + " crop can only grow on a plot at Lv " + L + " or above");
+        });
+      });
       var plan = computePlan();
       (plan.userPlots || []).forEach(function(u){
         if(u.plots === 0 && u.need > 0) lines.push(u.name + ": your planting count is 0, but the basket chain needs about " + fmt(Math.ceil(u.need - 1e-9)) + " — nothing of it will grow");
@@ -9212,14 +9316,29 @@
     }
     /* Plots of room left under the cap for one crop's land (negative
        when the land already stands over its cap). */
+    /* The plantings as a counts map ({crop: plots}), the shape the
+       per-level cap helpers read. */
+    function plantingCountsMap(){
+      var map = {};
+      plantingEntries().forEach(function(e){ map[e.name] = (map[e.name] || 0) + e.count; });
+      return map;
+    }
     function plotRoomLeft(name){
       var it = ITEMS[name];
       if(!it || (it.facility !== "Farmland" && it.facility !== "Woodland")) return 0;
-      var totals = plantingTotals();
-      return facCount(it.facility) - (it.facility === "Farmland" ? totals.farm : totals.wood);
+      /* Total and per-level caps together (Nov 29, 2026): the room
+         for one more plot of this crop is the tightest of the
+         land's total and every level cap up to its row — a Lv 6
+         crop stops at the plots standing at Lv 6, not at the
+         land's whole count. */
+      return cropLevelRoom(name, plantingCountsMap());
     }
     function capToastFor(name){
-      var fac = ITEMS[name].facility;
+      var it = ITEMS[name], fac = it.facility;
+      var bind = cropLevelBinding(name, plantingCountsMap());
+      if(bind && bind.lvl > 1 && bind.cap < facCount(fac)){
+        return name + " needs a " + fac + " plot at Lv " + it.lvl + " — only " + bind.cap + " of your " + facCount(fac) + " " + fac + (facCount(fac) === 1 ? " plot is" : " plots are") + " at Lv " + bind.lvl + " or above in Step 1, and " + (bind.used === 1 ? "that plot is" : "all " + bind.used + " are") + " already planted with crops at Lv " + bind.lvl + " or above. Take a plot off another Lv " + bind.lvl + "+ " + fac + " planting, or raise a " + fac + " plot to Lv " + it.lvl + " in Step 1 (⇅ Split levels).";
+      }
       return fac + " plantings are already at your Step 1 cap of " + facCount(fac) + (facCount(fac) === 1 ? " plot" : " plots") + " — take a plot off another " + fac + " planting, or raise the " + fac + " count in Step 1.";
     }
     /* Room a hand-added crop can still grow into: the land's free
@@ -9234,15 +9353,20 @@
     function manualRoomLeft(name){
       var it = ITEMS[name];
       if(!it || (it.facility !== "Farmland" && it.facility !== "Woodland")) return 0;
-      var room = plotRoomLeft(name);
+      /* The same total and per-level caps as plotRoomLeft, worked
+         out on a counts map with the displaceable filler taken back
+         out: her hand planting may claim a plot the filler sits on
+         at any level the filler was using, and the level caps then
+         judge what is left exactly as they judge any planting. */
+      var counts = plantingCountsMap();
       if(typeof bpResult !== "undefined" && bpResult && bpResult.rawPicks){
         bpResult.rawPicks.forEach(function(p){
           if(p.goal !== "coins") return;
           var pit = ITEMS[p.name];
-          if(pit && pit.facility === it.facility) room += p.plots;
+          if(pit && pit.facility === it.facility && counts[p.name]) counts[p.name] = Math.max(0, counts[p.name] - p.plots);
         });
       }
-      return room;
+      return cropLevelRoom(name, counts);
     }
     function applyPlotCut(e, cut){
       if(cut <= 0) return;
@@ -9256,33 +9380,48 @@
     function trimPlantingsToCaps(){
       var trimmed = [];
       ["Farmland", "Woodland"].forEach(function(fac){
-        var cap = facCount(fac);
-        var entries = plantingEntries().filter(function(e){ return ITEMS[e.name] && ITEMS[e.name].facility === fac; });
-        var total = entries.reduce(function(a, e){ return a + e.count; }, 0);
-        var excess = total - cap;
-        if(excess <= 0) return;
-        entries.forEach(function(e){
-          e.planner = Math.min(e.count, Math.max(0, e.base));
-          e.user = e.count - e.planner;
-        });
-        function cutPhase(key){
-          entries.slice().sort(function(a, b){ return b[key] - a[key] || (a.name < b.name ? -1 : 1); }).forEach(function(e){
-            if(excess <= 0) return;
-            var cut = Math.min(e[key], excess);
-            if(cut <= 0) return;
-            applyPlotCut(e, cut);
-            excess -= cut;
-            trimmed.push({ name:e.name, cut:cut, fac:fac });
+        /* Every cap the land carries, tightest first (Nov 29,
+           2026): the per-level caps from the highest row down —
+           plantings of crops at Lv L or above can never pass the
+           plots standing at Lv L or above — and then the land's
+           total, which is the Lv 1 cap said again. A level with no
+           plot at or above it is skipped, like a land count of 0:
+           a locked crop planned ahead is flagged, never trimmed
+           to nothing by a cap of 0. */
+        var maxLvl = 1;
+        plantingEntries().forEach(function(e){ var ci = ITEMS[e.name]; if(ci && ci.facility === fac && ci.lvl > maxLvl) maxLvl = ci.lvl; });
+        landLevelGroups(fac).forEach(function(g){ if(g.lvl > maxLvl) maxLvl = g.lvl; });
+        for(var L = maxLvl; L >= 1; L--){
+          var cap = plotsAtOrAbove(fac, L);
+          if(cap <= 0) continue;
+          var entries = plantingEntries().filter(function(e){ return ITEMS[e.name] && ITEMS[e.name].facility === fac && ITEMS[e.name].lvl >= L; });
+          var total = entries.reduce(function(a, e){ return a + e.count; }, 0);
+          var excess = total - cap;
+          if(excess <= 0) continue;
+          entries.forEach(function(e){
+            e.planner = Math.min(e.count, Math.max(0, e.base));
+            e.user = e.count - e.planner;
           });
+          var cutPhase = function(key){
+            entries.slice().sort(function(a, b){ return b[key] - a[key] || (a.name < b.name ? -1 : 1); }).forEach(function(e){
+              if(excess <= 0) return;
+              var cut = Math.min(e[key], excess);
+              if(cut <= 0) return;
+              applyPlotCut(e, cut);
+              e[key] -= cut;
+              excess -= cut;
+              trimmed.push({ name:e.name, cut:cut, fac:fac });
+            });
+          };
+          cutPhase("planner");
+          cutPhase("user");
         }
-        cutPhase("planner");
-        cutPhase("user");
       });
       if(trimmed.length){
         var byName = {};
         trimmed.forEach(function(t){ byName[t.name] = (byName[t.name] || 0) + t.cut; });
         var parts = Object.keys(byName).sort().map(function(n){ return n + " −" + byName[n]; });
-        plotTrimNote = "✂️ Trimmed to fit your Step 1 plot caps: " + parts.join(", ") + " (planner-calculated plantings first, then your own counts, largest first). Raise the Farmland or Woodland count in Step 1 to grow more.";
+        plotTrimNote = "✂️ Trimmed to fit your Step 1 plot caps — the land totals and the per-level caps (a crop only takes plots at its own level or above): " + parts.join(", ") + " (planner-calculated plantings first, then your own counts, largest first). Raise the Farmland or Woodland count in Step 1, or a plot's level there, to grow more.";
         toast(plotTrimNote);
       }
       return trimmed;
@@ -11340,7 +11479,7 @@
             var allowed = Math.max(0, current(n) + (roomFn ? roomFn(n) : plotRoomLeft(n)));
             if(v > allowed){
               v = allowed;
-              toast(n + " set to " + v + (v === 1 ? " plot" : " plots") + " — the cap was hit: your " + ITEMS[n].facility + " count in Step 1 is " + facCount(ITEMS[n].facility) + " and the rest is already planted.");
+              toast(n + " set to " + v + (v === 1 ? " plot" : " plots") + " — the cap was hit: " + capToastFor(n));
             }
             apply(n, v);
             refreshAfterPlotChange();
@@ -11596,9 +11735,27 @@
            names itself in the line beside the chips. */
         var farmCap = facCount("Farmland"), woodCap = facCount("Woodland");
         var farmOver = totalFarm - farmCap, woodOver = totalWood - woodCap;
+        /* Per-level chips beside the land totals (Nov 29, 2026):
+           for every crop level in the plan whose plots-at-that-
+           level cap is tighter than the land total, how many of
+           those plots the plan's crops at that level or above use. */
+        var lvlChips = "";
+        [["Farmland", "🌾"], ["Woodland", "🌳"]].forEach(function(pair){
+          var facL = pair[0], seenL = {};
+          Object.keys(combined).forEach(function(n){ var ci = ITEMS[n]; if(ci && ci.facility === facL && ci.lvl > 1) seenL[ci.lvl] = true; });
+          Object.keys(seenL).map(function(k){ return +k; }).sort(function(a, b){ return b - a; }).forEach(function(L){
+            var capL = plotsAtOrAbove(facL, L);
+            if(capL <= 0 || capL >= facCount(facL)) return;
+            var usedL = 0;
+            Object.keys(combined).forEach(function(n){ var ci = ITEMS[n]; if(ci && ci.facility === facL && ci.lvl >= L) usedL += combined[n]; });
+            var overL = usedL - capL;
+            lvlChips += '<span class="cap-chip' + (overL > 0 ? " over" : "") + '">' + pair[1] + " " + facL + " Lv " + L + '+ <b>' + fmt(usedL) + " / " + fmt(capL) + "</b> plots" + (overL > 0 ? " — over by " + fmt(overL) : "") + "</span>";
+          });
+        });
         growHtml += '<div class="cap-totals" aria-live="polite">' +
           '<span class="cap-chip' + (farmOver > 0 ? " over" : "") + '">🌾 Farmland <b>' + fmt(totalFarm) + " / " + fmt(farmCap) + "</b> plots" + (farmOver > 0 ? " — over by " + fmt(farmOver) : "") + "</span>" +
           '<span class="cap-chip' + (woodOver > 0 ? " over" : "") + '">🌳 Woodland <b>' + fmt(totalWood) + " / " + fmt(woodCap) + "</b> plots" + (woodOver > 0 ? " — over by " + fmt(woodOver) : "") + "</span>" +
+          lvlChips +
           (plotTrimNote
             ? '<span style="flex:1 1 280px;font-weight:800;color:var(--warn);font-size:.92rem">' + esc(plotTrimNote) + "</span>"
             : '<span class="src">Running totals for the whole plan, held at the plot counts you set in Step 1: + stops at the cap and a typed number over it is set to the most that fits. Change any planting with its − and + buttons (or type its number) and these totals update on the spot.</span>') +
@@ -12241,13 +12398,43 @@
           else if(it.facility === "Woodland") woodLeft = Math.max(0, woodLeft - layoutPicks[n]);
         });
       }
+      /* Every planting already standing on the land, per crop —
+         the basket's, this plan's own recipe plantings and her
+         hand-added crops — so the fill pass below can hold each
+         filler crop inside the per-level caps as well as the land
+         totals (Nov 29, 2026): spare Woodland plots are not all
+         Lv 6 plots, and a filler that needs Lv 6 stops at the
+         plots standing at Lv 6. */
+      var rawUsedCounts = {};
+      Object.keys(basketBaseRuns()).forEach(function(n){ rawUsedCounts[n] = (rawUsedCounts[n] || 0) + (basketBaseRuns()[n] || 0); });
+      Object.keys(exp.runs || {}).forEach(function(n){
+        var it = ITEMS[n];
+        if(it && it.kind === "grow" && (exp.runs[n] || 0) > 0) rawUsedCounts[n] = (rawUsedCounts[n] || 0) + exp.runs[n];
+      });
+      if(typeof layoutPicks !== "undefined"){
+        Object.keys(layoutPicks).forEach(function(n){ if(layoutPicks[n] > 0) rawUsedCounts[n] = (rawUsedCounts[n] || 0) + layoutPicks[n]; });
+      }
+      function addRawPick(name, plots, goal){
+        if(!(plots > 0)) return;
+        var ex = null;
+        rawPicks.forEach(function(p){ if(p.name === name && p.goal === goal) ex = p; });
+        if(ex) ex.plots += plots; else rawPicks.push({ name:name, plots:plots, goal:goal });
+        rawUsedCounts[name] = (rawUsedCounts[name] || 0) + plots;
+      }
       var rawPicks = [];
-      function bestRaw(fac){
+      function bestRaw(fac, usedMap){
         var best = null, bestProfit = 0;
         Object.keys(ITEMS).forEach(function(n){
           var it = ITEMS[n];
           if(it.kind !== "grow" || it.facility !== fac) return;
           if(lockInfo(it) || SELL[n] === undefined || SEED_PRICE[it.seed] === undefined) return;
+          /* With a used map (the fill pass below), a crop whose
+             level cap is already full is not a candidate at all:
+             the planting it would stand as — its Quick Formula
+             where one applies, at that formula's row level — must
+             still have a plot at its level or above (Nov 29,
+             2026). */
+          if(usedMap && cropLevelRoom(quickFormFor(n) || n, usedMap) <= 0) return;
           /* Never recommend a planting behind a gate she has not
              met (player's catch, Nov 28, 2026): Quick Agave needs
              Ecological Module Lv 9 — RV 21 — so at Ecological Lv 8
@@ -12291,36 +12478,66 @@
         });
         return best ? { name:best, lock:bestLock } : null;
       }
-      function woodTreePick(){
+      function woodTreeCandidates(){
         var order = ["Cocoa", "Orange Flower", "Coconut"];
+        var out = [];
         for(var i = 0; i < order.length; i++){
           /* Quick Formula first where one exists (player's rule,
              Nov 28, 2026): Quick Coconut's Woodland Level 6 row
              drops 122 Wood Blocks per plot against the regular
              Coconut card's 75. */
           var q = quickFormFor(order[i]);
-          if(q) return q;
-          if(!lockInfo(ITEMS[order[i]]) && !moduleGateLock(ITEMS[order[i]])) return order[i];
+          if(q){ out.push(q); continue; }
+          if(!lockInfo(ITEMS[order[i]]) && !moduleGateLock(ITEMS[order[i]])) out.push(order[i]);
         }
-        return null;
+        return out;
       }
       function plotPass(gid){
+        /* Every filler crop is capped by the plots at its own
+           level or above, on top of the land total (Nov 29,
+           2026): with 9 spare Woodland plots but only 8 standing
+           at Lv 6, the wood pass plants 8 Cocoa and puts the 9th
+           plot under the next tree that fits it — never 9 Cocoa. */
         if(gid === "wood" && woodLeft > 0){
-          var t = woodTreePick();
-          if(t){ rawPicks.push({ name:t, plots:woodLeft, goal:"wood" }); woodLeft = 0; }
+          woodTreeCandidates().forEach(function(t){
+            if(woodLeft <= 0) return;
+            var take = Math.min(cropLevelRoom(t, rawUsedCounts), woodLeft);
+            if(take > 0){ addRawPick(t, take, "wood"); woodLeft -= take; }
+          });
         }
         if(gid === "whimsy" && farmLeft > 0){
-          var wpick = ["Magic Pumpkin", "Memory Lanternfruit"].filter(function(n){ return ITEMS[n] && !lockInfo(ITEMS[n]); })[0];
-          if(wpick){ rawPicks.push({ name:wpick, plots:farmLeft, goal:"whimsy" }); farmLeft = 0; }
+          ["Magic Pumpkin", "Memory Lanternfruit"].forEach(function(wpick){
+            if(farmLeft <= 0 || !ITEMS[wpick] || lockInfo(ITEMS[wpick])) return;
+            var take = Math.min(cropLevelRoom(wpick, rawUsedCounts), farmLeft);
+            if(take > 0){ addRawPick(wpick, take, "whimsy"); farmLeft -= take; }
+          });
         }
         if(gid === "coins"){
-          if(farmLeft > 0){ var bf = bestRaw("Farmland"); if(bf){ rawPicks.push({ name:bf, plots:farmLeft, goal:"coins" }); farmLeft = 0; } }
-          if(woodLeft > 0){ var bw = bestRaw("Woodland"); if(bw){ rawPicks.push({ name:bw, plots:woodLeft, goal:"coins" }); woodLeft = 0; } }
+          while(farmLeft > 0){
+            var bf = bestRaw("Farmland", rawUsedCounts);
+            if(!bf) break;
+            var takeF = Math.min(cropLevelRoom(bf, rawUsedCounts), farmLeft);
+            if(!(takeF > 0)) break;
+            addRawPick(bf, takeF, "coins"); farmLeft -= takeF;
+          }
+          while(woodLeft > 0){
+            var bw = bestRaw("Woodland", rawUsedCounts);
+            if(!bw) break;
+            var takeW = Math.min(cropLevelRoom(bw, rawUsedCounts), woodLeft);
+            if(!(takeW > 0)) break;
+            addRawPick(bw, takeW, "coins"); woodLeft -= takeW;
+          }
         }
       }
       var spareFarmBefore = farmLeft, spareWoodBefore = woodLeft;
       if(strategy === "goals") bpGoalOrder.forEach(function(gid){ if(bpGoalOn[gid]) plotPass(gid); });
       plotPass("coins");
+      /* Spare plots the filler could not use say so (Nov 29,
+         2026): when the per-level caps bind — the leftover plots
+         stand below every remaining filler's row — the plots stay
+         empty in this plan rather than being planted over a cap. */
+      if(farmLeft > 0) goalNotes.push(farmLeft + (farmLeft === 1 ? " spare Farmland plot is" : " spare Farmland plots are") + " left unplanted by the plant-and-sell filler: no crop it can grow fits the plots left under your Step 1 caps — the total, and the per-level caps (a crop takes only plots at its own level or above).");
+      if(woodLeft > 0) goalNotes.push(woodLeft + (woodLeft === 1 ? " spare Woodland plot is" : " spare Woodland plots are") + " left unplanted by the plant-and-sell filler: no tree it can grow fits the plots left under your Step 1 caps — the total, and the per-level caps (a tree takes only plots at its own level or above, so Lv 6 trees stop at your Lv 6 plots).");
       /* A gate-blocked planting that would have won a spare land
          is named here, with the level it needs and the RV that
          level unlocks at, instead of being planted and counted
