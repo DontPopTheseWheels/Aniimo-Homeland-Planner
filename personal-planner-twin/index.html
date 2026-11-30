@@ -334,10 +334,6 @@
       .buy-row .buy-why{font-size:.9rem;color:var(--ink-soft);font-weight:600;margin-top:3px}
       .buy-group{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.12rem;margin:18px 0 0}
       .buy-group:first-of-type{margin-top:12px}
-      /* Your Zones crew cards */
-      .zone-pool{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
-      .zone-pool .job-chip{display:inline-flex;align-items:center;gap:2px}
-      .zc-off{color:var(--ink-faint);font-weight:700}
       /* Suggested Homeland Layout board */
       .sugg-board{border:2px solid var(--card-line);border-radius:12px;overflow:hidden;cursor:zoom-in;background:#79b657;margin-top:12px}
       .sugg-board:focus{outline:3px solid var(--accent);outline-offset:2px}
@@ -386,7 +382,7 @@
           <div class="step"><span class="n">Step 4</span><br /><b>⭐ Strategy plan</b><p>Rank goals if you picked Goals. Picking a strategy builds its plan on the spot — and every change after that rebuilds it right away. Right after it, <strong>⚡ Power &amp; E-Mode</strong> lists every facility copy the planner suggests for E-Mode — uncheck any copy to keep it in common mode — and sizes the generators and poles to the copies you leave checked.</p></div>
           <div class="step"><span class="n">Steps 5–7</span><br /><b>🛠️ Add &amp; Adjust, crew &amp; home</b><p>Add &amp; Adjust places it — Mines included, picked on their block in Facilities out — Team staffs it, leftover crew slots earn Bud Tickets at home.</p></div>
           <div class="step"><span class="n">New</span><br /><b>🗺️ Suggested homeland</b><p>One full grid suggestion for your whole homeland, drawn from your RV level and your Step 1 facilities. It redraws itself whenever anything changes, and facilities your plan is not using stay placed, marked OFF. Follow it or ignore it.</p></div>
-          <div class="step"><span class="n">New</span><br /><b>🛒 Buy next &amp; 🗺️ your zones</b><p><strong>Buy Next</strong> lists what your RV already allows that your Step 1 boxes say you don't have yet — in buying order, each with what it opens. <strong>Your Zones</strong> regroups your crew by the Production Zones on the Suggested Layout, each zone's ability pool beside its buildings.</p></div>
+          <div class="step"><span class="n">New</span><br /><b>🛒 Buy next</b><p><strong>Buy Next</strong> lists what your RV already allows that your Step 1 boxes say you don't have yet — in buying order, each with what it opens.</p></div>
           <div class="step"><span class="n">Always</span><br /><b>🔍 Checked numbers</b><p>Recipes and the RV ladder come from checked game data. Anything shaky is flagged, never filled in.</p></div>
         </div>
       </header>
@@ -405,7 +401,6 @@
         <a href="#layout">🛠️ Step 5 · Add &amp; Adjust</a>
         <a href="#jobs">🎛️ Job Picks</a>
         <a href="#team">👥 Step 6 · Team</a>
-        <a href="#zones">🗺️ Your Zones</a>
         <a href="#home">🏠 Step 7 · Home &amp; Bud Tickets</a>
         <a href="#suggested">🗺️ Suggested Layout</a>
         <a href="#sources">🔍 Sources &amp; Flags</a>
@@ -799,16 +794,6 @@
 
       <div class="pawdiv" aria-hidden="true">🐾 🐾 🐾</div>
 
-      <!-- ================= YOUR ZONES: CREW BY PRODUCTION ZONE ================= -->
-      <section id="zones">
-        <div class="sec-head"><span class="sec-num">After Step 6</span><h2>🗺️ Your Zones — by Production Zone</h2></div>
-        <p class="sec-sub">The same plan as <a href="#team">Step 6 · Team Helper</a>, regrouped the way the game shows it to you: <strong>by Production Zone</strong>. Each zone card lists <strong>the buildings sitting in it</strong> and the zone's <strong>ability pool</strong>: the abilities those buildings need and the level each one asks. <strong>Who works where lives only in the one staff list in Step 6</strong> — this view never lists Aniimo of its own, so there is one list to follow. Heads are still counted once, in Step 6 — this view never adds crew of its own: a machine Aniimo can cover two posts in its zone, and a stay-there post (Mine, Well, gather posts) always takes its own Aniimo. Change anything — RV, Step 1 counts, basket, strategy, Step 5 picks — and the zones rebuild with everything else.</p>
-        <div id="zonesOut" aria-live="polite"></div>
-        <p class="src" style="margin-top:16px">Zoned? <a href="#home">Next: Step 7 — home &amp; Bud Tickets, right below ↓</a></p>
-      </section>
-
-      <div class="pawdiv" aria-hidden="true">🐾 🐾 🐾</div>
-
       <!-- ================= HOME SIDE & BUD TICKETS ================= -->
       <section id="home">
         <div class="sec-head"><span class="sec-num">Step 7</span><h2>🏠 Home &amp; Bud Tickets</h2></div>
@@ -893,7 +878,6 @@
           <li><strong>Rooftop Loft modules (player's in-game panels, Nov 28, 2026):</strong> the game's Component Upgrade Rooftop Loft tab — Plant Research Module (hers Lv 4; premium crops; Lv 4 unlock = increased chance of all mutation types; level-up condition RV 15), Incubation Reaction Module (hers owned; unlock = increased Homeland Hatchinator efficiency; condition RV 9), Signal Transmitter (hers Lv 3; unlocks RV Park accommodates 3 Aniimo + Aniimo Dispatch – Camping; condition RV 16) and the Power Module Lv 5 node (requires RV 20; unlocks Crackle Generator Level 5 + Crackle Power Pole placement limit increase; cost 1 toolbox + 30,000 coins) — now stands in Step 1's module list and in Buy Next, each level gated by its RV condition, cross-checked against the RV ladder where the ladder names it. No effect rates are shown: her panels name the unlocks, not rates, so none are invented. <strong>Incubation Reaction is a single unlock, not a ladder (player's fix, Nov 28, 2026):</strong> her panel shows one node only — you have it or you don't — and the price research agrees (single level, 3,600 coins + 2 toolkits, no Lv 2 exists), so Step 1 shows it as a Have it / Don't have it toggle with no level box, its status reads owned / not owned, and Buy Next never suggests a next level for it.</li>
           <li><strong>Rest Module (player's in-game panel, Nov 28, 2026 — added Nov 28, 2026 after she spotted it missing):</strong> the RV Cabin tab's fifth module, the sofa module — hers Lv 3, +10% max stamina, level-up condition RV 5 on her panel; the RV ladder in this planner names its steps (Rest Module at RV 1, Lv 2 at RV 3, Lv 3 at RV 5), which match that condition. It now stands in Step 1's module list (max Lv 3, filled from RV like every other module) and in Buy Next. Her panel showed it maxed, so its upgrade costs were not on screen and the price research did not cover it: <strong>its costs are marked unknown and none are invented.</strong> It touches stamina only, so no plan number reads it.</li>
           <li><strong>Manual fill (player's design, Nov 28, 2026):</strong> beside Fill from RV level, Manual fill lists every facility and module the picked RV allows with counts at 0 and each card's RV cap shown as its ceiling; she enters her real counts and levels (splits via the adding groups). Nothing is stored between sessions — the planner still opens clean, exactly as with every other Step 1 state on this page.</li>
-          <li><strong>Your Zones (added Nov 27, 2026):</strong> the zones are the Suggested Layout's own plot groups (Farms, Cooking, Workshops, Mines, Leisure, Wet works, Hatchery) — the planner's arrangement suggestion, not a game zone list — and the crew on each card is the Team Helper's single crew read per building (per-copy posts, the facility's plan worker, Always pins), never a second crew. Ability pools name each building's job from the same game-data list as FAC_JOB, with the strongest known Aniimo per ability from the same per-species data the crew table ranks by. Climate units, the power grid and the Floral Windmill are never drawn on the board, so they close the view as their own card.</li>
           <li><strong>Overlap (Add & Adjust):</strong> only the Steam guide's two verified blends are noted — Scorching + Cool counts as Warm; Freezing + Warm counts as Cool. No other pairing is claimed. Band sizes are <strong>not verified</strong>, so a band never places or covers a crop: every crop keeps its own climate zone and building count (Cool crops always keep their own Cooling Unit zones, Warm crops their own Heat Furnace zones), nothing is deducted for a band anywhere, and a band appears only as an uncounted note naming the crops whose zones could cross to make it. Light is independent: Adequate-light crops can sit inside temperature zones, ground counted once.</li>
           <li><strong>Add & Adjust also reads your strategy plan:</strong> once built, its seed counts appear in their own group ("From your strategy plan"), never merged with the basket or hand picks, with the same climate grouping and steppers. If your basket, setup, strategy or goals change, that plan rebuilds and refreshes on the spot and its group rebuilds with it: nothing from an old plan is ever listed as part of the current plan — not here, not in the facility blocks' Producing lines, not in the crew or the Mines.</li>
           <li><strong>Building footprints</strong> (your placement screenshots, Oct 24, 2026): Cooling Unit 2 × 2 = 4 tiles, Heat Furnace 1 × 1, Sunlamp 1 × 1, Crackle Generator 2 × 2 = 4, Power Pole 1 × 1. Zone capacity follows the center rule above and counts the building's own tiles as taken: plots pack around the building standing in the middle, each with its center inside its 9 × 9 zone and hanging over its edge only where the center rule allows, so one zone holds up to 16 Farmland or 8 Woodland plots (16 Farmland around a Cooling Unit too; when the lands share, plots pack largest first and a shared zone holds more than 8 in all — 1 Woodland with 15 Farmland fits in one) and no item overlaps another; building tiles are also counted in the space totals so you can see their space cost.</li>
@@ -7347,7 +7331,6 @@
         if(contentEl) contentEl.hidden = true;
         area.innerHTML = "";
         setAlwaysPlanCrew(null);
-        renderZones({ mode:"gate" });
         renderHome();
         return;
       }
@@ -7363,7 +7346,6 @@
       if(!basket.length && !levelingOn && !(typeof bpResult !== "undefined" && bpResult)){
         area.innerHTML = '<div class="empty-plan">Your crew appears here once your basket has a recipe in it, or after you find your plan in Step 4.</div>';
         setAlwaysPlanCrew(0);
-        renderZones({ mode:"empty" });
         renderHome();
         return;
       }
@@ -7375,7 +7357,6 @@
       if(!facs.length && !uncountedFacs.length && !placedFacs.length && !alwaysCrewTotal()){
         area.innerHTML = '<div class="note note-good" style="margin-top:14px"><h4>🎉 No crew needed</h4><p>No facility has to run for this plan, so nobody needs to staff anything: everything in it is grown or gathered, with no station time at all.</p></div>';
         setAlwaysPlanCrew(0);
-        renderZones({ mode:"none" });
         return;
       }
       var jobFacCount = {};
@@ -7450,7 +7431,6 @@
           "Always crew: <strong>" + alwaysStaffed + "</strong> · Plan crew: <strong>" + (minSize - alwaysStaffed) + "</strong> at Minimum (Best plan crew: " + (bestSize - alwaysStaffed) + ") · Total: <strong>" + minSize + "</strong>. " + aniimoCapText(userRV) + ", so the plan side does not fit in the " + Math.max(0, cap - alwaysStaffed) + " places the Always crew leaves, and no plan crew is shown. " +
           "The Always list is never trimmed: only the plan side is cut. To fix it: take recipes out of the basket, switch strategy, or level the RV up first.</p></div>" +
           (alwaysStaffed > 0 ? '<div class="putout"><h3>📌 Always crew · never trimmed</h3>' + teamTable(putOutAlwaysLines(team, picksMin).join("")) + "</div>" : "");
-        renderZones({ mode:"nofit" });
         renderHome();
         return;
       }
@@ -7540,147 +7520,7 @@
          untouched: the same picks, counted the same way. */
       html += uncountedHtml(team.uncounted);
       area.innerHTML = html;
-      renderZones({ mode:"ok", team:team, picks:picks, effMode:effMode });
       renderHome();
-    }
-
-    /* ---------- Your Zones: the Step 6 crew, by Production Zone ---------- */
-    var ZONE_DEFS = [
-      { id:"mines", name:"⛏️ Mines block", sub:"The Mines in one Earth block, with the standing Land Cultivation post — stay-there posts: the Aniimo on a Mine lives at that Mine.", facs:["Mine"] },
-      { id:"furnace", name:"🔥 Furnace fields", sub:"The Heat Furnace zones, with the Warm and Scorching plots ringing them. Any Fire level runs a furnace.", facs:["Heat Furnace"] },
-      { id:"cold", name:"❄️ Cold fields & wells", sub:"The Cooling Unit zones for the Freeze and Cool plots, with the Wells standing by the cold fields their Water crew waters. Any Ice level runs a Cooling Unit.", facs:["Cooling Unit", "Well"] },
-      { id:"light", name:"💡 Light fields", sub:"The Sunlamp zones, with the Adequate-light plots ringing them. Any Light level runs a Sunlamp.", facs:["Sunlamp"] },
-      { id:"fields", name:"🌾 Fields & planting", sub:"The Farmland and Woodland posts and the planting crew — Grass work, and fields take no personality bonus.", facs:["Farmland", "Woodland"] },
-      { id:"fire", name:"🔥 Fire row", sub:"The Fire machines in one short row, so the Fire crew works them all without crossing the map.", facs:["Chimney Kiln", "Blazing Stove", "Simmering Pot", "Claw Game Cooker"] },
-      { id:"wind", name:"🌬️ Wind row", sub:"Mills and Looms side by side — one Wind crew covers both.", facs:["Carousel Mill", "Joy Wheel Loom"] },
-      { id:"artisan", name:"🛠️ Artisanship row", sub:"Crafting Tables and Woodworking Benches together for the Artisanship crew.", facs:["Crafting Table", "Woodworking Bench"] },
-      { id:"dark", name:"🌑 Dark row", sub:"Dryers and Pickling Jars together for the Dark crew.", facs:["Jukebox Dryer", "Pickling Jar"] },
-      { id:"water", name:"💧 Water row", sub:"The Brew Kegs — the Water work that isn't the Wells.", facs:["Bouncy Brew Keg"] },
-      { id:"perfume", name:"🌸 Perfumery row", sub:"The Phonolfactory Tables and their Perfumery crew.", facs:["Phonolfactory Table"] },
-      { id:"lightning", name:"⚡ Lightning row", sub:"The Aniipod Maker and the Dance Pad Polisher — at 30 × level they always stay Aniimo-run, never on the grid.", facs:["Aniipod Maker", "Dance Pad Polisher"] },
-      { id:"leisure", name:"🏖️ Leisure row", sub:"Sandcastles, Dewy Houses, Nimbus Beds, the Hammock and the Windmill — Leisure posts, several of them stay-there, and Step 6's family rules apply here exactly as there.", facs:["Tidewhisper Sandcastle", "Dewy House", "Nimbus Bed", "Starfall Hammock", "Floral Windmill"] },
-      { id:"hauling", name:"📦 Hauling & storage", sub:"The dedicated haulers stand here. Storage Units themselves are passive — no worker — and spread through the districts on the layout board; every other zone's crew carries its own output first, and only what is left needs a hauler of its own.", facs:[] },
-      { id:"other", name:"🧭 Everywhere else", sub:"Posts that don't sit in one of the zones above.", facs:[] }
-    ];
-    var ZONE_OF_FAC = {};
-    ZONE_DEFS.forEach(function(z){ z.facs.forEach(function(f){ ZONE_OF_FAC[f] = z.id; }); });
-    function zoneIdForPost(p){
-      if(p.kind === "hauling") return "hauling";
-      if(p.kind === "planting") return "fields";
-      if(p.kind === "land") return "mines";
-      if(p.kind === "slot"){
-        var f0 = p.assigns && p.assigns.length ? p.assigns[0].facility : null;
-        return (f0 && ZONE_OF_FAC[facCanon(f0)]) || "other";
-      }
-      if(p.facility) return ZONE_OF_FAC[facCanon(p.facility)] || "other";
-      return "other";
-    }
-    function zonePostText(p){
-      if(p.kind === "slot") return "covers " + p.assigns.map(function(bf){ return bf.facility; }).join(", ") + " — shared, facilities take turns";
-      if(p.kind === "planting") return "Planting — at least 1 Grass Aniimo for planting";
-      if(p.kind === "land") return "Land Cultivation — cultivating & reclaiming land";
-      if(p.kind === "hauling") return "Dedicated hauler";
-      var s = p.facility || "Post";
-      if(p.kind === "always") s += " · 📌 Always staffed";
-      if(p.production) s += " — making " + p.production;
-      else if(p.kind === "placed" && p.facility === "Mine"){ var mp = currentMinePicks(); if(mp && mp.assignments && mp.assignments.length) s += " — " + mp.assignments.join(", "); }
-      else if(p.kind === "placed"){ var fi = facilityPlanItems(p.facility); if(fi.length) s += " — " + fi.join(", "); }
-      else if(p.bf && p.bf.items && p.bf.items.length) s += " — " + p.bf.items.join(", ");
-      if(p.paired) s += " · also covers another post — counted once, there";
-      if(p.sharedFit) s += " · shared to fit your RV limit — counted once";
-      return s;
-    }
-    function renderZones(state){
-      var out = document.getElementById("zonesOut");
-      if(!out) return;
-      if(!state) state = renderZones._last || { mode:"gate" };
-      else if(state.mode === "ok") renderZones._last = state;
-      if(state.mode === "gate"){
-        out.innerHTML = '<div class="empty-plan">Your zones are drawn from your plan, so they wait on the same setup as Step 6: pick your RV level and module levels in Step 1, and the zones appear here — buildings and ability pool in each. Who stands where is in the one staff list in Step 6.</div>';
-        return;
-      }
-      if(state.mode === "empty"){
-        out.innerHTML = '<div class="empty-plan">No crew yet, so no zones to draw. Put a recipe in your basket (Step 2) or find your plan in Step 4, and this view groups that crew by Production Zone.</div>';
-        return;
-      }
-      if(state.mode === "none"){
-        out.innerHTML = '<div class="note note-good" style="margin-top:0"><h4>🎉 No crew, no zones</h4><p>This plan runs no facility at all, so nobody stands anywhere — there is nothing to group.</p></div>';
-        return;
-      }
-      if(state.mode === "nofit"){
-        out.innerHTML = '<div class="note note-warn" style="margin-top:0"><h4>No crew fits RV ' + userRV + ' yet</h4><p>Step 6 above has the numbers. Until a crew fits, there are no zone assignments to draw — the Always crew is never trimmed, so it is the plan side that has to shrink.</p></div>';
-        return;
-      }
-      var team = state.team, picks = state.picks;
-      var needAll = allFacilityNeedCounts();
-      /* Buildings per zone, from the team itself: what the plan
-         puts out, the copies it staffs, and your pins. */
-      var bld = {};
-      function noteBld(f, copies, items, job, uncounted){
-        f = facCanon(f);
-        if(!bld[f]) bld[f] = { facility:f, copies:0, items:[], job:job || null, uncounted:false };
-        if(copies && copies > bld[f].copies) bld[f].copies = copies;
-        (items || []).forEach(function(n){ if(bld[f].items.indexOf(n) === -1) bld[f].items.push(n); });
-        if(job && !bld[f].job) bld[f].job = job;
-        if(uncounted) bld[f].uncounted = true;
-      }
-      Object.keys(team.byFac).forEach(function(f){ var bf = team.byFac[f]; noteBld(f, deployedCount(f, needAll[f] || 0), bf.items, bf.job, false); });
-      Object.keys(team.placed || {}).forEach(function(f){ noteBld(f, team.placed[f].count, facilityPlanItems(f), team.placed[f].job, false); });
-      (team.always || []).forEach(function(al){ noteBld(al.facility, al.count, facilityPlanItems(al.facility), al.job, false); });
-      Object.keys(team.uncounted || {}).forEach(function(f){ noteBld(f, deployedCount(f, needAll[f] || 0), team.uncounted[f].items, null, true); });
-      var zoneBld = {}, zonePosts = {};
-      Object.keys(bld).forEach(function(f){
-        var z = ZONE_OF_FAC[f] || "other";
-        (zoneBld[z] = zoneBld[z] || []).push(bld[f]);
-      });
-      picks.posts.forEach(function(p){
-        if(p.kind === "emode-off") return; /* switched: nobody stands there, no ability drawn */
-        var z = zoneIdForPost(p);
-        (zonePosts[z] = zonePosts[z] || []).push(p);
-      });
-      var modeLabel = state.effMode === "minimum" ? "🪶 Minimum" : state.effMode === "fitted" ? "⭐ Best, fitted to RV " + userRV : "⭐ Best";
-      var zonesShown = ZONE_DEFS.filter(function(z){ return (zonePosts[z.id] || []).length || (zoneBld[z.id] || []).length; }).length;
-      var html = '<p class="fac-state" style="margin-top:0">Zone view: <strong>' + modeLabel + '</strong> — the same plan as Step 6, regrouped by zone for buildings and ability pools. Who stands where is in the <a href="#team">one staff list in Step 6</a> — there is one list to follow. <strong>' + Object.keys(picks.byAnimal).length + '</strong> of your Aniimo stand across <strong>' + zonesShown + '</strong> ' + (zonesShown === 1 ? "zone" : "zones") + (picks.unfilled ? ' · <strong>' + picks.unfilled + '</strong> ' + (picks.unfilled === 1 ? "post has" : "posts have") + ' nobody free yet' : "") + '.</p>';
-      html += '<div class="zone-cards">';
-      ZONE_DEFS.forEach(function(z){
-        var posts = zonePosts[z.id] || [];
-        var blds = (zoneBld[z.id] || []).slice().sort(function(a, b){ return a.facility.localeCompare(b.facility); });
-        if(!posts.length && !blds.length) return;
-        html += '<div class="zone-card"><h3>' + z.name + '</h3><p class="zsub">' + z.sub + "</p>";
-        if(blds.length){
-          html += "<h5>🏭 Buildings here</h5><div>" + blds.map(function(b){
-            var pill = b.job ? assignHtml({ facility:b.facility, items:b.items }, b.job, null)
-              : '<span class="assign">' + esc(b.facility) + (b.items.length ? ' <span class="src">(' + b.items.map(function(n){ return esc(n); }).join(", ") + ")</span>" : "") + "</span>";
-            return pill + (b.copies > 1 ? ' <span class="src">×' + b.copies + " out</span>" : "");
-          }).join("") + "</div>";
-          if(blds.some(function(b){ return b.uncounted; })) html += '<p class="src" style="margin-top:6px">A station marked here with no worker named has no verified job in the planner\'s data yet — the same note Step 6 gives it.</p>';
-        }
-        /* The ability pool: every job this zone's posts draw on,
-           with how many of your Aniimo serve it here. */
-        var pool = {}, poolOrder = [];
-        posts.forEach(function(p){
-          if(!p.job) return;
-          if(!pool[p.job]){ pool[p.job] = { job:p.job, animals:{}, unfilled:0, anyLevel:false }; poolOrder.push(p.job); }
-          var e = pool[p.job];
-          if(p.animal >= 0) e.animals[p.animal] = true; else e.unfilled++;
-          if(p.facility && isClimateMachine(p.facility)) e.anyLevel = true;
-        });
-        if(poolOrder.length){
-          html += '<h5>🐾 Ability pool</h5><div class="team-counts">' + poolOrder.map(function(j){
-            var e = pool[j], n = Object.keys(e.animals).length;
-            return '<span class="job-chip">' + abilityMarker(j, false) + "<b>" + esc(j) + "</b>&nbsp;· " + (e.anyLevel ? "any level" : "Lv " + crewReqLvl(j, null) + " asked") + " · " + n + " Aniimo" + (e.unfilled ? " · " + e.unfilled + " unfilled" : "") + "</span>";
-          }).join("") + "</div>";
-        }
-        /* One staff list (player's call, Nov 28, 2026): Your Zones
-           keeps its zone cards, buildings and ability pools, but no
-           longer repeats who stands here — who works where lives
-           only in the one staff list in Step 6, so there is one
-           list to follow. */
-        html += '<p class="src" style="margin-top:8px">👥 Who stands in this zone is in the <a href="#team">one staff list in Step 6 · Team Helper</a> — this card keeps the zone, its buildings and its ability pool only.</p>';
-        html += "</div>";
-      });
-      html += "</div>";
-      out.innerHTML = html;
     }
 
     /* assignment tooltips: hover on desktop, tap toggles on touch, focus works too */
@@ -14955,14 +14795,13 @@
       if(items.length) html += '<ul class="sugg-plot-list">' + items.join("") + "</ul>";
       if(res.lockedNums.length) html += '<p style="margin-top:10px">Locked for now: ' + res.lockedNums.map(function(num){ return "Plot " + num + " (opens at RV " + num + ")"; }).join(", ") + ".</p>";
       under.innerHTML = html;
-      /* Buy Next and Your Zones read the same Step 1 boxes, basket,
+      /* Buy Next reads the same Step 1 boxes, basket,
          strategy and Step 5 picks as this board, so they rebuild
          whenever it does — every change that reaches this render
          (RV pick, Step 1 edits, basket, strategy, goals, pins,
          Step 5 steppers and picks, the board's own count boxes)
          refreshes them on the spot, from the plan as it stands. */
       if(typeof renderBuyNext === "function") renderBuyNext();
-      if(typeof renderZones === "function") renderZones();
     }
 
     /* ============ Buy Next list (player's pick, Nov 27, 2026) ============
