@@ -344,6 +344,12 @@
       .sugg-board svg{display:block;width:100%;height:auto}
       .emode-board{border:2px solid var(--card-line);border-radius:12px;overflow:hidden;background:#79b657;margin-top:12px}
       .emode-board svg{display:block;width:100%;height:auto}
+      .emode-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+      .emode-copy{background:#fff;border:2px solid var(--card-line);border-radius:10px;padding:8px 11px}
+      .emode-copy.off{opacity:.72;border-style:dashed}
+      .emode-copy-label{display:flex;align-items:flex-start;gap:10px;font-weight:700;cursor:pointer}
+      .emode-copy-label input{width:24px;height:24px;min-height:24px;accent-color:var(--teal);cursor:pointer;flex:none;margin:2px 0 0}
+      .emode-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
       .sugg-zoom{position:fixed;inset:0;z-index:80;background:rgba(38,26,48,.92);display:flex;flex-direction:column}
       .sugg-zoom[hidden]{display:none}
       .sugg-zoom-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:12px 16px;color:#fff;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.1rem}
@@ -377,7 +383,7 @@
           <div class="step"><span class="n">Step 1</span><br /><b>🏭 Set up first</b><p>Pick your RV level — nothing is pre-picked for you. Picking fills the boxes; change any number with − and +.</p></div>
           <div class="step"><span class="n">Step 2</span><br /><b>🧺 Recipe basket</b><p>Pick recipes, no amounts. The planner sizes the whole chain for you.</p></div>
           <div class="step"><span class="n">Step 3</span><br /><b>🎯 One strategy at a time</b><p>One job beyond your basket: <strong>Level Up</strong> pays your next RV bill, <strong>Goals</strong> works down your ranked list. Never both.</p></div>
-          <div class="step"><span class="n">Step 4</span><br /><b>⭐ Strategy plan</b><p>Rank goals if you picked Goals. Picking a strategy builds its plan on the spot — and every change after that rebuilds it right away. Right after it, <strong>⚡ Power &amp; E-Mode</strong> gives the planner's call on generators and poles for that plan.</p></div>
+          <div class="step"><span class="n">Step 4</span><br /><b>⭐ Strategy plan</b><p>Rank goals if you picked Goals. Picking a strategy builds its plan on the spot — and every change after that rebuilds it right away. Right after it, <strong>⚡ Power &amp; E-Mode</strong> lists every facility copy the planner suggests for E-Mode — uncheck any copy to keep it in common mode — and sizes the generators and poles to the copies you leave checked.</p></div>
           <div class="step"><span class="n">Steps 5–7</span><br /><b>🛠️ Add &amp; Adjust, crew &amp; home</b><p>Add &amp; Adjust places it — Mines included, picked on their block in Facilities out — Team staffs it, leftover crew slots earn Bud Tickets at home.</p></div>
           <div class="step"><span class="n">New</span><br /><b>🗺️ Suggested homeland</b><p>One full grid suggestion for your whole homeland, drawn from your RV level and your Step 1 facilities. It redraws itself whenever anything changes, and facilities your plan is not using stay placed, marked OFF. Follow it or ignore it.</p></div>
           <div class="step"><span class="n">New</span><br /><b>🛒 Buy next &amp; 🗺️ your zones</b><p><strong>Buy Next</strong> lists what your RV already allows that your Step 1 boxes say you don't have yet — in buying order, each with what it opens. <strong>Your Zones</strong> regroups your crew by the Production Zones on the Suggested Layout, each zone's ability pool beside its buildings.</p></div>
@@ -615,7 +621,7 @@
       <!-- ================= POWER & E-MODE ================= -->
       <section id="power">
         <div class="sec-head"><span class="sec-num">⚡</span><h2>⚡ Power &amp; E-Mode — Generators, Poles &amp; the Planner's Call</h2></div>
-        <p class="sec-sub">You don't have to decide about power any more — <strong>the planner decides, per plan</strong>, and says so in plain words: whether a grid earns its place, exactly which machines to switch to E-Mode, how many generators and poles that takes (usually far fewer than you own), and how many Aniimo better off you end up. The call rebuilds with every change, like everything else here.</p>
+        <p class="sec-sub">The planner <strong>suggests</strong> a grid per plan — and <strong>you trim it, copy by copy</strong>. When a grid earns its place, the call below lists <strong>every facility copy it suggests for E-Mode, one line per copy</strong>: two Bouncy Brew Kegs suggested means the Keg is listed twice. Everything starts checked. <strong>Uncheck any copy</strong> and that copy drops back to <strong>common mode</strong> — Aniimo-staffed, exactly as if it was never switched — while the copies you leave checked stay in E-Mode. There is no all-or-nothing E-Mode switch any more: your checked copies <em>are</em> the E-Mode set, and <strong>the whole planner follows them</strong> — power draw, supply and speed, the crew (checked copies need no Aniimo, unchecked copies keep theirs), the layouts and the E-Mode picture all rebuild around your picks on the spot. Once it can see how many copies you are actually putting in E-Mode, the planner then <strong>suggests how many Crackle Generators and Power Poles those picks take</strong> — uncheck copies and the suggestion shrinks, check them back and it grows.</p>
 
         <div class="card">
           <h3>🔌 What the pieces actually do</h3>
@@ -632,12 +638,14 @@
             <li><strong>A grid must pay for its Aniimo.</strong> Each generator out costs a Lightning Aniimo who stays at that post. The call only says yes when the machines freed outnumber the generators by at least 2 — otherwise the honest answer is no grid, and your Aniimo stay on their machines (where most of them also haul their own output to storage; a generator Aniimo never does).</li>
             <li><strong>Never switched on:</strong> Mines, Wells, Aniipod Makers and Dance Pad Polishers — at 30 × level, one can eat a whole generator. The gather posts (Sandcastle, Dewy House, Nimbus Bed, Hammock, Floral Windmill) keep their Aniimo because their family gates need one standing there, and the climate units keep theirs. Fields and Storage Units draw nothing and have nothing to switch.</li>
             <li><strong>Poles only stretch, never lead.</strong> Switched-on machines sit together inside their generator's 11 × 11, so most calls need <strong>no poles at all</strong>. Poles are only called for when the switched-on set spreads past one cluster — and then just a few, never the whole count in Step 1. Extra generators and poles stay in storage.</li>
+            <li><strong>Your picks come after the suggestion.</strong> The suggestion is only the starting list: every suggested copy is listed once per copy in the checklist under the call, starting checked. Unchecking a copy removes just that copy from the grid — its power draw leaves the demand, its Aniimo post comes back in the crew, and it is laid out Aniimo-run — and the generator and pole suggestion below the checklist is re-sized to the copies still checked.</li>
+            <li><strong>Generators and poles are sized to your checked copies.</strong> Generators: the fewest whose supply covers the checked copies' demand (plus a note when one more would hold the full 120% speed). Poles: none while the checked machines sit in one cluster, a few only when they spread past it. Leave every suggested copy checked and the sizing is the planner's original call; uncheck everything and the suggestion is no grid at all — no generators, no poles.</li>
             <li><strong>Headroom is the point.</strong> A grid loaded near its cap runs at plain speed; a grid with supply to spare runs faster, up to 120%. The call keeps the spare power on purpose instead of switching everything on and slowing the lot.</li>
           </ul>
         </div>
 
         <div id="powerPanel" aria-live="polite" style="margin-top:16px"></div>
-        <p class="src" style="margin-top:16px">Call read? <a href="#growing">Next: What you're growing, below ↓</a> The same call is printed inside your basket plan and your strategy plan, on each facility's block in Step 5, and in your crew in Step 6 — where, with ⚡ E-Mode on, the switched machines carry no Aniimo and the generator Aniimo stand in the list — one decision, everywhere it matters.</p>
+        <p class="src" style="margin-top:16px">Call read? <a href="#growing">Next: What you're growing, below ↓</a> The same call is printed inside your basket plan and your strategy plan, on each facility's block in Step 5, and in your crew in Step 6 — where the copies you left checked carry no Aniimo and the generator Aniimo stand in the list, while every copy you unchecked keeps its Aniimo — your picks, everywhere they matter.</p>
       </section>
 
       <div class="pawdiv" aria-hidden="true">🐾 🐾 🐾</div>
@@ -727,10 +735,9 @@
         <div class="team-toggle" role="group" aria-label="Layout view" style="margin-bottom:6px">
           <button type="button" class="chip" id="layoutBestBtn" aria-pressed="true">⭐ Best layout</button>
           <button type="button" class="chip" id="layoutMinBtn" aria-pressed="false">🪶 Minimum layout</button>
-          <button type="button" class="chip" id="layoutEmodeBtn" aria-pressed="false">⚡ E-Mode: Off</button>
         </div>
         <p class="src" id="layoutModeNote" style="margin-top:6px"></p>
-        <p class="src" style="margin-top:6px">⚡ <strong>E-Mode toggle:</strong> <strong>On</strong> means you are following the planner's power suggestion (see <a href="#power">⚡ Power &amp; E-Mode</a>) — the Suggested Layout then clusters the switched-on facilities inside Generator / Power Pole coverage and the power call, the main layout and the drawn E-Mode picture all read as a grid in use, <strong>and your crew in Step 6 staffs the grid, not the switched machines</strong>: every facility the call switches loses its Aniimo post (it stands in the list as a ⚡ E-Mode row at 0 heads), and one Lightning Aniimo per generator the call puts out stands in the list instead. <strong>Off</strong> (how it starts) means facilities are laid out and staffed as Aniimo-run: no E-Mode clustering anywhere, no generator posts, and the power call stays a suggestion you are not following.</p>
+        <p class="src" style="margin-top:6px">⚡ <strong>E-Mode is set by your checklist picks, not a switch</strong> (see <a href="#power">⚡ Power &amp; E-Mode</a>): in the Power &amp; E-Mode section, every facility copy the planner suggests for E-Mode is listed once per copy, starting checked — uncheck a copy there and it goes back to common mode. The copies you leave checked are the ones this layout clusters inside Generator / Power Pole coverage, <strong>and your crew in Step 6 staffs the grid for exactly those copies</strong>: a facility whose copies are all checked loses its Aniimo post (it stands in the list as a ⚡ E-Mode row at 0 heads), a facility with some copies checked and some not keeps its Aniimo for the common-mode copies, and one Lightning Aniimo per suggested generator stands in the list instead. Uncheck every copy and there is no grid anywhere: no clustering, no generator posts, everything Aniimo-run.</p>
         <p class="src" style="margin-top:6px">🌡️ Climate rates: <strong>100%</strong> at a crop's own temperature step, <strong>80%</strong> one step off, <strong>50%</strong> two off, <strong>20%</strong> further <span class="verdict v-mix">single source: Aniimax</span>. A lower rate shows only when crops share a zone set to a different temperature.</p>
 
         <div id="layoutOut"></div>
@@ -838,7 +845,7 @@
       <!-- ================= SUGGESTED HOMELAND LAYOUT ================= -->
       <section id="suggested">
         <div class="sec-head"><span class="sec-num">Suggestion</span><h2>🗺️ Suggested Homeland Layout</h2></div>
-        <p class="sec-sub"><strong>This is a suggestion only.</strong> Follow it, change it, or ignore it: it never changes anything else in the planner. It shows <strong>one tidy way any player can arrange a homeland</strong>. A layout is mostly about the farm, so this one is <strong>built around the farm and trees</strong>: what to grow, and what to have cooking for orders. The Farmlands and Woodlands all sit together in one farm block <strong>in the front two rows — plots 10, 2, 1, 5 and 11, 4, 3, 6, the bottom two rows as the board is drawn, along the board's FRONT edge (labelled FRONT along the bottom edge — the front of a plot is always at its bottom, never its top)</strong> — because they are what people move most, kept together at the front so they are easy to reach, swap and rearrange, with the rest of the layout behind them. When an unlocked plot would be left open anyway, the plot directly beside the farm block is the one left open as moving room, and the later groups start after that open plot, so swapping a Farmland or a Woodland never means working around the other buildings. Like goes with like, with farms and trees together, the cooking buildings on the plots right beside the farm so what is grown and what gets cooked for orders stays together, then the other workshops, Mines together, leisure pieces together, Hatchinators together and the wet works together, and Storage Units spread through the whole layout — never clustered in one spot — each one beside the pieces it serves, because hauling is zone-local: the less an Aniimo walks to storage, the faster things get done. Placement follows abilities and zone coverage, not just kind: the Farmlands and Woodlands are laid out in the field layout's own configuration — the growing list after Step 4 packs your crops into climate zones, and this board copies those zones one by one, in the same order, with the same plots and crops in each zone at the same packed positions, so the two parts of the planner always agree about the farm, and the unit lines under the board name those same zones; when the <strong>⚡ E-Mode toggle in Step 5 is on</strong>, the machines the power call switches to E-Mode go down together first, so one generator's 11 by 11 reaches the whole cluster — with E-Mode off they are laid out as Aniimo-run, like everything else; and the rest of the machines are grouped by the ability that runs them, so the machines one Aniimo covers between them sit side by side. Each copied zone keeps the field layout's own packing — plots at their packed positions around the zone building's clear middle — because that packing is what the coverage rests on: a climate unit covers a 9 by 9 area around itself and a farm plot counts as covered only when its center falls inside that area (the center rule), and the field layout already packs every zone so the plots it names sit with their centers inside. Land past what the plan plants is drawn after the zones as empty plots, and crops that grow anywhere follow the zones in the field layout's own per-land order. It is worked out fresh from <strong>your RV level</strong> and the <strong>facility counts in Step 1</strong> every time it draws, on the true homeland grid: 16 plots in a 4 by 4 arrangement, each plot <strong>20 big squares across by 15 up</strong>, so the whole board is <strong>80 across by 60 up</strong>. Plot numbers are the unlock order, so at RV level N you have plots 1 to N. Groups take the front-most plots you have unlocked — the front two rows first (plots 10, 2, 1, 5, then 11, 4, 3, 6), then the rows behind them — and stay compact, apart from that one moving room plot beside the farm block when a plot is spare: at a low RV or with small counts they use fewer plots, and any unlocked plot no group needs is left open. Locked plots show muted with their number. The board redraws itself whenever anything anywhere in the planner changes — your RV level, a Step 1 count, your basket, your strategy or goals, an Always pin, a copy added or taken back in Step 5, a crop added or removed, even one copy switched off in Step 5 — and it is rebuilt from the plan as it stands at that moment, never from an older one. <strong>Facilities are still all placed, even the ones your current plan is not using:</strong> a piece no recipe, strategy, pin or added copy is running — or a copy you set to Off in Step 5 — stays on the board in its place, faded with a dashed outline and marked <strong>OFF</strong>, so you can still see where it would go. <strong>One exception: Farmland and Woodland spots are never marked OFF</strong> — an unplanted field or woodland is not off, it is simply empty and available, and always draws in its full colour. The moment a change makes a plan use it, it switches back on by itself on the redraw; taking a facility off in Step 1 is the only thing that removes it from the board. <strong>Hover or tap any Farmland or Woodland piece</strong> and it says which crop or tree that spot should grow, from your current plan — the same planting the growing list after Step 4 lays out.</p>
+        <p class="sec-sub"><strong>This is a suggestion only.</strong> Follow it, change it, or ignore it: it never changes anything else in the planner. It shows <strong>one tidy way any player can arrange a homeland</strong>. A layout is mostly about the farm, so this one is <strong>built around the farm and trees</strong>: what to grow, and what to have cooking for orders. The Farmlands and Woodlands all sit together in one farm block <strong>in the front two rows — plots 10, 2, 1, 5 and 11, 4, 3, 6, the bottom two rows as the board is drawn, along the board's FRONT edge (labelled FRONT along the bottom edge — the front of a plot is always at its bottom, never its top)</strong> — because they are what people move most, kept together at the front so they are easy to reach, swap and rearrange, with the rest of the layout behind them. When an unlocked plot would be left open anyway, the plot directly beside the farm block is the one left open as moving room, and the later groups start after that open plot, so swapping a Farmland or a Woodland never means working around the other buildings. Like goes with like, with farms and trees together, the cooking buildings on the plots right beside the farm so what is grown and what gets cooked for orders stays together, then the other workshops, Mines together, leisure pieces together, Hatchinators together and the wet works together, and Storage Units spread through the whole layout — never clustered in one spot — each one beside the pieces it serves, because hauling is zone-local: the less an Aniimo walks to storage, the faster things get done. Placement follows abilities and zone coverage, not just kind: the Farmlands and Woodlands are laid out in the field layout's own configuration — the growing list after Step 4 packs your crops into climate zones, and this board copies those zones one by one, in the same order, with the same plots and crops in each zone at the same packed positions, so the two parts of the planner always agree about the farm, and the unit lines under the board name those same zones; the machines you leave checked in E-Mode in <strong>⚡ Power &amp; E-Mode</strong> go down together first, so one generator's 11 by 11 reaches the whole cluster — copies you unchecked there are laid out as Aniimo-run, like everything else; and the rest of the machines are grouped by the ability that runs them, so the machines one Aniimo covers between them sit side by side. Each copied zone keeps the field layout's own packing — plots at their packed positions around the zone building's clear middle — because that packing is what the coverage rests on: a climate unit covers a 9 by 9 area around itself and a farm plot counts as covered only when its center falls inside that area (the center rule), and the field layout already packs every zone so the plots it names sit with their centers inside. Land past what the plan plants is drawn after the zones as empty plots, and crops that grow anywhere follow the zones in the field layout's own per-land order. It is worked out fresh from <strong>your RV level</strong> and the <strong>facility counts in Step 1</strong> every time it draws, on the true homeland grid: 16 plots in a 4 by 4 arrangement, each plot <strong>20 big squares across by 15 up</strong>, so the whole board is <strong>80 across by 60 up</strong>. Plot numbers are the unlock order, so at RV level N you have plots 1 to N. Groups take the front-most plots you have unlocked — the front two rows first (plots 10, 2, 1, 5, then 11, 4, 3, 6), then the rows behind them — and stay compact, apart from that one moving room plot beside the farm block when a plot is spare: at a low RV or with small counts they use fewer plots, and any unlocked plot no group needs is left open. Locked plots show muted with their number. The board redraws itself whenever anything anywhere in the planner changes — your RV level, a Step 1 count, your basket, your strategy or goals, an Always pin, a copy added or taken back in Step 5, a crop added or removed, even one copy switched off in Step 5 — and it is rebuilt from the plan as it stands at that moment, never from an older one. <strong>Facilities are still all placed, even the ones your current plan is not using:</strong> a piece no recipe, strategy, pin or added copy is running — or a copy you set to Off in Step 5 — stays on the board in its place, faded with a dashed outline and marked <strong>OFF</strong>, so you can still see where it would go. <strong>One exception: Farmland and Woodland spots are never marked OFF</strong> — an unplanted field or woodland is not off, it is simply empty and available, and always draws in its full colour. The moment a change makes a plan use it, it switches back on by itself on the redraw; taking a facility off in Step 1 is the only thing that removes it from the board. <strong>Hover or tap any Farmland or Woodland piece</strong> and it says which crop or tree that spot should grow, from your current plan — the same planting the growing list after Step 4 lays out.</p>
 
         <div class="card">
           <h3>🗄️ Storage Units &amp; Hatchinators — the same counts as Step 1</h3>
@@ -916,7 +923,8 @@
           <li><strong>Seeds to have ready (While you're away):</strong> crops keep replanting on their own as long as seeds last (player-confirmed). The list is the layout's planted plots per crop times the grow rounds that fit in the hours typed, rounds rounded up, using the grow times already in this planner's data. A crop with no verified grow time is listed as not verified instead of counted. Magical Wonder Night seeds ride along in the same list at 4 Weird Jelly Beans per seed, with a combined bean total when both event crops are planted, and their one-round bean cost (plots × 4) shows even with no hours typed. Beans are display only: no Home Coin figure counts them.</li>
           
           <li><strong>Power headroom (caps and copies fixed Nov 7, 2026):</strong> power unlocks at <strong>RV 12</strong> (Power Module Lv 1; <a href="https://aniimotools.dev/systems/homeland/rv-levels/">AniimoTools, RV Levels</a> and <a href="https://aniiland.wintira.win/guides/rv-level-roadmap">Aniiland's RV roadmap</a> agree), and generator levels follow the module: Lv 1 at RV 12, Lv 2 at RV 14, Lv 3 at RV 16, Lv 4 at RV 18, Lv 5 at RV 20. Draw (<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3806795108">Steam Community RV/Homeland Guide</a>): a building on E-mode costs <strong>15 × its level</strong>; Mine, Well, Aniipod Maker and Dance Pad Polisher cost <strong>30 × level</strong>. Plan outputs count the buildings each plan runs, at the levels entered in Step 1; Farmland and Woodland plots draw nothing. Supply per Crackle Generator by its level: <strong>Lv 1 = 600, Lv 2 = 800, Lv 3 = 1000, Lv 4 = 1200, Lv 5 = 1500</strong> (AniimoTools' generator page and the game-data extraction agree). Generator copies: <strong>1 before RV 15, 2 from RV 15, 3 from RV 18</strong>. Fill from RV level uses the right copy count for the picked RV. Spare power raises grid speed up to <strong>120%</strong>; over the total supply, everything on the grid slows below 100%. Power zone sizes stay as measured: Crackle Generator covers 11 × 11, Power Pole covers 7 × 7 (the older 22 × 22 / 14 × 14 figures were the same zones counted in half-square cells).</li>
-          <li><strong>Power &amp; E-Mode — the planner decides (player's ask, Nov 27, 2026):</strong> what the pieces do is from the game's own help texts via aniimo.guide, cross-checked with the extracted game data (the lookup the player was shown the same day): the Crackle Generator makes the grid's supply but needs <strong>one Lightning Aniimo working it</strong>, its output capped by its level; the Crackle Power Pole is a relay only — no power of its own, it stretches the grid and must overlap an already-powered area; from RV 12 a processing facility inside the grid can run in <strong>E-Mode</strong> on a timer instead of an Aniimo. The decision rules are the planner's own, stated in the Power &amp; E-Mode section and applied identically in the basket plan, the strategy plan, the Step 5 facility blocks, the Step 6 crew note, the Power panel and the Suggested Layout note: only the twelve processing facilities (Carousel Mill, Crafting Table, Woodworking Bench, Chimney Kiln, Blazing Stove, Simmering Pot, Claw Game Cooker, Jukebox Dryer, Pickling Jar, Joy Wheel Loom, Phonolfactory Table, Bouncy Brew Keg) can be switched; copies are taken cheapest-draw first under the fewest generators that hold them and never past supply; a grid is only recommended when copies switched minus generators out nets at least 2 Aniimo; Mines, Wells, Aniipod Makers and Dance Pad Polishers are never switched (30 × level — the standing player advice is never to E-Mode Mines or the Well), gather posts are never switched (their family gates need an Aniimo standing there), and climate units, fields and passive pieces are never switched. Poles follow the cluster rule: switched-on machines sit inside their generator's 11 × 11, so a call needs no poles unless the switched-on set spans more than five facility kinds, and then only ⌈(kinds − 5) / 3⌉, at most 6 — a placement heuristic of the planner's, flagged as such, never the Step 1 count. The generator count and level the call may use are the Step 1 boxes (what she has — the level entered in the Lv box beside the Generator count since Nov 28, 2026, filled to the RV ladder's cap and flagged when typed above it); generators and poles beyond the call stay in storage. With ⚡ E-Mode OFF the Put out list shows the all-Aniimo crew and the power call is printed as a suggestion note in Step 6. With E-Mode ON (player's catch, Nov 29, 2026 — the crew kept staffing switched machines like the Carousel Mill and Simmering Pot while they sat in the generator area) the crew itself follows the call: every facility the call switches in full loses its Aniimo post in every crew mode and stands in the Put out list as a ⚡ E-Mode row at 0 heads, one Lightning Aniimo per generator the call puts out stands in the list instead (locked to its post, never hauling), and the crew totals, the Home &amp; Bud Tickets split and the Plan Check all read from those same picks — the Step 6 note then just states the net change and the Bud Tickets those Aniimo earn at home at the verified Step 7 rates. The old all-on power line — every building counted as if on E-Mode, warning of a slowdown nobody chose — is retired; the all-on draw survives only as the contrast figure inside each call. No exact speed percentage is computed from headroom: the game states only that spare power speeds the grid up to 120% at most, so the call names headroom bands in words and invents no formula.</li>
+          <li><strong>Power &amp; E-Mode — the planner decides (player's ask, Nov 27, 2026):</strong> what the pieces do is from the game's own help texts via aniimo.guide, cross-checked with the extracted game data (the lookup the player was shown the same day): the Crackle Generator makes the grid's supply but needs <strong>one Lightning Aniimo working it</strong>, its output capped by its level; the Crackle Power Pole is a relay only — no power of its own, it stretches the grid and must overlap an already-powered area; from RV 12 a processing facility inside the grid can run in <strong>E-Mode</strong> on a timer instead of an Aniimo. The decision rules are the planner's own, stated in the Power &amp; E-Mode section and applied identically in the basket plan, the strategy plan, the Step 5 facility blocks, the Step 6 crew note, the Power panel and the Suggested Layout note: only the twelve processing facilities (Carousel Mill, Crafting Table, Woodworking Bench, Chimney Kiln, Blazing Stove, Simmering Pot, Claw Game Cooker, Jukebox Dryer, Pickling Jar, Joy Wheel Loom, Phonolfactory Table, Bouncy Brew Keg) can be switched; copies are taken cheapest-draw first under the fewest generators that hold them and never past supply; a grid is only recommended when copies switched minus generators out nets at least 2 Aniimo; Mines, Wells, Aniipod Makers and Dance Pad Polishers are never switched (30 × level — the standing player advice is never to E-Mode Mines or the Well), gather posts are never switched (their family gates need an Aniimo standing there), and climate units, fields and passive pieces are never switched. Poles follow the cluster rule: switched-on machines sit inside their generator's 11 × 11, so a call needs no poles unless the switched-on set spans more than five facility kinds, and then only ⌈(kinds − 5) / 3⌉, at most 6 — a placement heuristic of the planner's, flagged as such, never the Step 1 count. The generator count and level the call may use are the Step 1 boxes (what she has — the level entered in the Lv box beside the Generator count since Nov 28, 2026, filled to the RV ladder's cap and flagged when typed above it); generators and poles beyond the call stay in storage. Since Nov 29, 2026 the ON/OFF reading below is historical: the toggle was replaced the same day by the per-copy checklist in the next entry, and the crew now follows her checked copies through the effective call. (Player's catch, Nov 29, 2026 — the crew kept staffing switched machines like the Carousel Mill and Simmering Pot while they sat in the generator area — is what first made the crew follow the call at all:) the crew itself follows the call: every facility the call switches in full loses its Aniimo post in every crew mode and stands in the Put out list as a ⚡ E-Mode row at 0 heads, one Lightning Aniimo per generator the call puts out stands in the list instead (locked to its post, never hauling), and the crew totals, the Home &amp; Bud Tickets split and the Plan Check all read from those same picks — the Step 6 note then just states the net change and the Bud Tickets those Aniimo earn at home at the verified Step 7 rates. The old all-on power line — every building counted as if on E-Mode, warning of a slowdown nobody chose — is retired; the all-on draw survives only as the contrast figure inside each call. No exact speed percentage is computed from headroom: the game states only that spare power speeds the grid up to 120% at most, so the call names headroom bands in words and invents no formula.</li>
+          <li><strong>E-Mode per-copy checklist — the toggle is gone (player's ask, Nov 29, 2026):</strong> when the planner's call suggests E-Mode, every suggested facility copy is listed once per copy in Power &amp; E-Mode (2 suggested Bouncy Brew Kegs = 2 lines), starting checked; unchecking a copy puts just that copy back in common mode — Aniimo-staffed, its draw off the grid — and the whole planner (power line in both plans, crew, Step 5 blocks and layout, Suggested Layout clustering and its power line, the drawn E-Mode picture) follows the checked set through one effective call. The Crackle Generator and Power Pole numbers are then suggested from the checked copies alone: fewest generators whose supply covers the checked demand (with the count that would hold the full 120% speed named when it is higher), and poles only when the checked set spreads past one cluster. Unchecking every copy suggests no generators and no poles at all.</li>
           <li><strong>Family gates are hard requirements (deep-dive audit, Nov 7, 2026):</strong> Sea Salt and Quick Sea Salt need the Susuta family; Pearl and Quick Pearl need Shelly; Aromathyst and Quick Aromathyst need Dewy; Wool and Quick Wool need Nimbi; Petals needs Iris; Star needs Celestis; Scales and Quick Scales need Flutternym. Sweet Cone needs Sugar and Gold-Speck Cap needs Coinwisp, each labelled <span class="verdict v-mix">single-source</span> wherever shown. The recipe picker shows each gated recipe's family need, the Team Helper's crew slot for a gated recipe reads as a family-only requirement (for example "Leisure worker, Susuta family ONLY"), and copied plan text lists the family requirement lines. Jello, Premium Jello, Dye and Dried Flowers eat Petals, which only the Iris family makes; Woolen Yarn eats Wool, which only the Nimbi family makes: when a plan includes one of these and the input is not also being made in the plan, the plan warns that it depends on that family's production. No unlock RV is stated for Quick Pearl: that figure is unresolved.</li>
           <li><strong>Climate and light gates on recipes (audit, Nov 7, 2026):</strong> Scales and Quick Scales are hard-gated on Light: the plan must include a Sunlamp covering the Floral Windmill in Step 5 · Add & Adjust, and the plan warns if it is missing. Pearl and Quick Pearl want Warmth +1: without Heat Furnace coverage of the Sandcastle they run at 80%, and the adjusted per-hour figure is shown, labelled. Star wants Cool -1: 80% without Cooling Unit coverage. Sweet Cone wants Cold -2: 50% without. Gold-Speck Cap wants Warmth +1: 80% without.</li>
           <li><strong>Storage Units take no worker (audit, Nov 7, 2026):</strong> Storage Units are passive. They have no crew slot, no crew count and no worker-based power math, and they never appear in the crew.</li>
@@ -2208,6 +2216,80 @@
       plan.poles = kinds <= 5 ? 0 : Math.min(polesOwned, Math.ceil((kinds - 5) / 3), 6);
       return plan;
     }
+    /* ============ E-Mode picks: per-copy checklist (player's ask, Nov 29, 2026) ============
+       The toggle is gone. When the planner's call (powerPlan above)
+       suggests E-Mode, EVERY suggested copy is listed once per copy
+       in the Power & E-Mode checklist — 2 suggested Bouncy Brew Kegs
+       are 2 separate lines — and every line starts checked. Unchecking
+       a copy puts just that copy back in common mode (Aniimo-staffed);
+       the copies left checked are the E-Mode set the whole planner
+       follows. emodeOff holds only the unchecked copies, keyed
+       "Facility#copyIndex" (the copy's position in the suggestion for
+       its facility), so a plan change that suggests the same copies
+       keeps her unchecks, and Start fresh clears them with everything
+       else. effectivePowerPlan is the one read every surface uses:
+       the suggestion with her unchecks applied, and the generator /
+       pole suggestion re-sized to the copies she actually checked —
+       fewest generators whose supply covers the checked demand, poles
+       by the same cluster rule on the checked set. */
+    var emodeOff = {};
+    function emodeKey(f, i){ return f + "#" + i; }
+    function emodeCheckedCount(c){
+      var n = 0;
+      for(var i = 0; i < c.copies; i++) if(!emodeOff[emodeKey(c.f, i)]) n++;
+      return n;
+    }
+    function emodeSuggestedTotal(pp){
+      var src = (pp && pp.suggestedChosen) || (pp && pp.chosen) || [];
+      return src.reduce(function(a, c){ return a + c.copies; }, 0);
+    }
+    function effectivePowerPlan(facWorking, baseOpt){
+      var base = baseOpt || powerPlan(facWorking);
+      var eff = {};
+      Object.keys(base).forEach(function(k){ eff[k] = base[k]; });
+      eff.suggestedChosen = base.chosen;
+      eff.suggestedGens = base.gens;
+      eff.suggestedDemand = base.demand;
+      eff.suggestedSupply = base.supply;
+      if(!base.use) return eff;
+      var chosen = [];
+      base.chosen.forEach(function(c){
+        var n = emodeCheckedCount(c);
+        if(n > 0) chosen.push({ f:c.f, copies:n, of:c.of, lvl:c.lvl, per:c.per, total:c.per * n, suggestedCopies:c.copies });
+      });
+      var demand = chosen.reduce(function(a, c){ return a + c.total; }, 0);
+      var freed = chosen.reduce(function(a, c){ return a + c.copies; }, 0);
+      eff.chosen = chosen;
+      eff.demand = demand;
+      eff.freed = freed;
+      if(freed === 0){
+        eff.use = false; eff.reason = "alloff";
+        eff.gens = 0; eff.poles = 0; eff.supply = 0; eff.loadPct = 0; eff.net = 0; eff.gensFor120 = 0;
+        return eff;
+      }
+      var gens = Math.max(1, Math.ceil(demand / base.perGen));
+      eff.gens = gens;
+      eff.supply = gens * base.perGen;
+      eff.loadPct = eff.supply ? Math.round(100 * demand / eff.supply) : 0;
+      eff.net = freed - gens;
+      eff.gensFor120 = Math.max(gens, Math.ceil(demand * 1.2 / base.perGen));
+      var kinds = chosen.length;
+      eff.poles = kinds <= 5 ? 0 : Math.min(Math.ceil((kinds - 5) / 3), 6);
+      return eff;
+    }
+    /* One rebuild set for a checklist change: the panel itself (its
+       summary, sizing and picture), the plan lines, the main layout,
+       the crew, the zones (they rebuild inside renderTeam's flow) and
+       the Suggested Layout — her picks, everywhere they matter. */
+    function refreshAfterEmodeChange(){
+      if(typeof renderPowerPanel === "function") renderPowerPanel();
+      if(typeof renderPlan === "function") renderPlan();
+      if(typeof refreshStrategyPlan === "function") refreshStrategyPlan();
+      if(typeof renderLayout === "function") renderLayout();
+      if(typeof renderTeam === "function") renderTeam();
+      if(typeof renderSuggestedLayout === "function") renderSuggestedLayout();
+      if(typeof renderPlanCheck === "function") renderPlanCheck();
+    }
     function powerSkipText(pp){
       var bits = [];
       if(pp.skipHigh.length) bits.push("Never on E-Mode: " + pp.skipHigh.map(function(s){ return "<strong>" + esc(s.f) + "</strong> (" + s.per + " power a copy at 30 × Lv " + Math.max(1, facLevel(s.f) || 1) + (s.copies > 1 ? ", " + fmt(s.total) + " for all " + s.copies : "") + " — even one copy eats a big share of a generator)"; }).join(", ") + " — these keep their Aniimo");
@@ -2218,7 +2300,7 @@
     /* The compact call, printed inside the basket plan and the strategy
        plan where the old all-on line used to sit. */
     function powerHeadroomHtml(facWorking){
-      var pp = powerPlan(facWorking);
+      var pp = effectivePowerPlan(facWorking);
       if(pp.genLvl === 0){
         if(pp.rvGenLvl === 0){
           return '<div class="note note-info"><h4>⚡ Power &amp; E-Mode: no grid yet</h4><p>Power unlocks at <strong>RV 12</strong> (Power Module Lv 1), so ' + (userRV ? "a plan at RV " + userRV + " has" : "with no RV level picked yet there is") + ' no power grid yet and every machine keeps its Aniimo. From RV 12 this line stops counting and starts <strong>deciding</strong>: which machines are worth switching to E-Mode, and how small the grid can be. <a href="#power">How the call is made ↓</a></p></div>';
@@ -2231,11 +2313,14 @@
       if(pp.reason === "nogens"){
         return '<div class="note note-info"><h4>⚡ Power &amp; E-Mode: no generators in Step 1</h4><p>Your Step 1 Crackle Generator count is <strong>0</strong>, so there is no grid to decide about — every machine keeps its Aniimo. Raise the Generator count in Step 1 (RV ' + userRV + ' allows ' + powerGenCopies(userRV) + ') and the call is worked out on the spot. <a href="#power">Full power section ↓</a></p></div>';
       }
+      if(pp.reason === "alloff"){
+        return '<div class="note note-info"><h4>⚡ Power &amp; E-Mode: your picks — no grid</h4><p>The planner suggested <strong>' + emodeSuggestedTotal(pp) + ' copies</strong> for E-Mode, but you unchecked every one of them in <a href="#power">Power &amp; E-Mode</a>, so this plan runs fully in common mode: every machine keeps its Aniimo, and the generator and pole suggestion for your picks is <strong>none</strong>. Check a copy back there and the grid — and its sizing — rebuilds around it on the spot.</p></div>';
+      }
       if(!pp.use){
         return '<div class="note note-info"><h4>⚡ Power &amp; E-Mode: the planner\'s call — not worth it for this plan</h4><p>Best case, the grid frees <strong>' + pp.freed + (pp.freed === 1 ? " machine" : " machines") + '</strong> but the ' + (pp.gens === 1 ? "generator it needs costs" : "generators it needs cost") + ' <strong>' + pp.gens + ' Lightning Aniimo</strong> to run — a net gain of ' + pp.net + ', under the 2 a grid has to earn to be worth its space and its Aniimo. Keep the generators in storage for this plan; the machines keep their Aniimo and run at full speed. ' + powerSkipText(pp) + ' <a href="#power">Full power section ↓</a></p></div>';
       }
       var chosenTxt = pp.chosen.map(function(c){ return "<strong>" + esc(c.f) + "</strong>" + (c.of > c.copies ? " ×" + c.copies + " of " + c.of : " ×" + c.copies) + " (" + fmt(c.total) + ")"; }).join(", ");
-      return '<div class="note note-teal"><h4>⚡ Power &amp; E-Mode: the planner\'s call — a small grid earns its place here</h4><p>Switch on: ' + chosenTxt + '. That is <strong>' + fmt(pp.demand) + ' power</strong> against <strong>' + fmt(pp.supply) + '</strong> from <strong>' + pp.gens + (pp.gens === 1 ? " Crackle Generator" : " Crackle Generators") + ' Lv ' + pp.genLvl + '</strong> (' + fmt(pp.perGen) + ' each) — ' + pp.loadPct + '% loaded, ' + powerHeadroomBand(pp.loadPct) + '. The grid frees <strong>' + pp.freed + (pp.freed === 1 ? " machine Aniimo" : " machine Aniimo") + '</strong>; the ' + (pp.gens === 1 ? "generator" : "generators") + ' take' + (pp.gens === 1 ? "s" : "") + ' <strong>' + pp.gens + ' Lightning Aniimo</strong>, so the plan is <strong>' + pp.net + ' Aniimo better off</strong>. ' + ((typeof eModeOn !== "undefined" && eModeOn) ? '<strong>⚡ E-Mode is ON</strong> (Step 5 toggle): the layouts arrange for this grid. ' : '<strong>⚡ E-Mode is OFF</strong> (Step 5 toggle): this is the suggestion — the layouts stay Aniimo-run until you flip it on. ') +
+      return '<div class="note note-teal"><h4>⚡ Power &amp; E-Mode: the planner\'s call — a small grid earns its place here</h4><p>Switch on: ' + chosenTxt + '. That is <strong>' + fmt(pp.demand) + ' power</strong> against <strong>' + fmt(pp.supply) + '</strong> from <strong>' + pp.gens + (pp.gens === 1 ? " Crackle Generator" : " Crackle Generators") + ' Lv ' + pp.genLvl + '</strong> (' + fmt(pp.perGen) + ' each) — ' + pp.loadPct + '% loaded, ' + powerHeadroomBand(pp.loadPct) + '. The grid frees <strong>' + pp.freed + (pp.freed === 1 ? " machine Aniimo" : " machine Aniimo") + '</strong>; the ' + (pp.gens === 1 ? "generator" : "generators") + ' take' + (pp.gens === 1 ? "s" : "") + ' <strong>' + pp.gens + ' Lightning Aniimo</strong>, so the plan is <strong>' + pp.net + ' Aniimo better off</strong>. ' + '<strong>These are your picks:</strong> ' + pp.freed + ' of the ' + emodeSuggestedTotal(pp) + ' suggested copies are in E-Mode' + (pp.freed < emodeSuggestedTotal(pp) ? ' — the rest you unchecked run in common mode on their Aniimo' : '') + '. Uncheck or re-check copies in <a href="#power">Power &amp; E-Mode</a> and this plan follows. ' +
         (pp.poles === 0 ? '<strong>No Power Poles needed</strong>: sit the switched-on machines together inside the generator\'s 11 × 11 and the grid reaches them all. ' : 'Stretch it with <strong>' + pp.poles + (pp.poles === 1 ? " Power Pole" : " Power Poles") + '</strong> only if some switched-on machines cannot sit by the generator — each pole (1.5 × 1.5, covers 7 × 7) must overlap an already-powered area. ') +
         (pp.gensOwned > pp.gens ? 'Your other ' + (pp.gensOwned - pp.gens) + (pp.gensOwned - pp.gens === 1 ? " generator stays" : " generators stay") + ' in storage. ' : '') +
         powerSkipText(pp) + ' Switching <em>everything</em> on would draw ' + fmt(pp.allOn) + ' and slow the whole grid — that is exactly what the pick avoids. <a href="#power">Full power section ↓</a></p></div>';
@@ -2272,23 +2357,24 @@
        crew were two halves that never talked: powerPlan decided
        which machines run on the timer, but pickCrew staffed every
        machine anyway and the Power section's note told her to swap
-       the posts by hand in game. Now, when the ⚡ E-Mode toggle is
+       the posts by hand in game. Now, when her E-Mode checklist picks put a machine on the grid,
        ON and the call says build the grid, this helper hands the
        crew the same decision: which facilities are switched (all
        their working copies), and how many Crackle Generators the
-       grid takes. A facility is only "switched" for crew purposes
-       when the call switches EVERY working copy of it — a partly
-       switched facility keeps its Aniimo post for the copies still
-       running on an Aniimo. When the toggle is OFF, or the call is
-       no grid, this returns null and the crew is Aniimo-run exactly
-       as before. General by construction: it reads pp.chosen, so
-       ANY facility the call switches — Mill, Pot, or any other —
-       loses its staffing the same way. */
+       grid takes. It reads the EFFECTIVE call — the suggestion with
+       her per-copy checklist picks applied — so a copy she unchecked
+       is common mode here too. A facility is only "switched" for
+       crew purposes when the effective call switches EVERY working
+       copy of it — a partly switched facility keeps its Aniimo post
+       for the copies still running on an Aniimo. When she unchecks
+       every copy, or the call is no grid, this returns null and the
+       crew is Aniimo-run exactly as before. General by construction:
+       it reads pp.chosen, so ANY facility the call switches — Mill,
+       Pot, or any other — loses its staffing the same way. */
     function eModeCrewInfo(){
-      if(typeof eModeOn === "undefined" || !eModeOn) return null;
       try {
         var fw = currentPlanWorking();
-        var pp = powerPlan(fw);
+        var pp = effectivePowerPlan(fw);
         if(!pp || !pp.use || !pp.chosen.length) return null;
         var switched = {};
         pp.chosen.forEach(function(c){ switched[facCanon(c.f)] = c; });
@@ -2302,7 +2388,7 @@
        E-Mode call box, replacing the old text "Placement:" paragraph.
        It is derived from the plan's own power call (the pp passed in:
        pp.gens, pp.poles, pp.chosen) and from nothing else, so the
-       picture, the call and — when the E-Mode toggle is ON — the main
+       picture, the call and — for the copies she leaves checked — the main
        Suggested Layout's clustering always tell the same story.
        Board: one power cluster, 36 big squares across by 27 up. The
        (first) Crackle Generator sits at the middle; its 11 × 11
@@ -2449,16 +2535,17 @@
       var teamNote = document.getElementById("teamPowerNote");
       if(!panel && !teamNote) return;
       var fw = currentPlanWorking();
-      var pp = powerPlan(fw);
+      var ppBase = powerPlan(fw);
+      var pp = effectivePowerPlan(fw, ppBase);
       if(teamNote){
         if(pp.genLvl === 0 || !pp.cand.length || pp.reason === "nogens"){
           teamNote.innerHTML = "";
-        } else if(!pp.use){
-          teamNote.innerHTML = '<div class="note note-info"><h4>⚡ Power call for this crew: no grid</h4><p>The planner\'s power call for this plan is <strong>no grid</strong> — the best grid frees ' + pp.freed + ' but costs ' + pp.gens + ' Lightning Aniimo to run it (net ' + pp.net + '), under the 2 a grid must earn. The crew above stands as shown, all Aniimo on their machines. <a href="#power">Power &amp; E-Mode ↓</a></p></div>';
-        } else if(typeof eModeOn !== "undefined" && !eModeOn){
-          teamNote.innerHTML = '<div class="note note-info"><h4>⚡ E-Mode is Off — this crew runs Aniimo-run</h4><p>The planner\'s power call <em>suggests</em> a grid for this plan (' + pp.chosen.map(function(c){ return "<strong>" + esc(c.f) + "</strong> ×" + c.copies; }).join(", ") + '), but the <strong>⚡ E-Mode toggle in Step 5 is Off</strong>, so this crew stands exactly as shown — every Aniimo on their machine, nobody moved to a generator. Flip E-Mode on in Step 5 if you follow the call, and this note, the layout and the E-Mode picture all switch to the grid together. <a href="#power">Power &amp; E-Mode ↓</a></p></div>';
+        } else if(!ppBase.use){
+          teamNote.innerHTML = '<div class="note note-info"><h4>⚡ Power call for this crew: no grid</h4><p>The planner\'s power call for this plan is <strong>no grid</strong> — the best grid frees ' + ppBase.freed + ' but costs ' + ppBase.gens + ' Lightning Aniimo to run it (net ' + ppBase.net + '), under the 2 a grid must earn. The crew above stands as shown, all Aniimo on their machines. <a href="#power">Power &amp; E-Mode ↓</a></p></div>';
+        } else if(pp.reason === "alloff"){
+          teamNote.innerHTML = '<div class="note note-info"><h4>⚡ Your E-Mode picks: no grid — this crew runs Aniimo-run</h4><p>The planner suggested <strong>' + emodeSuggestedTotal(pp) + ' copies</strong> for E-Mode, but you unchecked every one in <a href="#power">Power &amp; E-Mode</a>, so this crew stands exactly as shown — every Aniimo on their machine, nobody on a generator. Check a copy back there and this note, the crew, the layout and the E-Mode picture all rebuild around your picks together.</p></div>';
         } else {
-          teamNote.innerHTML = '<div class="note note-teal"><h4>⚡ E-Mode is On — this crew already follows the power call</h4><p>The Put out list above is built on the grid: <strong>' + pp.gens + ' Lightning Aniimo</strong> stand on the ' + (pp.gens === 1 ? "Crackle Generator" : "Crackle Generators") + ' (they stay at that post and never haul), and the switched-on machines — ' + pp.chosen.map(function(c){ return "<strong>" + esc(c.f) + "</strong> ×" + c.copies; }).join(", ") + ' — have <strong>no Aniimo at all</strong>: each stands in the list as a ⚡ E-Mode row at 0 heads, running on the timer inside the generator area. Net crew change: <strong>' + pp.net + ' fewer Aniimo on production</strong> — those ' + pp.net + ' can live at home instead, earning Bud Tickets (120 a day each if regular, more with Sparkling or Prismana tags). Nothing to swap by hand: the list already reads the way the grid runs. <a href="#power">Power &amp; E-Mode ↓</a></p></div>';
+          teamNote.innerHTML = '<div class="note note-teal"><h4>⚡ This crew follows your E-Mode picks</h4><p>The Put out list above is built on <strong>your checked copies</strong>: <strong>' + pp.gens + ' Lightning Aniimo</strong> stand on the ' + (pp.gens === 1 ? "Crackle Generator" : "Crackle Generators") + ' the planner suggests for those picks (they stay at that post and never haul), and the machines you left in E-Mode — ' + pp.chosen.map(function(c){ return "<strong>" + esc(c.f) + "</strong> ×" + c.copies; }).join(", ") + ' — run on the timer: a facility whose copies are <em>all</em> checked stands in the list as a ⚡ E-Mode row at 0 heads, and a facility with only some copies checked keeps its Aniimo post for the copies still in common mode. Every copy you unchecked keeps its Aniimo, exactly as shown. Net crew change from your picks: <strong>' + pp.net + (pp.net === 1 ? " fewer Aniimo" : " fewer Aniimo") + ' on production</strong>' + (pp.net > 0 ? ' — those ' + pp.net + ' can live at home instead, earning Bud Tickets (120 a day each if regular, more with Sparkling or Prismana tags)' : '') + '. Nothing to swap by hand: change a tick in <a href="#power">Power &amp; E-Mode</a> and the list rebuilds the way the grid runs.</p></div>';
         }
       }
       if(!panel) return;
@@ -2474,7 +2561,7 @@
         }
         return;
       }
-      var head = '<p class="fac-state" aria-live="polite">⚡ At RV ' + userRV + ': your Crackle Generators are <strong>Lv ' + pp.genLvl + '</strong> (the Step 1 Lv box; RV ' + userRV + ' allows up to Lv ' + pp.rvGenLvl + ') · one Crackle Generator supplies ' + fmt(pp.perGen) + ' · you have ' + pp.gensOwned + (pp.gensOwned === 1 ? " Generator" : " Generators") + ' and ' + pp.polesOwned + (pp.polesOwned === 1 ? " Power Pole" : " Power Poles") + ' in Step 1 · this plan runs ' + pp.cand.reduce(function(a, c){ return a + c.copies; }, 0) + ' switchable machine copies · ⚡ E-Mode toggle (Step 5): <strong>' + ((typeof eModeOn !== "undefined" && eModeOn) ? "ON — you are following this call, and the layouts arrange for the grid" : "OFF — facilities are laid out Aniimo-run; this call is a suggestion you are not following") + '</strong></p>';
+      var head = '<p class="fac-state" aria-live="polite">⚡ At RV ' + userRV + ': your Crackle Generators are <strong>Lv ' + pp.genLvl + '</strong> (the Step 1 Lv box; RV ' + userRV + ' allows up to Lv ' + pp.rvGenLvl + ') · one Crackle Generator supplies ' + fmt(pp.perGen) + ' · you have ' + pp.gensOwned + (pp.gensOwned === 1 ? " Generator" : " Generators") + ' and ' + pp.polesOwned + (pp.polesOwned === 1 ? " Power Pole" : " Power Poles") + ' in Step 1 · this plan runs ' + pp.cand.reduce(function(a, c){ return a + c.copies; }, 0) + ' switchable machine copies' + (ppBase.use ? ' · ⚡ Your E-Mode picks: <strong>' + pp.freed + ' of ' + emodeSuggestedTotal(pp) + ' suggested copies in E-Mode</strong> · suggested for those picks: <strong>' + pp.gens + (pp.gens === 1 ? " Crackle Generator" : " Crackle Generators") + ', ' + (pp.poles === 0 ? "no Power Poles" : pp.poles + (pp.poles === 1 ? " Power Pole" : " Power Poles")) + '</strong>' : '') + '</p>';
       if(!pp.cand.length){
         panel.innerHTML = head + '<div class="note note-info" style="margin-top:12px"><h4>The call: no grid for this plan</h4><p>Your current plan — basket, strategy and anything you added in Step 5 — runs <strong>no processing machines</strong>, so E-Mode has nothing to take over. Leave every generator and pole in storage. ' + powerSkipText(pp) + ' Pick a basket with cooking or crafting in it and the call is worked out again on the spot.</p></div>';
         return;
@@ -2483,40 +2570,66 @@
         panel.innerHTML = head + '<div class="note note-info" style="margin-top:12px"><h4>No generators to call on</h4><p>Your Step 1 Crackle Generator count is <strong>0</strong> — the boxes are what you have, and the call respects them exactly as they stand. Raise the count in Step 1 (RV ' + userRV + ' allows ' + powerGenCopies(userRV) + ') and the call for this plan is worked out on the spot.</p></div>';
         return;
       }
-      if(!pp.use){
+      if(!pp.use && pp.reason !== "alloff"){
         panel.innerHTML = head + '<div class="note note-info" style="margin-top:12px"><h4>The call: not worth it for this plan</h4><p>The cheapest grid for this plan switches on ' + pp.freed + (pp.freed === 1 ? " machine" : " machines") + ' (' + fmt(pp.demand) + ' power) but spends <strong>' + pp.gens + ' Lightning Aniimo</strong> running ' + (pp.gens === 1 ? "its generator" : "its generators") + ' — net gain <strong>' + pp.net + '</strong>, and a grid has to net at least 2 Aniimo to earn its space, its generator Aniimo and the slower, timer-based running. So: <strong>no grid</strong>. Your machines keep their Aniimo, who also carry their own output to storage where the generator Aniimo never could. ' + powerSkipText(pp) + '</p><p style="margin-top:8px">The call flips on its own when a plan runs more cheap machines at once — a bigger basket is what makes a grid pay.</p></div>';
         return;
       }
-      var rows = pp.chosen.map(function(c){
-        return '<li style="background:#fff;border:2px solid var(--card-line);border-radius:10px;padding:8px 11px;font-weight:700"><strong>' + esc(c.f) + '</strong> — switch ' + (c.of > c.copies ? c.copies + " of its " + c.of + " copies" : (c.copies === 1 ? "its 1 copy" : "all " + c.copies + " copies")) + ' to E-Mode · Lv ' + c.lvl + ' · ' + c.per + ' power a copy · <strong>' + fmt(c.total) + ' in all</strong> · frees ' + c.copies + (c.copies === 1 ? " Aniimo" : " Aniimo") + '</li>';
+      /* The per-copy checklist: one line per suggested copy, in the
+         suggestion's own order — 2 suggested Kegs are 2 lines — each
+         starting checked, each unchecking independently. The summary
+         and the picture below it read the EFFECTIVE call (pp), sized
+         to the copies still checked. */
+      var checklist = pp.suggestedChosen.map(function(c){
+        var items = "";
+        for(var i = 0; i < c.copies; i++){
+          var on = !emodeOff[emodeKey(c.f, i)];
+          items += '<li class="emode-copy' + (on ? "" : " off") + '"><label class="emode-copy-label"><input type="checkbox" data-emode-copy="' + escA(c.f) + '" data-emode-idx="' + i + '"' + (on ? " checked" : "") + ' /> <span><strong>' + esc(c.f) + '</strong> — copy ' + (i + 1) + (c.copies > 1 ? ' of ' + c.copies + ' suggested' : '') + ' · Lv ' + c.lvl + ' · ' + c.per + ' power' + (on ? ' · <strong>in E-Mode</strong> — runs on the timer, no Aniimo' : ' · <strong>common mode</strong> — keeps its Aniimo') + '</span></label></li>';
+        }
+        return items;
       }).join("");
-      var leftOut = pp.cand.filter(function(c){ var ch = pp.chosen.filter(function(x){ return x.f === c.f; })[0]; return !ch || ch.copies < c.copies; }).map(function(c){
-        var ch = pp.chosen.filter(function(x){ return x.f === c.f; })[0];
+      var unchecked = pp.suggestedChosen.map(function(c){
+        var n = c.copies - emodeCheckedCount(c);
+        return n > 0 ? { f:c.f, n:n, per:c.per } : null;
+      }).filter(Boolean);
+      var leftOut = pp.cand.filter(function(c){ var ch = pp.suggestedChosen.filter(function(x){ return x.f === c.f; })[0]; return !ch || ch.copies < c.copies; }).map(function(c){
+        var ch = pp.suggestedChosen.filter(function(x){ return x.f === c.f; })[0];
         var left = c.copies - (ch ? ch.copies : 0);
-        return "<strong>" + esc(c.f) + "</strong> ×" + left + " (" + c.per + " power a copy — left on its Aniimo: adding it would either pass the supply or eat the headroom that keeps the grid fast)";
+        return "<strong>" + esc(c.f) + "</strong> ×" + left + " (" + c.per + " power a copy — the planner itself left it on its Aniimo: adding it would either pass the supply or eat the headroom that keeps the grid fast)";
       });
-      panel.innerHTML = head +
-        '<div class="note note-teal" style="margin-top:12px"><h4>⚡ The call: build the small grid — ' + pp.gens + (pp.gens === 1 ? " generator" : " generators") + ', ' + (pp.poles === 0 ? "no poles" : pp.poles + (pp.poles === 1 ? " pole" : " poles")) + '</h4>' +
-        '<p>Demand <strong>' + fmt(pp.demand) + '</strong> of <strong>' + fmt(pp.supply) + '</strong> supply (' + pp.loadPct + '% loaded): ' + powerHeadroomBand(pp.loadPct) + '. Aniimo: <strong>' + pp.freed + ' freed</strong> off the machines, <strong>' + pp.gens + ' Lightning Aniimo</strong> onto the ' + (pp.gens === 1 ? "generator" : "generators") + ' — <strong>net ' + pp.net + ' Aniimo better off</strong>, and those ' + pp.net + ' can live at home earning Bud Tickets instead (120 a day each if regular, 180 Sparkling or Prismana, 270 both).</p>' +
-        '<ul style="list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px">' + rows + '</ul>' +
-        (function(){
+      var suggTotal = emodeSuggestedTotal(pp);
+      var summaryHtml = pp.use
+        ? '<p style="margin-top:12px"><strong>🎛️ Suggested for your picks — ' + pp.freed + ' of ' + suggTotal + ' suggested copies in E-Mode:</strong> put out <strong>' + pp.gens + (pp.gens === 1 ? " Crackle Generator" : " Crackle Generators") + ' Lv ' + pp.genLvl + '</strong> (' + fmt(pp.perGen) + ' supply each, <strong>' + fmt(pp.supply) + ' in all</strong>) and <strong>' + (pp.poles === 0 ? "no Power Poles" : pp.poles + (pp.poles === 1 ? " Power Pole" : " Power Poles")) + '</strong>. Your checked copies draw <strong>' + fmt(pp.demand) + ' power</strong> — ' + pp.loadPct + '% of that supply, ' + powerHeadroomBand(pp.loadPct) + '.' + (pp.gensFor120 > pp.gens ? ' One more generator (' + pp.gensFor120 + ' in all) would hold the full 120% speed at this demand.' : ' That sizing already holds the full 120% speed.') + (pp.gens > pp.gensOwned ? ' <strong>⚠️ You own ' + pp.gensOwned + (pp.gensOwned === 1 ? " Generator" : " Generators") + ' in Step 1</strong> — the suggestion is what the picks need; with only your own out, the grid would run short, so either raise the Step 1 count or uncheck copies until the demand fits.' : '') + (pp.poles > pp.polesOwned ? ' <strong>⚠️ You own ' + pp.polesOwned + (pp.polesOwned === 1 ? " Power Pole" : " Power Poles") + ' in Step 1</strong> — that is the reach the picks ask for.' : '') + '</p>' +
+          '<p style="margin-top:8px">Aniimo on your picks: <strong>' + pp.freed + ' freed</strong> off the checked machines, <strong>' + pp.gens + ' Lightning Aniimo</strong> onto the ' + (pp.gens === 1 ? "generator" : "generators") + ' — <strong>net ' + pp.net + ' Aniimo better off</strong>' + (pp.net > 0 ? ', and those ' + pp.net + ' can live at home earning Bud Tickets instead (120 a day each if regular, 180 Sparkling or Prismana, 270 both)' : '') + '. Unchecked copies keep their Aniimo and are staffed and laid out in common mode, and a facility with only some copies checked keeps its crew post for those copies.</p>'
+        : '<p style="margin-top:12px"><strong>🎛️ Suggested for your picks — 0 of ' + suggTotal + ' suggested copies in E-Mode:</strong> no grid. Put out <strong>no Crackle Generators and no Power Poles</strong> for this plan: every suggested copy is back in common mode on its Aniimo. Check any copy above and the generator and pole suggestion is sized to it on the spot.</p>';
+      var pictureHtml = "";
+      if(pp.use){
+        pictureHtml = (function(){
           var em = emodeSvg(pp);
           var unTxt = "";
           if(em.unplaced.length){
             var uc = {};
             em.unplaced.forEach(function(n){ uc[n] = (uc[n] || 0) + 1; });
-            unTxt = ' ' + Object.keys(uc).map(function(n){ return esc(n) + " ×" + uc[n]; }).join(", ") + ' could not fit inside the drawn coverage — in game, squeeze them against the cluster edge and stretch a pole to them, or leave those copies on their Aniimo.';
+            unTxt = ' ' + Object.keys(uc).map(function(n){ return esc(n) + " ×" + uc[n]; }).join(", ") + ' could not fit inside the drawn coverage — in game, squeeze them against the cluster edge and stretch a pole to them, or uncheck those copies back to common mode.';
           }
           if(em.polesSkipped){
             unTxt += ' ' + em.polesSkipped + (em.polesSkipped === 1 ? " Power Pole" : " Power Poles") + ' could not be drawn without landing on a generator or another pole, so ' + (em.polesSkipped === 1 ? "it is" : "they are") + ' left out of the picture — in game, stand ' + (em.polesSkipped === 1 ? "it" : "them") + ' on clear ground that overlaps a powered area, never on top of the generator or a machine.';
           }
-          return '<p style="margin-top:12px"><strong>📐 Suggested E-Mode layout — power only, drawn from this call:</strong> ' + (pp.poles === 0 ? 'the switched-on machines sit together inside the generator\'s 11 × 11 (the gold area) — one cluster, <strong>no Power Poles at all</strong>. ' : 'most switched-on machines sit inside the generator\'s 11 × 11 (the gold area), and <strong>' + pp.poles + (pp.poles === 1 ? " Power Pole stretches" : " Power Poles stretch") + '</strong> the grid further (the teal 7 × 7 areas) — each pole overlaps an already-powered area, because a pole only passes power on that way. ') + 'The generator is 2 × 2 and takes 1 Lightning Aniimo: use a strong Lightning Aniimo so it runs at its Lv ' + pp.genLvl + ' cap of ' + fmt(pp.perGen) + '. ' + (pp.gensOwned > pp.gens ? 'Your other ' + (pp.gensOwned - pp.gens) + (pp.gensOwned - pp.gens === 1 ? " generator stays" : " generators stay") + ' in storage — more generators would only spend more Lightning Aniimo for headroom this plan cannot use. ' : '') + (pp.polesOwned > pp.poles ? 'The rest of your ' + pp.polesOwned + ' poles stay in storage too. ' : '') + '<strong>' + ((typeof eModeOn !== "undefined" && eModeOn) ? "⚡ E-Mode is ON: the Suggested Layout clusters these same machines inside this same coverage." : "⚡ E-Mode is OFF: this picture is the suggestion only — your layouts stay Aniimo-run until you flip the toggle in Step 5.") + '</strong></p>' +
+          return '<p style="margin-top:12px"><strong>📐 Suggested E-Mode layout — power only, drawn from your picks:</strong> ' + (pp.poles === 0 ? 'the copies you left checked sit together inside the generator\'s 11 × 11 (the gold area) — one cluster, <strong>no Power Poles at all</strong>. ' : 'most checked copies sit inside the generator\'s 11 × 11 (the gold area), and <strong>' + pp.poles + (pp.poles === 1 ? " Power Pole stretches" : " Power Poles stretch") + '</strong> the grid further (the teal 7 × 7 areas) — each pole overlaps an already-powered area, because a pole only passes power on that way. ') + 'The generator is 2 × 2 and takes 1 Lightning Aniimo: use a strong Lightning Aniimo so it runs at its Lv ' + pp.genLvl + ' cap of ' + fmt(pp.perGen) + '. ' + (pp.gensOwned > pp.gens ? 'Your other ' + (pp.gensOwned - pp.gens) + (pp.gensOwned - pp.gens === 1 ? " generator stays" : " generators stay") + ' in storage — the suggestion above is sized to your picks, and more generators would only spend more Lightning Aniimo. ' : '') + (pp.polesOwned > pp.poles ? 'The rest of your ' + pp.polesOwned + ' poles stay in storage too. ' : '') + '<strong>The Suggested Layout clusters these same checked copies inside this same coverage; copies you unchecked are laid out Aniimo-run.</strong></p>' +
           '<div class="emode-board">' + em.svg + '</div>' +
-          '<p class="src" style="margin-top:8px">Gold = a Crackle Generator\'s 11 × 11 coverage · Teal = a Power Pole\'s 7 × 7 coverage · every switched-on facility is drawn at its true size, inside a powered area. The generator\'s own 2 × 2 and each pole\'s own 1.5 × 1.5 are occupied ground, so nothing is ever drawn over them. The board\'s front edge is labelled FRONT along the bottom, same as the main Suggested Layout. Hover or tap any piece and it names itself.' + unTxt + '</p>';
-        })() +
-        (leftOut.length ? '<p style="margin-top:8px"><strong>Left on Aniimo on purpose:</strong> ' + leftOut.join("; ") + '.</p>' : '') +
+          '<p class="src" style="margin-top:8px">Gold = a Crackle Generator\'s 11 × 11 coverage · Teal = a Power Pole\'s 7 × 7 coverage · every checked-in facility is drawn at its true size, inside a powered area. The generator\'s own 2 × 2 and each pole\'s own 1.5 × 1.5 are occupied ground, so nothing is ever drawn over them. The board\'s front edge is labelled FRONT along the bottom, same as the main Suggested Layout. Hover or tap any piece and it names itself.' + unTxt + '</p>';
+        })();
+      }
+      panel.innerHTML = head +
+        '<div class="note note-teal" style="margin-top:12px"><h4>⚡ The call: the planner suggests ' + suggTotal + (suggTotal === 1 ? " copy" : " copies") + ' for E-Mode — your ticks decide</h4>' +
+        '<p>The planner\'s suggestion, before your picks: switch on ' + pp.suggestedChosen.map(function(c){ return "<strong>" + esc(c.f) + "</strong>" + (c.of > c.copies ? " ×" + c.copies + " of " + c.of : " ×" + c.copies); }).join(", ") + ' — <strong>' + fmt(pp.suggestedDemand) + ' power</strong> on <strong>' + pp.suggestedGens + (pp.suggestedGens === 1 ? " generator" : " generators") + '</strong>. Every one of those copies is listed below, <strong>once per copy</strong>, starting checked. <strong>Uncheck a copy to keep it in common mode</strong> — it goes back on its Aniimo, its draw leaves the grid, and everything below (and everywhere else in the planner) re-sizes to the copies you leave checked.</p>' +
+        '<ul class="emode-list">' + checklist + '</ul>' +
+        '<div class="emode-actions"><button type="button" class="btn btn-small" data-emode-action="all">✓ Check every suggested copy</button><button type="button" class="btn btn-small" data-emode-action="none">✕ Uncheck all — all common mode</button></div>' +
+        summaryHtml +
+        pictureHtml +
+        (unchecked.length ? '<p style="margin-top:8px"><strong>Back in common mode, by you:</strong> ' + unchecked.map(function(u){ return "<strong>" + esc(u.f) + "</strong> ×" + u.n + " (" + u.per + " power a copy — off the grid, on its Aniimo)"; }).join("; ") + '.</p>' : '') +
+        (leftOut.length ? '<p style="margin-top:8px"><strong>Left on Aniimo by the planner:</strong> ' + leftOut.join("; ") + '.</p>' : '') +
         '<p style="margin-top:8px">' + powerSkipText(pp) + '</p>' +
-        '<p style="margin-top:8px">For contrast: switching <em>every</em> building in this plan on at once would draw <strong>' + fmt(pp.allOn) + '</strong> — ' + (pp.allOn > pp.supply ? 'over even this grid\'s supply, so the whole grid would slow below 100%. The pick above is what makes power worth using at all.' : 'the pick above still wins: it keeps the headroom that makes the grid fast, and frees the same Aniimo for less.') + '</p></div>';
+        '<p style="margin-top:8px">For contrast: switching <em>every</em> building in this plan on at once would draw <strong>' + fmt(pp.allOn) + '</strong> — ' + (pp.allOn > pp.supply ? 'over even this grid\'s supply, so the whole grid would slow below 100%. The pick above is what makes power worth using at all.' : 'the sizing above still wins: it keeps the headroom that makes the grid fast, and frees the same Aniimo for less.') + '</p></div>';
     }
     function eventBadge(it){
       if(!it || !it.event) return "";
@@ -4563,7 +4676,7 @@
     var chainCompleteSig = null;
     function planCheckSig(){
       try {
-        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, alwaysPins, crewGate, teamMode, (typeof eModeOn !== "undefined" ? eModeOn : false)]);
+        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {})]);
       } catch(e){
         return basket.map(function(b){ return b.name; }).join(",") + "|" + Object.keys(facCounts).map(function(f){ return f + facCounts[f] + "/" + facLevels[f]; }).join(",");
       }
@@ -4848,7 +4961,7 @@
        can be named to it. Fields are covered by the planting
        post, not a facility post, so Farmland and Woodland are
        read through it. A facility the power call switches to
-       E-Mode while the toggle is ON needs no Aniimo and is not
+       E-Mode on her checklist picks needs no Aniimo and is not
        flagged. Skipped while the crew gate is unplugged (Step 6
        already lists what is missing) or when no crew fits the
        cap at all (Step 6 says that instead). */
@@ -4877,11 +4990,11 @@
         }
         else if(p.kind === "planting") bad["Planting (your fields)"] = "no Grass Aniimo is free to plant the fields in the crew on show";
       });
-      /* E-Mode exemption: switched-on copies run on the timer. */
-      if(typeof eModeOn !== "undefined" && eModeOn){
+      /* E-Mode exemption: copies she left checked run on the timer. */
+      {
         try {
           var working = currentPlanWorking();
-          var pp = powerPlan(working);
+          var pp = effectivePowerPlan(working);
           if(pp && pp.use) pp.chosen.forEach(function(c){
             if((working[c.f] || 0) > 0 && c.copies >= (working[c.f] || 0)) delete bad[c.f];
           });
@@ -5070,7 +5183,7 @@
     var alwaysList = [];
     var alwaysPlanCrew = null;
     /* How many Always posts the crew on show actually staffs: the
-       pin total, unless ⚡ E-Mode is ON and the power call switches
+       pin total, unless her E-Mode picks switch every working copy of it and the power call switches
        a pinned facility in full — then that pin staffs nobody (it
        runs on the timer) and renderTeam records the staffed count
        here so the Step 1 totals line splits Always / Plan / Total
@@ -5691,7 +5804,7 @@
       function isStayThere(f){ return !!(f && STAY_THERE[facCanon(f)]); }
       var stayLocked = {}; /* idx -> true: Aniimo locked to a stay-there post */
       function lockStay(p){ if(p && p.animal >= 0 && p.facility && isStayThere(p.facility)) stayLocked[p.animal] = true; }
-      /* E-Mode (player's catch, Nov 29, 2026): when the toggle is ON
+      /* E-Mode (player's catch, Nov 29, 2026): when her checklist picks put a facility on the grid,
          and the power call builds a grid, every facility the call
          switches — all its working copies — gets NO Aniimo post at
          all, in every crew mode: no fac post, no Minimum slot
@@ -7015,7 +7128,7 @@
           lines.push(postRowHtml(p, picks));
         });
       }
-      /* ⚡ E-Mode posts (toggle ON only): the generator Aniimo are
+      /* ⚡ E-Mode posts (her checklist picks only): the generator Aniimo are
          real heads in this list, and each fully switched facility
          gets its 0-head note row, in both crew modes. */
       picks.posts.forEach(function(p){
@@ -7316,7 +7429,7 @@
       var bestHidden = overBest && !fittedPicks;
       var alwaysTotal = alwaysCrewTotal();
       /* Always posts actually staffed in these picks: the pin total,
-         unless ⚡ E-Mode is ON and the power call switches a pinned
+         unless her E-Mode picks switch a pinned facility in full and the power call switches a pinned
          facility in full — those pins staff nobody, so every split
          below (and the Step 1 totals line) counts staffed posts,
          not pins. Identical in every mode: Always posts are built
@@ -7628,22 +7741,44 @@
     var layoutBestBtn = document.getElementById("layoutBestBtn"), layoutMinBtn = document.getElementById("layoutMinBtn");
     if(layoutBestBtn) layoutBestBtn.addEventListener("click", function(){ layoutMode = "best"; renderLayout(); renderTeam(); if(typeof renderSuggestedLayout === "function") renderSuggestedLayout(); });
     if(layoutMinBtn) layoutMinBtn.addEventListener("click", function(){ layoutMode = "minimum"; renderLayout(); renderTeam(); if(typeof renderSuggestedLayout === "function") renderSuggestedLayout(); });
-    var layoutEmodeBtn = document.getElementById("layoutEmodeBtn");
-    if(layoutEmodeBtn) layoutEmodeBtn.addEventListener("click", function(){
-      eModeOn = !eModeOn;
-      syncEmodeBtn();
-      /* One state, everywhere the plan assumes a grid: the power
-         call panel (and its drawn E-Mode picture), the main layout,
-         the crew itself (renderTeam rebuilds its posts from the
-         same call: switched machines unstaffed, generator Aniimo
-         in) and the Suggested Layout all rebuild from the toggle. */
-      if(typeof renderPowerPanel === "function") renderPowerPanel();
-      renderLayout(); renderTeam();
-      if(typeof renderSuggestedLayout === "function") renderSuggestedLayout();
-      if(typeof renderPlan === "function") renderPlan();
-      if(typeof refreshStrategyPlan === "function") refreshStrategyPlan();
-      toast(eModeOn ? "⚡ E-Mode ON — you are following the power suggestion: layouts cluster the switched-on facilities inside Generator / Pole coverage, and your crew staffs the generators instead of the switched machines." : "⚡ E-Mode OFF — facilities are laid out and staffed Aniimo-run; the power call is a suggestion only.");
-    });
+    /* E-Mode checklist (Power & E-Mode section): one checkbox per
+       suggested copy. A tick change flips just that copy between
+       E-Mode and common mode, then every surface that reads the
+       effective call — the panel and its picture, the plan lines,
+       the main layout, the crew (checked copies unstaffed, the
+       suggested generators staffed) and the Suggested Layout —
+       rebuilds from her picks. The Check all / Uncheck all buttons
+       set every suggested copy at once. */
+    var powerPanelEl = document.getElementById("powerPanel");
+    if(powerPanelEl){
+      powerPanelEl.addEventListener("change", function(e){
+        var el = e.target;
+        if(!el || !el.getAttribute || el.getAttribute("data-emode-copy") === null) return;
+        var f = el.getAttribute("data-emode-copy");
+        var idx = parseInt(el.getAttribute("data-emode-idx"), 10) || 0;
+        if(el.checked) delete emodeOff[emodeKey(f, idx)];
+        else emodeOff[emodeKey(f, idx)] = true;
+        refreshAfterEmodeChange();
+        toast(el.checked ? "⚡ " + f + " copy " + (idx + 1) + " is in E-Mode — the plan, the crew and the generator & pole suggestion now count it on the grid." : "⚡ " + f + " copy " + (idx + 1) + " is back in common mode — it keeps its Aniimo, and the generator & pole suggestion shrank to your remaining picks.");
+      });
+      powerPanelEl.addEventListener("click", function(e){
+        var el = e.target;
+        while(el && el !== powerPanelEl && (!el.getAttribute || el.getAttribute("data-emode-action") === null)) el = el.parentElement;
+        if(!el || !el.getAttribute || el.getAttribute("data-emode-action") === null) return;
+        var act = el.getAttribute("data-emode-action");
+        try {
+          var ppA = effectivePowerPlan(currentPlanWorking());
+          (ppA.suggestedChosen || []).forEach(function(c){
+            for(var i = 0; i < c.copies; i++){
+              if(act === "all") delete emodeOff[emodeKey(c.f, i)];
+              else emodeOff[emodeKey(c.f, i)] = true;
+            }
+          });
+        } catch(err){ /* no suggestion to set */ }
+        refreshAfterEmodeChange();
+        toast(act === "all" ? "⚡ Every suggested copy is in E-Mode — the generator & pole suggestion is sized to the full suggestion." : "⚡ Every suggested copy is back in common mode — no grid, no generators, no poles; every machine keeps its Aniimo.");
+      });
+    }
 
     /* ============ Step 1: facility & module inputs ============ */
     /* "above RV max" flag: one small span per box, toggled in place so a
@@ -9353,23 +9488,9 @@
       "none":           { tint:"#e0f2ec", plot:"#1f7a6d", emoji:"🌱" }
     };
     var layoutMode = "best"; /* "best": full field the RV allows · "minimum": one plot per crop */
-    /* E-Mode toggle (player's ask, Nov 28, 2026): beside Best /
-       Minimum layout in Step 5. OFF (how it starts) means she is
-       NOT following the planner's power suggestion — facilities
-       are laid out as Aniimo-run, with no E-Mode clustering on the
-       Suggested Layout, and every surface that assumes a grid
-       (the power call lines, the crew swap note, the Suggested
-       board's power line and the drawn E-Mode picture in the Power
-       section) reads as no-grid-in-use. ON means she IS following
-       it: switched facilities cluster inside Generator / Pole
-       coverage on the Suggested Layout, drawn from the same power
-       call the picture in the Power section draws — one state,
-       read everywhere, so the three can never disagree. */
-    var eModeOn = false;
-    function syncEmodeBtn(){
-      var b = document.getElementById("layoutEmodeBtn");
-      if(b){ b.setAttribute("aria-pressed", eModeOn ? "true" : "false"); b.textContent = eModeOn ? "⚡ E-Mode: On" : "⚡ E-Mode: Off"; }
-    }
+    /* No E-Mode state lives here any more: the per-copy checklist
+       picks in Power & E-Mode (emodeOff + effectivePowerPlan) are
+       the one E-Mode state, read by every surface. */
     var layoutPicks = {};   /* crop name -> plot count she set (tap-to-add starts at 1 plot; the count is hers to change in its row below) */
     var layoutAutoAdj = {}; /* crop name -> plots added to or taken off the basket's own count */
     var layoutBpAdj = {};   /* crop name -> plots added to or taken off the best plan's own count */
@@ -10839,10 +10960,12 @@
         if(climateUsed) Object.keys(climateUsed).forEach(function(f){ if((climateUsed[f] || 0) > 0) fw[f] = Math.max(fw[f] || 0, climateUsed[f]); });
         alwaysList.forEach(function(f){ var c = alwaysCount(f); if(c > 0) fw[f] = Math.max(fw[f] || 0, deployedCount(f, c)); });
         applyAddedPower(fw);
-        return powerPlan(fw);
+        return effectivePowerPlan(fw);
       })();
       var ppChosen = {};
       ppL.chosen.forEach(function(c){ ppChosen[c.f] = c; });
+      var ppSugg = {};
+      (ppL.suggestedChosen || []).forEach(function(c){ ppSugg[c.f] = c; });
       /* Queued products on the blocks (player's catch, Nov 28, 2026):
          when a facility's plan products outnumber its copies out, the
          overflow used to queue invisibly — the plan could show
@@ -10883,9 +11006,12 @@
         if(ppL.genLvl === 0) return "";
         if(E_MODE_OK[f]){
           var c = ppChosen[f];
-          if(ppL.use && c && typeof eModeOn !== "undefined" && !eModeOn) return '<div class="zb-row"><span class="zb-k">E-Mode</span><span><strong>⚡ Suggested, not in use — E-Mode is Off.</strong> The planner\'s call would switch ' + (c.of > c.copies ? c.copies + " of " + c.of + " copies" : (c.copies === 1 ? "this copy" : "all " + c.copies + " copies")) + ' on (' + c.per + ' power a copy, ' + fmt(c.total) + ' in all), but with the toggle off this copy keeps its Aniimo and is laid out Aniimo-run. Flip ⚡ E-Mode on above to follow the call. <a href="#power">The call ↓</a></span></div>';
-          if(ppL.use && c) return '<div class="zb-row"><span class="zb-k">E-Mode</span><span><strong>⚡ Switch ' + (c.of > c.copies ? c.copies + " of " + c.of + " copies" : (c.copies === 1 ? "this copy" : "all " + c.copies + " copies")) + ' on</strong> — ' + c.per + ' power a copy (' + fmt(c.total) + ' in all) on the planner\'s grid: ' + ppL.gens + (ppL.gens === 1 ? " generator" : " generators") + ', ' + fmt(ppL.demand) + ' of ' + fmt(ppL.supply) + ' supply. Its Aniimo is freed. <a href="#power">The call ↓</a></span></div>';
-          if(ppL.use) return '<div class="zb-row"><span class="zb-k">E-Mode</span><span>Keeps its Aniimo in this plan — the planner\'s grid is full or keeping its headroom, and this machine (' + powerDrawPerCopy(f) + ' power a copy) did not make the pick. <a href="#power">The call ↓</a></span></div>';
+          var sg = ppSugg[f];
+          if(sg && !c) return '<div class="zb-row"><span class="zb-k">E-Mode</span><span><strong>⚡ Suggested, but you unchecked ' + (sg.copies === 1 ? "this copy" : "all " + sg.copies + " copies") + '.</strong> The planner\'s call suggested ' + sg.copies + (sg.copies === 1 ? " copy" : " copies") + ' in E-Mode (' + sg.per + ' power a copy), but your checklist in Power &amp; E-Mode puts ' + (sg.copies === 1 ? "it" : "them") + ' back in common mode, so this facility keeps its Aniimo and is laid out Aniimo-run. Check a copy back there to put it on the grid. <a href="#power">Your picks ↓</a></span></div>';
+          if(c && sg && c.copies < sg.copies) return '<div class="zb-row"><span class="zb-k">E-Mode</span><span><strong>⚡ ' + c.copies + ' of ' + sg.copies + ' suggested copies in E-Mode, by your picks</strong> — ' + c.per + ' power a copy (' + fmt(c.total) + ' in all) on the grid the planner sizes to your picks: ' + ppL.gens + (ppL.gens === 1 ? " generator" : " generators") + ', ' + fmt(ppL.demand) + ' of ' + fmt(ppL.supply) + ' supply. The ' + (sg.copies - c.copies === 1 ? "copy" : (sg.copies - c.copies) + " copies") + ' you unchecked run in common mode and keep this facility\'s Aniimo post. <a href="#power">Your picks ↓</a></span></div>';
+          if(ppL.use && c) return '<div class="zb-row"><span class="zb-k">E-Mode</span><span><strong>⚡ Switch ' + (c.of > c.copies ? c.copies + " of " + c.of + " copies" : (c.copies === 1 ? "this copy" : "all " + c.copies + " copies")) + ' on</strong> — ' + c.per + ' power a copy (' + fmt(c.total) + ' in all) on the grid sized to your picks: ' + ppL.gens + (ppL.gens === 1 ? " generator" : " generators") + ', ' + fmt(ppL.demand) + ' of ' + fmt(ppL.supply) + ' supply. Its Aniimo is freed. Uncheck a copy in Power &amp; E-Mode to keep it in common mode instead. <a href="#power">The call ↓</a></span></div>';
+          if(ppL.reason === "alloff") return '<div class="zb-row"><span class="zb-k">E-Mode</span><span>No grid on your picks — you unchecked every suggested copy in Power &amp; E-Mode, so this machine keeps its Aniimo in common mode. <a href="#power">Your picks ↓</a></span></div>';
+          if(ppL.use || (ppL.suggestedChosen && ppL.suggestedChosen.length)) return '<div class="zb-row"><span class="zb-k">E-Mode</span><span>Keeps its Aniimo in this plan — the planner\'s grid is full or keeping its headroom, and this machine (' + powerDrawPerCopy(f) + ' power a copy) did not make the suggestion. <a href="#power">The call ↓</a></span></div>';
           return '<div class="zb-row"><span class="zb-k">E-Mode</span><span>No grid for this plan — the planner\'s call is that a grid would not earn its generator Aniimo here, so this machine keeps its Aniimo. <a href="#power">The call ↓</a></span></div>';
         }
         if(POWER_HIGH_DRAW[f]) return '<div class="zb-row"><span class="zb-k">E-Mode</span><span><strong>Never</strong> — at 30 × level (' + powerDrawPerCopy(f) + ' power a copy) it would eat the grid. It keeps its Aniimo in every call. <a href="#power">Why ↓</a></span></div>';
@@ -11038,13 +11164,13 @@
         /* ⚡ E-Mode ON and the call switches every copy out on this
            block: the Aniimo row must not promise a crew post that
            the crew no longer creates (player's catch, Nov 29, 2026). */
-        var emodeFullBlock = (typeof eModeOn !== "undefined" && eModeOn && ppL.use && ppChosen[f] && working > 0 && ppChosen[f].copies >= working);
+        var emodeFullBlock = (ppL.use && ppChosen[f] && working > 0 && ppChosen[f].copies >= working);
         blocks.push('<div class="fac-block"><h4>' + esc(f) + (pinC > 0 ? ' <span class="always-badge">Always</span>' : "") + (extra > 0 ? ' <span class="verdict v-mix">+' + extra + ' added by you</span>' : "") + '</h4><div class="zb-rows">' +
           '<div class="zb-row"><span class="zb-k">Count</span><span>' + (pinC > 0 ? working + " working · " + pinC + " Always pinned · plan uses " + planC + " · of " + ownedC + " owned" : countLine(f, planC, ownedC)) + '</span></div>' +
           (facSizeText(f) ? '<div class="zb-row"><span class="zb-k">Size</span><span>' + facSizeText(f) + ' tiles each</span></div>' : "") +
           '<div class="zb-row"><span class="zb-k">Deploy</span><span>' + facStepperHtml(f, working, floorC, ownedC) + '</span></div>' +
           '<div class="zb-row"><span class="zb-k">Producing</span><span>' + esc(prodTxt) + '</span></div>' +
-          '<div class="zb-row"><span class="zb-k">Aniimo</span><span>' + (emodeFullBlock ? "⚡ <strong>None — E-Mode is on and the power call switches " + (working === 1 ? "this copy" : "all " + working + " copies") + ":</strong> it runs on the timer inside the generator area, so there is no Aniimo post for it in your crew below — it stands there as a ⚡ E-Mode row at 0 heads" : (worker ? (planC > 0 ? "1 " + esc(worker) + " Aniimo post for this facility in your crew below" + (extra > 0 ? "; added copies with a job pick share that post and count in your crew and power" : "") : "Its job pick below puts a " + esc(worker) + " Aniimo post for this facility in your crew, and the copy counts in your power and totals") : 'Worker <span class="verdict v-mix">not verified yet</span>')) + '</span></div>' +
+          '<div class="zb-row"><span class="zb-k">Aniimo</span><span>' + (emodeFullBlock ? "⚡ <strong>None — every copy out is in E-Mode on your picks:</strong> it runs on the timer inside the generator area, so there is no Aniimo post for it in your crew below — it stands there as a ⚡ E-Mode row at 0 heads" : (worker ? (planC > 0 ? "1 " + esc(worker) + " Aniimo post for this facility in your crew below" + (extra > 0 ? "; added copies with a job pick share that post and count in your crew and power" : "") : "Its job pick below puts a " + esc(worker) + " Aniimo post for this facility in your crew, and the copy counts in your power and totals") : 'Worker <span class="verdict v-mix">not verified yet</span>')) + '</span></div>' +
           eModeRowHtml(f) +
           '<div class="zb-row"><span class="zb-k">Why</span><span>' + (pinC > 0 && planC <= 0 ? "Pinned in Always staffed in Step 1: it stays out and staffed even when no recipe uses it" : planC > 0 ? "This plan uses it, so it is out: only as many copies as the plan needs, plus any you add" : "You put this out yourself from the add-a-facility list below; the plan does not need it") + '</span></div>' +
           queueRowsHtml(f, false) +
@@ -11061,7 +11187,7 @@
       var minesBlock = mineSetupHtml(currentMinePicks());
       if(!blocks.length) return minesBlock + addPanel;
       return '<h3 class="layout-sec-head">🏭 Facilities out in this layout</h3><p class="sec-sub" style="margin:8px 0 0">' +
-        "Facilities marked Always come first: pinned in Step 1, out and staffed whether or not a recipe uses them. After them, only the facilities this plan uses are out. Only as many copies as the plan needs. Never every copy you own. Each one used has 1 Aniimo in your crew below — unless ⚡ E-Mode is on and the power call switches it: then it runs on the timer, its block's Aniimo row says so, and it stands in the crew as a ⚡ E-Mode row with nobody to put out." +
+        "Facilities marked Always come first: pinned in Step 1, out and staffed whether or not a recipe uses them. After them, only the facilities this plan uses are out. Only as many copies as the plan needs. Never every copy you own. Each one used has 1 Aniimo in your crew below — unless every copy out is in E-Mode on your checklist picks in Power &amp; E-Mode: then it runs on the timer, its block's Aniimo row says so, and it stands in the crew as a ⚡ E-Mode row with nobody to put out. A facility with only some copies checked keeps its Aniimo for the common-mode copies." +
         '<br />⛏️ <strong>Mines are set in one place only</strong> — there is no separate Mines step any more, and the Mine card above carries no picks: the Set your Mines block below, after these blocks, carries the material pick for every Mine out, with the plan\'s Mines marked used by this plan and pre-set to the plan\'s materials — changeable there like any other Mine\'s pick. The card only shows what each Mine is bringing in from those picks.' +
         '<br />The coloured circle on an Aniimo row is that skill, in its game colour. The number inside is the Aniimo level. Climate machines show "any" instead of a number: the level of the Aniimo running one does not matter. A gold ring means the plan counts on that facility\'s personality bonus (+20%). Tap or hover the row for more, with the strongest known Aniimo as a hint.' +
         "<br />Use − and + on a block to add copies you own, or take back copies you added. The plan's count is the floor. Your Step 1 count is the top. Added copies are marked added by you. They are staffed in your crew and counted in your power.<br /><strong>Climate units are the exception:</strong> on a Cooling Unit, Heat Furnace or Sunlamp block, − keeps going below the plan's count and takes a unit away — the layout re-covers its plots with one fewer zone and the plan re-settles at the lower count, and + hands a taken-away unit back before it adds copies.<br />Change your basket or strategy and added copies reset to the plan's counts.<br /><strong>Every copy on a block has its own recipe pick</strong> — the plan's copies too, not just ones you added. Change any copy to a different recipe the facility can make, or set it to <strong>Off — not running</strong> to leave that copy idle: an off copy stays out but makes and gathers nothing, and the block's tally skips it.<br />A pick you set by hand on a copy above is yours: it stays on that copy when the plan rebuilds — the plan's own assignment only fills copies you have not set — until you change it yourself or start fresh." +
@@ -11815,15 +11941,19 @@
       var lbEl = document.getElementById("layoutBestBtn"), lmEl = document.getElementById("layoutMinBtn");
       if(lbEl) lbEl.setAttribute("aria-pressed", layoutMode === "best" ? "true" : "false");
       if(lmEl) lmEl.setAttribute("aria-pressed", layoutMode === "minimum" ? "true" : "false");
-      if(typeof syncEmodeBtn === "function") syncEmodeBtn();
       var lNote = document.getElementById("layoutModeNote");
       if(lNote) lNote.textContent = (layoutMode === "best"
         ? "⭐ Best layout: the full field — as many of the plan's plots as your RV level allows at once, every crop under its climate building."
         : "🪶 Minimum layout: one plot of each crop, each climate in its own zone where your buildings cover it: the smallest start that still grows everything, replanted as harvests come in.") +
         " Both stay within your RV " + userRV + " limits: at most " + facCount("Farmland") + " Farmland plots, " + facCount("Woodland") + " Woodland plots, and " + CLIM_BUILDINGS.map(function(b){ return facCount(b) + " " + b; }).join(", ") + "." +
-        (eModeOn
-          ? " ⚡ E-Mode: ON — you are following the planner's power suggestion, so the Suggested Layout clusters the switched-on facilities inside Generator / Pole coverage, from the same call the E-Mode picture in Power & E-Mode draws."
-          : " ⚡ E-Mode: OFF — facilities are laid out as Aniimo-run; the power suggestion is not in use anywhere in this plan.");
+        (function(){
+          try {
+            var ppN = effectivePowerPlan(currentPlanWorking());
+            if(ppN.reason === "alloff") return " ⚡ E-Mode: you unchecked every suggested copy in Power & E-Mode, so nothing is clustered for a grid in this plan — everything is laid out Aniimo-run, and no generators or poles are suggested for your picks.";
+            if(ppN.use) return " ⚡ E-Mode: your checklist picks in Power & E-Mode put " + ppN.freed + " of " + emodeSuggestedTotal(ppN) + " suggested copies on the grid, so the Suggested Layout clusters those copies inside Generator / Pole coverage, from the same effective call the E-Mode picture in Power & E-Mode draws — suggested for those picks: " + ppN.gens + (ppN.gens === 1 ? " generator" : " generators") + ", " + (ppN.poles === 0 ? "no poles" : ppN.poles + (ppN.poles === 1 ? " pole" : " poles")) + ".";
+          } catch(e){ /* no power call yet */ }
+          return " ⚡ E-Mode: no grid is in use in this plan — facilities are laid out as Aniimo-run.";
+        })();
       var html = "";
       var growHtml = "";
       if(anyGroups){
@@ -13538,13 +13668,13 @@
          largest first, so packing stays clean. */
     function suggPowerChosenSet(){
       var set = {};
-      /* E-Mode OFF: no clustering at all — facilities are laid out
-         as Aniimo-run, exactly as if there were no grid, whatever
-         the power call suggests. ON: the switched-on set clusters,
-         from the same power call the E-Mode picture draws. */
-      if(typeof eModeOn === "undefined" || !eModeOn) return set;
+      /* Clustering follows her checklist picks: a facility with at
+         least one copy left checked in E-Mode clusters, from the
+         same effective call the E-Mode picture draws. A facility
+         whose suggested copies she unchecked in full is laid out
+         Aniimo-run, exactly as if there were no grid for it. */
       try {
-        var pp = powerPlan(currentPlanWorking());
+        var pp = effectivePowerPlan(currentPlanWorking());
         if(pp && pp.use) pp.chosen.forEach(function(c){ set[c.f] = true; });
       } catch(e){ /* no plan yet: no E-Mode cluster, plain order */ }
       return set;
@@ -14533,9 +14663,9 @@
         var bits = [];
         bits.push("machines are grouped by the ability that runs them, so the machines one Aniimo covers between them (all the Fire machines together, both Wind machines, both Dark machines, both Artisanship machines) sit side by side instead of scattered");
         var ppU = null;
-        try { ppU = powerPlan(currentPlanWorking()); } catch(e){ ppU = null; }
-        if(ppU && ppU.use && typeof eModeOn !== "undefined" && eModeOn) bits.push("⚡ E-Mode is ON, so the machines the power call switches to E-Mode (" + ppU.chosen.map(function(c){ return esc(c.f); }).join(", ") + ") are placed first, together at the start of their plots, so one Crackle Generator's 11 × 11 reaches the whole cluster and no poles are wasted stretching to strays");
-        else if(ppU && ppU.use) bits.push("⚡ E-Mode is OFF, so no machine is clustered for the grid on this board — everything is laid out Aniimo-run, even though the power call suggests switching " + ppU.chosen.map(function(c){ return esc(c.f); }).join(", ") + " on; flip the toggle in Step 5 and this board clusters them inside the coverage the E-Mode picture in the Power section draws");
+        try { ppU = effectivePowerPlan(currentPlanWorking()); } catch(e){ ppU = null; }
+        if(ppU && ppU.use) bits.push("⚡ On your E-Mode picks, the machines you left checked (" + ppU.chosen.map(function(c){ return esc(c.f) + " ×" + c.copies; }).join(", ") + ") are placed first, together at the start of their plots, so one Crackle Generator's 11 × 11 reaches the whole cluster and no poles are wasted stretching to strays — suggested for those picks: " + ppU.gens + (ppU.gens === 1 ? " generator" : " generators") + ", " + (ppU.poles === 0 ? "no poles" : ppU.poles + (ppU.poles === 1 ? " pole" : " poles")));
+        else if(ppU && ppU.reason === "alloff") bits.push("⚡ You unchecked every suggested copy in Power & E-Mode, so no machine is clustered for a grid on this board — everything is laid out Aniimo-run, and no generators or poles are suggested for your picks");
         var nStore = res.placed["Storage Unit"] || 0;
         if(nStore > 0) bits.push("the " + nStore + (nStore === 1 ? " Storage Unit is" : " Storage Units are") + " spread through the layout, each beside the pieces it serves — hauling is zone-local, so nobody carries finished goods across the board");
         bits.push("the farm is laid out in the field layout's own zones — the same zones, with the same Farmland and Woodland plots and crops in each, that the growing list after Step 4 packs — so a climate unit dropped at a zone's middle covers exactly the plots the field layout says it covers");
@@ -14767,17 +14897,17 @@
         }
       });
       html += '<div class="note note-info"><h4>Climate units and power: what to use and where</h4><p>Cooling Units, Heat Furnaces, Sunlamps, Crackle Generators and Power Poles are never placed on this board. They live in the pocket until you drop one in. The middle of each farm zone stays open grass — the spot its unit drops into — and so does the grass beside the leisure pieces, with nothing placed there and nothing drawn there. The farm lines below name the field layout\'s own zones, copied onto this board with the same configuration: one line per zone, naming its building, the plots and crops in it, where the zone\'s middle sits on the board, and how the zones compare with the count you own.</p>' + (climateLines.length ? '<ul style="margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:5px">' + climateLines.join("") + "</ul>" : '<p style="margin-top:8px">No farm or leisure pieces are placed on this board, so no climate unit is needed for it.</p>') + (function(){
-        var ppS = powerPlan(currentPlanWorking());
+        var ppS = effectivePowerPlan(currentPlanWorking());
         if(ppS.genLvl === 0) return ppS.rvGenLvl === 0 ? '<p style="margin-top:8px"><strong>Power:</strong> no grid before RV 12 — generators and poles stay in the pocket.</p>' : '<p style="margin-top:8px"><strong>Power:</strong> no generator level entered in Step 1 yet — set the Lv box beside the Generator count there and the planner can make its power call for this board.</p>';
+        if(!ppS.use && ppS.reason === "alloff") return '<p style="margin-top:8px"><strong>Power:</strong> ⚡ <strong>Your picks: no grid</strong> — the planner suggested E-Mode copies for this plan, but you unchecked every one in Power &amp; E-Mode, so the suggestion for your picks is <strong>no Crackle Generators and no Power Poles</strong>, and this board lays every machine out Aniimo-run, with no grid clustering. Check a copy back there and the board, the call and the E-Mode picture all rebuild around it together. <a href="#power">Your picks ↑</a></p>';
         if(!ppS.use) return '<p style="margin-top:8px"><strong>Power:</strong> the planner\'s call for your current plan is <strong>no grid</strong> — do not spread generators or poles over this board for it. <a href="#power">The call ↑</a></p>';
-        if(typeof eModeOn === "undefined" || !eModeOn) return '<p style="margin-top:8px"><strong>Power:</strong> ⚡ <strong>E-Mode is OFF</strong> — the planner\'s call suggests <strong>' + ppS.gens + (ppS.gens === 1 ? " Crackle Generator" : " Crackle Generators") + (ppS.poles === 0 ? " and no Power Poles" : " and " + ppS.poles + (ppS.poles === 1 ? " Power Pole" : " Power Poles")) + '</strong> for ' + ppS.chosen.map(function(c){ return esc(c.f); }).join(", ") + ', but you are not following it, so this board lays every machine out Aniimo-run, with no grid clustering. Flip ⚡ E-Mode on in Step 5 and the board, the call and the E-Mode picture all switch to the grid together. <a href="#power">The call ↑</a></p>';
         var chosenNames = {};
         ppS.chosen.forEach(function(c){ chosenNames[c.f] = true; });
         var clusterNums = [];
         Object.keys(res.plots).forEach(function(k){ var st = res.plots[k]; if(st.pieces.some(function(pc){ return chosenNames[pc.name]; })) clusterNums.push(st.num); });
         clusterNums.sort(function(a, b){ return a - b; });
         var clusterText = clusterNums.length ? ' — the board places those machines <strong>first, together at the start of ' + (clusterNums.length === 1 ? "Plot " + clusterNums[0] : "Plots " + clusterNums.join(" and ")) + '</strong> for exactly this, so drop the generator at the edge of ' + (clusterNums.length === 1 ? "that plot" : "those plots") + ' where its 11 × 11 reaches the whole cluster' : ' — drop the generator beside the cooking and workshop plots so the switched-on machines sit inside its 11 × 11';
-        return '<p style="margin-top:8px"><strong>Power:</strong> the planner\'s call for your current plan is <strong>' + ppS.gens + (ppS.gens === 1 ? " Crackle Generator" : " Crackle Generators") + (ppS.poles === 0 ? " and no Power Poles" : " and " + ppS.poles + (ppS.poles === 1 ? " Power Pole" : " Power Poles")) + '</strong>' + clusterText + ' (' + ppS.chosen.map(function(c){ return esc(c.f); }).join(", ") + ')' + (ppS.poles === 0 ? ', and leave every other generator and pole in storage, however many Step 1 says you own' : ', stretching with the poles only to machines that cannot sit by it') + '. <a href="#power">The call ↑</a></p>';
+        return '<p style="margin-top:8px"><strong>Power:</strong> suggested for <strong>your E-Mode picks</strong> (' + ppS.freed + ' of ' + emodeSuggestedTotal(ppS) + ' suggested copies left checked) is <strong>' + ppS.gens + (ppS.gens === 1 ? " Crackle Generator" : " Crackle Generators") + (ppS.poles === 0 ? " and no Power Poles" : " and " + ppS.poles + (ppS.poles === 1 ? " Power Pole" : " Power Poles")) + '</strong>' + clusterText + ' (' + ppS.chosen.map(function(c){ return esc(c.f) + " ×" + c.copies; }).join(", ") + ')' + (ppS.poles === 0 ? ', and leave every other generator and pole in storage, however many Step 1 says you own' : ', stretching with the poles only to machines that cannot sit by it') + '. <a href="#power">Your picks ↑</a></p>';
       })() + "</div>";
       if((res.own["Aniipod Maker"] || 0) > 0) html += '<p><strong>Aniipod Maker size note:</strong> its size, 4.5 by 4.5 big squares, comes from wikily and is not confirmed in game. On this board it is drawn at that true size, 4.5 by 4.5.</p>';
       html += '<p><strong>True sizes and true shapes, halves included:</strong> Woodland (3.5 by 3.5), Aniipod Maker (4.5 by 4.5), Phonolfactory Table (3.5 by 3.5), Woodworking Bench (2 by 1.5), Claw Game Cooker (1.5 by 1.5), Blazing Stove, Jukebox Dryer and Dance Pad Polisher (2.5 by 2.5) and Pickling Jar (2.5 by 2) are all drawn at their true size and their true shape — each piece is its real footprint scaled down by one even factor, so a wide, low bench stays a wide, low rectangle and nothing is squared off, stretched or reshaped to fit the board or its label — and the packing and overlap checks use those true sizes too. Farm pieces follow the field layout\'s own packing, so a farm start can sit on a half square where the field layout puts it there (a Woodland starting where a Farmland\'s half edge leaves it, say); every other start you count on this board is still a whole number, and a half sits on a piece\'s far edge, exactly like the real footprints.</p>';
@@ -15378,6 +15508,7 @@
         bpGoalOrder = BP_GOALS.map(function(g){ return g.id; });
         BP_GOALS.forEach(function(g){ bpGoalOn[g.id] = false; });
         alwaysPins = {}; alwaysList = [];
+        emodeOff = {};
         layoutPicks = {}; layoutAutoAdj = {}; layoutBpAdj = {};
         facExtra = {}; mineExtra = {}; minePick = null; gatherPick = {}; extraPick = {}; facPick = {}; climRemoved = {}; facExtraSig = null;
         activeCat = "all"; hideLocked = false;
