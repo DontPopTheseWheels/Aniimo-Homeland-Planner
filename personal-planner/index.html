@@ -376,7 +376,7 @@
         <p class="tagline">Work top to bottom: RV, basket, one strategy, its plan, then Add &amp; Adjust — your Mines are picked there, on their block in Facilities out. Your basket is planned first; the strategy uses what's left.</p>
         <div class="emoji-strip" aria-hidden="true">🧺 🌱 💧 🔥 🚐</div>
         <div class="how">
-          <div class="step"><span class="n">Step 1</span><br /><b>🏭 Set up first</b><p>Pick your RV level — nothing is pre-picked for you. Picking fills the boxes; change any number with − and +.</p></div>
+          <div class="step"><span class="n">Step 1</span><br /><b>🏭 Set up first</b><p>Pick your RV level — picking fills the boxes; change any number with − and +. Your facilities &amp; modules are remembered here until you change them.</p></div>
           <div class="step"><span class="n">Step 2</span><br /><b>🧺 Recipe basket</b><p>Pick recipes, no amounts. The planner sizes the whole chain for you.</p></div>
           <div class="step"><span class="n">Step 3</span><br /><b>🎯 One strategy at a time</b><p>One job beyond your basket: <strong>Level Up</strong> pays your next RV bill, <strong>Goals</strong> works down your ranked list. Never both.</p></div>
           <div class="step"><span class="n">Step 4</span><br /><b>⭐ Strategy plan</b><p>Rank goals if you picked Goals. Picking a strategy builds its plan on the spot — and every change after that rebuilds it right away. Right after it, <strong>⚡ Power &amp; E-Mode</strong> lists every facility copy the planner suggests for E-Mode — uncheck any copy to keep it in common mode — and sizes the generators and poles to the copies you leave checked.</p></div>
@@ -418,7 +418,7 @@
       <!-- ================= STEP 1: SET UP FIRST ================= -->
       <section id="facilities">
         <div class="sec-head"><span class="sec-num">Step 1</span><h2>🏭 Set Up First — RV, Facilities &amp; Modules</h2></div>
-        <p class="sec-sub"><strong>No RV level is picked for you.</strong> The picker starts on “Pick your RV level…” and every box starts at 0. Pick your RV level and the boxes fill to the most that RV allows; picking a new RV refills them. Change any number with − and +, or by typing. Lower counts are always fine, but a count can never go above the most your picked RV allows — a number over the max is set to the max, with a note. Type over any box that doesn't match your game. <strong>Prefer to enter what you really have?</strong> Tap <strong>✏️ Manual fill</strong> beside Fill from RV level: every facility and module your RV allows stays listed, counts at 0, each card showing its RV cap as the ceiling — enter your real counts and levels from there. Nothing is stored between sessions; the planner still opens clean. <strong>Copies at two different levels?</strong> Tap <strong>⇅ Split levels</strong> under a facility's boxes: two groups that <strong>add</strong>, with the total shown — <strong>16 at Lv 5 + 2 at Lv 6 = 18</strong>. Set each group's count and level; the planner counts the total. Plans then read the higher level for what that facility can make, and <a href="#buynext">Buy Next</a> counts only the copies still at the lower level as left to upgrade.</p>
+        <p class="sec-sub"><strong>Your Step 1 setup is remembered.</strong> On a first visit no RV level is picked for you — the picker starts on “Pick your RV level…” and every box starts at 0 — but from then on, this Step 1 card comes back exactly as you last left it: your RV level, every facility count and level (split groups included), climate counts, storage / power counts and every module level are kept in this browser until you change them. Pick your RV level and the boxes fill to the most that RV allows; picking a new RV refills them. Change any number with − and +, or by typing, and the new value is what's remembered. Lower counts are always fine, but a count can never go above the most your picked RV allows — a number over the max is set to the max, with a note. Type over any box that doesn't match your game. <strong>Prefer to enter what you really have?</strong> Tap <strong>✏️ Manual fill</strong> beside Fill from RV level: every facility and module your RV allows stays listed, counts at 0, each card showing its RV cap as the ceiling — enter your real counts and levels from there, and they're remembered too. <strong>Only Step 1 is remembered</strong> — your basket, strategy, goals, pins and picks still start fresh every visit — and the remembered copy lives only in this browser on this device. <strong>🗑️ Forget my saved setup</strong> (beside Fill from RV level) wipes it and blanks Step 1 like a first visit; 🧹 Start fresh never touches it. <strong>Copies at two different levels?</strong> Tap <strong>⇅ Split levels</strong> under a facility's boxes: two groups that <strong>add</strong>, with the total shown — <strong>16 at Lv 5 + 2 at Lv 6 = 18</strong>. Set each group's count and level; the planner counts the total. Plans then read the higher level for what that facility can make, and <a href="#buynext">Buy Next</a> counts only the copies still at the lower level as left to upgrade.</p>
 
         <div class="card">
           <h3>🏭 Your facilities &amp; modules</h3>
@@ -433,6 +433,7 @@
           <div class="fill-row">
             <button class="btn btn-primary" id="fillFromRvBtn" type="button">🏭 Fill from RV level</button>
             <button class="btn" id="manualFillBtn" type="button">✏️ Manual fill — start at 0</button>
+            <button class="btn" id="forgetSetupBtn" type="button" title="Clears the remembered Step 1 setup and blanks these boxes, like a first visit. Your basket and plan picks are not touched.">🗑️ Forget my saved setup</button>
             <span class="src" id="facSourceLine" aria-live="polite">No RV level picked yet — pick your RV level above and the boxes fill, or type your own counts</span>
           </div>
           <p class="fac-state" id="rvTotalsLine" aria-live="polite">🏭 No RV level picked yet — pick your RV level above and your facility totals for that level show here, filled into the boxes below.</p>
@@ -512,7 +513,7 @@
             <div class="field">
               <label aria-hidden="true">&nbsp;</label>
               <button class="btn" id="startFreshBtn" type="button">🧹 Start fresh — clear everything</button>
-              <span class="hint">Basket, strategy, goals, pins &amp; picks — nothing is kept or saved.</span>
+              <span class="hint">Basket, strategy, goals, pins &amp; picks cleared — your Step 1 facilities &amp; modules stay remembered.</span>
             </div>
           </div>
           <div class="chips" id="catChips" role="group" aria-label="Recipe categories"></div>
@@ -877,7 +878,7 @@
           <li><strong>Split facility levels — adding groups (player's design, Nov 28, 2026, replacing the Nov 27 carve-out model):</strong> a facility's copies need not all stand at one level. Each Step 1 facility box carries a ⇅ Split levels row that opens a second group: the two group counts <strong>add</strong>, with the total shown in her format — “16 at Lv 5 + 2 at Lv 6 = 18” — so entering 16 at Lv 5 plus 2 at Lv 6 counts 18, never 16. Everywhere a single facility level is read (recipe locks and gates, Premium Wheat's Farmland Lv 6, power draw, the plan's station levels), the planner reads the <strong>highest level any copy reaches</strong>, per copy group — a recipe at that level is makeable because those copies can make it — while Buy Next reads the split itself copy by copy and lists only the copies still at the lower level as left to upgrade, naming their count, so a facility is never called finished while some of its copies lag, and never charged for copies already upgraded. Fill from RV level, Manual fill and picking an RV clear splits (a fill sets every copy to the one top level, a manual fill starts at 0).</li>
           <li><strong>Rooftop Loft modules (player's in-game panels, Nov 28, 2026):</strong> the game's Component Upgrade Rooftop Loft tab — Plant Research Module (hers Lv 4; premium crops; Lv 4 unlock = increased chance of all mutation types; level-up condition RV 15), Incubation Reaction Module (hers owned; unlock = increased Homeland Hatchinator efficiency; condition RV 9), Signal Transmitter (hers Lv 3; unlocks RV Park accommodates 3 Aniimo + Aniimo Dispatch – Camping; condition RV 16) and the Power Module Lv 5 node (requires RV 20; unlocks Crackle Generator Level 5 + Crackle Power Pole placement limit increase; cost 1 toolbox + 30,000 coins) — now stands in Step 1's module list and in Buy Next, each level gated by its RV condition, cross-checked against the RV ladder where the ladder names it. No effect rates are shown: her panels name the unlocks, not rates, so none are invented. <strong>Incubation Reaction is a single unlock, not a ladder (player's fix, Nov 28, 2026):</strong> her panel shows one node only — you have it or you don't — and the price research agrees (single level, 3,600 coins + 2 toolkits, no Lv 2 exists), so Step 1 shows it as a Have it / Don't have it toggle with no level box, its status reads owned / not owned, and Buy Next never suggests a next level for it.</li>
           <li><strong>Rest Module (player's in-game panel, Nov 28, 2026 — added Nov 28, 2026 after she spotted it missing):</strong> the RV Cabin tab's fifth module, the sofa module — hers Lv 3, +10% max stamina, level-up condition RV 5 on her panel; the RV ladder in this planner names its steps (Rest Module at RV 1, Lv 2 at RV 3, Lv 3 at RV 5), which match that condition. It now stands in Step 1's module list (max Lv 3, filled from RV like every other module) and in Buy Next. Her panel showed it maxed, so its upgrade costs were not on screen and the price research did not cover it: <strong>its costs are marked unknown and none are invented.</strong> It touches stamina only, so no plan number reads it.</li>
-          <li><strong>Manual fill (player's design, Nov 28, 2026):</strong> beside Fill from RV level, Manual fill lists every facility and module the picked RV allows with counts at 0 and each card's RV cap shown as its ceiling; she enters her real counts and levels (splits via the adding groups). Nothing is stored between sessions — the planner still opens clean, exactly as with every other Step 1 state on this page.</li>
+          <li><strong>Manual fill (player's design, Nov 28, 2026):</strong> beside Fill from RV level, Manual fill lists every facility and module the picked RV allows with counts at 0 and each card's RV cap shown as its ceiling; she enters her real counts and levels (splits via the adding groups). Since Nov 30, 2026 (player's ask), what she enters in Step 1 — by fill, manual fill or by hand — is remembered in this browser and restored on open, until she changes it or taps Forget my saved setup; only Step 1 is remembered, everything else still opens fresh.</li>
           <li><strong>Overlap (Add & Adjust):</strong> only the Steam guide's two verified blends are noted — Scorching + Cool counts as Warm; Freezing + Warm counts as Cool. No other pairing is claimed. Band sizes are <strong>not verified</strong>, so a band never places or covers a crop: every crop keeps its own climate zone and building count (Cool crops always keep their own Cooling Unit zones, Warm crops their own Heat Furnace zones), nothing is deducted for a band anywhere, and a band appears only as an uncounted note naming the crops whose zones could cross to make it. Light is independent: Adequate-light crops can sit inside temperature zones, ground counted once.</li>
           <li><strong>Add & Adjust also reads your strategy plan:</strong> once built, its seed counts appear in their own group ("From your strategy plan"), never merged with the basket or hand picks, with the same climate grouping and steppers. If your basket, setup, strategy or goals change, that plan rebuilds and refreshes on the spot and its group rebuilds with it: nothing from an old plan is ever listed as part of the current plan — not here, not in the facility blocks' Producing lines, not in the crew or the Mines.</li>
           <li><strong>Building footprints</strong> (your placement screenshots, Oct 24, 2026): Cooling Unit 2 × 2 = 4 tiles, Heat Furnace 1 × 1, Sunlamp 1 × 1, Crackle Generator 2 × 2 = 4, Power Pole 1 × 1. Zone capacity follows the center rule above and counts the building's own tiles as taken: plots pack around the building standing in the middle, each with its center inside its 9 × 9 zone and hanging over its edge only where the center rule allows, so one zone holds up to 16 Farmland or 8 Woodland plots (16 Farmland around a Cooling Unit too; when the lands share, plots pack largest first and a shared zone holds more than 8 in all — 1 Woodland with 15 Farmland fits in one) and no item overlaps another; building tiles are also counted in the space totals so you can see their space cost.</li>
@@ -2753,6 +2754,73 @@
       var sp = facSplit[f];
       if(!sp) return 0;
       return Math.max(0, Math.min(sp.n || 0, total));
+    }
+    /* ============ Step 1 remembered setup (player's ask, Nov 30, 2026) ============
+       Only Step 1 is remembered: her RV level, every facility count
+       and level (split groups included), climate counts, storage /
+       hatch / power counts and the Generator level, and every module
+       level / toggle. It is saved to this browser's local storage on
+       every Step 1 change and restored on open, so Step 1 comes up
+       exactly as she last left it until she changes it. Everything
+       else — basket, strategy, goals, pins, layout / Mine / E-Mode
+       picks — still starts fresh every visit, exactly as before. */
+    var STEP1_SAVE_KEY = "aniimo-personal-planner-step1-v1";
+    var step1SaveSuspended = false;
+    function saveStep1Setup(){
+      if(step1SaveSuspended) return;
+      try{
+        var mods = {};
+        if(typeof crewGate !== "undefined" && crewGate && crewGate.modules){
+          Object.keys(crewGate.modules).forEach(function(id){ mods[id] = !!crewGate.modules[id]; });
+        }
+        localStorage.setItem(STEP1_SAVE_KEY, JSON.stringify({
+          v:1, userRV:userRV, facLevels:facLevels, facCounts:facCounts, facSplit:facSplit,
+          climCounts:climCounts, extraCounts:extraCounts, extraLevels:extraLevels,
+          moduleLevels:moduleLevels, crewModules:mods
+        }));
+      }catch(e){ /* storage unavailable (private mode etc): the planner just opens clean */ }
+    }
+    function step1Num(v){ v = parseInt(v, 10); return isNaN(v) || v < 0 ? 0 : v; }
+    function loadStep1Setup(){
+      var raw = null;
+      try{ raw = localStorage.getItem(STEP1_SAVE_KEY); }catch(e){ return false; }
+      if(!raw) return false;
+      var d = null;
+      try{ d = JSON.parse(raw); }catch(e){ return false; }
+      if(!d || typeof d !== "object") return false;
+      var rv = Math.min(20, step1Num(d.userRV));
+      var any = rv > 0;
+      function pickNum(map, key){ var v = map && typeof map === "object" ? step1Num(map[key]) : 0; if(v > 0) any = true; return v; }
+      Object.keys(FAC_RV).forEach(function(f){ facLevels[f] = pickNum(d.facLevels, f); facCounts[f] = pickNum(d.facCounts, f); });
+      facSplit = {};
+      if(d.facSplit && typeof d.facSplit === "object"){
+        Object.keys(d.facSplit).forEach(function(f){
+          if(!FAC_RV[f]) return;
+          var sp = d.facSplit[f];
+          if(!sp || typeof sp !== "object") return;
+          var n = step1Num(sp.n), lvl = step1Num(sp.lvl);
+          if(n > 0){ facSplit[f] = { n:n, lvl:lvl }; any = true; }
+        });
+      }
+      Object.keys(CLIM_COUNT).forEach(function(b){ climCounts[b] = pickNum(d.climCounts, b); });
+      Object.keys(EXTRA_COUNT).forEach(function(n){ extraCounts[n] = pickNum(d.extraCounts, n); });
+      extraLevels["Crackle Generator"] = Math.min(GEN_MAX_LEVEL, pickNum(d.extraLevels, "Crackle Generator"));
+      MODULE_DEFS.forEach(function(def){ moduleLevels[def.id] = Math.min(def.max, pickNum(d.moduleLevels, def.id)); });
+      if(!any) return false;
+      userRV = rv;
+      syncRvFrom();
+      if(typeof crewGate !== "undefined" && crewGate){
+        crewGate.rv = userRV > 0;
+        if(d.crewModules && typeof d.crewModules === "object"){
+          Object.keys(crewGate.modules).forEach(function(id){ crewGate.modules[id] = !!d.crewModules[id]; });
+        }
+      }
+      syncModulesFromLevels();
+      setFacProvenance(userRV > 0 ? "Welcome back — your Step 1 setup was remembered from last time: RV " + userRV + " with your facilities, climates and modules exactly as you left them. Change any box and the new values are remembered instead." : "Welcome back — your Step 1 facilities and modules were remembered from last time, exactly as you left them. Change any box and the new values are remembered instead.");
+      return true;
+    }
+    function forgetStep1Setup(){
+      try{ localStorage.removeItem(STEP1_SAVE_KEY); }catch(e){}
     }
     var facProvenance = "No RV level picked yet — pick your RV level above and the boxes fill, or type your own counts";
     function fillFacilitiesOnly(rv){
@@ -7635,6 +7703,11 @@
        rebuilding the input boxes mid-edit would lose the box being typed
        in, exactly the bug renderModulePanels was split out to avoid. */
     function refreshAfterStage3(){
+      /* Every Step 1 edit funnels through here (facility counts and
+         levels, splits, climates, storage / power counts, fills and
+         the RV pick), so this is the one save point for them: the
+         remembered setup always matches the boxes as they stand. */
+      saveStep1Setup();
       syncModulesFromLevels();
       renderModulePanels();
       if(typeof renderAlways === "function") renderAlways();
@@ -7676,8 +7749,9 @@
     /* Manual fill (player's design, Nov 28, 2026): beside Fill from
        RV level. Picking it lists every facility and module the
        picked RV allows with counts at 0 — nothing is filled to the
-       max and nothing is stored between sessions; the planner
-       still opens clean. Each card already shows its RV cap as
+       max. (Since Nov 30, 2026 the values she then enters are
+       remembered as her Step 1 setup, like every Step 1 value.)
+       Each card already shows its RV cap as
        its ceiling ("max … out at RV …", "Up to Lv … at RV …",
        and for modules "RV … allows up to Lv …"), and she enters
        her real counts and levels from there, splits included via
@@ -7698,7 +7772,7 @@
       setFacProvenance("Manual fill for RV " + userRV + " — every facility and module RV " + userRV + " allows, counts at 0. Enter what you actually have; each card shows its RV " + userRV + " cap as the ceiling");
       renderFacilities();
       refreshAfterStage3();
-      toast("Manual fill for RV " + userRV + ": everything at 0 — type your real counts and levels, card by card. Nothing is saved between sessions.");
+      toast("Manual fill for RV " + userRV + ": everything at 0 — type your real counts and levels, card by card. What you enter is remembered as your Step 1 setup.");
     }
     /* The one totals line: every facility total at the picked RV, read
        from the same Step 1 boxes everything else reads (FAC_COUNT via
@@ -8193,6 +8267,7 @@
             var id = btn.getAttribute("data-modbin");
             var def = MODULE_DEFS.filter(function(d){ return d.id === id; })[0];
             moduleLevels[id] = (moduleLevels[id] || 0) > 0 ? 0 : 1;
+            saveStep1Setup();
             var nowOwned = moduleLevels[id] > 0;
             btn.setAttribute("aria-pressed", String(nowOwned));
             btn.textContent = nowOwned ? "✓ Have it" : "Don't have it yet";
@@ -8210,6 +8285,7 @@
             var def = MODULE_DEFS.filter(function(d){ return d.id === id; })[0];
             var v = parseInt(inp.value, 10);
             moduleLevels[id] = isNaN(v) ? 0 : Math.min(def.max, Math.max(0, v));
+            saveStep1Setup();
             inp.value = moduleLevels[id];
             updateAboveFlag("modlvl:" + id, moduleLevels[id] > rvMaxModuleLevel(def, userRV));
             setFacProvenance("Facilities changed by hand — the lists use the boxes exactly as they stand");
@@ -15426,16 +15502,17 @@
         toast("Example basket loaded: pudding, bread and shortbread. Watch the salt and cocoa chains.");
         document.getElementById("planArea").scrollIntoView({ behavior:"smooth", block:"start" });
       });
-      /* Start fresh (player's ask, Nov 15, 2026 — no saved stuff):
-         one tap wipes every pick both planners hold — the basket, the
-         strategy and its found plan, the goals (all off, plain list
-         order), the Always Staffed pins, and every Mine, layout and
-         facility pick — back to the blank state the page opens in.
-         That blank state includes Step 1: no RV level picked (the
-         picker back on "Pick your RV level…") and every facility,
-         climate and module box back at 0, because no RV level is
-         ever auto-selected. Nothing is stored anywhere, so a fresh
-         page open starts exactly this blank too. */
+      /* Start fresh (player's ask, Nov 15, 2026; Step 1 carve-out
+         Nov 30, 2026): one tap wipes every pick both planners hold —
+         the basket, the strategy and its found plan, the goals (all
+         off, plain list order), the Always Staffed pins, and every
+         Mine, layout and facility pick. Step 1 is NOT part of it:
+         her RV level, facility counts and levels and module levels
+         are her setup, remembered until she changes them herself,
+         so Start Fresh leaves every Step 1 box — and the saved copy
+         of them — exactly as they stand. (Forgetting the setup
+         itself is the separate Forget my saved setup button in
+         Step 1.) */
       var startFreshBtn = document.getElementById("startFreshBtn");
       if(startFreshBtn) startFreshBtn.addEventListener("click", function(){
         basket = [];
@@ -15449,20 +15526,8 @@
         facExtra = {}; mineExtra = {}; minePick = null; gatherPick = {}; extraPick = {}; facPick = {}; climRemoved = {}; facExtraSig = null;
         activeCat = "all"; hideLocked = false;
         crewGate.strategy = false;
-        crewGate.rv = false;
-        userRV = 0; syncRvFrom();
-        if(rvSel) rvSel.value = "";
-        facSplit = {};
-        Object.keys(FAC_RV).forEach(function(f){ facLevels[f] = 0; facCounts[f] = 0; });
-        Object.keys(CLIM_COUNT).forEach(function(b){ climCounts[b] = 0; });
-        MODULE_DEFS.forEach(function(d){ moduleLevels[d.id] = 0; crewGate.modules[d.id] = false; });
-        modulesOwned.premiumWheat = false;
-        syncModulesFromLevels();
-        setFacProvenance("No RV level picked yet — pick your RV level above and the boxes fill, or type your own counts");
-        Object.keys(EXTRA_COUNT).forEach(function(n){ extraCounts[n] = 0; });
-        extraLevels["Crackle Generator"] = 0;
-        var ssI = document.getElementById("suggStorageInput"); if(ssI) ssI.value = "0";
-        var shI = document.getElementById("suggHatchInput"); if(shI) shI.value = "0";
+        var ssI = document.getElementById("suggStorageInput"); if(ssI) ssI.value = String(facCount("Storage Unit"));
+        var shI = document.getElementById("suggHatchInput"); if(shI) shI.value = String(facCount("Hatchinator"));
         var hlT = document.getElementById("hideLockedToggle"); if(hlT) hlT.checked = false;
         var rsT = document.getElementById("recipeSearch"); if(rsT) rsT.value = "";
         var bpOut = document.getElementById("bestPlanOut");
@@ -15482,7 +15547,7 @@
         renderRvPlan();
         if(typeof renderTeam === "function") renderTeam();
         renderHome();
-        toast("Fresh start: basket, strategy, goals, pins, picks and RV level all cleared — no RV level picked. Nothing was saved.");
+        toast("Fresh start: basket, strategy, goals, pins and picks all cleared. Your Step 1 facilities & modules stayed exactly as remembered.");
         document.getElementById("basket").scrollIntoView({ behavior:"smooth", block:"start" });
       });
       var findBestBtn = document.getElementById("findBestBtn");
@@ -15509,14 +15574,46 @@
         refreshAfterStage3();
         toast(fA + " pinned at " + alwaysCount(fA) + ". Always staffed, counted first.");
       });
-      /* No auto-fill on open, and no RV auto-selected (player's ask,
-         Nov 15, 2026): the page opens with the RV picker on
-         "Pick your RV level…", userRV at 0, and every Step 1 facility,
-         climate and module box at 0. Nothing is filled, pinned or
-         saved for her. Picking an RV level runs the fill (the same
-         one the Fill button runs), and the boxes can then be changed
-         or added to by hand and stand exactly as left. The crew gate's
-         RV part stays unmet until she actually picks a level. */
+      /* Remembered Step 1 (player's ask, Nov 30, 2026): if she has a
+         saved setup in this browser, Step 1 comes up exactly as she
+         last left it — RV level, facility counts and levels (splits
+         included), climates, storage / power counts and module
+         levels — and everything below is computed from those values
+         by the renders that follow, as if she had just entered them.
+         With nothing saved (first visit, or after Forget my saved
+         setup), the page opens the way it always has: no RV
+         auto-selected (player's ask, Nov 15, 2026), the picker on
+         "Pick your RV level…" and every Step 1 box at 0. Picking an
+         RV level runs the fill (the same one the Fill button runs).
+         Basket, strategy, goals, pins and picks are never restored:
+         they start fresh every visit. */
+      var step1Restored = loadStep1Setup();
+      if(step1Restored && rvSel) rvSel.value = userRV > 0 ? String(userRV) : "";
+      var forgetBtn = document.getElementById("forgetSetupBtn");
+      if(forgetBtn) forgetBtn.addEventListener("click", function(){
+        /* The one deliberate wipe of the setup itself: clears the
+           saved copy AND blanks Step 1 back to a first visit. Plan
+           picks are untouched — this is only about the setup. */
+        step1SaveSuspended = true;
+        forgetStep1Setup();
+        crewGate.rv = false;
+        userRV = 0; syncRvFrom();
+        if(rvSel) rvSel.value = "";
+        facSplit = {};
+        Object.keys(FAC_RV).forEach(function(f){ facLevels[f] = 0; facCounts[f] = 0; });
+        Object.keys(CLIM_COUNT).forEach(function(b){ climCounts[b] = 0; });
+        Object.keys(EXTRA_COUNT).forEach(function(n){ extraCounts[n] = 0; });
+        extraLevels["Crackle Generator"] = 0;
+        MODULE_DEFS.forEach(function(d){ moduleLevels[d.id] = 0; crewGate.modules[d.id] = false; });
+        modulesOwned.premiumWheat = false;
+        syncModulesFromLevels();
+        setFacProvenance("No RV level picked yet — pick your RV level above and the boxes fill, or type your own counts");
+        renderFacilities();
+        refreshAfterStage3();
+        step1SaveSuspended = false;
+        forgetStep1Setup();
+        toast("Saved setup forgotten: Step 1 is blank again, like a first visit. Your basket and plan picks were not touched.");
+      });
       renderGoals();
       renderStrategy();
       renderFacilities();
