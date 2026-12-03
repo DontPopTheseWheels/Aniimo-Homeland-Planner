@@ -584,7 +584,7 @@
             </button>
             <button type="button" class="strat-btn" id="stratGoalsBtn" aria-pressed="false">
               <h4>🎯 Goals</h4>
-              <p>Works down your ranked goals in order (Aniimax's Priorities); anything left over earns Home Coins.</p>
+              <p>Works down your ranked goals in order (Aniimax's Priorities); anything left over earns Home Coins. Includes the mix-and-match goals — <strong>Event Recipes</strong>, <strong>Max Event Crops</strong> and <strong>Next Level</strong> — stacked in any combination, in your order.</p>
               <span class="strat-state" id="stratGoalsState">Not picked</span>
             </button>
           </div>
@@ -606,7 +606,7 @@
           </div>
           <div id="goalsPanel" hidden>
           <h3>🎯 Rank your goals</h3>
-          <p class="sec-sub" style="margin-bottom:0">Every goal starts off — nothing is saved or pre-picked. Turn on the goals you want and rank them with the ↑ ↓ arrows. Goal 1 fills first, then the next with what is left; leftovers go to Home Coins. All off is allowed. Every toggle or arrow rebuilds the plan on the spot.</p>
+          <p class="sec-sub" style="margin-bottom:0">Every goal starts off — nothing is saved or pre-picked. Turn on the goals you want and rank them with the ↑ ↓ arrows. Goal 1 fills first, then the next with what is left; leftovers go to Home Coins. All off is allowed. Every toggle or arrow rebuilds the plan on the spot.<br /><strong>Mix and match:</strong> <strong>🎃 Event Recipes</strong> builds the current event's recipe set like a basket, <strong>🌱 Max Event Crops</strong> plants the event crops at maximum, and <strong>🚐 Next Level</strong> collects the upgrade resources for your next RV level — switch any combination on and stack them in your order. Your hand picks always claim first, then your goals in your stacked order, then the money fill; no goal ever removes a hand pick. The plan's <strong>🎯 Goals in this plan</strong> readout shows what each one added, what it left out, and why.</p>
           <div class="goal-list" id="goalList"></div>
           </div>
           <div class="plan-actions">
@@ -630,7 +630,7 @@
       <!-- ================= STANDING ORDERS ================= -->
       <section id="standing">
         <div class="sec-head"><span class="sec-num">♾️</span><h2>♾️ Standing Orders — Run Until Stopped</h2></div>
-        <p class="sec-sub">Most plans don't run for a number of rounds — they run until you stop them. Flip the switch and this plan's output changes shape: instead of batch counts, every facility copy you own gets <strong>one standing job</strong>. The plan is resolved as a whole first, exactly the way the rest of the planner already resolves it — <strong>your basket's chains first, with first claim on copies, plots and sources, then the strategy picks</strong> under the same net-value, scarcity, gate, why-this and left-out rules — and copies are then shared across each chain's links <strong>in proportion to what each link consumes</strong>, so no link starves the next. Copies the chains don't need take the <strong>best remaining money job</strong> for their facility under the same net-value rule, labelled as money fillers; gather posts the plan doesn't drink from are shown as business as usual. Fields plant in chain proportions, Wells split between the waters the plan actually drinks, and a climate-units-needed readout counts Sunlamps, Heat Furnaces and Cooling Units from the zones the standing fields demand. <strong>Plan Check, the ⚡ Power &amp; E-Mode per-copy checklist and its picture, Step 5's per-copy picks and field layout, and the Suggested Layout all work from these standing assignments while the switch is on.</strong> Flip it off and every surface goes back to batch counts, exactly as before — the switch itself is never saved, so each visit starts with it off.</p>
+        <p class="sec-sub">Most plans don't run for a number of rounds — they run until you stop them. Flip the switch and this plan's output changes shape: instead of batch counts, every facility copy you own gets <strong>one standing job</strong>. The plan is resolved as a whole first, exactly the way the rest of the planner already resolves it — <strong>your basket's chains first, with first claim on copies, plots and sources, then the strategy picks</strong> under the same net-value, scarcity, gate, why-this and left-out rules — and copies are then shared across each chain's links <strong>in proportion to what each link consumes</strong>, so no link starves the next. Copies the chains don't need take the <strong>best remaining money job</strong> for their facility under the same net-value rule, labelled as money fillers; gather posts the plan doesn't drink from are shown as business as usual. Fields plant in chain proportions, Wells split between the waters the plan actually drinks, and a climate-units-needed readout counts Sunlamps, Heat Furnaces and Cooling Units from the zones the standing fields demand. <strong>Plan Check, the ⚡ Power &amp; E-Mode per-copy checklist and its picture, Step 5's per-copy picks and field layout, and the Suggested Layout all work from these standing assignments while the switch is on.</strong> Your mix-and-match goals feed the standing plan like basket chains do: Event Recipes run as standing chain jobs, Max Event Crops fills the standing fields at maximum, and Next Level's chains run as standing orders <strong>until their stockpile target is met</strong>, then those copies fall through to the next goal in your stack, or to money fill. Flip it off and every surface goes back to batch counts, exactly as before — the switch itself is never saved, so each visit starts with it off.</p>
         <div class="card">
           <div class="hide-row" style="margin-top:0">
             <label class="hide-toggle" for="standingToggle"><input type="checkbox" id="standingToggle" /> ♾️ Run until stopped (Standing Orders)</label>
@@ -5478,9 +5478,37 @@
       });
       return lines;
     }
+    /* Mix-and-match goal lines for the strip (Dec 3, 2026): the
+       spend and the blocks she must see BEFORE committing — the
+       Max Event Crops seed spend in Weird Jelly Beans, the Next
+       Level goal's gate-blocked components and coin target, and
+       any event crop the Max Event Crops goal could not plant.
+       Read off bpResult.mixReport, so the strip, Step 4's readout
+       and the copied plan always tell the same story. Locked
+       event RECIPES are already named by strategyDropLines above
+       (the Event Recipes pass noteDrops them with their gates). */
+    function mixGoalCheckLines(){
+      var res = (typeof bpResult !== "undefined" && bpResult) ? bpResult : null;
+      if(!res || res.strategy !== "goals" || !res.mixReport) return [];
+      var on = res.goalOnSnap || {};
+      var lines = [], mr = res.mixReport;
+      if(on.maxcrops && mr.maxcrops){
+        if(mr.maxcrops.plots > 0) lines.push("Max Event Crops seed spend: this goal plants " + mr.maxcrops.plots + (mr.maxcrops.plots === 1 ? " event plot" : " event plots") + " — " + mr.maxcrops.plots + " seeds × " + EVENT_SEED_BEANS + " Weird Jelly Beans = " + fmt(mr.maxcrops.beans) + " Weird Jelly Beans per planting round (the whole plan plants " + mr.maxcrops.totalEventPlots + " event plots, " + fmt(mr.maxcrops.totalBeans) + " beans a round). Event currency, not Home Coins — see it here before you commit.");
+        (mr.maxcrops.leftOut || []).forEach(function(l){ lines.push("Max Event Crops left out — " + l); });
+      }
+      if(on.nextlevel && mr.nextlevel){
+        (mr.nextlevel.leftOut || []).forEach(function(l){ lines.push("Next Level — " + l); });
+        if(res.mixNextLevel) lines.push("Next Level target: RV " + res.mixNextLevel.next + " — " + Object.keys(res.mixNextLevel.needs).map(function(n){ return n + " ×" + fmt(res.mixNextLevel.needs[n]); }).join(", ") + " + " + fmt(res.mixNextLevel.coin) + " Home Coins. The coin part is a target the money fill works toward; the planner does not know your coin balance.");
+        else (mr.nextlevel.notes || []).forEach(function(l){ lines.push("Next Level — " + l); });
+      }
+      if(on.eventrecipes && mr.eventrecipes && !(mr.eventrecipes.added || []).length && (mr.eventrecipes.candidates || []).length){
+        lines.push("Event Recipes: every event recipe that passed your gates was left out by the whole-plan check — no copy was left for its chain after your basket and the goals ranked above it.");
+      }
+      return lines;
+    }
     function planCheckIssues(){
       var lines = [];
-      [basketChainLines, chainBlockLines, chainCheckLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines, strategyDropLines, standingCheckLines].forEach(function(fn){
+      [basketChainLines, chainBlockLines, chainCheckLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines, mixGoalCheckLines, strategyDropLines, (typeof standingCheckLines === "function" ? standingCheckLines : function(){ return []; })].forEach(function(fn){
         try { fn().forEach(function(l){ lines.push(l); }); } catch(e){ /* one check failing never silences the rest */ }
       });
       return lines;
@@ -12330,7 +12358,7 @@
       var scalesNeeded = false;
       if(basket.length && (computePlan().gross["Scales"] || 0) > 0) scalesNeeded = true;
       if(bpResult && (bpResult.exp.gross["Scales"] || 0) > 0) scalesNeeded = true;
-      var combined = standingCombinedCounts(combinedLayoutCounts(autoGroups, bpGroups, groups));
+      var combined = (typeof standingCombinedCounts === "function" ? standingCombinedCounts : function(x){ return x; })(combinedLayoutCounts(autoGroups, bpGroups, groups));
       /* Whole-need climate buildings, packed the field layout's way:
          the fewest zones that cover the plots across every source —
          a building's climate groups packed together whenever that
@@ -12655,13 +12683,40 @@
       { id:"mega", name:"Aniipod Mega", desc:"Made at the Aniipod Maker from Shells gathered at the Mine" },
       { id:"wood", name:"Wood Blocks", desc:"Counted exactly by Woodland level: 1 per plot at Level 1, 8 at Level 2, 21 at Level 3, 47 at Level 4, 75 at Level 5, 122 at Level 6. Wood Blocks per plot by Woodland level, from your screenshots, Oct 25, 2026" },
       { id:"sand", name:"Mineral Sand", desc:"Rides along with Mine runs, amount varies, no verified fixed yield" },
-      { id:"whimsy", name:"Whimsy Points", desc:"🎃 Magical Wonder Night (Oct 29 to Dec 10): dishes offered to the Pumpkin God. Facilities fill with the event recipes worth the most Whimsy Points each, Golden Lantern Pumpkin Soup +20 first, and spare Farmland plots grow the event crops, worth +1 each raw. Values from your screenshots, Oct 29, 2026" }
+      { id:"whimsy", name:"Whimsy Points", desc:"🎃 Magical Wonder Night (Oct 29 to Dec 10): dishes offered to the Pumpkin God. Facilities fill with the event recipes worth the most Whimsy Points each, Golden Lantern Pumpkin Soup +20 first, and spare Farmland plots grow the event crops, worth +1 each raw. Values from your screenshots, Oct 29, 2026" },
+      /* Mix-and-match goals (player's ask, Dec 3, 2026): three more
+         stackable goals that sit in the same ranked cascade as the
+         goals above — her basket (hand picks) claims first, then the
+         goals in her stacked order, then the money fill, exactly the
+         claim order the cascade already runs. None of them is tied
+         to one event or one RV level by name: Event Recipes and Max
+         Event Crops read the event tags in the recipe data (today
+         the Magical Wonder Night set), and Next Level reads the RV
+         ladder row for her next level, so all three re-aim
+         themselves when the data moves on. */
+      { id:"eventrecipes", name:"Event Recipes", desc:"Builds the event set like a basket: every recipe carrying the current event tag in the data that your gates allow — today the Magical Wonder Night set — chains and all. Locked event recipes are named in Plan Check with the exact gate that blocks them" },
+      { id:"maxcrops", name:"Max Event Crops", desc:"Plants the event-tagged crops at maximum: spare fields fill with them in the proportions the plan's event recipes drink (feeding those recipes first when Event Recipes is also on), the rest for stockpile value. Plan Check names the seed spend in Weird Jelly Beans before you commit" },
+      { id:"nextlevel", name:"Next Level", desc:"Collects the upgrade resources for your next RV level: the full bill from the RV ladder — its component items and the coin price. The chains that make the components run as this goal's picks; a gate-blocked component is named in Plan Check with its gate, never silently skipped. The coin part is a target the money fill works toward — the planner does not know your coin balance" }
     ];
-    var bpGoalOrder = ["coins", "xp", "mega", "wood", "sand", "whimsy"];
+    /* The event-tagged sets, read live from the data — never a
+       hard-coded event name: whichever recipes and crops carry an
+       event tag are the current event's set. */
+    function eventTaggedRecipes(){
+      return Object.keys(ITEMS).filter(function(n){ var it = ITEMS[n]; return it && it.kind === "craft" && !!it.event; });
+    }
+    function eventTaggedCrops(){
+      return Object.keys(ITEMS).filter(function(n){ var it = ITEMS[n]; return it && it.kind === "grow" && !!it.event; });
+    }
+    /* Event seeds cost Weird Jelly Beans, never Home Coins: 4 per
+       seed, 1 seed per plot (the event crops' own data, from her
+       screenshots, Oct 29, 2026 — the same figure the While you're
+       away seed list uses). */
+    var EVENT_SEED_BEANS = 4;
+    var bpGoalOrder = ["coins", "xp", "mega", "wood", "sand", "whimsy", "eventrecipes", "maxcrops", "nextlevel"];
     /* No saved goals (player's ask, Nov 15, 2026): every goal starts
        OFF and the order starts as the plain list order above — she
        turns on and ranks only the goals she wants, each time. */
-    var bpGoalOn = { coins:false, xp:false, mega:false, wood:false, sand:false, whimsy:false };
+    var bpGoalOn = { coins:false, xp:false, mega:false, wood:false, sand:false, whimsy:false, eventrecipes:false, maxcrops:false, nextlevel:false };
     var bpResult = null, bpStale = false;
     var BP_PROC = ["Carousel Mill", "Dance Pad Polisher", "Aniipod Maker", "Crafting Table", "Claw Game Cooker", "Jukebox Dryer", "Simmering Pot", "Bouncy Brew Keg", "Chimney Kiln", "Woodworking Bench", "Phonolfactory Table", "Joy Wheel Loom", "Blazing Stove", "Pickling Jar"];
     /* Facility order for the strategy tables: the Step 1 facilities.
@@ -13034,6 +13089,102 @@
           if(best) assign(best, "whimsy", free[f]);
         });
       }
+      /* ============ Mix-and-match goals (Dec 3, 2026) ============
+         The three stackable goals record their work in mixReport as
+         they run — what each one added, what it left out and why —
+         and Step 4 prints that record as the "Goals in this plan"
+         readout, Plan Check names the blocked and the spend, and
+         the copy text carries it too. Same show-its-work standard
+         as the rest of the strategy pass: nothing silent. */
+      var mixReport = {};
+      var nlBill = null;
+      /* Event Recipes: build the basket from the event-tagged
+         recipes that pass her gates — every one of them, tier-1
+         dishes included, the way her hand-built event basket ran
+         all nine — one batch apiece first, then each facility's
+         leftover copies filled with its best event recipe (most
+         Whimsy Points first, the set's own ranking). A locked
+         event recipe is noteDrop'd with its exact gate, so Plan
+         Check names it; it is never silently skipped. */
+      function eventRecipesPass(){
+        var rep = mixReport.eventrecipes = { added:[], leftOut:[], notes:[], candidates:[] };
+        var cands = [];
+        eventTaggedRecipes().forEach(function(n){
+          if(!bpChainOk(n)){
+            var gr = bpGateReason(n);
+            noteDrop(n, "it's an event recipe your Event Recipes goal asked for, but it can't be made at your setup yet — " + gr, "gate", gr);
+            rep.leftOut.push(n + " — locked: " + gr);
+            return;
+          }
+          cands.push(n);
+        });
+        rep.candidates = cands.slice();
+        if(!cands.length){
+          rep.notes.push("No event-tagged recipe can be made at your setup yet — every locked one is named in Plan Check with the gate that blocks it.");
+          goalNotes.push("Event Recipes is on, but no event-tagged recipe can be made at your setup yet: each locked event recipe is named in Plan Check with the exact gate that blocks it.");
+          return;
+        }
+        cands.sort(function(a, b){ var d = (ITEMS[b].whimsy || 0) - (ITEMS[a].whimsy || 0); return d !== 0 ? d : a.localeCompare(b); });
+        cands.forEach(function(n){
+          if(chosen[n]){ rep.notes.push(n + " was already in this plan from your basket's chains or a goal ranked above this one — Event Recipes leaves it exactly as it stands."); return; }
+          if(assign(n, "eventrecipes", 1) > 0) rep.added.push(n);
+        });
+        BP_PROC.forEach(function(f){
+          if(!(free[f] > 0)) return;
+          var best = null;
+          cands.forEach(function(n){ if(ITEMS[n].facility === f && (!best || (ITEMS[n].whimsy || 0) > (ITEMS[best].whimsy || 0))) best = n; });
+          if(best && assign(best, "eventrecipes", free[f]) > 0 && rep.added.indexOf(best) === -1) rep.added.push(best);
+        });
+        if(rep.added.length) goalNotes.push("Event Recipes is on: the plan builds the event set — " + rep.added.join(", ") + " — from the event tags in the data, chains and all, the way a basket pick would.");
+      }
+      /* Next Level: read the RV ladder row for HER next level and
+         target its full requirement — the component items and the
+         coin price. The components are seeded like the Level Up
+         bill's items (the plan's target package, never dropped by
+         the whole-plan resolution below), their chains expanded,
+         and their batches claimed off the free copies at this
+         goal's turn in the stack, so goals ranked above it keep
+         what they claimed and goals below it — and the money fill —
+         get what is left. A gate-blocked component stays in the
+         target and is named, with its gate, in the report, the
+         flags and Plan Check — never silently skipped. The coin
+         price is a target only: the planner does not know her coin
+         balance and never pretends to. */
+      function nextLevelPass(){
+        var rep = mixReport.nextlevel = { added:[], leftOut:[], notes:[], coinTarget:0, next:0 };
+        if(!userRV){
+          rep.notes.push("No RV level is picked in Step 1 yet, so there is no next level to collect for. Pick your RV level and this goal aims itself at the level after it.");
+          goalNotes.push("Next Level is on, but no RV level is picked in Step 1 yet, so there is no next-level bill to target.");
+          return;
+        }
+        if(!rvHasNext()){
+          rep.notes.push("You are at RV 20, the top of the ladder, so there is no next level to collect upgrade resources for.");
+          goalNotes.push("Next Level is on, but you are at RV 20, the top level, so there is no next-level bill to target.");
+          return;
+        }
+        nlBill = computeRvBill();
+        rep.next = nlBill.next;
+        rep.coinTarget = nlBill.coin;
+        var seedMap = {};
+        Object.keys(nlBill.needs).forEach(function(n){
+          seedMap[n] = nlBill.needs[n];
+          chosen[n] = (chosen[n] || 0) + nlBill.needs[n];
+          if(!assignedGoal[n]){ assignedGoal[n] = "nextlevel"; assignedOrder.push(n); }
+          rep.added.push(n + " ×" + fmt(nlBill.needs[n]));
+          if(!bpChainOk(n)){
+            var gr = bpGateReason(n);
+            rep.leftOut.push(n + " — gate-blocked at your facility levels: " + gr + ". It stays in the target above and is planned ahead, the same way the basket plans locked recipes — named here, never silently skipped.");
+            goalNotes.push("Next Level heads up: " + n + " cannot be made at your setup yet — " + gr + " — so that part of the RV " + nlBill.next + " target is planned ahead, the same way the basket plans locked recipes.");
+          }
+        });
+        var nlExp = expandChosen(seedMap);
+        Object.keys(nlExp.batches).forEach(function(n){
+          var f = ITEMS[n].facility;
+          if(BP_PROC.indexOf(f) > -1 && (nlExp.batches[n] || 0) > 0) free[f] = Math.max(0, (free[f] || 0) - nlExp.batches[n]);
+        });
+        rep.notes.push("Coin part: " + fmt(nlBill.coin) + " Home Coins for RV " + nlBill.next + " — a target the money fill (and any goal ranked below this one) works toward. The planner does not know your coin balance, so it never claims you have it or have reached it.");
+        goalNotes.push("Next Level is on: the plan targets the full RV " + nlBill.next + " requirement — " + Object.keys(nlBill.needs).map(function(n){ return n + " ×" + fmt(nlBill.needs[n]); }).join(", ") + " plus " + fmt(nlBill.coin) + " Home Coins — and builds the chains that produce those components (the ore and lumber chains and their higher tiers).");
+      }
       var goalNotes = [];
       /* Prior claims, counted before any goal is filled. Everything the
          player has already planned claims this cycle's capacity first:
@@ -13121,6 +13272,11 @@
           if(whimsyCandidates().length) whimsyPass();
           else goalNotes.push("Whimsy Points is switched on, but no Magical Wonder Night recipe can be made at your setup yet: the dishes need the event crops at Farmland Lv 5, then Claw Game Cooker Lv 4, Crafting Table Lv 4 or 5, Blazing Stove Lv 2, Simmering Pot Lv 3, Pickling Jar Lv 2 or Bouncy Brew Keg Lv 2. Check your Step 1 levels.");
         }
+        else if(gid === "eventrecipes"){ eventRecipesPass(); }
+        else if(gid === "nextlevel"){ nextLevelPass(); }
+        /* Max Event Crops claims no facility copies — it claims
+           plots, in the ranked plot pass below, at its own turn in
+           the stack. */
       });
       coinPass(); /* whatever is left always goes to Home Coins */
 
@@ -13165,10 +13321,13 @@
         if(basket.length && typeof bPlan !== "undefined" && bPlan) addProds(baseProds, bPlan.gross);
         if(typeof lvlExp !== "undefined" && lvlExp) addProds(baseProds, lvlExp.gross);
         var accepted = {}, acceptedProds = {};
-        Object.keys(chosen).forEach(function(n){ if(assignedGoal[n] === "leveling") accepted[n] = chosen[n]; });
+        /* The Next Level goal's components are a target package
+           exactly like the Level Up bill's items: seeded ahead of
+           this pass and never dropped by it. */
+        Object.keys(chosen).forEach(function(n){ if(assignedGoal[n] === "leveling" || assignedGoal[n] === "nextlevel") accepted[n] = chosen[n]; });
         addProds(acceptedProds, expandChosen(accepted).gross);
         assignedOrder.slice().forEach(function(r){
-          if(assignedGoal[r] === "leveling" || !(chosen[r] > 0)) return;
+          if(assignedGoal[r] === "leveling" || assignedGoal[r] === "nextlevel" || !(chosen[r] > 0)) return;
           var trial = {};
           Object.keys(accepted).forEach(function(k){ trial[k] = accepted[k]; });
           trial[r] = (trial[r] || 0) + chosen[r];
@@ -13393,6 +13552,75 @@
             if(take > 0){ addRawPick(wpick, take, "whimsy"); farmLeft -= take; }
           });
         }
+        /* Max Event Crops: every spare plot on each event crop's
+           land fills with the event crops — in chain proportions
+           first (the plots this plan's chains already plant of each
+           event crop set the ratio, so the planting feeds the
+           plan's event recipes — Event Recipes' included — in the
+           shape they drink), the rest as max planting for stockpile
+           value. Per-level caps bind exactly as they do for every
+           other filler. A gated event crop is named in the goal's
+           report with its gate, never silently skipped. */
+        if(gid === "maxcrops"){
+          var mrep = mixReport.maxcrops = { added:[], leftOut:[], notes:[] };
+          var mcrops = eventTaggedCrops();
+          if(!mcrops.length){
+            mrep.notes.push("No event-tagged crops are in the planner's data right now, so there is nothing for this goal to plant.");
+          } else {
+            ["Farmland", "Woodland"].forEach(function(fac){
+              var left = fac === "Farmland" ? farmLeft : woodLeft;
+              var landCrops = mcrops.filter(function(c){ return ITEMS[c].facility === fac; });
+              if(!landCrops.length) return;
+              landCrops.forEach(function(c){
+                var lk = lockInfo(ITEMS[c]);
+                if(lk) mrep.leftOut.push(c + " — locked: " + bpGateReason(c));
+              });
+              var open = landCrops.filter(function(c){ return !lockInfo(ITEMS[c]); });
+              if(left <= 0){
+                open.forEach(function(c){ mrep.leftOut.push(c + " — no spare " + fac + " plots were left by the time this goal's turn came: your basket, the plan's chains, your hand plantings and the goals ranked above this one already plant them all"); });
+                return;
+              }
+              if(!open.length) return;
+              var demand = {};
+              open.forEach(function(c){ demand[c] = rawUsedCounts[c] || 0; });
+              var totD = open.reduce(function(a, c){ return a + demand[c]; }, 0);
+              var remaining = left;
+              open.forEach(function(c, i){
+                if(remaining <= 0) return;
+                var share;
+                if(i === open.length - 1) share = remaining;
+                else if(totD > 0) share = Math.floor(left * demand[c] / totD);
+                else share = Math.floor(left / open.length);
+                share = Math.min(share, remaining);
+                var take = Math.min(Math.max(0, cropLevelRoom(c, rawUsedCounts)), share);
+                if(take > 0){ addRawPick(c, take, "maxcrops"); remaining -= take; mrep.added.push(c + " ×" + take + (take === 1 ? " plot" : " plots")); }
+              });
+              /* Rounding and level caps can strand a few plots:
+                 top up the first crops with room, in the same
+                 proportions order, until the land is full or
+                 nothing fits. */
+              var guardM = 0;
+              while(remaining > 0 && guardM++ < 500){
+                var progressed = false;
+                for(var oi = 0; oi < open.length && remaining > 0; oi++){
+                  if(cropLevelRoom(open[oi], rawUsedCounts) > 0){
+                    addRawPick(open[oi], 1, "maxcrops"); remaining--; progressed = true;
+                    var exAdd = null;
+                    mrep.added.forEach(function(a){ if(a.indexOf(open[oi] + " ×") === 0) exAdd = a; });
+                    if(exAdd){
+                      var cur = parseInt(exAdd.split("×")[1], 10) || 0;
+                      mrep.added[mrep.added.indexOf(exAdd)] = open[oi] + " ×" + (cur + 1) + (cur + 1 === 1 ? " plot" : " plots");
+                    } else mrep.added.push(open[oi] + " ×1 plot");
+                  }
+                }
+                if(!progressed) break;
+              }
+              if(remaining > 0) open.forEach(function(c){ mrep.leftOut.push(c + " — " + remaining + " spare " + fac + (remaining === 1 ? " plot stays" : " plots stay") + " unplanted by this goal: no event crop fits the plots left under your Step 1 per-level caps"); });
+              if(fac === "Farmland") farmLeft = remaining; else woodLeft = remaining;
+            });
+            if(mrep.added.length) goalNotes.push("Max Event Crops is on: the spare fields plant the event crops at maximum — " + mrep.added.join(", ") + " — in the proportions the plan's event recipes drink, the rest for stockpile value.");
+          }
+        }
         if(gid === "coins"){
           while(farmLeft > 0){
             var bf = bestRaw("Farmland", rawUsedCounts);
@@ -13535,6 +13763,34 @@
           if(bpAdjNotes.length) goalNotes.push("Your plot counts from What you're growing drive this plan: " + bpAdjNotes.join("; ") + ". Harvests, seed costs, per-hour rates, Mines, layout and crew all rebuild from those counts.");
         }
       }
+      /* Mix-and-match tallies, taken once the plan has settled
+         (after her plot-count adjustments above): the Event Recipes
+         report is reconciled against what actually stayed in the
+         plan, and the Max Event Crops seed spend is counted in
+         Weird Jelly Beans — plots this goal added, and the plan's
+         whole event planting — so Plan Check can name the spend
+         before she commits. */
+      if(mixReport.eventrecipes){
+        var erRep = mixReport.eventrecipes;
+        (erRep.candidates || []).forEach(function(n){
+          if(!(chosen[n] > 0) && erRep.added.indexOf(n) === -1 && !erRep.leftOut.some(function(l){ return l.indexOf(n) === 0; })){
+            erRep.leftOut.push(n + " — left out in the whole-plan check: no copy was left for its chain after your basket and the goals ranked above it (named in Plan Check)");
+          }
+        });
+        erRep.added = erRep.added.filter(function(n){ return chosen[n] > 0; });
+      }
+      if(mixReport.maxcrops){
+        var mcRep = mixReport.maxcrops, mcPlots = 0;
+        rawPicks.forEach(function(p){ if(p.goal === "maxcrops") mcPlots += p.plots; });
+        var evPlotsTotal = 0;
+        Object.keys(seedRows).forEach(function(n){ if(ITEMS[n] && ITEMS[n].event) evPlotsTotal += seedRows[n] || 0; });
+        mcRep.plots = mcPlots;
+        mcRep.beans = mcPlots * EVENT_SEED_BEANS;
+        mcRep.totalEventPlots = evPlotsTotal;
+        mcRep.totalBeans = evPlotsTotal * EVENT_SEED_BEANS;
+        if(mcPlots > 0) mcRep.notes.push("Seed spend for the plots this goal adds: " + mcPlots + (mcPlots === 1 ? " plot" : " plots") + " × 1 seed × " + EVENT_SEED_BEANS + " Weird Jelly Beans = " + fmt(mcRep.beans) + " Weird Jelly Beans per planting round. The whole plan plants " + evPlotsTotal + " event " + (evPlotsTotal === 1 ? "plot" : "plots") + " in all (" + fmt(mcRep.totalBeans) + " Weird Jelly Beans a round). Event currency — no Home Coin figure counts it, and the spend is named here and in Plan Check before you commit.");
+        else if(!mcRep.notes.length) mcRep.notes.push("This goal added no plots, so its seed spend is 0 Weird Jelly Beans.");
+      }
       var seedCost = 0, seedUnknown = [], eventSeedNames = [];
       Object.keys(seedRows).forEach(function(n){
         var it = ITEMS[n];
@@ -13578,6 +13834,23 @@
         if(gid === "wood") return { rank:0, name:g.name, min:cycleMins > 0 ? fmtRate(woodCycle / cycleMins * 60) + " Wood Blocks counted per hour" : "No per-hour rate — this plan grows no crops, and craft and gather times are not verified" };
         if(gid === "sand") return { rank:0, name:g.name, min:"Not verified yet" };
         if(gid === "whimsy") return { rank:0, name:g.name, min:cycleMins > 0 ? fmtRate(whimsyCycle / cycleMins * 60) + " Whimsy Points per hour" : "No per-hour rate — this plan grows no crops, and craft and gather times are not verified" };
+        if(gid === "eventrecipes"){
+          var erCount = Object.keys(chosen).filter(function(n){ return ITEMS[n] && ITEMS[n].event; }).length;
+          return { rank:0, name:g.name, min: erCount > 0
+            ? erCount + (erCount === 1 ? " event recipe" : " event recipes") + " built in this plan" + (cycleMins > 0 && whimsyCycle > 0 ? " — " + fmtRate(whimsyCycle / cycleMins * 60) + " Whimsy Points per hour from the event dishes among them" : "")
+            : "No event recipe could be built at your setup — each locked one is named in Plan Check with its gate" };
+        }
+        if(gid === "maxcrops"){
+          var mcR = mixReport.maxcrops;
+          return { rank:0, name:g.name, min: mcR && mcR.plots > 0
+            ? mcR.plots + (mcR.plots === 1 ? " event plot" : " event plots") + " planted at maximum by this goal — seed spend " + fmt(mcR.beans) + " Weird Jelly Beans per planting round (named in Plan Check)"
+            : "No plots for this goal in this plan — no spare plots were left, or the event crops are gated (named in the Goals readout below)" };
+        }
+        if(gid === "nextlevel"){
+          if(!nlBill) return { rank:0, name:g.name, min:"No target — " + ((mixReport.nextlevel && mixReport.nextlevel.notes[0]) || "pick your RV level in Step 1 first") };
+          return { rank:0, name:g.name, min:"Target: the RV " + nlBill.next + " bill — " + Object.keys(nlBill.needs).map(function(n){ return n + " ×" + fmt(nlBill.needs[n]); }).join(", ") + " + " + fmt(nlBill.coin) + " Home Coins (a target, not a balance: the planner does not know your coins)" +
+            (coinsCycle > 0 && cycleMins > 0 ? "; the coin part alone is about " + fmtRate(Math.ceil(nlBill.coin / (coinsCycle * 60 / cycleMins) * 10) / 10) + " hours at this plan's counted Home Coin rate" : "; this plan has no counted Home Coin rate, so no time estimate for the coin part is shown") };
+        }
         return { rank:0, name:g.name, min:"Not verified yet" };
       }
       if(strategy === "levelup"){
@@ -13662,6 +13935,12 @@
         goalOrderSnap: bpGoalOrder.slice(),
         goalOnSnap: (function(){ var o = {}; Object.keys(bpGoalOn).forEach(function(k){ o[k] = bpGoalOn[k]; }); return o; })(),
         leveling: lvlBill ? { from:rvFrom, next:lvlBill.next, coin:lvlBill.coin, needs:lvlBill.needs } : null,
+        /* The mix-and-match record: each stackable goal's own
+           account of what it added, left out and why, plus the Next
+           Level goal's target package (kept apart from `leveling`
+           above, which is the Level Up strategy's bill). */
+        mixReport: mixReport,
+        mixNextLevel: (strategy === "goals" && bpGoalOn.nextlevel && nlBill) ? { from:rvFrom, next:nlBill.next, coin:nlBill.coin, needs:nlBill.needs } : null,
         claims: (basket.length || lvlBill) ? {
           basketItems: basket.map(function(b){ return b.name; }),
           basketBatches: basketClaimBatches,
@@ -13680,6 +13959,8 @@
       var exp = res.exp;
       if(res.chosen[name]){
         if(res.assignedGoal[name] === "leveling") return "Made for your Level Up target, the RV " + (res.leveling ? res.leveling.next : "") + " bill, after your basket";
+        if(res.assignedGoal[name] === "nextlevel") return "Made for your Next Level goal — part of the RV " + (res.mixNextLevel ? res.mixNextLevel.next : "") + " bill this goal targets, after your basket and the goals ranked above it";
+        if(res.assignedGoal[name] === "eventrecipes") return "Made for your Event Recipes goal — an event-tagged recipe, built with its whole chain like a basket pick" + (ITEMS[name].whimsy ? ", worth " + ITEMS[name].whimsy + " Whimsy Points each" : "");
         if(res.assignedGoal[name] === "mega") return "Made for your Aniipod Mega goal — pods from Shells gathered at the Mine";
         if(res.assignedGoal[name] === "whimsy") return "Made for your Whimsy Points goal — worth " + (ITEMS[name].whimsy || 0) + " Whimsy Points each";
         /* Every money pick shows its work (critical-thinking
@@ -13771,7 +14052,7 @@
       });
       res.rawPicks.forEach(function(p){
         var it = ITEMS[p.name];
-        add(it.facility, p.name, p.plots, p.plots === 1 ? "plot" : "plots", p.goal === "wood" ? "Planted for your Wood Blocks goal, and the harvest sells directly" : p.goal === "whimsy" ? "Planted for your Whimsy Points goal: the raw crop is worth Whimsy Point +1 each, and the harvest sells directly" : "Sells directly");
+        add(it.facility, p.name, p.plots, p.plots === 1 ? "plot" : "plots", p.goal === "wood" ? "Planted for your Wood Blocks goal, and the harvest sells directly" : p.goal === "whimsy" ? "Planted for your Whimsy Points goal: the raw crop is worth Whimsy Point +1 each, and the harvest sells directly" : p.goal === "maxcrops" ? "Planted for your Max Event Crops goal: maximum event planting — feeds the plan's event recipes first, the rest stockpiles, and the harvest sells directly" : "Sells directly");
       });
       var list = Object.keys(rows).map(function(k){ return rows[k]; });
       var busyFacs = {};
@@ -13883,6 +14164,24 @@
         lines.push("Target: the RV " + res.leveling.from + " to RV " + res.leveling.next + " bill — " + fmt(res.leveling.coin) + " Home Coins + " + Object.keys(res.leveling.needs).map(function(n){ return n + " x" + fmt(res.leveling.needs[n]); }).join(", ") + ", expanded down to the base materials under them. Your basket is produced first, then the bill; production beyond the bill goes to Home Coins. The bill is a one-time target package and stays outside the per-hour income rates below" + (res.coinsCycle > 0 ? (res.cycleMins > 0 ? "; the coin part alone is about " + fmtRate(Math.ceil(res.leveling.coin / (res.coinsCycle * 60 / res.cycleMins) * 10) / 10) + " hours at this plan's counted rate." : "; no time estimate is shown for the coin part, because this plan has no per-hour rate.") : "."));
       } else {
         lines.push("Goals in your ranked order: " + snapOrder.map(function(gid, i){ return (i + 1) + ". " + bpGoalDef(gid).name + (snapOn[gid] ? "" : " (off)"); }).join(", ") + ". The plan fills goal 1 as far as it can, then the next with what is left; whatever is left at the end goes to Home Coins. The leveling bill plays no part in this mode.");
+        /* Mix-and-match goals: the same added / left out / why
+           account Step 4 prints, in the copied plan too. */
+        if(res.mixReport){
+          var mixLines = [];
+          ["eventrecipes", "maxcrops", "nextlevel"].forEach(function(gid){
+            if(!snapOn[gid] || !res.mixReport[gid]) return;
+            var rep = res.mixReport[gid];
+            mixLines.push("- " + bpGoalDef(gid).name + " (rank " + (snapOrder.indexOf(gid) + 1) + "): added " + (rep.added.length ? rep.added.join(", ") : "nothing") +
+              (rep.leftOut.length ? "; left out: " + rep.leftOut.join("; ") : "") +
+              (rep.notes.length ? " — " + rep.notes.join(" ") : ""));
+          });
+          if(mixLines.length){
+            lines.push("");
+            lines.push("Goals in this plan (claim order: your hand picks first, then your goals in your stacked order, then money fill):");
+            mixLines.forEach(function(l){ lines.push(l); });
+          }
+          if(res.mixNextLevel) lines.push("Next Level target: RV " + res.mixNextLevel.next + " — " + Object.keys(res.mixNextLevel.needs).map(function(n){ return n + " x" + fmt(res.mixNextLevel.needs[n]); }).join(", ") + " + " + fmt(res.mixNextLevel.coin) + " Home Coins (a target the money fill works toward; the planner does not know your coin balance).");
+        }
       }
       if(res.claims && res.claims.basketItems.length){
         lines.push("Planned first: your basket (" + res.claims.basketItems.join(", ") + ") already uses " + res.claims.basketFacs.join(", ") + " and plants " + res.claims.basketFarmUsed + " Farmland and " + res.claims.basketWoodUsed + " Woodland plots. " + (res.strategy === "levelup" ? "The bill and the Home Coin leftovers below are produced from the remaining capacity only." : "Goal recipes below are picked from the remaining capacity only."));
@@ -14013,6 +14312,29 @@
         if(res.noRoomForGoals) cp.push("<strong>That already-planned work claims every facility slot and spare plot in this plan, so no goal recipes could be added: what follows is your already-planned production and the rates it earns.</strong>");
         html += '<div class="note note-info"><h4>🧺 ' + (res.strategy === "levelup" ? "Planned first: your basket, then the bill" : "Already planned, before your goals") + '</h4><p>' + cp.join(" ") + "</p>" +
           (res.leveling ? '<p style="margin-top:8px">The level itself costs <strong>' + fmt(res.leveling.coin) + ' Home Coins</strong>' + (cycH !== null ? ": at this plan's counted <strong>" + fmtRate(res.coinsCycle * perHCl) + " Home Coins per hour</strong>, the coin cost alone is about <strong>" + cycH + (cycH === 1 ? " hour" : " hours") + "</strong> of running this plan." : res.coinsCycle > 0 ? ": this plan has no per-hour rate, so no time estimate for the coin part is shown." : ": this plan earns no counted Home Coins, so those coins have to come from somewhere else.") + "</p>" : "") + "</div>";
+      }
+      /* Mix-and-match readout (Dec 3, 2026): what each stackable
+         goal added, what it left out, and why — the transparency
+         block for Event Recipes, Max Event Crops and Next Level,
+         printed whenever any of them is on. */
+      if(res.strategy === "goals" && res.mixReport && ["eventrecipes", "maxcrops", "nextlevel"].some(function(gid){ return snapOnR[gid] && res.mixReport[gid]; })){
+        var mixHtml = '<p style="margin-bottom:6px">Claim order, as always: <strong>your hand picks (the basket) first</strong>, then <strong>your goals in the order you stacked them</strong>, then the <strong>money fill</strong>. No goal ever removes a hand pick' + (res.mixNextLevel ? ', and the Next Level goal\'s components are a target package like the Level Up bill\'s — the whole-plan check never drops them' : '') + '.</p>';
+        ["eventrecipes", "maxcrops", "nextlevel"].forEach(function(gid){
+          if(!snapOnR[gid] || !res.mixReport[gid]) return;
+          var rep = res.mixReport[gid], rank = snapOrderR.indexOf(gid) + 1;
+          mixHtml += '<p style="margin-top:8px"><strong>' + rank + '. ' + esc(bpGoalDef(gid).name) + '</strong></p><ul class="check-list">' +
+            (rep.added.length ? '<li><b>Added:</b> ' + rep.added.map(function(a){ return esc(a); }).join(", ") + '</li>' : '<li><b>Added:</b> nothing this time</li>') +
+            (rep.leftOut.length ? '<li><b>Left out:</b> ' + rep.leftOut.map(function(a){ return esc(a); }).join("; ") + '</li>' : '') +
+            rep.notes.map(function(a){ return '<li>' + esc(a) + '</li>'; }).join("") +
+            '</ul>';
+        });
+        html += '<div class="note note-teal"><h4>🎯 Goals in this plan</h4>' + mixHtml + '</div>';
+      }
+      if(res.strategy === "goals" && res.mixNextLevel){
+        var mnl = res.mixNextLevel, perHM = res.cycleMins > 0 ? 60 / res.cycleMins : 0;
+        html += '<div class="note note-teal"><h4>🎯 Next Level target: the RV ' + mnl.next + ' bill</h4><p>Your Next Level goal targets the full requirement: <strong>' + Object.keys(mnl.needs).map(function(n){ return esc(n) + " ×" + fmt(mnl.needs[n]); }).join(" + ") + '</strong> + <strong>' + fmt(mnl.coin) + ' Home Coins</strong>. The chains that produce those components — the ore and lumber chains and their higher tiers — run in this plan as the goal\'s picks' +
+          (perHM > 0 && res.coinsCycle > 0 ? ', and at this plan\'s counted <strong>' + fmtRate(res.coinsCycle * perHM) + ' Home Coins per hour</strong>, the coin part alone is about <strong>' + fmtRate(Math.ceil(mnl.coin / (res.coinsCycle * perHM) * 10) / 10) + ' hours</strong> of running it' : '') +
+          '. The coin price is a <strong>target</strong> the money fill works toward — the planner does not know your coin balance and never claims you have reached it.</p></div>';
       }
       /* The Mine picker itself lives in Step 5 now (player's
          workflow fix, Oct 29, 2026), right below this plan: this
@@ -15114,7 +15436,7 @@
        board falls back to placing the land on its own. */
     function suggFieldFarm(){
       try {
-        var combined = standingCombinedCounts(combinedLayoutCounts(computeBasketLayout(), (typeof bpResult !== "undefined" && bpResult) ? computeBpLayout() : [], computeLayout()));
+        var combined = (typeof standingCombinedCounts === "function" ? standingCombinedCounts : function(x){ return x; })(combinedLayoutCounts(computeBasketLayout(), (typeof bpResult !== "undefined" && bpResult) ? computeBpLayout() : [], computeLayout()));
         var fieldCounts = combined;
         if(layoutMode === "minimum"){
           fieldCounts = {};
@@ -15167,7 +15489,7 @@
     function suggCropQueues(){
       var queues = { Farmland:[], Woodland:[] };
       try {
-        var combined = standingCombinedCounts(combinedLayoutCounts(computeBasketLayout(), (typeof bpResult !== "undefined" && bpResult) ? computeBpLayout() : [], computeLayout()));
+        var combined = (typeof standingCombinedCounts === "function" ? standingCombinedCounts : function(x){ return x; })(combinedLayoutCounts(computeBasketLayout(), (typeof bpResult !== "undefined" && bpResult) ? computeBpLayout() : [], computeLayout()));
         var fieldCounts = combined;
         if(layoutMode === "minimum"){
           fieldCounts = {};
@@ -16654,6 +16976,34 @@
             if(!progressed) break;
           }
         }
+        /* Max Event Crops goal (Dec 3, 2026): while that goal is
+           on, the standing fields fill with the event crops at
+           maximum before any money crop is considered — in chain
+           proportions (this land's demand for each event crop),
+           the rest for stockpile — so the standing planting IS
+           the goal's planting, the way the batch plan's is. */
+        if(left > 0 && typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap && bpResult.goalOnSnap.maxcrops){
+          var evCrops = eventTaggedCrops().filter(function(c){ return ITEMS[c].facility === fac && !lockInfo(ITEMS[c]) && !moduleGateLock(ITEMS[c]); });
+          if(evCrops.length){
+            var evTot = evCrops.reduce(function(a, c){ return a + (demandMap[c] || 0); }, 0);
+            var evLeft = left;
+            evCrops.forEach(function(c, i){
+              if(evLeft <= 0) return;
+              var share = i === evCrops.length - 1 ? evLeft : (evTot > 0 ? Math.floor(left * (demandMap[c] || 0) / evTot) : Math.floor(left / evCrops.length));
+              var gave = give(c, Math.min(share, evLeft));
+              evLeft -= gave;
+            });
+            var evGuard = 0;
+            while(evLeft > 0 && evGuard++ < 400){
+              var progressedE = false;
+              for(var ei = 0; ei < evCrops.length && evLeft > 0; ei++){
+                if(cropLevelRoom(evCrops[ei], used) > 0){ give(evCrops[ei], 1); evLeft--; progressedE = true; }
+              }
+              if(!progressedE) break;
+            }
+            left = evLeft;
+          }
+        }
         if(left > 0){
           var mc = moneyCropFor(fac, used);
           if(mc) give(mc, left);
@@ -16758,6 +17108,15 @@
         L.push("");
       }
       L.push("Pacing: copy shares follow ingredient consumption. Assignments with no verified batch time in the planner's data are sized by ingredients — time not verified; no batch time is invented.");
+      if(typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap && bpResult.goalOnSnap.nextlevel && bpResult.mixNextLevel){
+        var tnl = bpResult.mixNextLevel;
+        L.push("");
+        L.push("Next Level goal: the Bench and Kiln chains above run as standing orders until the stockpile target is met — " + Object.keys(tnl.needs).map(function(n){ return n + " x" + fmt(tnl.needs[n]); }).join(", ") + " for RV " + tnl.next + " — then those copies fall through to the next goal in the stack, or to money fill. Coin target: " + fmt(tnl.coin) + " Home Coins (a target, not a balance — the planner does not know your coins).");
+      }
+      if(typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap && bpResult.goalOnSnap.maxcrops){
+        L.push("");
+        L.push("Max Event Crops goal: the fields above plant the event crops at maximum, in chain proportions. Seed spend is named in Plan Check (Weird Jelly Beans, event currency).");
+      }
       return L.join("\n");
     }
     function renderStanding(){
@@ -16820,6 +17179,7 @@
         var rows = fl.rows.map(function(r){
           var it = ITEMS[r.name];
           var role = r.role === "support" ? ('support — feeds ' + esc(r.feeds.join(", "))) : r.role === "money" ? "money filler — best seller for the spare plots" : (r.feeds.length ? ("main crop — for " + esc(r.feeds.join(", "))) : "main crop");
+          if(it && it.event && typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap && bpResult.goalOnSnap.maxcrops) role = "Max Event Crops goal — maximum event planting: feeds the plan's event recipes first, the rest stockpiles";
           if(r.demand && r.plots > r.demand) role += " · " + (r.plots - r.demand) + " past the chain's need, planted to sell";
           if(r.demand && r.plots < r.demand) role += " · the chain wants " + r.demand + " plots' worth — level caps or plot count hold it to " + r.plots;
           var clim = it ? climateLabel(it) : "";
@@ -16837,8 +17197,24 @@
         return '<h4 style="margin:18px 0 8px">🌡️ Climate units needed</h4><div class="tbl-wrap"><table><thead><tr><th>Climate building</th><th>Zones the standing fields need</th><th>You have (Step 1)</th><th></th></tr></thead><tbody>' + rows.join("") + '</tbody></table></div><p class="mini">Counted from the standing fields with the same zone packing the Step 5 layout uses — a plot counts only when its center sits inside a zone (the center rule), one zone holding up to 16 Farmland or 8 Woodland plots.</p>';
       }
       var held = d.heldBack.length ? '<div class="note note-warn"><h4>⏸️ In the plan, but no standing copy</h4><ul>' + d.heldBack.map(function(h){ return '<li><strong>' + esc(h.name) + '</strong> at the ' + esc(h.facility) + ' — ' + esc(h.reason) + '</li>'; }).join("") + '</ul></div>' : "";
+      /* Mix-and-match goals in standing mode (Dec 3, 2026): the
+         goals feed this standing plan like basket chains do — the
+         goal picks are already inside the resolved plan these
+         assignments came from. Next Level is the one standing
+         order with a finish line, stated here in plain words. */
+      var mixStanding = "";
+      if(typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap){
+        var soOn = bpResult.goalOnSnap, soParts = [];
+        if(soOn.eventrecipes) soParts.push('<p style="margin-top:6px"><strong>🎃 Event Recipes:</strong> the event recipes in this plan run as standing chain jobs above, chains and all, until you stop them.</p>');
+        if(soOn.maxcrops) soParts.push('<p style="margin-top:6px"><strong>🌱 Max Event Crops:</strong> the standing fields above plant the event crops at maximum, in chain proportions — the seed spend for that planting is named in Plan Check.</p>');
+        if(soOn.nextlevel && bpResult.mixNextLevel){
+          var snl = bpResult.mixNextLevel;
+          soParts.push('<p style="margin-top:6px"><strong>🚐 Next Level — a standing order with a finish line:</strong> the Bench and Kiln chains for <strong>' + Object.keys(snl.needs).map(function(n){ return esc(n) + " ×" + fmt(snl.needs[n]); }).join(" + ") + '</strong> run as standing orders <strong>until the stockpile target is met</strong>; once you have them, those copies fall through to the next goal in your stack, or to money fill — re-run the plan (flip this switch off and on, or change anything) and the assignments rebuild without them. The <strong>' + fmt(snl.coin) + ' Home Coin</strong> part stays a target the money fillers work toward; the planner does not know your coin balance.</p>');
+        }
+        if(soParts.length) mixStanding = '<div class="note note-teal"><h4>🎯 Your goals in these standing orders</h4>' + soParts.join("") + '</div>';
+      }
       el.innerHTML =
-        chips() +
+        chips() + mixStanding +
         '<div class="note note-info"><h4>♾️ How these orders were sized</h4><p>The plan was resolved as a whole — basket chains first with first claim on copies, plots and sources, then the strategy picks under the same net-value, scarcity and gate rules — and each facility\'s copies were then shared across its chain links <strong>in proportion to what each link consumes</strong>. Pacing uses the planner\'s own data: where a recipe\'s workload is on file the row says so, and everywhere else the assignment is labelled <strong>"sized by ingredients — time not verified"</strong> — no batch time is invented. Crop rows show their verified grow times. Plan Check, ⚡ Power &amp; E-Mode (checklist and picture), Step 5\'s picks and layout, and the Suggested Layout are all reading these standing assignments right now; your own per-copy picks in Step 5 still win on their copies.</p></div>' +
         facTable("proc", "🏭 Production facilities") +
         facTable("gather", "🌊 Gatherers") +
