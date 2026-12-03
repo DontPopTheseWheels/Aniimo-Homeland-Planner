@@ -242,6 +242,9 @@
       .map-legend{margin-top:10px}
       .map-legend .lg-row{margin:4px 0;font-weight:700}
       .lg-sw{display:inline-block;width:15px;height:15px;border-radius:3px;margin-right:8px;vertical-align:-2px;border:1px solid rgba(61,42,71,.45);text-align:center;line-height:15px;font-size:11px}
+      .crop-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+      .crop-chip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:2px solid var(--card-line);border-radius:999px;padding:4px 12px 4px 6px;font-weight:800;font-size:.9rem}
+      .crop-chip .lg-sw{margin-right:0;flex:none}
       .sugg-off-sw{display:inline-block;width:15px;height:15px;border-radius:3px;margin-right:8px;vertical-align:-2px;background:#ddd6e8;border:2px dashed #8a76b8;opacity:.65}
       .layout-group.locked .zone-map svg{opacity:.55}
       .layout-sec-head{font-size:1.3rem;margin:22px 0 2px}
@@ -869,7 +872,7 @@
               <span class="fac-ctl"><span class="src">Count</span> <span class="count-step"><button type="button" class="cnt-btn" id="suggHatchDec" aria-label="One fewer Hatchinator">−</button><input type="number" class="fac-num" min="0" value="0" id="suggHatchInput" aria-label="Hatchinator count" /><button type="button" class="cnt-btn" id="suggHatchInc" aria-label="One more Hatchinator">+</button></span></span></div>
           </div>
           <div class="sugg-board" id="suggBoard" tabindex="0" role="button" aria-label="Suggested homeland layout board. Activate to see it bigger."></div>
-          <p class="src" style="margin-top:8px">The board's front edge is labelled <strong>FRONT</strong> along the bottom as drawn — the edge the front two rows (plots 10, 2, 1, 5 and 11, 4, 3, 6, drawn in the bottom two rows) sit on, where the Farmlands and Woodlands go. The front of a plot is always at its bottom, never its top. Every plot is outlined and carries its number in the dark pill at its top-left corner — the same numbers the plot lines below use, so any plot can be named by its number. The corners under the number and under the plot's group title (top-right, in a matching dark pill) are kept clear when the board packs: nothing is ever placed under either badge, so neither can cover a piece or its name (player's catch, Nov 29, 2026). Tap or click the board to see it bigger: a full-screen view of the same layout opens, with + Bigger and − Smaller buttons (and Fit whole board) so you can zoom right into any corner, scroll or drag to look around, and Close back to the page. Every piece is drawn at its true size and its true shape, halves included, at the big scale too: each piece keeps its real proportions, only rendered smaller on the board's scale — a 2 by 1.5 bench stays a wide, low rectangle, never squared off — and the board's grid shows little quarter squares, so a half square draws exactly. Every start on the board is still a whole number of squares, so you can count along the white lines; a half can sit on a piece's far edge, exactly like the real footprints.</p>
+          <p class="src" style="margin-top:8px">The board's front edge is labelled <strong>FRONT</strong> along the bottom as drawn — the edge the front two rows (plots 10, 2, 1, 5 and 11, 4, 3, 6, drawn in the bottom two rows) sit on, where the Farmlands and Woodlands go. The front of a plot is always at its bottom, never its top. Every plot is outlined and carries its number in the dark pill at its top-left corner — the same numbers the plot lines below use, so any plot can be named by its number. The corners under the number and under the plot's group title (top-right, in a matching dark pill) are kept clear when the board packs: nothing is ever placed under either badge, so neither can cover a piece or its name (player's catch, Nov 29, 2026). Tap or click the board to see it bigger: a full-screen view of the same layout opens, with + Bigger and − Smaller buttons (and Fit whole board) so you can zoom right into any corner, scroll or drag to look around, and Close back to the page. Every piece is drawn at its true size and its true shape, halves included, at the big scale too: each piece keeps its real proportions, only rendered smaller on the board's scale — a 2 by 1.5 bench stays a wide, low rectangle, never squared off — and the board's grid shows little quarter squares, so a half square draws exactly. Every start on the board is still a whole number of squares, so you can count along the white lines; a half can sit on a piece's far edge, exactly like the real footprints. Farmland and Woodland pieces your plan plants are coloured by crop — one colour per crop, the same colour on both lands — and each planted piece carries its crop's name, or its initials where the name cannot fit the piece; the legend under the board names every colour in the current plan, and the buildings keep their softer colours so the crops read as their own layer.</p>
           <div id="suggUnder" aria-live="polite"></div>
         </div>
         <p class="src" style="margin-top:16px">Done looking? <a href="#sources">Next: Sources &amp; Flags, right below ↓</a></p>
@@ -9793,6 +9796,78 @@
       return farm * PLOT_SIZE["Farmland"] * PLOT_SIZE["Farmland"] + wood * PLOT_SIZE["Woodland"] * PLOT_SIZE["Woodland"];
     }
     var CLIMATE_RV = { "Cooling Unit":7, "Heat Furnace":7, "Sunlamp":9 };
+    /* ============ One colour per crop (player's ask, Dec 3, 2026) ============
+       Every crop gets its own colour, and the same crop is the same
+       colour everywhere it appears — Farmland and Woodland plantings
+       alike, on the Step 5 zone grids and patches and on the
+       Suggested Layout board (which the Standing Orders surfaces
+       reuse). Presentation only: no placement, count or plan logic
+       reads these colours. A Quick Formula planting shares its base
+       crop's colour (Quick Strawberry is Strawberry, planted by
+       formula), and Premium Wheat is its own ingredient, so it gets
+       its own colour. Any crop missing from the table gets a
+       deterministic colour hashed from its name, so a new crop can
+       never fall back to a neighbour's colour. Facility and machine
+       tiles keep their own softer SUGG_COLORS pastels, so the
+       coloured crops read as their own layer, and the climate zone
+       washes, dashed outlines and titles are drawn around and over
+       the coloured tiles exactly as before — the zone reads first,
+       then the crops inside it. */
+    var CROP_COLORS = {
+      "Wheat":["#f0a832","#a86e0c"], "Premium Wheat":["#e07b24","#a34e0d"],
+      "Captain Spud":["#b08954","#7d5a2e"], "Potato":["#c98f5f","#8a5527"],
+      "Rice":["#a9c46b","#718f35"], "Soybean":["#6fae4e","#43702a"],
+      "Cotton":["#f7f3e8","#a2987f"], "Rose":["#ef6aa5","#c2437f"],
+      "Lavender":["#9b7ed9","#6747ad"], "Strawberry":["#f43f4e","#b81f30"],
+      "Sugarcane":["#7ac74f","#4c8a2a"], "Ginseng":["#e3c878","#a8893c"],
+      "Grapes":["#6c4ab0","#452a7d"], "Agave":["#2fa39a","#177065"],
+      "Cranberry":["#8e1220","#5f0a14"], "Sorghum":["#d9822b","#9c5514"],
+      "Willow Wood":["#8a9a5b","#5a6b34"], "Bamboo":["#2e9e6b","#176e45"],
+      "Lemon":["#f7e359","#bfa91f"], "Apple":["#d61c4e","#9c1036"],
+      "Cherry Blossom":["#f7a8c4","#cf6491"], "Maple Syrup":["#9c5a24","#6b3a12"],
+      "Chestnut":["#6f4126","#42250f"], "Palm Bark":["#a1887f","#6d554b"],
+      "Walnut":["#5d4037","#33221c"], "Coconut":["#d9c7a7","#9a7f57"],
+      "Natural Rubber":["#90a4ae","#546e7a"], "Cocoa":["#3e2723","#1d100c"],
+      "Orange Flower":["#ffa62b","#cc7410"], "Magic Pumpkin":["#f76707","#bf4a02"],
+      "Memory Lanternfruit":["#ffc300","#c79400"]
+    };
+    function cropColor(name){
+      if(!name) return ["#eeeeee","#888888"];
+      var base = name.replace(/^Quick /, "");
+      var c = CROP_COLORS[base] || CROP_COLORS[name];
+      if(c) return c;
+      var h = 0;
+      for(var i = 0; i < base.length; i++) h = (h * 31 + base.charCodeAt(i)) >>> 0;
+      var hue = h % 360;
+      return ["hsl(" + hue + ",62%,58%)", "hsl(" + hue + ",62%,34%)"];
+    }
+    /* The label colour that stays readable on a crop tile: dark ink
+       on light fills, white on dark fills, by relative luminance. */
+    function cropTextOn(fill){
+      if(!fill || fill.charAt(0) !== "#") return "#3d2a47";
+      var r = parseInt(fill.substr(1, 2), 16) / 255, g = parseInt(fill.substr(3, 2), 16) / 255, b = parseInt(fill.substr(5, 2), 16) / 255;
+      function lin(v){ return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+      var lum = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+      return lum > 0.4 ? "#3d2a47" : "#ffffff";
+    }
+    /* A crop's initials for tiles too small to carry its name:
+       the first letter of each word, or the first two letters of a
+       one-word name (Memory Lanternfruit → ML, Wheat → WH). */
+    function cropInitials(name){
+      var words = String(name).replace(/^Quick /, "").split(/\s+/).filter(function(w){ return !!w; });
+      if(words.length > 1) return words.map(function(w){ return w.charAt(0); }).join("").toUpperCase();
+      return (words[0] || String(name)).slice(0, 2).toUpperCase();
+    }
+    /* A crop tile's label: the crop's full name, wrapped and shrunk
+       to the tile's true width exactly the way suggLabel fits any
+       name — but when the name would shrink below a readable size
+       on that tile, the tile carries the crop's initials instead,
+       at a size that fits. The legend names every colour in full. */
+    function suggCropLabel(name, w, h){
+      var lab = suggLabel(name, w, h);
+      if(lab.f >= 0.42) return lab;
+      return suggLabel(cropInitials(name), w, h);
+    }
     var GROUP_STYLE = {
       "Freeze":         { tint:"#dcecfb", plot:"#33649e", emoji:"❄️" },
       "Cool":           { tint:"#e7f0fb", plot:"#4a7fb5", emoji:"❄️" },
@@ -11086,7 +11161,8 @@
         if(z.building === "Sunlamp") tip += ", under this Sunlamp (light, not temperature)";
         else if(cropTempStep(p.name) !== null){ var r = zoneCropRate(p.name, z); if(r !== null) tip += ", " + (CLIMATE[p.name] ? CLIMATE[p.name].tag : "") + ", grows at " + r + "% here"; }
         else if(!CLIMATE[p.name]) tip += ", grows anywhere, sharing this " + z.building + " zone";
-        rects += '<rect x="' + p.x + '" y="' + p.y + '" width="' + (p.size - 0.35) + '" height="' + (p.size - 0.35) + '" rx="0.6" fill="' + st.plot + '" fill-opacity="0.85" stroke="' + st.plot + '" stroke-width="0.3" tabindex="0" data-tip="' + escA(tip) + '"/>';
+        var cc = cropColor(p.name);
+        rects += '<rect x="' + p.x + '" y="' + p.y + '" width="' + (p.size - 0.35) + '" height="' + (p.size - 0.35) + '" rx="0.6" fill="' + cc[0] + '" fill-opacity="0.85" stroke="' + cc[1] + '" stroke-width="0.3" tabindex="0" data-tip="' + escA(tip) + '"/>';
       });
       var side = buildingSide(z.building);
       var bOff = buildingRect(z.building).x.toFixed(2);
@@ -11098,7 +11174,7 @@
          runs as wide as the widest packed plot. */
       var ext = ZONE_CELLS;
       (z.placements || []).forEach(function(p){ ext = Math.max(ext, p.x + p.size, p.y + p.size); });
-      rects += '<rect x="0.15" y="0.15" width="' + (ZONE_CELLS - 0.3) + '" height="' + (ZONE_CELLS - 0.3) + '" rx="1" fill="none" stroke="#3d2a47" stroke-opacity="0.5" stroke-width="0.35" stroke-dasharray="1.4 1"/>';
+      rects += '<rect x="0.15" y="0.15" width="' + (ZONE_CELLS - 0.3) + '" height="' + (ZONE_CELLS - 0.3) + '" rx="1" fill="none" stroke="' + style0.plot + '" stroke-opacity="0.9" stroke-width="0.45" stroke-dasharray="1.4 1"/>';
       return '<svg viewBox="0 0 ' + ext + " " + ext + '" width="148" height="148" role="img" aria-label="' + esc(label) + '"><rect x="0.15" y="0.15" width="' + (ZONE_CELLS - 0.3) + '" height="' + (ZONE_CELLS - 0.3) + '" rx="1" fill="' + style0.tint + '"/>' + rects + "</svg>";
     }
     function layoutZoneBlocksHtml(plan){
@@ -11183,7 +11259,7 @@
           var src = fac === "Farmland" ? e.farmCrops : e.woodCrops;
           var total = Object.keys(src).reduce(function(a, n){ return a + src[n]; }, 0);
           if(!total) return;
-          blocks.push('<div class="zone-block"><div class="zb-grid">' + patchSvg(fac, total, GROUP_STYLE["none"], Object.keys(src).sort().map(function(n){ return { count:src[n], tip:"Grow " + plantName(n) + " here · " + plantName(n) + ", " + src[n] + (src[n] === 1 ? " plot" : " plots") + ", grows anywhere, no climate building needed" }; })) + '</div><div class="zb-side"><h3>🌱 Grows anywhere</h3>' +
+          blocks.push('<div class="zone-block"><div class="zb-grid">' + patchSvg(fac, total, GROUP_STYLE["none"], Object.keys(src).sort().map(function(n){ return { count:src[n], name:n, tip:"Grow " + plantName(n) + " here · " + plantName(n) + ", " + src[n] + (src[n] === 1 ? " plot" : " plots") + ", grows anywhere, no climate building needed" }; })) + '</div><div class="zb-side"><h3>🌱 Grows anywhere</h3>' +
             rowsHtml([
               ["Facility", "None needed"],
               ["Count", total + " " + fac + (total === 1 ? " plot" : " plots")],
@@ -11233,6 +11309,7 @@
         '<p class="lg-row"><span class="lg-sw" style="background:#3d2a47"></span>Dark square in the middle of a zone: the building itself, standing on its own tiles. Its footprint is named beside the grid.</p>' +
         '<p class="lg-row"><span class="lg-sw" style="background:#f2f4f2"></span>Pale ground: the zone one building covers, 9 × 9 tiles, edged with a dashed line. Filled squares are plots in this layout; pale dashed squares are room left in the zone. A plot counts when its center is inside the zone: a plot whose center is inside can hang past the dashed edge and still count in full, but a plot with only a sliver inside does not count. The building\'s own tiles in the middle stay clear — no plot sits on them, and nothing overlaps.</p>' +
         '<p class="lg-row">Zone colours: <span class="lg-sw" style="background:#dcecfb"></span>Freeze and <span class="lg-sw" style="background:#e7f0fb"></span>Cool (Cooling Unit) · <span class="lg-sw" style="background:#fdeeda"></span>Warm and <span class="lg-sw" style="background:#fbe7e1"></span>Scorching (Heat Furnace) · <span class="lg-sw" style="background:#fdf3da"></span>Adequate light (Sunlamp) · <span class="lg-sw" style="background:#e0f2ec"></span>grows anywhere, no building needed.</p>' +
+        '<p class="lg-row"><span class="lg-sw" style="background:#f43f4e"></span>Crop colours: every crop has its own colour — the same crop is the same colour in every grid here and on the Suggested Layout board, Farmland and Woodland alike (the red swatch is Strawberry, as an example). Read the zone first: its pale wash, its dashed edge in the zone\'s own colour and the building in the middle are drawn around and over the coloured plots, so the zone reads at a glance before the crops inside it do. The legend under the Suggested Layout board names each colour in your current plan.</p>' +
         '<p class="lg-row"><span class="lg-sw" style="background:#fff"></span>Hover or tap any square or shape and it names itself: the crop or building, how many plots it stands for, its climate, and how fast it grows there.</p>' +
         '<p class="lg-row"><span class="lg-sw" style="background:#e9a13b"></span>Space counts the buildings too: every space total adds the tiles the buildings stand on to the tiles the plots take.</p>' +
         '<p class="lg-row">' + anyLevelMarker("Ice", "Ice · any level · cooling units need Ice Aniimo · the level of the Aniimo running a climate machine does not matter") + abilityMarker("Earth", true, "Earth Lv.3 · strongest known: Shrubclaw · Mine · Playful (P) (+20% work efficiency) · a gold ring means the plan counts on that facility's personality bonus (+20%)") + 'Coloured circles on the Aniimo lines: the ability in its game colour, with the Aniimo level inside. Climate machines show "any" instead: the level of the Aniimo running one does not matter. A gold ring means the plan counts on that facility\'s personality bonus (+20%). Hover or tap a circle for its details.</p>' +
@@ -11707,6 +11784,20 @@
       }
       return null;
     }
+    /* The crop name of the segment run a tile index falls in, the
+       same walk as segTipAt: segments may carry a name beside their
+       tip, and a tile in a named run draws in that crop's own
+       colour (Dec 3, 2026). A run with no name returns null and the
+       tile keeps its group's colour. */
+    function segNameAt(segments, idx){
+      if(!segments) return null;
+      var acc = 0;
+      for(var s = 0; s < segments.length; s++){
+        acc += segments[s].count;
+        if(idx < acc) return segments[s].name || null;
+      }
+      return null;
+    }
     /* The spots one zone's plots can take when nothing may overlap:
        the packer's own first-fit run on an empty zone whose middle
        cells are already taken by the building itself. Every returned
@@ -11760,9 +11851,13 @@
         var y = noOverlap ? spots[i].y.toFixed(2) : (off + Math.floor(i / perRow) * plotCells).toFixed(2);
         var used = i < filled;
         var tip = used ? segTipAt(opts.segments, i) : opts.emptyTip;
-        rects += '<rect x="' + x + '" y="' + y + '" width="' + (plotCells - 0.35) + '" height="' + (plotCells - 0.35) + '" rx="0.6" fill="' + style.plot + '" fill-opacity="' + (used ? "0.85" : "0.06") + '" stroke="' + style.plot + '" stroke-width="0.3"' + (used ? "" : ' stroke-dasharray="1.1 0.9" opacity="0.5"') + (tip ? ' tabindex="0" data-tip="' + escA(tip) + '"' : "") + "/>";
+        var segNm = used ? segNameAt(opts.segments, i) : null;
+        var segCc = segNm ? cropColor(segNm) : null;
+        var tileFill = segCc ? segCc[0] : style.plot;
+        var tileStroke = segCc ? segCc[1] : style.plot;
+        rects += '<rect x="' + x + '" y="' + y + '" width="' + (plotCells - 0.35) + '" height="' + (plotCells - 0.35) + '" rx="0.6" fill="' + tileFill + '" fill-opacity="' + (used ? "0.85" : "0.06") + '" stroke="' + tileStroke + '" stroke-width="0.3"' + (used ? "" : ' stroke-dasharray="1.1 0.9" opacity="0.5"') + (tip ? ' tabindex="0" data-tip="' + escA(tip) + '"' : "") + "/>";
       }
-      if(noOverlap) rects += '<rect x="0.15" y="0.15" width="' + (zoneCells - 0.3) + '" height="' + (zoneCells - 0.3) + '" rx="1" fill="none" stroke="#3d2a47" stroke-opacity="0.5" stroke-width="0.35" stroke-dasharray="1.4 1"/>';
+      if(noOverlap) rects += '<rect x="0.15" y="0.15" width="' + (zoneCells - 0.3) + '" height="' + (zoneCells - 0.3) + '" rx="1" fill="none" stroke="' + style.plot + '" stroke-opacity="0.9" stroke-width="0.45" stroke-dasharray="1.4 1"/>';
       /* The building itself stands in the middle of its zone and takes its
          measured footprint of ground there. On no-overlap maps its tiles
          were kept clear before any plot was drawn, so it covers no plot;
@@ -11779,7 +11874,8 @@
       var w = cols * plotCells, h = rows * plotCells, rects = "";
       for(var i = 0; i < count; i++){
         var tip = segTipAt(segments, i);
-        rects += '<rect x="' + ((i % cols) * plotCells + 0.18).toFixed(2) + '" y="' + (Math.floor(i / cols) * plotCells + 0.18).toFixed(2) + '" width="' + (plotCells - 0.35) + '" height="' + (plotCells - 0.35) + '" rx="0.6" fill="' + style.plot + '" fill-opacity="0.85"' + (tip ? ' tabindex="0" data-tip="' + escA(tip) + '"' : "") + "/>";
+        var pCc = cropColor(segNameAt(segments, i));
+        rects += '<rect x="' + ((i % cols) * plotCells + 0.18).toFixed(2) + '" y="' + (Math.floor(i / cols) * plotCells + 0.18).toFixed(2) + '" width="' + (plotCells - 0.35) + '" height="' + (plotCells - 0.35) + '" rx="0.6" fill="' + (segNameAt(segments, i) ? pCc[0] : style.plot) + '" fill-opacity="0.85" stroke="' + (segNameAt(segments, i) ? pCc[1] : style.plot) + '" stroke-width="0.3"' + (tip ? ' tabindex="0" data-tip="' + escA(tip) + '"' : "") + "/>";
       }
       var sc = 148 / Math.max(w, h);
       return '<svg viewBox="0 0 ' + w + " " + h + '" width="' + Math.max(40, Math.round(w * sc)) + '" height="' + Math.max(40, Math.round(h * sc)) + '" role="img" aria-label="' + count + " " + facility + ' plots"><rect x="0.15" y="0.15" width="' + (w - 0.3) + '" height="' + (h - 0.3) + '" rx="1" fill="' + style.tint + '"/>' + rects + "</svg>";
@@ -11793,10 +11889,9 @@
       for(var z = 0; z < shown; z++){
         var filled = Math.min(remaining, perZone); remaining -= filled;
         var label = grp.info.building + " zone " + (z + 1) + " of " + zones + ", " + fac + " plots: " + filled + " of " + perZone + " filled, with the " + grp.info.building + " itself standing in the middle on " + bTiles + (bTiles === 1 ? " tile" : " tiles") + " of its own";
-        var grpTip = "Grow " + grp.crops.join(", ") + " here · " + grp.crops.join(", ") + " · " + (grp.info.tag || "grows anywhere") + " · " + filled + " " + fac + (filled === 1 ? " plot" : " plots") + " in this zone";
         html += '<div class="zone-map">' + zoneSvg(ZONE_CELLS, PLOT_SIZE[fac], filled, style, label, true, bSide, {
             noOverlap: true,
-            segments: [{ count:filled, tip:grpTip }],
+            segments: grp.crops.filter(function(n){ return ITEMS[n] && ITEMS[n].facility === fac; }).map(function(n){ return { count:grp.counts[n], name:n, tip:"Grow " + n + " here · " + n + ", " + grp.counts[n] + (grp.counts[n] === 1 ? " plot" : " plots") + " of it in this zone (" + fac + ")" + (grp.info.building === "Sunlamp" ? ", under this Sunlamp (light, not temperature)" : ", " + (grp.info.tag || "grows anywhere")) }; }),
             emptyTip: "Empty plot: room left in this " + grp.info.building + " zone",
             buildingTip: grp.info.building + ": the building itself, 1 building in the middle of its zone, footprint " + bSide + " × " + bSide + ", " + bTiles + (bTiles === 1 ? " tile" : " tiles") + ", covers this whole zone. Its tiles are its own space: no plot is placed on them"
           }) +
@@ -11956,8 +12051,8 @@
         if(grp.farm) maps += zoneMapsHtml(grp, "Farmland", grp.farm, grp.zonesFarm);
         if(grp.wood) maps += zoneMapsHtml(grp, "Woodland", grp.wood, grp.zonesWood);
       } else {
-        if(grp.farm) maps += '<div class="zone-map">' + patchSvg("Farmland", grp.farm, style, grp.crops.map(function(n){ return { count:grp.counts[n], tip:"Grow " + n + " here · " + n + ", " + grp.counts[n] + (grp.counts[n] === 1 ? " plot" : " plots") + ", grows anywhere, no climate building needed" }; })) + '<div class="cap">Farmland: ' + grp.farm + (grp.farm === 1 ? " plot" : " plots") + "</div></div>";
-        if(grp.wood) maps += '<div class="zone-map">' + patchSvg("Woodland", grp.wood, style, grp.crops.map(function(n){ return { count:grp.counts[n], tip:"Grow " + n + " here · " + n + ", " + grp.counts[n] + (grp.counts[n] === 1 ? " plot" : " plots") + ", grows anywhere, no climate building needed" }; })) + '<div class="cap">Woodland: ' + grp.wood + (grp.wood === 1 ? " plot" : " plots") + "</div></div>";
+        if(grp.farm) maps += '<div class="zone-map">' + patchSvg("Farmland", grp.farm, style, grp.crops.filter(function(n){ return ITEMS[n] && ITEMS[n].facility === "Farmland"; }).map(function(n){ return { count:grp.counts[n], name:n, tip:"Grow " + n + " here · " + n + ", " + grp.counts[n] + (grp.counts[n] === 1 ? " plot" : " plots") + ", grows anywhere, no climate building needed" }; })) + '<div class="cap">Farmland: ' + grp.farm + (grp.farm === 1 ? " plot" : " plots") + "</div></div>";
+        if(grp.wood) maps += '<div class="zone-map">' + patchSvg("Woodland", grp.wood, style, grp.crops.filter(function(n){ return ITEMS[n] && ITEMS[n].facility === "Woodland"; }).map(function(n){ return { count:grp.counts[n], name:n, tip:"Grow " + n + " here · " + n + ", " + grp.counts[n] + (grp.counts[n] === 1 ? " plot" : " plots") + ", grows anywhere, no climate building needed" }; })) + '<div class="cap">Woodland: ' + grp.wood + (grp.wood === 1 ? " plot" : " plots") + "</div></div>";
       }
       if(maps) s += '<div class="zone-maps">' + maps + "</div>";
       return s + "</div>";
@@ -15191,7 +15286,18 @@
                carries no label or tip on the board. Lines under the
                board say which climate unit to use and where. */
             st.pieces.forEach(function(pc){
-              var col = SUGG_COLORS[pc.name] || ["#eeeeee","#888888"];
+              /* Crop colours (player's ask, Dec 3, 2026): a Farmland
+                 or Woodland piece the plan plants draws in its
+                 crop's own colour — the same crop the same colour
+                 on both lands — while an unplanted piece keeps its
+                 land colour and every facility or machine piece
+                 keeps its softer SUGG_COLORS pastel, so the crops
+                 read as their own layer. The plot grid, outlines
+                 and corner pills below are still drawn over the
+                 pieces, exactly as before. */
+              var caPc = (pc.name === "Farmland" || pc.name === "Woodland") ? cropAssign.get(pc) : null;
+              var cropPc = caPc && caPc.crop ? caPc.crop : null;
+              var col = cropPc ? cropColor(cropPc) : (SUGG_COLORS[pc.name] || ["#eeeeee","#888888"]);
               /* True size AND true shape (player's rule, Nov 27,
                  2026): the drawn rect is the piece's real footprint
                  scaled by one uniform factor (0.94, centered), so
@@ -15209,14 +15315,14 @@
                  drawing). On pieces draw exactly as before. */
               var isOff = onFlags.get(pc) === false;
               out += '<rect x="' + (ox + pc.x + (pc.w - dw) / 2).toFixed(3) + '" y="' + (oy + pc.y + (pc.h - dh) / 2).toFixed(3) + '" width="' + dw.toFixed(3) + '" height="' + dh.toFixed(3) + '" rx="' + Math.min(0.18, dh * 0.14).toFixed(3) + '" fill="' + (isOff ? "#ddd6e8" : col[0]) + '" stroke="' + (isOff ? "#8a76b8" : col[1]) + '" stroke-width="0.09"' + (isOff ? ' stroke-dasharray="0.55 0.3" fill-opacity="0.75"' : "") + ' data-tip="' + escA(suggPieceTip(pc, num, cropAssign.get(pc), isOff)) + '"/>';
-              var lab = suggLabel(pc.name, pc.w, pc.h);
+              var lab = cropPc ? suggCropLabel(cropPc, pc.w, pc.h) : suggLabel(pc.name, pc.w, pc.h);
               if(isOff){
                 lab.lines.push("OFF");
                 if(lab.lines.length * lab.f * 1.08 > pc.h) lab.f = Math.max(0.3, pc.h / (lab.lines.length * 1.08) * 0.96);
               }
               var cx = ox + pc.x + pc.w / 2;
               var y0 = oy + pc.y + pc.h / 2 - ((lab.lines.length - 1) * lab.f * 1.08) / 2 + lab.f * 0.36;
-              out += '<text x="' + cx + '" y="' + y0.toFixed(2) + '" text-anchor="middle" font-size="' + lab.f + '" font-weight="700" fill="' + (isOff ? "#6d597c" : "#3d2a47") + '" pointer-events="none">';
+              out += '<text x="' + cx + '" y="' + y0.toFixed(2) + '" text-anchor="middle" font-size="' + lab.f + '" font-weight="700" fill="' + (isOff ? "#6d597c" : (cropPc ? cropTextOn(col[0]) : "#3d2a47")) + '" pointer-events="none">';
               lab.lines.forEach(function(ln, li){ out += li === 0 ? esc(ln) : '<tspan x="' + cx + '" dy="' + (lab.f * 1.08).toFixed(2) + '">' + esc(ln) + '</tspan>'; });
               out += '</text>';
             });
@@ -15286,6 +15392,30 @@
       board.innerHTML = suggSvg(res, "A");
       var usedCount = Object.keys(res.plots).length;
       var html = '<p class="fac-state" aria-live="polite">Suggestion for RV ' + res.rv + ": plots 1 to " + Math.min(res.rv, 16) + " are open to you · " + usedCount + (usedCount === 1 ? " plot" : " plots") + " used · " + res.openNums.length + " left open · " + res.lockedNums.length + " locked</p>";
+      /* Crop colour legend (player's ask, Dec 3, 2026): names every
+         crop colour on this board in the current plan, read off the
+         same crop assignment the board draws, plus the land colours
+         of any unplanted pieces. */
+      var legendCrops = {}, legendEmpty = {};
+      try {
+        var lgAssign = suggCropAssignments(res);
+        Object.keys(res.plots).forEach(function(k){
+          res.plots[k].pieces.forEach(function(pc){
+            if(pc.name !== "Farmland" && pc.name !== "Woodland") return;
+            var a2 = lgAssign.get(pc);
+            if(a2 && a2.crop) legendCrops[a2.crop] = (legendCrops[a2.crop] || 0) + 1;
+            else legendEmpty[pc.name] = true;
+          });
+        });
+      } catch(e){ legendCrops = {}; legendEmpty = {}; }
+      var legendNames = Object.keys(legendCrops).sort();
+      if(legendNames.length || legendEmpty["Farmland"] || legendEmpty["Woodland"]){
+        html += '<div class="layout-legend" style="margin-top:12px"><h3>🎨 Crop colours in this plan</h3><div class="crop-chips">' +
+          legendNames.map(function(n){ var cc = cropColor(n); return '<span class="crop-chip"><span class="lg-sw" style="background:' + cc[0] + ';border-color:' + cc[1] + '" aria-hidden="true"></span>' + esc(plantName(n)) + " ×" + legendCrops[n] + "</span>"; }).join("") +
+          (legendEmpty["Farmland"] ? '<span class="crop-chip"><span class="lg-sw" style="background:' + SUGG_COLORS["Farmland"][0] + ';border-color:' + SUGG_COLORS["Farmland"][1] + '" aria-hidden="true"></span>Farmland — empty</span>' : "") +
+          (legendEmpty["Woodland"] ? '<span class="crop-chip"><span class="lg-sw" style="background:' + SUGG_COLORS["Woodland"][0] + ';border-color:' + SUGG_COLORS["Woodland"][1] + '" aria-hidden="true"></span>Woodland — empty</span>' : "") +
+          '</div><p class="src" style="margin-top:8px">Every crop has its own colour, and the same crop is the same colour everywhere it grows — Farmland and Woodland alike, on this board and in the Step 5 zone grids. A planted piece carries its crop\'s name, or its initials where the name cannot fit the piece. Buildings and machines keep their softer colours, so the crops read as their own layer. The farm plots still sit in their climate zones in the field layout\'s own order — the climate lines under this board name each zone, its building and where its unit drops, exactly as before.</p></div>';
+      }
       var onCounts = {};
       if(res.onFlags){
         Object.keys(res.plots).forEach(function(k){
@@ -16693,7 +16823,7 @@
           if(r.demand && r.plots > r.demand) role += " · " + (r.plots - r.demand) + " past the chain's need, planted to sell";
           if(r.demand && r.plots < r.demand) role += " · the chain wants " + r.demand + " plots' worth — level caps or plot count hold it to " + r.plots;
           var clim = it ? climateLabel(it) : "";
-          return '<tr><td><strong>' + esc(r.name) + '</strong></td><td>' + r.plots + ' of ' + fl.total + '</td><td>' + role + '</td><td>' + (clim ? esc(clim) : '—') + '</td><td>' + (it && it.time ? esc(it.time) + ' (verified)' : '—') + '</td></tr>';
+          return '<tr><td><span class="lg-sw" style="background:' + cropColor(r.name)[0] + ';border-color:' + cropColor(r.name)[1] + '" aria-hidden="true"></span><strong>' + esc(r.name) + '</strong></td><td>' + r.plots + ' of ' + fl.total + '</td><td>' + role + '</td><td>' + (clim ? esc(clim) : '—') + '</td><td>' + (it && it.time ? esc(it.time) + ' (verified)' : '—') + '</td></tr>';
         });
         if(fl.unplanted > 0) rows.push('<tr><td colspan="5">' + fl.unplanted + ' plot' + (fl.unplanted === 1 ? '' : 's') + ' left unplanted — nothing else fits the level caps</td></tr>');
         return '<h4 style="margin:18px 0 8px">' + heading + '</h4><div class="tbl-wrap"><table><thead><tr><th>Crop</th><th>Plots</th><th>Role in the chain</th><th>Climate</th><th>Grow time</th></tr></thead><tbody>' + rows.join("") + '</tbody></table></div><p class="mini">Replant this same split every wave — the proportions are the chain\'s, so supply lands in the shape the facilities eat it.</p>';
