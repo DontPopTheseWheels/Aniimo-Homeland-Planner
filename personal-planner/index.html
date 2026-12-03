@@ -228,6 +228,20 @@
       .pick-toggle[aria-pressed="true"]{border-color:var(--good);background:#fbfef9}
       .pick-toggle .pick-state{flex:none;font-size:.8rem;font-weight:800;color:var(--ink-faint);border:2px solid var(--card-line);border-radius:999px;padding:4px 10px;background:#fff}
       .pick-toggle[aria-pressed="true"] .pick-state{color:var(--good);border-color:var(--good);background:var(--good-bg)}
+      /* Hand-add picker cards with their quantity right on the card
+         (player's ask, Dec 3, 2026): adding a crop used to set 1 plot
+         with the only quantity controls in a separate list below, so
+         the count could not be changed where she added it. A picked
+         card now carries the same − / number / + steppers as its row
+         in "Your extra crops, added by hand" below — both write the
+         same layoutPicks count. */
+      .pick-card{width:100%;text-align:left;font:inherit;color:var(--ink);flex-wrap:wrap}
+      .pick-card.picked{border-color:var(--good);background:#fbfef9}
+      .pick-card .pick-main{flex:1 1 150px;min-width:0}
+      .pick-add{flex:none;font:inherit;font-size:.85rem;font-weight:800;color:var(--ink);border:2px solid var(--card-line);border-radius:999px;padding:8px 14px;background:#fff;cursor:pointer;min-height:44px}
+      .pick-add:hover{border-color:var(--accent);color:var(--accent)}
+      .pick-remove{flex:none;font:inherit;font-size:.8rem;font-weight:800;color:var(--ink-faint);border:none;background:none;cursor:pointer;text-decoration:underline;padding:6px 2px;min-height:44px}
+      .pick-remove:hover{color:var(--bad)}
       .layout-groups{display:flex;flex-direction:column;gap:14px;margin-top:14px}
       .layout-group{background:var(--card);border:2px solid var(--card-line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
       .layout-group.locked{background:#e9e2f4;border-color:#c6b8de;box-shadow:none}
@@ -730,7 +744,7 @@
 
         <div class="card" style="margin-top:16px">
           <h3>✋ Add extra crops by hand <span class="src">(optional, never needed for layout help)</span></h3>
-          <p class="sec-sub" style="margin-bottom:0">Extras only — your layout already comes from your basket and plan. Tap a crop to add one plot, tap again to remove it. Once it's added, set how many plots of it you grow with the − and + buttons on its row in "Your extra crops, added by hand" below.</p>
+          <p class="sec-sub" style="margin-bottom:0">Extras only — your layout already comes from your basket and plan. Tap <strong>+ Add</strong> on a crop to add one plot — its <strong>− and + buttons and a number box appear right on its card here</strong>, so you can set how many plots of it you want straight away, without going anywhere else. The same crops also list in <strong>"Your extra crops, added by hand"</strong> right under this picker, with the same − / + and number controls: both places set the same count, so change it in whichever one you're looking at. Stepping down to 0, or tapping Remove, takes the crop back off.</p>
           <div id="layoutPicker"></div>
         </div>
 
@@ -10032,7 +10046,7 @@
     /* No E-Mode state lives here any more: the per-copy checklist
        picks in Power & E-Mode (emodeOff + effectivePowerPlan) are
        the one E-Mode state, read by every surface. */
-    var layoutPicks = {};   /* crop name -> plot count she set (tap-to-add starts at 1 plot; the count is hers to change in its row below) */
+    var layoutPicks = {};   /* crop name -> plot count she set (Add starts at 1 plot; the count is hers to change with the steppers on the crop's picker card itself, or on its row in "Your extra crops, added by hand" below — both write this same map) */
     var layoutAutoAdj = {}; /* crop name -> plots added to or taken off the basket's own count */
     var layoutBpAdj = {};   /* crop name -> plots added to or taken off the best plan's own count */
     /* ============ Hard plot caps (player's rule, Nov 24, 2026) ============
@@ -12069,23 +12083,69 @@
             var qit = ITEMS[n];
             if(qit.moduleGate) kd += " · Quick gate: Ecological Module Lv " + qit.moduleGate + " + " + qit.facility + " Lv " + qit.lvl + " row · ×" + qit.yld + " per seed · " + qit.time + (moduleGateLock(qit) ? " · 🔒 Ecological gate not met yet" : "") + (lockInfo(qit) ? " · 🔒 " + qit.facility + " row not met yet" : "");
             var picked = !!layoutPicks[n];
-            return '<button type="button" class="stock-item pick-toggle" data-pick="' + esc(n) + '" aria-pressed="' + (picked ? "true" : "false") + '" aria-label="' + (picked ? "Remove " : "Add one plot of ") + esc(n) + '"><span><span class="nm">' + esc(n) + '</span><span class="kd">' + esc(kd) + '</span></span>' +
-              '<span class="pick-state">' + (picked ? "✓ " + layoutPicks[n] + (layoutPicks[n] === 1 ? " plot" : " plots") : "Tap to add") + "</span></button>";
+            var cnt = layoutPicks[n] || 0;
+            /* The quantity lives ON the card (player's ask, Dec 3,
+               2026): the old card was a tap-on / tap-off toggle that
+               only ever set 1 plot, and the only way to change the
+               count was a stepper in the separate list below — she
+               added a crop to change a plan-chosen planting and had
+               no way to set how many. A picked card now carries the
+               same − / number / + steppers as its row in "Your extra
+               crops, added by hand" below (both write layoutPicks),
+               so the count is set right where the crop was added. */
+            var ctl = picked
+              ? '<span class="adj-wrap"><button type="button" class="adj-btn" data-pick-dec="' + escA(n) + '" aria-label="One fewer ' + escA(n) + ' plot">−</button>' +
+                '<input type="number" class="plot-input" data-pick-input="' + escA(n) + '" value="' + cnt + '" min="0" step="1" inputmode="numeric" aria-label="Plots of ' + escA(n) + ' — type how many to grow" />' +
+                '<span class="adj-count">plots</span>' +
+                '<button type="button" class="adj-btn" data-pick-inc="' + escA(n) + '" aria-label="One more ' + escA(n) + ' plot"' + (manualRoomLeft(n) <= 0 ? " disabled" : "") + '>+</button></span>' +
+                '<button type="button" class="pick-remove" data-pick-remove="' + escA(n) + '" aria-label="Remove ' + escA(n) + '">Remove</button>'
+              : '<button type="button" class="pick-add" data-pick-add="' + escA(n) + '" aria-label="Add one plot of ' + escA(n) + '">+ Add</button>';
+            return '<div class="stock-item pick-card' + (picked ? " picked" : "") + '"><span class="pick-main"><span class="nm">' + (picked ? "✓ " : "") + esc(n) + '</span><span class="kd">' + esc(kd) + '</span></span>' + ctl + "</div>";
           }).join("") + "</div>";
       });
       el.innerHTML = html;
-      el.querySelectorAll("[data-pick]").forEach(function(btn){ btn.addEventListener("click", function(){
-        var n = btn.getAttribute("data-pick");
-        if(layoutPicks[n]) delete layoutPicks[n];
-        else {
-          /* Adding a plot is a + step: it stops at the Step 1 land
-             cap like every other + (hard cap, Nov 24, 2026) — with
-             one exception: it may claim a plot the strategy plan's
-             plant-and-sell filler is sitting on, because her hand
-             plantings claim land before that filler (manualRoomLeft). */
-          if(manualRoomLeft(n) <= 0){ toast(capToastFor(n)); return; }
-          layoutPicks[n] = 1;
+      el.querySelectorAll("[data-pick-add]").forEach(function(btn){ btn.addEventListener("click", function(){
+        var n = btn.getAttribute("data-pick-add");
+        /* Adding a plot is a + step: it stops at the Step 1 land
+           cap like every other + (hard cap, Nov 24, 2026) — with
+           one exception: it may claim a plot the strategy plan's
+           plant-and-sell filler is sitting on, because her hand
+           plantings claim land before that filler (manualRoomLeft).
+           It starts at 1 plot, and the − / + steppers and number box
+           that appear on its card set the count from there. */
+        if(manualRoomLeft(n) <= 0){ toast(capToastFor(n)); return; }
+        layoutPicks[n] = 1;
+        refreshAfterPlotChange();
+      }); });
+      el.querySelectorAll("[data-pick-inc]").forEach(function(btn){ btn.addEventListener("click", function(){
+        var n = btn.getAttribute("data-pick-inc");
+        if(manualRoomLeft(n) <= 0){ toast(capToastFor(n)); return; }
+        layoutPicks[n] = (layoutPicks[n] || 0) + 1;
+        refreshAfterPlotChange();
+      }); });
+      el.querySelectorAll("[data-pick-dec]").forEach(function(btn){ btn.addEventListener("click", function(){
+        var n = btn.getAttribute("data-pick-dec");
+        var v = (layoutPicks[n] || 0) - 1;
+        if(v <= 0) delete layoutPicks[n]; else layoutPicks[n] = v;
+        refreshAfterPlotChange();
+      }); });
+      el.querySelectorAll("[data-pick-remove]").forEach(function(btn){ btn.addEventListener("click", function(){
+        delete layoutPicks[btn.getAttribute("data-pick-remove")];
+        refreshAfterPlotChange();
+      }); });
+      el.querySelectorAll("[data-pick-input]").forEach(function(inp){ inp.addEventListener("change", function(){
+        var n = inp.getAttribute("data-pick-input");
+        var v = parseInt(inp.value, 10);
+        if(isNaN(v) || v < 0){ renderLayoutPicker(); return; }
+        /* Typed counts clamp to the cap exactly like the growing
+           list's number boxes (hard cap, Nov 24, 2026): the most
+           that fits is this crop's current count plus its room. */
+        var allowed = Math.max(0, (layoutPicks[n] || 0) + manualRoomLeft(n));
+        if(v > allowed){
+          v = allowed;
+          toast(n + " set to " + v + (v === 1 ? " plot" : " plots") + " — the cap was hit: " + capToastFor(n));
         }
+        if(v <= 0) delete layoutPicks[n]; else layoutPicks[n] = v;
         refreshAfterPlotChange();
       }); });
     }
@@ -12614,8 +12674,8 @@
       }
       var mHtml = "";
       if(groups.length){
-        mHtml += '<h3 class="layout-sec-head">✋ Added by hand — your extra crops</h3>' +
-          '<p class="sec-sub" style="margin:8px 0 0">Tap − and + on any crop here to set how many plots of it you grow (or type the number between the buttons). Stepping down to 0 takes the crop back off.</p>' +
+        mHtml += '<h3 class="layout-sec-head">✋ Your extra crops, added by hand</h3>' +
+          '<p class="sec-sub" style="margin:8px 0 0">Every crop you added with the picker above lands here. Tap − and + on any crop here to set how many plots of it you grow (or type the number between the buttons) — the same count its card in the picker above shows, and changing either place changes both. Stepping down to 0 takes the crop back off.</p>' +
           layoutSourceListHtml(groups, "manual");
       } else if(anyGroups){
         mHtml += '<p class="sec-sub" style="margin:14px 0 0">No extra crops added by hand, and none are needed: extras only. The automatic groups above already cover the layout.</p>';
