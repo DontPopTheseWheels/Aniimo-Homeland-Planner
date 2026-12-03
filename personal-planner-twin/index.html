@@ -409,7 +409,7 @@
       <!-- ================= PLAN CHECK ================= -->
       <section id="plancheck" style="margin-top:22px">
         <div class="sec-head"><span class="sec-num">✅</span><h2>✅ Plan Check — Pre-Flight</h2></div>
-        <p class="sec-sub">Runs on <strong>every plan, on every change</strong> — one line per issue. Every suggested recipe's ingredient chain is walked in full: anything the plan can't grow, gather or produce is flagged here and on its facility block in Step 5, never silently suggested.</p>
+        <p class="sec-sub">Runs on <strong>every plan, on every change</strong> — one line per issue. Every suggested recipe's ingredient chain is walked in full: anything the plan can't grow, gather or produce is flagged here and on its facility block in Step 5, never silently suggested. And a recipe the plan cannot <strong>actively</strong> staff — every ingredient recipe on a copy, every crop planted, every gathered item sourced — is <strong>left out</strong> of the plan's own suggestions and copy assignments, and named here with its missing link. Your basket picks come first: their chains get first claim on copies, and if one still can't be covered, it is named here too — never dropped, never quietly queued.</p>
         <div id="planCheckOut" aria-live="polite"></div>
       </section>
 
@@ -894,6 +894,7 @@
           <li><strong>Per-copy gather picks (player's extension of the Mine picker, Oct 29, 2026):</strong> each copy out of the Well, Dewy House, Tidewhisper Sandcastle, Starfall Hammock, Floral Windmill and Nimbus Bed has one product pick on its Add & Adjust block. Plan copies start on the plan's pick; added copies start on the facility's first product; any pick can change. An added copy counts like a plan copy: crew post, power, totals, per run yield (Sea Salt 10, Pearl 2 — Susuta and Shelly family notes — Aromathyst 4, Star 2 flagged not checked, Scales 8 at the Floral Windmill; the Well's waters use the Well's level). Takes count per run, never per hour. <strong>The Nimbus Bed picks like the rest:</strong> it is the Homeland leisure station, and each copy — the plan's or one added by hand — picks what it gathers, Wool (Nimbus Bed Lv 1) or Petals (Lv 3), at her Nimbus Bed level and RV. <strong>A pick she sets by hand is hers (fix, Nov 16, 2026):</strong> it used to reset with the basket, strategy and goals, so every on-the-spot rebuild snapped a changed Nimbus Bed back to the plan's Petals; now a hand-set gather pick stays on its copy across rebuilds, re-checked each render against what her level and RV allow, and only Start fresh clears it.</li>
           <li><strong>Job picks for added copies of ANY facility (player's generalisation, Oct 29, 2026):</strong> every copy she adds by hand gets one product pick on its layout block, starting on the plan's first product there (or the facility's first product at her levels). With a job picked it counts in full: crew post, power, totals, and its product's take (per batch for crafts, per run for gathers; times not checked, so never per hour). Pick lists show only products that fit her Step 1 facility level and her RV — the same rule as the recipe, Mine and gather lists. A facility that can make nothing at her level and RV offers no list and says so; climate buildings name their real job instead (the layout sets their zones).</li>
           <li><strong>Change or turn off any copy's recipe in Facilities out (player's ask, Nov 16, 2026):</strong> every copy out on a Facilities out block now has its own pick — the crafting and cooking facilities' plan copies included, which before showed the algorithm's assignment as fixed text (only copies added by hand had a pick). Any copy can be changed to any other recipe its facility can make at her Step 1 level and RV, or set to <strong>Off — not running</strong>: an off copy stays out but makes and gathers nothing, and its block's per-round tally skips it. The gather facilities' picks (Well, Dewy House, Sandcastle, Hammock, Nimbus Bed, Floral Windmill) and the added-copy job picks carry the same Off option. A pick she sets by hand is hers, like the gather picks: it stays on its copy across basket, strategy and goal rebuilds, re-checked each render against what her level and RV allow, and only Start fresh clears it. The plan's own amounts, crew posts and power stay plan-driven — these picks set what each copy out is working on in the layout, they do not re-plan the basket.</li>
+          <li><strong>Actively making — the plan is computed as a whole, basket first (player's rule, Dec 2, 2026):</strong> her screenshots caught the plan assigning end recipes whose ingredients nobody was actually making — Caramel Nut Chips on a Claw Game Cooker copy while its Nuts queued at the Jukebox Dryer behind Dried Cranberries and Dried Flowers, Maple Candy Star assigned while Maple Sugar Chunk only queued, Malt Sugar and Premium Sweet Rice Wine in the plan with no Carousel Mill copy making their Milled Rice. Queued is not actively making. Now her Step 2 basket is the plan's first priority: a basket pick's whole ingredient chain gets first claim on facility copies (basket-chain products are ordered ahead of strategy-only products at every facility), on plantings and on gather sources. Only then does the planner fit its own suggestions — the strategy plan's recipes and the automatic "for the plan" copy assignments in Step 5 — into the copies and plots left over, and a suggested recipe is put on a copy <strong>only when its full ingredient chain is actively covered in the same plan</strong>: every ingredient recipe standing on a facility copy, every crop standing on a planting, every gathered item standing on a copy or a Mine pick. A suggested recipe whose chain cannot be actively staffed within the plan's copies, caps and gates is <strong>left out</strong> — not assigned, not queued — and Plan Check names it with its missing link (e.g. "Caramel Nut Chips left out — no Jukebox Dryer copy free to make its Nuts"), with the same line on its facility's Step 5 block; the old "waits on …, currently queued" warning no longer stands in for a plan suggestion. Her own picks are never left out or overridden: basket picks and any recipe she sets by hand in a Step 5 dropdown keep their copies and their Holds up / waits on warnings — and when a basket pick's chain genuinely cannot be covered (a gate not met, a facility not owned, copies claimed by her other basket chains or her own hand-set picks), Plan Check names the pick and the exact missing link instead of dropping it or leaving it quietly queued. The verdict is worked out once over the same per-copy assignments the Step 5 blocks, queues, crew, power call and layout all read, so no section can hold a gap another section created.</li>
           <li><strong>One Put out list (player's fix, Oct 29, 2026):</strong> the Team Helper used to show Aniimo counts four ways — the Put out list, "that total includes" paragraphs, a per-job chip row, and a How many column in the worker table. Now the Put out list is the only place Aniimo counts live. The other parts point to it or say who works where, with no counts of their own. Wording across the planner is kept short and plain on purpose: it is written for every player, not just its maker.</li>
           <li><strong>Climate machine runners — level does not matter (player's rule, Oct 31, 2026):</strong> an Aniimo running a Cooling Unit, Heat Furnace or Sunlamp works the same at any ability level, so those posts no longer name a strongest Aniimo or a Lv anywhere: the Layout zone cards, the facility blocks and the Team Helper's Put out list all show "any level" for them, with an "any" marker in the ability's colour instead of a level number. Counts do not change — still 1 Aniimo per climate building out. Every other post keeps its level and strongest-known hint as before.</li>
           <li><strong>Aniimo caps:</strong> the "place N Aniimo in your Home" numbers from AniimoTools, matching MetaBot.GG at every level: RV 2 = 8, then 11, 14, 17, 20, 22, 24, 26, 28, 30, 32, 34, <strong>36 at RV 14</strong>, 38, 40, 42, 43, 44, 45 at RV 20. The crew check covers the whole put-out total — nothing counted outside it. A crew over the cap is never shown as usable: Best is fitted down to the cap by sharing workers at as few facilities as possible (named on the plan); only when even Minimum is over does no crew show. Flag: aniimoguide prints a lower second set from RV 13 on (40 at RV 20) and advises planning on it; this planner follows the AniimoTools/MetaBot numbers, which match the player's own game (36 at RV 14).</li>
@@ -3166,6 +3167,7 @@
            still decides inside each group. */
         var list = sorted.filter(function(x){ return isDirectIngredient(x.name, gross); })
           .concat(sorted.filter(function(x){ return !isDirectIngredient(x.name, gross); }))
+          .filter(function(x){ return !isChainBlocked(x.name); })
           .map(function(x){ return x.name; });
         var need = Math.max(Math.ceil(loads2[f] - 1e-9), list.length);
         var cap = facCount(f);
@@ -4599,12 +4601,25 @@
        in-plan recipe depends on come first — they unblock that
        recipe — and the rest keep the caller's order (the plan lists
        are alphabetical, so standalone products stay alphabetical).
-       Stable inside each group. */
+       Stable inside each group. Basket first (player's rule,
+       Dec 2, 2026): everything her Step 2 basket's own chain makes
+       or gathers claims a facility's copies before anything the
+       strategy plan added on top — her picks are the plan's first
+       priority, and the planner's own suggestions fill only the
+       copies left over. The ingredient-first order above applies
+       inside each of the two groups. */
     function orderForCopies(products, grossMap){
       var g = grossMap || inPlanNameSet();
-      var first = [], rest = [];
-      (products || []).forEach(function(n){ (isDirectIngredient(n, g) ? first : rest).push(n); });
-      return first.concat(rest);
+      var bg = {};
+      try { var bp0 = computePlan(); Object.keys(bp0.gross || {}).forEach(function(n){ if((bp0.gross[n] || 0) > 0) bg[n] = true; }); } catch(e){ bg = {}; }
+      function ord(list){
+        var first = [], rest = [];
+        list.forEach(function(n){ (isDirectIngredient(n, g) ? first : rest).push(n); });
+        return first.concat(rest);
+      }
+      var inB = [], outB = [];
+      (products || []).forEach(function(n){ (bg[n] ? inB : outB).push(n); });
+      return ord(inB).concat(ord(outB));
     }
     /* Plan products at one facility that no copy out is set to: the
        queue. `assigned` is the block's resolved per-copy list, her
@@ -4631,6 +4646,10 @@
       var g = inPlanNameSet(), lines = [];
       (queued || []).forEach(function(q){
         dependentsOfProduct(q, g).forEach(function(r){
+          /* A dependent the plan itself left out (actively-making
+             rule, Dec 2, 2026) is named by its left-out line
+             instead — it is not waiting on the queue, it is out. */
+          if(isChainBlocked(r)) return;
           lines.push(q + " is queued — " + r + " cannot start until a " + facility + " copy takes it");
         });
       });
@@ -4646,6 +4665,7 @@
       Object.keys(g).forEach(function(r){
         var it = ITEMS[r];
         if(!it || it.kind !== "craft" || facCanon(it.facility) !== facCanon(facility)) return;
+        if(isChainBlocked(r)) return; /* left out, not waiting — its left-out line names it */
         Object.keys(it.needs || {}).forEach(function(q){
           var qit = ITEMS[q];
           if(!qit) return;
@@ -4682,10 +4702,10 @@
           assigned = working > 0 ? gatherAssignments(f, planC, working) : [];
         } else if(pickProductsFor(f).length){
           var pAvail = pickProductsFor(f);
-          planProds = allProds.filter(function(n){ return pAvail.indexOf(n) > -1; });
+          planProds = allProds.filter(function(n){ return pAvail.indexOf(n) > -1 && !isChainBlocked(n); });
           assigned = working > 0 ? facAssignments(f, Math.max(planC, alwaysCount(f)), working) : [];
         } else {
-          planProds = allProds;
+          planProds = allProds.filter(function(n){ return !isChainBlocked(n); });
           assigned = working > 0 ? assignProducts(orderForCopies(planProds), working).perCopy : [];
         }
         if(!planProds.length) return;
@@ -4940,6 +4960,243 @@
         toast("🌱 Plan check added plantings so a recipe chain can start: " + added.join(", ") + " — under Added by hand in What you're growing.");
       }
     }
+    /* ============ Actively-making rule (player's rule, Dec 2, 2026) ============
+       The chain guarantee above only asked whether an ingredient
+       is accounted for SOMEWHERE in the plan's amounts. That was
+       not enough (player's screenshots, Dec 2, 2026): Caramel Nut
+       Chips sat on a Claw Game Cooker copy "for the plan" while
+       its Nuts queued at the Jukebox Dryer behind Dried
+       Cranberries and Dried Flowers; Maple Candy Star was
+       assigned while Maple Sugar Chunk only queued; Malt Sugar
+       and Premium Sweet Rice Wine were in the plan with no
+       Carousel Mill copy making their Milled Rice. Queued is not
+       actively making. The rule now: the plan is computed as a
+       whole, her basket first. Her Step 2 basket picks are the
+       plan's first priority — their full chains get first claim
+       on copies (orderForCopies above), plots and sources. The
+       planner's own suggestions (the strategy plan's recipes, and
+       the automatic "for the plan" copy assignments in Step 5)
+       are then fitted into what is left, and a suggested recipe
+       is assigned to a copy ONLY when its whole ingredient chain
+       is actively covered in that same plan: every ingredient
+       recipe on a facility copy, every crop on a planting, every
+       gathered item on a copy or a Mine pick. A suggested recipe
+       whose chain cannot be actively staffed is LEFT OUT of the
+       copy assignments — not queued, not silently suggested —
+       and Plan Check names it and the missing link ("Caramel Nut
+       Chips left out — no Jukebox Dryer copy free to make its
+       Nuts"), with the same line on its facility's Step 5 block.
+       Her own recipes are never left out: basket picks and any
+       recipe she set by hand on a copy (facPick / extraPick)
+       keep their assignments and their Holds up / waits on
+       warnings — but when a basket pick's chain genuinely cannot
+       be covered (a gate, a missing facility, copies claimed by
+       her other basket chains or her own hand-set picks), Plan
+       Check names the pick and the exact missing link instead of
+       leaving it quietly queued. The verdict is one fixpoint over
+       the same resolvers the Step 5 blocks read (facAssignments,
+       gatherAssignments, the Mine picks, the plantings), so the
+       blocks, the queues, the crew, the power call and this strip
+       can never disagree about what is actively being made. */
+    var chainBlockCache = { sig:null, blocked:{} };
+    var chainBlockTrial = null;
+    function chainBlockKey(){
+      try {
+        return planCheckSig() + "|fx" + JSON.stringify(facExtra || {}) + "|mn" + JSON.stringify(typeof mineExtra !== "undefined" ? mineExtra : {});
+      } catch(e){ return "chainblock-x"; }
+    }
+    /* The blocked map the assignment resolvers read: the trial
+       map while the fixpoint below is running (so a resolver
+       never re-enters the computation), the cached final map
+       otherwise. Blocked maps recipe name -> { ing, clause, via,
+       direct } for the first uncovered link of its chain. */
+    function blockedSetNow(){
+      if(chainBlockTrial) return chainBlockTrial;
+      return chainBlockedCached();
+    }
+    function isChainBlocked(name){
+      var b = blockedSetNow();
+      return !!(b && b[name]);
+    }
+    /* Her own recipes, never left out by this rule: the Step 2
+       basket picks, and any recipe she set by hand on a copy. */
+    function chainExemptSet(){
+      var s = {};
+      basket.forEach(function(b){ if(ITEMS[b.name] && ITEMS[b.name].kind === "craft") s[b.name] = true; });
+      [facPick, extraPick].forEach(function(map){
+        if(!map) return;
+        Object.keys(map).forEach(function(f){
+          (map[f] || []).forEach(function(v){ if(v && v !== "__off__" && ITEMS[v] && ITEMS[v].kind === "craft") s[v] = true; });
+        });
+      });
+      return s;
+    }
+    /* Resolve every facility's copy assignments under the trial
+       blocked map and collect what is ACTIVELY being made: a
+       product standing on a copy (the plan's assignment or her
+       pick), a crop standing on a planting, a material on a Mine
+       pick, the two byproducts on their sources. Mirrors
+       planQueuedMap's per-facility resolution branch for branch,
+       so this verdict and the Step 5 blocks always agree. */
+    function resolveActiveSet(ctx){
+      var active = {};
+      Object.keys(ctx.plantings || {}).forEach(function(n){ if((ctx.plantings[n] || 0) > 0) active[n] = true; });
+      if((ctx.woodPlantings || 0) > 0 || (ctx.gross["Wood Block"] || 0) > 0) active["Wood Block"] = true;
+      if((ctx.minesOut || 0) > 0) active["Mineral Sand"] = true;
+      (ctx.mineAssign || []).forEach(function(n){ if(n) active[n] = true; });
+      var needAll = allFacilityNeedCounts();
+      var needNamed = facilityNeedCounts();
+      var facs = {};
+      Object.keys(needAll).forEach(function(f){ facs[f] = true; });
+      Object.keys(needNamed).forEach(function(f){ facs[f] = true; });
+      (typeof alwaysList !== "undefined" ? alwaysList : []).forEach(function(f){ facs[f] = true; });
+      var bs = blockedSetNow();
+      Object.keys(facs).forEach(function(f){
+        if(f === "Mine" || f === "Farmland" || f === "Woodland") return;
+        var allProds = facilityPlanItems(f);
+        if(!allProds.length) return;
+        var planC = Math.min((needAll[f] !== undefined ? needAll[f] : (needNamed[f] || 0)), facCount(f));
+        var working = Math.max(deployedCount(f, planC), alwaysCount(f));
+        var assigned;
+        if(isGatherPickFac(f)){
+          var gAvail = gatherProductsFor(f);
+          var planProdsG = allProds.filter(function(n){ var it = ITEMS[n]; return it && it.kind === "gather" && gAvail.indexOf(n) > -1; });
+          if(!planProdsG.length) return;
+          assigned = working > 0 ? gatherAssignments(f, planC, working) : [];
+        } else if(pickProductsFor(f).length){
+          var pAvail = pickProductsFor(f);
+          if(!allProds.some(function(n){ return pAvail.indexOf(n) > -1; })) return;
+          assigned = working > 0 ? facAssignments(f, Math.max(planC, alwaysCount(f)), working) : [];
+        } else {
+          var cand = allProds.filter(function(n){ return !bs[n]; });
+          assigned = working > 0 ? assignProducts(orderForCopies(cand), working).perCopy : [];
+        }
+        (assigned || []).forEach(function(n){ if(n && n !== "__off__") active[n] = true; });
+      });
+      /* Copies she added at facilities the plan never uses: their
+         job picks are hers, and what they make is actively made. */
+      Object.keys(facExtra || {}).forEach(function(f){
+        if(facs[f] || f === "Mine" || f === "Farmland" || f === "Woodland") return;
+        if(!pickProductsFor(f).length) return;
+        extraAssignments(f, deployedCount(f, 0)).forEach(function(n){ if(n && n !== "__off__") active[n] = true; });
+      });
+      return active;
+    }
+    /* The first ingredient of `recipe` that is not actively
+       covered, or null when its whole chain is covered. Direct
+       needs are read against the active set; through a recipe
+       she owns (basket / hand-set — it keeps its copy whatever
+       its own chain does) the walk continues into that recipe's
+       needs, so the link named is the one actually missing.
+       The clause is worded for the line "X left out — …". */
+    function firstChainFailure(recipe, active, ctx, exempt, seen){
+      var it = ITEMS[recipe];
+      if(!it || it.kind !== "craft") return null;
+      seen = seen || {};
+      if(seen[recipe]) return null;
+      seen[recipe] = true;
+      var needs = Object.keys(it.needs || {});
+      for(var i = 0; i < needs.length; i++){
+        var ing = needs[i], iit = ITEMS[ing];
+        if(!iit) return { ing:ing, direct:true, via:null, clause:ing + " is not in the planner's recipe data, so the planner cannot source it" };
+        var gap = null;
+        try { gap = ingredientGap(ing, ctx); } catch(e){ gap = null; }
+        if(gap && gap.kind === "gate") return { ing:ing, direct:true, via:null, clause:ing + ": " + gap.reason };
+        if(active[ing]){
+          if(iit.kind === "craft" && exempt[ing]){
+            var deep = firstChainFailure(ing, active, ctx, exempt, seen);
+            if(deep){ deep.direct = false; deep.via = ing; return deep; }
+          }
+          continue;
+        }
+        if(gap) return { ing:ing, direct:true, via:null, clause:ing + ": " + gap.reason };
+        var f = facCanon(iit.facility);
+        if(iit.kind === "grow") return { ing:ing, direct:true, via:null, clause:"no " + f + " planting is growing its " + ing };
+        if(iit.kind === "gather") return { ing:ing, direct:true, via:null, clause:"no " + f + " copy is gathering its " + ing };
+        return { ing:ing, direct:true, via:null, clause:"no " + f + " copy free to make its " + ing };
+      }
+      return null;
+    }
+    /* The fixpoint: resolve the plan's assignments, block every
+       plan-suggested recipe whose chain is not actively covered,
+       resolve again without it (its copies pass to the next
+       products, which can unblock or strand other recipes), and
+       repeat until the assignments and the verdict agree. The
+       trial map is set before anything that can re-enter (the
+       chain context itself reads computePlan, whose facAssignFor
+       consults this same map), so the computation cannot recurse. */
+    function chainBlockedCached(){
+      var key = chainBlockKey();
+      if(chainBlockCache.sig === key) return chainBlockCache.blocked;
+      if(chainBlockTrial) return chainBlockTrial;
+      var blocked = {};
+      chainBlockTrial = blocked;
+      try {
+        var ctx = chainContext();
+        var exempt = chainExemptSet();
+        var planCrafts = [];
+        Object.keys(ctx.gross || {}).forEach(function(n){
+          var it = ITEMS[n];
+          if(it && it.kind === "craft" && (ctx.gross[n] || 0) > 0 && !exempt[n]) planCrafts.push(n);
+        });
+        planCrafts.sort();
+        for(var iter = 0; iter < 12; iter++){
+          var active = resolveActiveSet(ctx);
+          var changed = false;
+          planCrafts.forEach(function(r){
+            if(blocked[r]) return;
+            var fail = firstChainFailure(r, active, ctx, exempt, null);
+            if(fail){ blocked[r] = fail; changed = true; }
+          });
+          if(!changed) break;
+        }
+      } catch(e){ blocked = {}; }
+      chainBlockTrial = null;
+      chainBlockCache = { sig:key, blocked:blocked };
+      return blocked;
+    }
+    /* Strip line group: her basket picks whose chains the plan
+       cannot actively cover. Her picks are never dropped — this
+       line names the pick and the exact missing link. A link the
+       chain-gap lines or the queued lines already name (a gated
+       or unplanted ingredient, a queued direct ingredient) is
+       not repeated here. */
+    function basketChainLines(){
+      var lines = [];
+      try {
+        var blocked = chainBlockedCached();
+        var ctx = chainContext();
+        chainBlockTrial = blocked;
+        var active = resolveActiveSet(ctx);
+        var qm = null;
+        try { qm = planQueuedMap(); } catch(e){ qm = null; }
+        chainBlockTrial = null;
+        var exempt = chainExemptSet();
+        var seenB = {};
+        basket.forEach(function(b){
+          var it = ITEMS[b.name];
+          if(!it || it.kind !== "craft" || seenB[b.name]) return;
+          seenB[b.name] = true;
+          var fail = firstChainFailure(b.name, active, ctx, exempt, null);
+          if(!fail) return;
+          if(ingredientGap(fail.ing, ctx)) return;
+          var iit = ITEMS[fail.ing];
+          if(qm && fail.direct && iit && ((qm[facCanon(iit.facility)] || []).indexOf(fail.ing) > -1)) return;
+          lines.push("Your basket pick " + b.name + " — its chain isn't fully covered: " + fail.clause + (fail.via ? " (needed by its " + fail.via + ")" : "") + ". Your pick stays in the plan; covering it means staffing that link first.");
+        });
+      } catch(e){ chainBlockTrial = null; }
+      return lines;
+    }
+    /* Strip line group: the plan's own recipes left out by the
+       actively-making rule, each with its missing link. */
+    function chainBlockLines(){
+      var blocked = {};
+      try { blocked = chainBlockedCached(); } catch(e){ blocked = {}; }
+      return Object.keys(blocked).sort().map(function(r){
+        var fail = blocked[r];
+        return r + " left out — " + fail.clause + (fail.via ? " (needed by its " + fail.via + ")" : "");
+      });
+    }
     /* Strip line group 1: the chain gaps, grouped by ingredient
        so one missing source reads as one line however many
        recipes it blocks. */
@@ -4947,6 +5204,9 @@
       var gaps = chainGapsCached();
       var groups = {}, order = [];
       gaps.forEach(function(g){
+        /* A recipe the plan left out is named by its left-out
+           line (chainBlockLines), not again here. */
+        if(isChainBlocked(g.recipe)) return;
         var k = g.ingredient + "|" + g.reason;
         if(!groups[k]){ groups[k] = { ingredient:g.ingredient, reason:g.reason, recipes:[] }; order.push(k); }
         if(groups[k].recipes.indexOf(g.recipe) === -1) groups[k].recipes.push(g.recipe);
@@ -5128,7 +5388,7 @@
     }
     function planCheckIssues(){
       var lines = [];
-      [chainCheckLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines].forEach(function(fn){
+      [basketChainLines, chainBlockLines, chainCheckLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines].forEach(function(fn){
         try { fn().forEach(function(l){ lines.push(l); }); } catch(e){ /* one check failing never silences the rest */ }
       });
       return lines;
@@ -5157,7 +5417,7 @@
         return;
       }
       if(!issues.length){
-        el.innerHTML = '<div class="note note-good"><h4>✅ Plan check</h4><p>Everything checks out — every suggested recipe\'s ingredients are grown, gathered or produced inside this plan, and the queues, planting counts, crew and split levels all agree.</p>' + autoLine + '</div>';
+        el.innerHTML = '<div class="note note-good"><h4>✅ Plan check</h4><p>Everything checks out — every suggested recipe\'s ingredients are grown, gathered or produced inside this plan, every recipe the plan puts on a copy has its whole chain actively covered, and the queues, planting counts, crew and split levels all agree.</p>' + autoLine + '</div>';
         return;
       }
       var shown = issues.slice(0, 15);
@@ -5180,7 +5440,7 @@
       return { perCopy:perCopy, queued:queued };
     }
     function assignText(products, copies){
-      var a = assignProducts(orderForCopies(products), copies);
+      var a = assignProducts(orderForCopies((products || []).filter(function(n){ return !isChainBlocked(n); })), copies);
       if(!a.perCopy.length) return "";
       var s = a.perCopy.map(function(n, i){ return "Copy " + (i + 1) + ": " + n; }).join(" · ");
       if(a.queued.length) s += ". Takes turns, one at a time on the copies above: " + a.queued.join(", ") + " (a facility makes one thing at a time, so these wait for a copy to finish; put out another copy with the stepper and the next one runs side by side)";
@@ -8785,8 +9045,8 @@
     function extraAssignments(f, extraCount){
       var avail = pickProductsFor(f);
       if(!avail.length || extraCount <= 0) return [];
-      var planProds = orderForCopies(facilityPlanItems(f).filter(function(n){ return avail.indexOf(n) > -1; }));
-      var defProd = planProds[0] || avail[0];
+      var planProds = orderForCopies(facilityPlanItems(f).filter(function(n){ return avail.indexOf(n) > -1 && !isChainBlocked(n); }));
+      var defProd = planProds[0] || avail.filter(function(n){ return !isChainBlocked(n); })[0] || avail[0];
       var saved = (typeof extraPick !== "undefined" && extraPick && extraPick[f]) ? extraPick[f].map(function(n){ return (n === "__off__" || avail.indexOf(n) > -1) ? n : null; }) : null;
       var list = [];
       for(var i = 0; i < extraCount; i++) list.push(saved && saved[i] ? saved[i] : defProd);
@@ -8851,13 +9111,18 @@
     function facAssignments(f, planC, working){
       var avail = pickProductsFor(f);
       if(!avail.length || working <= 0) return [];
-      var planProds = orderForCopies(facilityPlanItems(f).filter(function(n){ return avail.indexOf(n) > -1; }));
+      /* Actively-making rule (Dec 2, 2026): a recipe the plan
+         itself suggested whose chain is not actively covered is
+         left out of the plan's own assignment — the copies pass
+         to the next products. Her hand-set picks below still win
+         position by position, blocked or not. */
+      var planProds = orderForCopies(facilityPlanItems(f).filter(function(n){ return avail.indexOf(n) > -1 && !isChainBlocked(n); }));
       var defs = [];
       if(planProds.length){
         var a = assignProducts(planProds, working);
         defs = a.perCopy.slice();
       }
-      while(defs.length < working) defs.push(planProds[0] || avail[0]);
+      while(defs.length < working) defs.push(planProds[0] || avail.filter(function(n){ return !isChainBlocked(n); })[0] || avail[0]);
       /* Added copies start on the added-copy defaults (extraPick's
          own list), so the two pickers never disagree on a copy. */
       var exList = extraAssignments(f, Math.max(0, working - planC));
@@ -10912,10 +11177,28 @@
          silent suggestion of an unstartable recipe. */
       var chainGapsPC = (typeof chainGapsCached === "function") ? chainGapsCached() : [];
       function chainRowsHtml(f){
-        var rows = chainGapsPC.filter(function(g){ return facCanon(g.facility) === facCanon(f); });
+        var rows = chainGapsPC.filter(function(g){ return facCanon(g.facility) === facCanon(f) && !isChainBlocked(g.recipe); });
         if(!rows.length) return "";
         return '<div class="zb-row"><span class="zb-k">Chain gap</span><span>' + rows.map(function(g){
           return "⚠️ " + esc(g.recipe) + " cannot start — " + esc(g.ingredient) + ": " + esc(g.reason);
+        }).join("<br />") + '</span></div>';
+      }
+      /* Recipes the plan itself left out at this facility
+         (actively-making rule, Dec 2, 2026): named here with the
+         missing link, in the same words as Plan Check — never
+         quietly queued, never silently assigned. Setting one on
+         a copy by hand above keeps it, with its warning. */
+      var chainBlockedPC = {};
+      try { chainBlockedPC = chainBlockedCached(); } catch(e){ chainBlockedPC = {}; }
+      function blockedRowsHtml(f){
+        var rows = Object.keys(chainBlockedPC).filter(function(r){
+          var it = ITEMS[r];
+          return it && facCanon(it.facility) === facCanon(f);
+        }).sort();
+        if(!rows.length) return "";
+        return '<div class="zb-row"><span class="zb-k">Left out</span><span>' + rows.map(function(r){
+          var fail = chainBlockedPC[r];
+          return "⚠️ " + esc(r) + " left out — " + esc(fail.clause) + (fail.via ? " (needed by its " + esc(fail.via) + ")" : "") + ". Set it on a copy yourself above and it stays, with a warning instead.";
         }).join("<br />") + '</span></div>';
       }
       function eModeRowHtml(f){
@@ -11091,6 +11374,7 @@
           '<div class="zb-row"><span class="zb-k">Why</span><span>' + (pinC > 0 && planC <= 0 ? "Pinned in Always staffed in Step 1: it stays out and staffed even when no recipe uses it" : planC > 0 ? "This plan uses it, so it is out: only as many copies as the plan needs, plus any you add" : "You put this out yourself from the add-a-facility list below; the plan does not need it") + '</span></div>' +
           queueRowsHtml(f, false) +
           chainRowsHtml(f) +
+          blockedRowsHtml(f) +
           "</div>" + (facList.length ? facPickHtml(f, floorC, working) : extraPickHtml(f, planC, working)) + "</div>");
       });
       var addPanel = addFacilityPanelHtml(climateUsed, usedCounts, allNeed);
