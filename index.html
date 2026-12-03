@@ -360,6 +360,12 @@
       .sugg-lines p{margin:0;font-weight:600}
       .sugg-plot-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
       .sugg-plot-list li{background:var(--bg-soft);border:2px solid var(--card-line);border-radius:10px;padding:8px 11px;font-weight:700}
+      /* Standing Orders (run until stopped) */
+      .standing-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+      .standing-list li{background:#fff;border:2px solid var(--card-line);border-radius:10px;padding:8px 11px;font-weight:700}
+      .standing-list li.filler{background:var(--gold-bg)}
+      .standing-list li.bau{border-style:dashed;opacity:.85}
+      .standing-list .why{display:block;font-size:.86rem;color:var(--ink-soft);font-weight:700;margin-top:2px}
       .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font-weight:800;opacity:0;pointer-events:none;transition:all .25s ease;z-index:50;max-width:92vw;text-align:center}
       .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
       footer{margin-top:44px;border-top:2px solid var(--card-line);padding-top:18px;color:var(--ink-soft);font-weight:600;font-size:.94rem}
@@ -394,6 +400,7 @@
         <a href="#basket">🧺 Step 2 · Recipe Basket</a>
         <a href="#strategy">🎯 Step 3 · Strategy</a>
         <a href="#bestplan">⭐ Step 4 · Strategy Plan</a>
+        <a href="#standing">🔁 Standing Orders</a>
         <a href="#power">⚡ Power &amp; E-Mode</a>
         <a href="#growing">🌱 What You're Growing</a>
         <a href="#rv" id="rvNavLink" hidden>🚐 Level Up Bill</a>
@@ -598,6 +605,10 @@
             <button class="btn btn-primary" id="findBestBtn" type="button" disabled>↻ Refresh the plan now</button>
             <span class="src" id="findBestHint" style="align-self:center">Pick a strategy above first — Level Up or Goals — and its plan builds on the spot.</span>
           </div>
+          <div class="hide-row">
+            <label class="hide-toggle" for="standingTogglePlan"><input type="checkbox" class="standing-toggle-input" id="standingTogglePlan" /> <span>🔁 Run until stopped — Standing Orders</span></label>
+            <span class="hide-hint">On: the plan's output becomes <strong>standing assignments</strong> — one job per facility copy, fields and gatherers split in chain proportions — in the <a href="#standing">Standing Orders section</a> right below, and Plan Check, Power &amp; E-Mode, Add &amp; Adjust and the Suggested Layout all follow those assignments. Off: batch counts, exactly as now — nothing else changes.</span>
+          </div>
           <div id="bestPlanOut">
             <div class="empty-plan">Your strategy plan appears here. Pick your RV level in Step 1 at the top of this page first, then pick a strategy above — its plan builds on the spot, no tap needed.</div>
           </div>
@@ -608,6 +619,23 @@
           <p>Sell prices: shop price research (checked Oct 24, 2026).<br /><span class="verdict v-ok">Cross-checked</span> = two sources agree. <span class="verdict v-mix">Single source, spot-check in game</span> = Aniiland only. <span class="verdict v-lock">No verified sell price</span> = can't earn Home Coins.<br />Star items are in but flagged <span class="verdict v-mix">Not verified yet, included because it makes sense</span>; the plan says how much of the rate rests on them. Aniimo XP and Mineral Sand per run have no checked figures — flagged, never made up.</p>
         </div>
         <p class="src" style="margin-top:16px">Plan built? <a href="#power">Next: Power &amp; E-Mode — the planner's call on generators and poles for this plan, below ↓</a> Your Mines are picked from this plan on the Mine block in Facilities out in Step 5, never before it — and they refresh with it on every change.</p>
+      </section>
+
+      <div class="pawdiv" aria-hidden="true">🐾 🐾 🐾</div>
+
+      <!-- ================= STANDING ORDERS ================= -->
+      <section id="standing">
+        <div class="sec-head"><span class="sec-num">🔁</span><h2>🔁 Standing Orders — Run Until Stopped</h2></div>
+        <p class="sec-sub">Most plans don't need rounds counted out — they need every facility on <strong>one job, running until you stop it</strong>. Turn Standing Orders on and the planner resolves your whole plan the way it already thinks — <strong>basket chains first, with first claim on copies and plots, then your strategy's picks</strong> under the same net-value, scarcity, gate, why-this and left-out rules — and reads it back as standing assignments instead of batch counts: <strong>one job per facility copy</strong>, copies shared across a chain's links <strong>in proportion to what each link consumes</strong> so no link starves the next, spare copies on the <strong>best money job that facility can run</strong>, fields planted in chain proportions, and gatherers split by what the plan actually drinks and eats. Where the planner's data carries a recipe's <strong>workload</strong>, pacing uses it; where no batch time is verified, the assignment says so — <strong>sized by ingredients — time not verified</strong> — and no time is ever invented. Plan Check, the Power &amp; E-Mode per-copy checklist and picture, the per-copy picks in Add &amp; Adjust, and the Suggested Layout all work from these assignments while the toggle is on. Turn it off and every surface goes back to batch counts, unchanged.</p>
+
+        <div class="card">
+          <div class="hide-row" style="margin-top:0">
+            <label class="hide-toggle" for="standingToggleMain"><input type="checkbox" class="standing-toggle-input" id="standingToggleMain" /> <span>🔁 Run until stopped (Standing Orders)</span></label>
+            <span class="hide-hint">The same switch as the one in Step 4 — both flip together. Nothing is saved between sessions, like everything else on this page.</span>
+          </div>
+          <div id="standingOut" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+        <p class="src" style="margin-top:16px">Assignments set? <a href="#power">Next: Power &amp; E-Mode — sized to the copies these assignments run, below ↓</a></p>
       </section>
 
       <div class="pawdiv" aria-hidden="true">🐾 🐾 🐾</div>
@@ -2282,6 +2310,22 @@
     /* The compact call, printed inside the basket plan and the strategy
        plan where the old all-on line used to sit. */
     function powerHeadroomHtml(facWorking){
+      /* Standing Orders: while the toggle is on, the copies a plan
+         runs are the standing assignments' copies (every copy with a
+         job), so the headroom line — and the effective call built
+         from it — sizes the grid to the standing set, not to one
+         batch cycle's working counts. */
+      if(typeof standingOn !== "undefined" && standingOn){
+        try {
+          var fwS = {};
+          Object.keys(facWorking || {}).forEach(function(k){ fwS[k] = facWorking[k]; });
+          var sjS = standingJobsMap();
+          Object.keys(sjS).forEach(function(f){
+            if(sjS[f] > 0) fwS[f] = Math.max(fwS[f] || 0, facCount(f) > 0 ? Math.min(sjS[f], facCount(f)) : sjS[f]);
+          });
+          facWorking = fwS;
+        } catch(e){ /* the batch counts stand */ }
+      }
       var pp = effectivePowerPlan(facWorking);
       if(pp.genLvl === 0){
         if(pp.rvGenLvl === 0){
@@ -2329,6 +2373,18 @@
         }
         alwaysList.forEach(function(f){ var c = alwaysCount(f); if(c > 0) fw[f] = Math.max(fw[f] || 0, deployedCount(f, c)); });
         applyAddedPower(fw);
+        /* Standing Orders: while the toggle is on, every copy with a
+           standing assignment is a working copy — chain jobs, money
+           fillers and business-as-usual gatherers alike — so the
+           Power & E-Mode checklist and picture, the crew's E-Mode
+           read and the Suggested Layout's on/off marks all size
+           themselves to the standing set from this one map. */
+        if(typeof standingOn !== "undefined" && standingOn){
+          var sjW = standingJobsMap();
+          Object.keys(sjW).forEach(function(f){
+            if(sjW[f] > 0) fw[f] = Math.max(fw[f] || 0, facCount(f) > 0 ? Math.min(sjW[f], facCount(f)) : sjW[f]);
+          });
+        }
       } catch(e){ /* the panel falls back to whatever was gathered */ }
       return fw;
     }
@@ -5003,7 +5059,8 @@
            judgement lines: the plan was built and Step 4 full,
            while the strip still claimed nothing was picked). */
         return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {})]) +
-          "|bp:" + ((typeof bpResult !== "undefined" && bpResult) ? (bpBuiltSig || "built") : "none");
+          "|bp:" + ((typeof bpResult !== "undefined" && bpResult) ? (bpBuiltSig || "built") : "none") +
+          "|standing:" + ((typeof standingOn !== "undefined" && standingOn) ? "1" : "0");
       } catch(e){
         return basket.map(function(b){ return b.name; }).join(",") + "|" + Object.keys(facCounts).map(function(f){ return f + facCounts[f] + "/" + facLevels[f]; }).join(",");
       }
@@ -5419,7 +5476,7 @@
     }
     function planCheckIssues(){
       var lines = [];
-      [chainCheckLines, leftOutCheckLines, strategyDropLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines].forEach(function(fn){
+      [chainCheckLines, leftOutCheckLines, strategyDropLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines, standingCheckLines].forEach(function(fn){
         try { fn().forEach(function(l){ lines.push(l); }); } catch(e){ /* one check failing never silences the rest */ }
       });
       return lines;
@@ -5439,6 +5496,10 @@
       var el = document.getElementById("planCheckOut");
       if(!el) return;
       runChainCompletion();
+      /* The Standing Orders section repaints on the same pass as
+         every plan surface (renderPlan and renderBestPlan both end
+         here), so its assignments can never sit stale on an old plan. */
+      if(typeof renderStanding === "function"){ try { renderStanding(); } catch(e){} }
       var sig = planCheckSig();
       if(planCheckCache.sig !== sig) planCheckCache = { sig:sig, issues:planCheckIssues(), has:planCheckHasPlan() };
       var issues = planCheckCache.issues || [];
@@ -8037,6 +8098,18 @@
       if(!planProds.length) planProds = avail.slice(0, 1);
       var defs = [];
       for(var i = 0; i < working; i++) defs.push(planProds[Math.min(i, planProds.length - 1)]);
+      /* Standing Orders: while the toggle is on, the defaults are the
+         standing assignments for this facility (the Wells' water split,
+         the Sandcastle's salt, and so on), copy by copy. Her saved
+         picks below still replace them position by position. */
+      var sDefsG = (typeof standingPickList === "function") ? standingPickList(f, working) : null;
+      if(sDefsG){
+        defs = [];
+        for(var gi = 0; gi < working; gi++){
+          var gn = sDefsG[Math.min(gi, sDefsG.length - 1)];
+          defs.push(avail.indexOf(gn) > -1 ? gn : (defs[0] || avail[0]));
+        }
+      }
       /* Position-preserving re-check: a pick that no longer fits
          her level or RV becomes a blank in ITS OWN slot (the plan's
          assignment fills that copy), never a deletion — deleting
@@ -8212,6 +8285,25 @@
     function facAssignments(f, planC, working){
       var avail = pickProductsFor(f);
       if(!avail.length || working <= 0) return [];
+      /* Standing Orders: while the toggle is on, every copy's default
+         job is its standing assignment — chain jobs in consumption
+         proportion, then money fillers — instead of the batch plan's
+         assignment. Her saved per-copy picks still win, position by
+         position, exactly as they do over the batch defaults. */
+      if(typeof standingOn !== "undefined" && standingOn && typeof standingPickList === "function"){
+        var sListF = standingPickList(f, working);
+        if(sListF){
+          var defsF = [];
+          for(var si = 0; si < working; si++){
+            var sn = sListF[Math.min(si, sListF.length - 1)];
+            defsF.push(avail.indexOf(sn) > -1 ? sn : (defsF[0] || avail[0]));
+          }
+          var savedF = (typeof facPick !== "undefined" && facPick && facPick[f]) ? facPick[f].map(function(n){ return (n === "__off__" || avail.indexOf(n) > -1) ? n : null; }) : null;
+          var outF = [];
+          for(var sj = 0; sj < working; sj++) outF.push(savedF && savedF[sj] ? savedF[sj] : defsF[sj]);
+          return outF;
+        }
+      }
       var res = planActiveResolution();
       var resList = res.prodsByFac[facCanon(f)];
       var planProds = resList ? resList.filter(function(n){ return avail.indexOf(n) > -1; })
@@ -9498,6 +9590,27 @@
        one layout and the totals it has to reach. */
     var CLIM_BUILDINGS = ["Cooling Unit", "Heat Furnace", "Sunlamp"];
     function combinedLayoutCounts(autoGroups, bpGroups, manualGroups){
+      /* Standing Orders: while the toggle is on, the field layout —
+         Step 5's zones and the Suggested Layout board alike, both of
+         which read their counts here — plants the standing split:
+         support crops sized to the chains they feed, the remaining
+         plots to the plan's main crops, inside the same per-level
+         caps and hard caps. Crops she added by hand that the standing
+         split does not plant ride along on top, as they always have. */
+      if(typeof standingOn !== "undefined" && standingOn && typeof standingFieldCounts === "function"){
+        var sCounts = null;
+        try { sCounts = standingFieldCounts(); } catch(e){ sCounts = null; }
+        if(sCounts){
+          var countsS = {};
+          Object.keys(sCounts).forEach(function(n){ if(sCounts[n] > 0) countsS[n] = sCounts[n]; });
+          (manualGroups || []).forEach(function(gs){
+            (gs || []).forEach(function(g){
+              g.crops.forEach(function(n){ if(!(n in countsS)) countsS[n] = (countsS[n] || 0) + g.counts[n]; });
+            });
+          });
+          return countsS;
+        }
+      }
       var counts = {};
       [autoGroups, bpGroups, manualGroups].forEach(function(gs){
         (gs || []).forEach(function(g){
@@ -13173,6 +13286,669 @@
       renderMines();
       renderPlanCheck();
     }
+
+    /* ============ Standing Orders — run until stopped ============
+       The plan, read as standing assignments instead of batch counts
+       (player's ask, Dec 3, 2026). The toggle changes the OUTPUT, never
+       the plan: the resolved plan is the same whole the rest of the
+       planner already built — the basket's chains first, with first
+       claim on copies and plots (computePlan), then the strategy's
+       picks under the whole-plan judgement (findBestPlan: net value,
+       scarcity, gates, why-this, left-out) — merged in
+       combinedGrossMap. Standing mode then assigns:
+       - one job per facility copy, copies shared across a chain's
+         links in proportion to what each link consumes, so no link
+         starves the next. Pacing uses the planner's own workload data
+         where a recipe carries it; everywhere else the share is the
+         ingredient proportion and the assignment is labelled
+         "sized by ingredients — time not verified". No batch time is
+         ever invented: craft and gather times are not in the verified
+         data, and this mode says so instead of guessing.
+       - spare copies at a processing facility get that facility's
+         best remaining money job under the same net-value rule the
+         strategy uses (bpMargin > 0, gates via bpChainOk, the active
+         resolution's left-out set respected), labelled money filler.
+         A copy with no such job stands idle and says why.
+       - fields: a planting split in chain proportions — support
+         crops sized to the chains they feed first, the remaining
+         plots to the plan's main crops — inside the per-level plot
+         caps and the hard land caps, packed into climate zones by
+         the field layout's own packer (center rule), with the
+         climate units that packing needs counted against Step 1.
+       - gatherers: copies split across the products the plan
+         actually consumes at that facility, in consumption
+         proportion (the Wells across the waters the plan drinks,
+         first of all); a gatherer the plan never calls on is shown
+         as business as usual, never silently dropped.
+       While the toggle is on, the standing set is what the rest of
+       the planner runs on: currentPlanWorking and powerHeadroomHtml
+       read standingJobsMap, the Step 5 per-copy picks default from
+       standingPickList, the field layout and the Suggested Layout
+       plant standingFieldCounts, and Plan Check adds
+       standingCheckLines. Off, none of those readers change their
+       answers at all. */
+    var standingOn = false;
+    var standingCache = { sig:null, res:null };
+    var STANDING_GATHER_FACS = ["Well", "Tidewhisper Sandcastle", "Dewy House", "Nimbus Bed", "Starfall Hammock", "Floral Windmill"];
+    var STANDING_NOT_FACS = { "Farmland":true, "Woodland":true, "Cooling Unit":true, "Heat Furnace":true, "Sunlamp":true, "Storage Unit":true, "Hatchinator":true, "Crackle Generator":true, "Crackle Power Pole":true };
+
+    function standingHasPlan(){
+      return basket.length > 0 || !!(typeof bpResult !== "undefined" && bpResult);
+    }
+    /* One product's share weight inside its facility: how much of it
+       the resolved plan consumes, paced by workload where the recipe
+       carries one. */
+    function standingProductWeight(name, gross){
+      var it = ITEMS[name];
+      if(!it) return { w:0, paced:false, workload:0 };
+      if(it.kind === "craft"){
+        var b = (gross[name] || 0) / (it.yld || 1);
+        if(it.workload > 0) return { w:b * it.workload, paced:true, workload:it.workload };
+        return { w:b, paced:false, workload:0 };
+      }
+      if(it.kind === "gather"){
+        var ey = effYld(it);
+        return { w:ey ? (gross[name] || 0) / ey : 1, paced:false, workload:0 };
+      }
+      return { w:0, paced:false, workload:0 };
+    }
+    /* Share `copies` copies across products in proportion to weight:
+       every product gets a copy before any product gets a second one
+       (so no link starves), the rest follow the weights by largest
+       remainder, and products past the copies queue and take turns. */
+    function standingAlloc(products, copies){
+      var sorted = products.slice().sort(function(a, b){ return b.w - a.w || (a.name < b.name ? -1 : 1); });
+      var counts = {}, perCopy = [], queued = [];
+      if(!sorted.length) return { counts:counts, perCopy:perCopy, queued:queued };
+      if(copies <= 0){
+        queued = sorted.map(function(p){ return p.name; });
+        return { counts:counts, perCopy:perCopy, queued:queued };
+      }
+      if(sorted.length > copies){
+        sorted.forEach(function(p, i){
+          if(i < copies){ counts[p.name] = 1; perCopy.push(p.name); }
+          else queued.push(p.name);
+        });
+        return { counts:counts, perCopy:perCopy, queued:queued };
+      }
+      sorted.forEach(function(p){ counts[p.name] = 1; });
+      var rem = copies - sorted.length;
+      if(rem > 0){
+        var totW = sorted.reduce(function(a, p){ return a + p.w; }, 0);
+        var shares = sorted.map(function(p){
+          var raw = totW > 0 ? rem * p.w / totW : rem / sorted.length;
+          var fl = Math.floor(raw);
+          return { name:p.name, add:fl, frac:raw - fl };
+        });
+        var usedS = shares.reduce(function(a, s){ return a + s.add; }, 0);
+        shares.sort(function(a, b){ return b.frac - a.frac || (a.name < b.name ? -1 : 1); });
+        var leftS = rem - usedS, ii = 0;
+        while(leftS > 0 && shares.length){ shares[ii % shares.length].add++; leftS--; ii++; }
+        shares.forEach(function(s){ counts[s.name] += s.add; });
+      }
+      sorted.forEach(function(p){ for(var k = 0; k < counts[p.name]; k++) perCopy.push(p.name); });
+      return { counts:counts, perCopy:perCopy, queued:queued };
+    }
+    /* Largest-remainder split of `total` plots across weighted crops. */
+    function standingLrDist(items, total){
+      var out = {};
+      items.forEach(function(it){ out[it.name] = 0; });
+      if(total <= 0 || !items.length) return out;
+      var totW = items.reduce(function(a, it){ return a + it.w; }, 0);
+      var shares = items.map(function(it){
+        var raw = totW > 0 ? total * it.w / totW : total / items.length;
+        var fl = Math.floor(raw);
+        return { name:it.name, n:fl, frac:raw - fl };
+      });
+      var used = shares.reduce(function(a, s){ return a + s.n; }, 0);
+      shares.sort(function(a, b){ return b.frac - a.frac || (a.name < b.name ? -1 : 1); });
+      var left = total - used, i = 0;
+      while(left > 0 && shares.length){ shares[i % shares.length].n++; left--; i++; }
+      shares.forEach(function(s){ out[s.name] = s.n; });
+      return out;
+    }
+    /* The best money job left for one facility, under the strategy's
+       own net-value rule: verified sell price, whole chain makeable
+       at her setup (bpChainOk), ingredients worth less than the
+       product (bpMargin > 0), not already a chain job here and not
+       a recipe the active resolution left out. */
+    function standingMoneyFiller(f, exclude){
+      var leftOut = {};
+      try { leftOut = planLeftOutSet(); } catch(e){ leftOut = {}; }
+      var best = null;
+      Object.keys(ITEMS).forEach(function(n){
+        var it = ITEMS[n];
+        if(!it || it.kind !== "craft") return;
+        if(facCanon(it.facility) !== facCanon(f)) return;
+        if(exclude[n] || leftOut[n]) return;
+        if(SELL[n] === undefined) return;
+        if(!bpChainOk(n)) return;
+        var m = bpMargin(n);
+        if(m === null || m <= 0) return;
+        if(!best || m > best.margin || (m === best.margin && n < best.name)) best = { name:n, margin:m };
+      });
+      return best;
+    }
+    /* Per-level caps on a standing field split: plantings of crops at
+       Lv L or above never pass the plots standing at Lv L or above.
+       Excess comes off the largest plantings at that level first;
+       plots freed that way are handed to crops that still have level
+       room, main crops first. */
+    function standingEnforceCaps(fac, counts, crops, total){
+      var lvlOf = {};
+      crops.forEach(function(c){ lvlOf[c.name] = ITEMS[c.name].lvl; });
+      for(var iter = 0; iter < 10; iter++){
+        var changed = false;
+        var lvls = [];
+        Object.keys(counts).forEach(function(n){ if(counts[n] > 0 && lvls.indexOf(lvlOf[n]) === -1) lvls.push(lvlOf[n]); });
+        lvls.sort(function(a, b){ return b - a; });
+        lvls.forEach(function(L){
+          var cap = plotsAtOrAbove(fac, L);
+          if(!(cap > 0)) return;
+          var names = Object.keys(counts).filter(function(n){ return lvlOf[n] >= L && counts[n] > 0; });
+          var sum = names.reduce(function(a, n){ return a + counts[n]; }, 0);
+          var excess = sum - cap;
+          if(excess <= 0) return;
+          names.sort(function(a, b){ return counts[b] - counts[a] || (a < b ? -1 : 1); });
+          names.forEach(function(n){
+            if(excess <= 0) return;
+            var cut = Math.min(counts[n], excess);
+            counts[n] -= cut; excess -= cut; changed = true;
+          });
+        });
+        var usedNow = Object.keys(counts).reduce(function(a, n){ return a + counts[n]; }, 0);
+        var free = total - usedNow;
+        if(free <= 0) break;
+        var cands = crops.filter(function(c){
+          var mapNow = {};
+          Object.keys(counts).forEach(function(n){ mapNow[n] = counts[n]; });
+          return cropLevelRoom(c.name, mapNow) > 0;
+        }).sort(function(a, b){
+          if(a.support !== b.support) return a.support ? 1 : -1;
+          return b.runs - a.runs || (a.name < b.name ? -1 : 1);
+        });
+        if(!cands.length) break;
+        var gave = false;
+        for(var fi = 0; fi < free; fi++){
+          var c = cands[fi % cands.length];
+          var map2 = {};
+          Object.keys(counts).forEach(function(n){ map2[n] = counts[n]; });
+          if(cropLevelRoom(c.name, map2) <= 0) continue;
+          counts[c.name]++; gave = true;
+        }
+        if(!gave && !changed) break;
+      }
+    }
+    /* The standing planting split for both lands, from the resolved
+       plan's own plot runs (basket plan + strategy plan, the same
+       runs the batch layout plants). */
+    function standingFieldSplit(gross){
+      var runsMap = {};
+      var bp0 = computePlan();
+      Object.keys(bp0.runs || {}).forEach(function(n){
+        var it = ITEMS[n];
+        if(it && it.kind === "grow" && (bp0.runs[n] || 0) > 0) runsMap[n] = (runsMap[n] || 0) + bp0.runs[n];
+      });
+      if(typeof bpResult !== "undefined" && bpResult && bpResult.exp){
+        Object.keys(bpResult.exp.runs || {}).forEach(function(n){
+          var it = ITEMS[n];
+          if(it && it.kind === "grow" && (bpResult.exp.runs[n] || 0) > 0) runsMap[n] = (runsMap[n] || 0) + bpResult.exp.runs[n];
+        });
+      }
+      var rawPlots = {};
+      if(typeof bpResult !== "undefined" && bpResult && bpResult.rawPicks){
+        bpResult.rawPicks.forEach(function(p){ rawPlots[p.name] = (rawPlots[p.name] || 0) + p.plots; });
+      }
+      Object.keys(rawPlots).forEach(function(n){ if(!(runsMap[n] > 0)) runsMap[n] = rawPlots[n]; });
+      var lands = {};
+      ["Farmland", "Woodland"].forEach(function(fac){
+        var total = facCount(fac);
+        var crops = Object.keys(runsMap).filter(function(n){ return ITEMS[n].facility === fac; }).map(function(n){
+          var feeds = Object.keys(gross).filter(function(r){
+            var rit = ITEMS[r];
+            return rit && rit.kind === "craft" && rit.needs && rit.needs[n];
+          }).sort();
+          return { name:n, runs:runsMap[n], support:feeds.length > 0 && !rawPlots[n], feeds:feeds };
+        });
+        var counts = {};
+        crops.forEach(function(c){ counts[c.name] = 0; });
+        if(total > 0 && crops.length){
+          var support = crops.filter(function(c){ return c.support; });
+          var main = crops.filter(function(c){ return !c.support; });
+          var supNeed = support.reduce(function(a, c){ return a + c.runs; }, 0);
+          if(!support.length){
+            var d0 = standingLrDist(main.map(function(c){ return { name:c.name, w:c.runs }; }), total);
+            Object.keys(d0).forEach(function(n){ counts[n] = d0[n]; });
+          } else if(supNeed >= total){
+            var d1 = standingLrDist(support.map(function(c){ return { name:c.name, w:c.runs }; }), total);
+            Object.keys(d1).forEach(function(n){ counts[n] = d1[n]; });
+          } else {
+            support.forEach(function(c){ counts[c.name] = c.runs; });
+            var rem = total - supNeed;
+            if(main.length){
+              if(rem >= main.length){
+                main.forEach(function(c){ counts[c.name] = 1; });
+                var d2 = standingLrDist(main.map(function(c){ return { name:c.name, w:c.runs }; }), rem - main.length);
+                Object.keys(d2).forEach(function(n){ counts[n] += d2[n]; });
+              } else {
+                var d3 = standingLrDist(main.map(function(c){ return { name:c.name, w:c.runs }; }), rem);
+                Object.keys(d3).forEach(function(n){ counts[n] += d3[n]; });
+              }
+            } else {
+              var d4 = standingLrDist(support.map(function(c){ return { name:c.name, w:c.runs }; }), rem);
+              Object.keys(d4).forEach(function(n){ counts[n] += d4[n]; });
+            }
+          }
+          standingEnforceCaps(fac, counts, crops, total);
+        }
+        var used = Object.keys(counts).reduce(function(a, n){ return a + counts[n]; }, 0);
+        lands[fac] = {
+          total:total, used:used, unassigned:Math.max(0, total - used),
+          rows:crops.filter(function(c){ return counts[c.name] > 0; })
+            .sort(function(a, b){
+              if(a.support !== b.support) return a.support ? 1 : -1;
+              return counts[b.name] - counts[a.name] || (a.name < b.name ? -1 : 1);
+            })
+            .map(function(c){ return { name:c.name, plots:counts[c.name], role:c.support ? "support" : "main", feeds:c.feeds }; })
+        };
+      });
+      var fieldCounts = {};
+      Object.keys(lands).forEach(function(fac){
+        lands[fac].rows.forEach(function(r){ fieldCounts[r.name] = r.plots; });
+      });
+      return { lands:lands, counts:fieldCounts };
+    }
+    function standingComputeFresh(){
+      var gross = combinedGrossMap();
+      var has = standingHasPlan();
+      var needAll = {};
+      try { needAll = allFacilityNeedCounts(); } catch(e){ needAll = {}; }
+      var byFac = {};
+      Object.keys(gross).forEach(function(n){
+        var it = ITEMS[n];
+        if(!it || !(gross[n] > 0) || it.kind === "grow") return;
+        var f = facCanon(it.facility);
+        if(STANDING_NOT_FACS[f]) return;
+        var pw = standingProductWeight(n, gross);
+        (byFac[f] = byFac[f] || []).push({ name:n, w:pw.w, paced:pw.paced, workload:pw.workload, kind:it.kind });
+      });
+      var allFacNames = {};
+      Object.keys(byFac).forEach(function(f){ allFacNames[f] = true; });
+      Object.keys(FAC_RV).forEach(function(f){ if(!STANDING_NOT_FACS[f] && facCount(f) > 0) allFacNames[f] = true; });
+      STANDING_GATHER_FACS.forEach(function(f){ if(facCount(f) > 0) allFacNames[f] = true; });
+      var facs = {};
+      Object.keys(allFacNames).forEach(function(f){
+        var owned = facCount(f);
+        var prods = byFac[f] || [];
+        var entry = { fac:f, owned:owned, jobs:[], queued:[], bau:false, noJobCopies:0 };
+        if(STANDING_GATHER_FACS.indexOf(f) > -1){
+          if(prods.length && owned > 0){
+            var ag = standingAlloc(prods, owned);
+            entry.jobs = prods.filter(function(p){ return ag.counts[p.name] > 0; })
+              .sort(function(a, b){ return ag.counts[b.name] - ag.counts[a.name] || (a.name < b.name ? -1 : 1); })
+              .map(function(p){ return { name:p.name, copies:ag.counts[p.name], kind:"chain", paced:p.paced, workload:p.workload }; });
+            entry.queued = ag.queued;
+          } else if(owned > 0){ entry.bau = true; }
+          facs[f] = entry;
+          return;
+        }
+        if(f === "Mine"){
+          var mineCopies = owned;
+          try {
+            var ms = currentMinePicks();
+            var mOut = (ms.blockOut != null ? ms.blockOut : ms.totalOut) || 0;
+            if(mOut > 0) mineCopies = owned > 0 ? Math.min(mOut, owned) : mOut;
+          } catch(e){ /* the owned count stands */ }
+          var mProds = prods.filter(function(p){ return p.name !== "Mineral Sand"; });
+          if(mProds.length && mineCopies > 0){
+            var am = standingAlloc(mProds, mineCopies);
+            entry.jobs = mProds.filter(function(p){ return am.counts[p.name] > 0; })
+              .sort(function(a, b){ return am.counts[b.name] - am.counts[a.name] || (a.name < b.name ? -1 : 1); })
+              .map(function(p){ return { name:p.name, copies:am.counts[p.name], kind:"chain", paced:p.paced, workload:p.workload }; });
+            entry.queued = am.queued;
+          } else if(owned > 0){ entry.bau = true; }
+          facs[f] = entry;
+          return;
+        }
+        /* Processing facility: chain copies are the copies the
+           resolved plan itself works here; the rest are spare. */
+        var chainCopies = 0;
+        if(prods.length){
+          chainCopies = needAll[f] || 0;
+          if(!(chainCopies > 0)) chainCopies = prods.length;
+          chainCopies = owned > 0 ? Math.min(chainCopies, owned) : 0;
+        }
+        var a2 = standingAlloc(prods, chainCopies);
+        entry.jobs = prods.filter(function(p){ return a2.counts[p.name] > 0; })
+          .sort(function(a, b){ return a2.counts[b.name] - a2.counts[a.name] || (a.name < b.name ? -1 : 1); })
+          .map(function(p){ return { name:p.name, copies:a2.counts[p.name], kind:"chain", paced:p.paced, workload:p.workload }; });
+        entry.queued = a2.queued;
+        var spare = owned - a2.perCopy.length;
+        if(spare > 0 && prods.length >= 0 && owned > 0){
+          var exclude = {};
+          prods.forEach(function(p){ exclude[p.name] = true; });
+          a2.queued.forEach(function(n){ exclude[n] = true; });
+          var fill = standingMoneyFiller(f, exclude);
+          if(fill) entry.jobs.push({ name:fill.name, copies:spare, kind:"filler", margin:fill.margin });
+          else entry.noJobCopies = spare;
+        }
+        /* A processing facility the plan never calls on and that has
+           no honest money job (the building tiers, the Aniipod Maker:
+           no verified sell prices) is not an idle standing copy to
+           report — it simply has no standing assignment, the same
+           answer its Step 4 row gives. */
+        if(!prods.length && !entry.jobs.length && !entry.queued.length) entry.empty = true;
+        facs[f] = entry;
+      });
+      var facOrder = Object.keys(facs).filter(function(f){ return !facs[f].empty; }).sort(function(a, b){
+        var da = BP_FAC_ORDER.indexOf(a), db = BP_FAC_ORDER.indexOf(b);
+        if(da === -1) da = 999; if(db === -1) db = 999;
+        return da - db || (a < b ? -1 : 1);
+      });
+      var fs = standingFieldSplit(gross);
+      var starN = (gross["Star"] || 0) > 0, scalesN = (gross["Scales"] || 0) > 0;
+      var fieldPlan = null;
+      try {
+        if(Object.keys(fs.counts).length) fieldPlan = computeFieldLayout(fs.counts, starN && facCount("Starfall Hammock") > 0, scalesN && facCount("Floral Windmill") > 0);
+      } catch(e){ fieldPlan = null; }
+      var climateNeeded = { "Sunlamp":0, "Heat Furnace":0, "Cooling Unit":0 };
+      if(fieldPlan && fieldPlan.field) (fieldPlan.field.zoneList || []).forEach(function(z){
+        if(climateNeeded[z.building] !== undefined) climateNeeded[z.building]++;
+      });
+      var totals = { copiesRunning:0, chainCopies:0, fillerCopies:0, facilities:0 };
+      facOrder.forEach(function(f){
+        var e = facs[f];
+        var ran = e.jobs.reduce(function(a, j){ return a + j.copies; }, 0) + (e.bau ? e.owned : 0);
+        if(ran > 0){ totals.facilities++; totals.copiesRunning += ran; }
+        e.jobs.forEach(function(j){
+          if(j.kind === "chain") totals.chainCopies += j.copies;
+          else totals.fillerCopies += j.copies;
+        });
+      });
+      return { hasPlan:has, gross:gross, facs:facs, facOrder:facOrder, fields:fs.lands, fieldCounts:fs.counts, fieldPlan:fieldPlan, climateNeeded:climateNeeded, totals:totals };
+    }
+    function standingCompute(){
+      if(!standingOn) return null;
+      var sig = null;
+      try { sig = planCheckSig(); } catch(e){ sig = null; }
+      if(standingCache.res && standingCache.sig === sig) return standingCache.res;
+      var res = null;
+      try { res = standingComputeFresh(); } catch(e){ res = null; }
+      standingCache = { sig:sig, res:res };
+      return res;
+    }
+    /* { facility: copies running } for every facility the standing
+       assignments set running — the map the power call, the crew and
+       the Suggested Layout read while the toggle is on. */
+    function standingJobsMap(){
+      var res = standingCompute();
+      if(!res) return {};
+      var m = {};
+      Object.keys(res.facs).forEach(function(f){
+        var e = res.facs[f];
+        var n = e.jobs.reduce(function(a, j){ return a + j.copies; }, 0) + (e.bau ? e.owned : 0);
+        if(n > 0) m[f] = n;
+      });
+      return m;
+    }
+    /* The standing per-copy job list for one facility, in copy order
+       (chain jobs in consumption order, then money fillers), or null
+       when standing mode is off or the facility has no standing job —
+       the Step 5 pick defaults read this. */
+    function standingPickList(f, working){
+      if(!standingOn) return null;
+      var res = standingCompute();
+      if(!res) return null;
+      var e = res.facs[facCanon(f)];
+      if(!e || !e.jobs.length) return null;
+      var list = [];
+      e.jobs.forEach(function(j){ for(var k = 0; k < j.copies; k++) list.push(j.name); });
+      return list.length ? list : null;
+    }
+    /* The standing field split as a plain { crop: plots } map — the
+       counts the field layout and the Suggested Layout plant while
+       the toggle is on. */
+    function standingFieldCounts(){
+      if(!standingOn) return null;
+      var res = standingCompute();
+      if(!res || !res.hasPlan) return null;
+      return Object.keys(res.fieldCounts).length ? res.fieldCounts : null;
+    }
+    /* Plan Check's standing lines: queues the standing set cannot
+       give a copy of their own, climate units the split needs past
+       the Step 1 counts, copies with no money job, and plots the
+       level caps leave unplanted. */
+    function standingCheckLines(){
+      if(!standingOn) return [];
+      var res = standingCompute();
+      if(!res) return [];
+      if(!res.hasPlan) return ["Standing Orders is on, but there is no plan yet — pick recipes in Step 2 or a strategy in Step 3 and the standing assignments are worked out from that plan, basket chains first."];
+      var lines = [];
+      res.facOrder.forEach(function(f){
+        var e = res.facs[f];
+        if(e.queued.length && e.owned > 0) lines.push("Standing Orders: " + f + " has more chain products than copies — " + e.queued.join(", ") + (e.queued.length === 1 ? " takes turns" : " take turns") + " on the " + e.owned + (e.owned === 1 ? " copy" : " copies") + " there. Add a copy in Step 1, or accept the turns: a standing copy runs one job until it is stopped and swapped by hand.");
+        if(e.queued.length && e.owned === 0) lines.push("Standing Orders: " + f + " has chain jobs (" + e.queued.join(", ") + ") but Step 1 counts no copy of it — nothing can run them until a copy is counted there.");
+        if(e.noJobCopies > 0) lines.push("Standing Orders: " + e.noJobCopies + (e.noJobCopies === 1 ? " copy" : " copies") + " of the " + f + " stand idle — no recipe it can make at your levels nets more than its ingredients sell for raw, so there is no honest money job for them.");
+      });
+      ["Sunlamp", "Heat Furnace", "Cooling Unit"].forEach(function(b){
+        var need = res.climateNeeded[b] || 0, have = facCount(b);
+        if(need > have) lines.push("Standing Orders: the planting split needs " + need + " " + b + (need === 1 ? "" : "s") + " to cover its climate zones, but Step 1 counts " + have + " — the plots past cover grow uncovered (a Required-light crop under no Sunlamp does not grow properly).");
+      });
+      ["Farmland", "Woodland"].forEach(function(fac){
+        var L = res.fields[fac];
+        if(L && L.unassigned > 0 && L.rows.length) lines.push("Standing Orders: " + L.unassigned + " " + fac + (L.unassigned === 1 ? " plot is" : " plots are") + " left unplanted — no crop in this plan fits the plots standing at the levels those plots are at, under the per-level caps.");
+      });
+      return lines;
+    }
+    function standingJobWhy(j){
+      if(j.kind === "filler"){
+        var it = ITEMS[j.name];
+        var sell = SELL[j.name] !== undefined ? SELL[j.name] * (it ? (it.yld || 1) : 1) : null;
+        return "money filler — the best net left at this facility under the net-value rule" + (sell !== null ? ": sells for " + fmt(sell) + " a batch, its ingredients sell for " + fmt(sell - j.margin) + ", nets +" + fmt(j.margin) + " a batch" : "") + ". Runs until stopped.";
+      }
+      if(j.paced) return "chain job — paced by workload " + j.workload + " (the planner's own pacing figure; the batch time itself is not verified). Runs until stopped.";
+      return "chain job — sized by ingredients — time not verified. Runs until stopped.";
+    }
+    function standingPlanText(res){
+      var lines = [];
+      lines.push("Aniimo standing orders — run until stopped (" + (userRV ? "RV " + userRV : "no RV level picked yet") + ")");
+      lines.push("Resolved whole-plan first: basket chains have first claim, then the strategy's picks. One job per copy; copies are shared across a chain's links in proportion to what each link consumes.");
+      lines.push("");
+      lines.push("Facilities:");
+      res.facOrder.forEach(function(f){
+        var e = res.facs[f];
+        if(!e.jobs.length && !e.queued.length && !e.bau && !e.noJobCopies) return;
+        lines.push("- " + f + " ×" + e.owned + ":");
+        var at = 0;
+        e.jobs.forEach(function(j){
+          var from = at + 1; at += j.copies;
+          lines.push("  Copy " + (j.copies === 1 ? from : from + "–" + at) + ": " + j.name + " — " + standingJobWhy(j));
+        });
+        e.queued.forEach(function(n){ lines.push("  Takes turns (no copy of its own): " + n); });
+        if(e.noJobCopies > 0) lines.push("  " + e.noJobCopies + (e.noJobCopies === 1 ? " copy stands" : " copies stand") + " idle — no money job nets positive at your levels.");
+        if(e.bau) lines.push("  Business as usual — this plan calls for nothing from it; keep it on its usual product.");
+      });
+      lines.push("");
+      lines.push("Fields (replant the same split every wave):");
+      ["Farmland", "Woodland"].forEach(function(fac){
+        var L = res.fields[fac];
+        if(!L) return;
+        lines.push("- " + fac + " — " + L.used + " of " + L.total + " plots planted" + (L.unassigned > 0 ? ", " + L.unassigned + " left unplanted (per-level caps)" : "") + ":");
+        L.rows.forEach(function(r){
+          lines.push("  " + r.name + ": " + r.plots + (r.plots === 1 ? " plot" : " plots") + " — " + (r.role === "support" ? "support crop, sized to the chain it feeds (" + r.feeds.join(", ") + ")" : "main crop of this plan") + " · climate: " + climateLabel(r.name));
+        });
+      });
+      lines.push("");
+      lines.push("Climate units this split needs (counted from its zones, center rule): " + ["Sunlamp", "Heat Furnace", "Cooling Unit"].map(function(b){
+        return b + " ×" + (res.climateNeeded[b] || 0) + " (you have " + facCount(b) + ")";
+      }).join(" · "));
+      lines.push("");
+      lines.push("Gatherers:");
+      STANDING_GATHER_FACS.forEach(function(f){
+        var e = res.facs[f];
+        if(!e || !e.owned) return;
+        if(e.bau){ lines.push("- " + f + " ×" + e.owned + ": business as usual — the plan calls for nothing from it."); return; }
+        var at = 0;
+        e.jobs.forEach(function(j){
+          var from = at + 1; at += j.copies;
+          lines.push("- " + f + " copy " + (j.copies === 1 ? from : from + "–" + at) + ": " + j.name + " — " + standingJobWhy(j));
+        });
+        e.queued.forEach(function(n){ lines.push("- " + f + ": " + n + " takes turns — more plan products than copies."); });
+      });
+      if(typeof bpResult !== "undefined" && bpResult && bpResult.dropped && bpResult.dropped.length){
+        lines.push("");
+        lines.push("Checked and left out by the strategy (same reasons as Step 4):");
+        bpResult.dropped.forEach(function(d){ lines.push("- " + d.name + " — " + d.reason); });
+      }
+      return lines.join("\n");
+    }
+    function renderStanding(){
+      var out = document.getElementById("standingOut");
+      if(!out) return;
+      document.querySelectorAll(".standing-toggle-input").forEach(function(inp){ inp.checked = !!standingOn; });
+      if(!standingOn){
+        out.innerHTML = '<div class="empty-plan">🔁 Standing Orders are <strong>off</strong> — the planner is showing batch counts, exactly as it always has. Flip the switch and the same plan is read back as standing assignments: one job per facility copy, running until you stop it.</div>';
+        return;
+      }
+      var res = standingCompute();
+      if(!res || !res.hasPlan){
+        out.innerHTML = '<div class="empty-plan">🔁 Standing Orders are <strong>on</strong>, but there is no plan to resolve yet. Pick recipes in Step 2, or a strategy in Step 3 — the standing assignments are worked out from the whole plan, basket chains first, the moment one exists.</div>';
+        return;
+      }
+      var t = res.totals;
+      var html = '<div class="summary-strip">' +
+        '<div class="sum-chip"><b>' + t.facilities + '</b><span>facilities with standing jobs</span></div>' +
+        '<div class="sum-chip"><b>' + t.copiesRunning + '</b><span>copies running until stopped</span></div>' +
+        '<div class="sum-chip"><b>' + t.chainCopies + '</b><span>chain copies</span></div>' +
+        '<div class="sum-chip"><b>' + t.fillerCopies + '</b><span>money-filler copies</span></div>' +
+        '<div class="sum-chip"><b>' + ["Sunlamp", "Heat Furnace", "Cooling Unit"].reduce(function(a, b){ return a + (res.climateNeeded[b] || 0); }, 0) + '</b><span>climate units this split needs</span></div></div>';
+      var anyPaced = false, anySized = false;
+      res.facOrder.forEach(function(f){ res.facs[f].jobs.forEach(function(j){ if(j.kind === "chain"){ if(j.paced) anyPaced = true; else anySized = true; } }); });
+      html += '<div class="note note-info"><h4>🧮 How these assignments were sized</h4><p>The plan was resolved as a whole first — basket chains with first claim on copies and plots, then the strategy\'s picks under the same net-value, scarcity and gate rules as Step 4, with its left-out reasons carried below. Copies at each facility are shared across the chain\'s links <strong>in proportion to what each link consumes</strong>, every link holding at least one copy before any link gets a second, so nothing downstream starves.' +
+        (anyPaced ? ' Where a recipe carries a <strong>workload</strong> in the planner\'s data, its share is paced by that workload.' : '') +
+        (anySized ? ' Everywhere else the share is the <strong>ingredient proportion</strong> and the assignment is labelled <strong>sized by ingredients — time not verified</strong>: craft and gather batch times are not in the verified data, so no time is invented for them.' : '') +
+        ' Spare copies take the best money job left at their facility; a copy with no job that nets more than its ingredients stands idle and says so.</p></div>';
+      /* Facility assignments, one block per facility type. */
+      html += '<h3 style="margin-top:20px">🏭 Standing assignments — one job per copy</h3>';
+      html += '<div class="fac-blocks">';
+      res.facOrder.forEach(function(f){
+        var e = res.facs[f];
+        if(STANDING_GATHER_FACS.indexOf(f) > -1) return;
+        if(!e.jobs.length && !e.queued.length && !e.noJobCopies) return;
+        var lis = "", at = 0;
+        e.jobs.forEach(function(j){
+          var from = at + 1; at += j.copies;
+          lis += '<li' + (j.kind === "filler" ? ' class="filler"' : "") + '><strong>' + (j.copies === 1 ? "Copy " + from : "Copies " + from + "–" + at) + ":</strong> " + esc(j.name) + ' <span class="verdict ' + (j.kind === "filler" ? "v-mix" : "v-ok") + '">' + (j.kind === "filler" ? "money filler" : "chain job") + '</span><span class="why">' + esc(standingJobWhy(j)) + "</span></li>";
+        });
+        e.queued.forEach(function(n){
+          lis += '<li><strong>Takes turns:</strong> ' + esc(n) + ' <span class="verdict v-lock">no copy of its own</span><span class="why">' + (e.owned > 0 ? "More chain products than copies at this facility — it runs when a copy is stopped and swapped by hand, or when a copy is added in Step 1." : "Step 1 counts no copy of this facility, so this chain job has nothing to run on yet.") + "</span></li>";
+        });
+        if(e.noJobCopies > 0) lis += '<li class="bau"><strong>' + e.noJobCopies + (e.noJobCopies === 1 ? " copy stands idle" : " copies stand idle") + '</strong><span class="why">No recipe this facility can make at your levels nets more than its ingredients sell for raw — there is no honest money job for ' + (e.noJobCopies === 1 ? "it" : "them") + ".</span></li>";
+        html += '<div class="fac-block"><h4>' + esc(f) + " ×" + e.owned + '</h4><ul class="standing-list">' + lis + "</ul></div>";
+      });
+      html += "</div>";
+      /* Fields: the standing planting split + climate readout. */
+      html += '<h3 style="margin-top:22px">🌱 Fields — the standing planting split</h3>';
+      html += '<p class="sec-sub" style="margin-bottom:0">Replant this same split every wave. Support crops are sized to the chains they feed; every plot left over goes to the plan\'s main crops. The split respects the per-level caps (a crop only takes plots at its own level or above) and the hard land caps, and Step 5\'s field layout and the Suggested Layout plant this split while Standing Orders are on.</p>';
+      ["Farmland", "Woodland"].forEach(function(fac){
+        var L = res.fields[fac];
+        if(!L) return;
+        html += '<div class="card" style="margin-top:12px"><h4>' + (fac === "Farmland" ? "🌾" : "🌳") + " " + fac + " — " + L.used + " of " + L.total + " plots planted" + (L.unassigned > 0 ? " · " + L.unassigned + " left unplanted (per-level caps)" : "") + "</h4>";
+        if(L.rows.length){
+          html += '<ul class="standing-list">' + L.rows.map(function(r){
+            return "<li><strong>" + esc(plantName(r.name)) + ":</strong> " + r.plots + (r.plots === 1 ? " plot" : " plots") + ' <span class="verdict ' + (r.role === "support" ? "v-mix" : "v-ok") + '">' + (r.role === "support" ? "support crop" : "main crop") + '</span><span class="why">' + (r.role === "support" ? "Sized to the chain it feeds: " + r.feeds.map(function(x){ return esc(x); }).join(", ") + "." : "A main crop of this plan — the leftover plots go here.") + " Climate: " + esc(climateLabel(r.name)) + ".</span></li>";
+          }).join("") + "</ul>";
+        } else {
+          html += '<p class="sec-sub" style="margin:8px 0 0">This plan grows nothing on ' + fac + " — its plots are free for whatever else you are growing.</p>";
+        }
+        html += "</div>";
+      });
+      html += '<div class="summary-strip">' + ["Sunlamp", "Heat Furnace", "Cooling Unit"].map(function(b){
+        var need = res.climateNeeded[b] || 0, have = facCount(b);
+        return '<div class="sum-chip"><b>' + need + '</b><span>' + b + (need === 1 ? "" : "s") + " needed by this split · you have " + have + (need > have ? " — short " + (need - have) : "") + "</span></div>";
+      }).join("") + "</div>";
+      html += '<p class="src" style="margin-top:8px">Climate units are counted from the zones this split packs into — the field layout\'s own packer, center rule and all: a plot counts as covered only when its center falls inside a unit\'s 9 × 9. The zones themselves are drawn in Step 5 · Add &amp; Adjust, which plants this split while the toggle is on.</p>';
+      if(res.fieldPlan){
+        try {
+          var zb = layoutZoneBlocksHtml(res.fieldPlan);
+          if(zb) html += '<div class="zone-blocks">' + zb + "</div>";
+        } catch(e){ /* the split lines above carry the same planting */ }
+      }
+      /* Gatherers: copies split by what the plan consumes. */
+      html += '<h3 style="margin-top:22px">💧 Gatherers — split by what the plan consumes</h3>';
+      html += '<p class="sec-sub" style="margin-bottom:0">Wells are split between the waters the plan\'s recipes drink, in the proportion they drink them — Plain Fresh Water and Deep Rock Spring Water first of all. Each other gatherer runs the products this plan consumes from it; one the plan never calls on is business as usual, never dropped from the list.</p>';
+      html += '<div class="fac-blocks">';
+      STANDING_GATHER_FACS.forEach(function(f){
+        var e = res.facs[f];
+        if(!e || !e.owned) return;
+        var lis = "";
+        if(e.bau){
+          lis = '<li class="bau"><strong>Business as usual</strong><span class="why">This plan calls for nothing from the ' + esc(f) + " — keep every copy on its usual product.</span></li>";
+        } else {
+          var at = 0;
+          e.jobs.forEach(function(j){
+            var from = at + 1; at += j.copies;
+            lis += "<li><strong>" + (j.copies === 1 ? "Copy " + from : "Copies " + from + "–" + at) + ":</strong> " + esc(j.name) + ' <span class="verdict v-ok">for the plan</span><span class="why">' + esc(standingJobWhy(j)) + (familyGate(j.name) ? " Crew: " + esc(familyOnlyText(j.name)) + "." : "") + "</span></li>";
+          });
+          e.queued.forEach(function(n){
+            lis += "<li><strong>Takes turns:</strong> " + esc(n) + ' <span class="verdict v-lock">no copy of its own</span><span class="why">The plan consumes it, but every copy here is already split across the products above.</span></li>';
+          });
+        }
+        html += '<div class="fac-block"><h4>' + esc(f) + " ×" + e.owned + '</h4><ul class="standing-list">' + lis + "</ul></div>";
+      });
+      html += "</div>";
+      /* Why this, and what was left out — the strategy's own work. */
+      if(typeof bpResult !== "undefined" && bpResult){
+        var whyLines = [];
+        (bpResult.assignedOrder || []).forEach(function(n){
+          var info = (bpResult.pickInfo || {})[n];
+          if(!info) return;
+          var goalName = info.goal === "leveling" ? "Level Up bill" : (bpGoalDef(info.goal) ? bpGoalDef(info.goal).name : info.goal);
+          whyLines.push("<li><strong>" + esc(n) + "</strong> — for " + esc(goalName) + (info.margin !== undefined && info.margin !== null ? ", nets +" + fmt(Math.round(info.margin)) + " a batch" : "") + (info.uses ? " · uses " + esc(info.uses) : "") + (info.shared ? " · its chain is one your basket already runs" : "") + "</li>");
+        });
+        if(whyLines.length){
+          html += '<div class="note note-info" style="margin-top:16px"><h4>🧠 Why these strategy picks</h4><ul class="check-list">' + whyLines.join("") + "</ul></div>";
+        }
+        if(bpResult.dropped && bpResult.dropped.length){
+          html += '<div class="note note-warn" style="margin-top:12px"><h4>Checked and left out on purpose</h4><p>The strategy judged every candidate against the whole plan first; these did not make the cut, for the same reasons Step 4 gives:</p><ul class="check-list">' +
+            bpResult.dropped.map(function(d){ return "<li><strong>" + esc(d.name) + "</strong> — " + esc(d.reason) + "</li>"; }).join("") + "</ul></div>";
+        }
+      }
+      html += '<div class="plan-actions"><button class="btn" id="copyStandingBtn" type="button">📋 Copy these standing orders</button>' +
+        '<button class="btn" id="dlStandingBtn" type="button">⬇️ Download standing orders (.txt)</button></div>';
+      out.innerHTML = html;
+      var cpB = document.getElementById("copyStandingBtn"), dlB = document.getElementById("dlStandingBtn");
+      if(cpB) cpB.addEventListener("click", function(){
+        var txt = standingPlanText(res);
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(function(){ toast("Standing orders copied. Paste them anywhere."); }, function(){ toast("Copy was blocked here. The download button works too."); });
+        } else { toast("Copy is not available here. The download button works too."); }
+      });
+      if(dlB) dlB.addEventListener("click", function(){
+        var blob = new Blob([standingPlanText(res)], { type:"text/plain" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = "aniimo-standing-orders.txt";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+        toast("Standing orders downloaded.");
+      });
+    }
+    function setStanding(on){
+      standingOn = !!on;
+      standingCache = { sig:null, res:null };
+      document.querySelectorAll(".standing-toggle-input").forEach(function(inp){ inp.checked = standingOn; });
+      try { renderAll(); } catch(e){}
+      try { refreshStrategyPlan(); } catch(e){}
+      try { if(typeof renderSuggestedLayout === "function") renderSuggestedLayout(); } catch(e){}
+      try { renderPlanCheck(); } catch(e){}
+      toast(standingOn
+        ? "Standing Orders on — one job per copy, running until stopped. Plan Check, Power & E-Mode, Add & Adjust and the Suggested Layout now follow the standing assignments."
+        : "Standing Orders off — back to batch counts, exactly as before.");
+    }
+    document.addEventListener("change", function(e){
+      var t = e.target;
+      if(t && t.classList && t.classList.contains("standing-toggle-input")) setStanding(!!t.checked);
+    });
 
     /* ============ Strategy: one at a time ============
        renderStrategy paints every strategy-gated surface from the one
