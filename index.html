@@ -583,7 +583,7 @@
       <!-- ================= STRATEGY PLAN ================= -->
       <section id="bestplan">
         <div class="sec-head"><span class="sec-num">Step 4</span><h2>⭐ Strategy Plan Finder</h2></div>
-        <p class="sec-sub">Your basket takes slots and plots first. The strategy fills what is left. Level Up fills the next RV bill. Goals fills your ranked goals. All makes and earnings show per hour. <strong>Picking a strategy builds this plan on the spot, and any change to your basket, Step 1 setup or goals rebuilds it — plus Mines, layout and crew — right away. Nothing holds onto old picks.</strong></p>
+        <p class="sec-sub">Your basket takes slots and plots first. The strategy fills what is left — and every pick it makes is judged against the whole plan first: what it actually nets (never less than its ingredients sell for raw), what its chain uses up in copies and plots, and whether your Step 1 setup can really run it. Picks whose chains your basket already makes come first; anything the strategy checks and drops is named under the plan and in Plan Check, with the reason. Level Up fills the next RV bill. Goals fills your ranked goals. All makes and earnings show per hour. <strong>Picking a strategy builds this plan on the spot, and any change to your basket, Step 1 setup or goals rebuilds it — plus Mines, layout and crew — right away. Nothing holds onto old picks.</strong></p>
 
         <div class="card">
           <div id="goalsInactive">
@@ -4992,7 +4992,18 @@
     var chainCompleteSig = null;
     function planCheckSig(){
       try {
-        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {})]);
+        /* The built strategy result is part of the signature: a
+           strategy switch renders the basket plan (and this
+           strip) BEFORE the new strategy plan is built, and
+           without the build stamp that early render — bpResult
+           still null, so "nothing to check yet" — would be
+           cached under the new inputs' signature and the strip
+           would never wake up for the plan built a moment
+           later (found Dec 2, 2026, verifying the strategy
+           judgement lines: the plan was built and Step 4 full,
+           while the strip still claimed nothing was picked). */
+        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {})]) +
+          "|bp:" + ((typeof bpResult !== "undefined" && bpResult) ? (bpBuiltSig || "built") : "none");
       } catch(e){
         return basket.map(function(b){ return b.name; }).join(",") + "|" + Object.keys(facCounts).map(function(f){ return f + facCounts[f] + "/" + facLevels[f]; }).join(",");
       }
@@ -5389,9 +5400,26 @@
       });
       return lines;
     }
+    /* Strip line group: strategy candidates the planner judged
+       against the whole plan and dropped on purpose (whole-plan
+       rule, Dec 2, 2026) — a net loss against selling its
+       ingredients raw, a chain that does not fit in what is
+       left after her basket, or a gate above her Step 1 setup.
+       Net and fit drops list first, gates last; the full list
+       also prints in Step 4. Nothing the strategy considered
+       is dropped silently. Her own basket and hand-set picks
+       never appear here: they are never judged. */
+    function strategyDropLines(){
+      if(typeof bpResult === "undefined" || !bpResult || !bpResult.dropped) return [];
+      var kindRank = { net:0, fit:1, gate:2 };
+      return bpResult.dropped.slice().sort(function(a, b){
+        var d = (kindRank[a.kind] || 1) - (kindRank[b.kind] || 1);
+        return d !== 0 ? d : (a.name < b.name ? -1 : 1);
+      }).map(function(d){ return d.name + " left out — " + d.reason; });
+    }
     function planCheckIssues(){
       var lines = [];
-      [chainCheckLines, leftOutCheckLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines].forEach(function(fn){
+      [chainCheckLines, leftOutCheckLines, strategyDropLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines].forEach(function(fn){
         try { fn().forEach(function(l){ lines.push(l); }); } catch(e){ /* one check failing never silences the rest */ }
       });
       return lines;
@@ -5427,7 +5455,7 @@
       var extra = issues.length - shown.length;
       el.innerHTML = '<div class="note note-warn"><h4>⚠️ Plan check — ' + issues.length + (issues.length === 1 ? " thing" : " things") + ' to look at</h4><ul class="check-list">' +
         shown.map(function(l){ return "<li>" + esc(l) + "</li>"; }).join("") +
-        (extra > 0 ? '<li>…and ' + extra + ' more — each one is also flagged on its facility block in Step 5 · Add &amp; Adjust.</li>' : "") +
+        (extra > 0 ? '<li>…and ' + extra + ' more — the rest are flagged on their facility blocks in Step 5 · Add &amp; Adjust or listed in Step 4 · Strategy Plan.</li>' : "") +
         '</ul>' + autoLine + '</div>';
     }
 
@@ -11700,35 +11728,306 @@
       var free = {};
       BP_PROC.forEach(function(f){ free[f] = facLevel(f) > 0 ? facCount(f) : 0; });
       var chosen = {}, assignedGoal = {}, assignedOrder = [];
-      function assign(name, goalId, maxB){
-        var it = ITEMS[name], f = it.facility;
-        var can = Math.min(maxB, free[f] || 0);
-        if(can <= 0) return 0;
-        free[f] -= can;
-        chosen[name] = (chosen[name] || 0) + can * it.yld;
-        if(!assignedGoal[name]){ assignedGoal[name] = goalId; assignedOrder.push(name); }
-        return can;
+      /* ============ Whole-plan judgement for strategy picks
+         (player's rule, Dec 2, 2026: the planner should have been
+         thinking as a whole from the start) ============
+         A strategy pick is judged against the WHOLE plan before
+         it is suggested, through the same machinery the rest of
+         the planner uses — never a separate strategy-only logic
+         that can disagree with it:
+         1. NET VALUE: a money pick is judged by what a batch
+            actually earns — the finished item's sell price minus
+            the sell value of the ingredients it consumes
+            (bpMargin). A recipe whose ingredients are worth more
+            sold raw is never suggested for coins (a recipe she
+            picked herself in the basket is never judged at all).
+         2. SCARCITY: every pick is charged its whole chain's
+            footprint — the batches at every facility in its
+            chain and the plots its crops need, under the same
+            per-level plot caps the filler uses — against one
+            ledger. A pick whose footprint does not fit in what
+            is left is not suggested. Picks whose chains her
+            basket already produces rank ahead of picks needing
+            a brand-new chain (shared chains beat new chains).
+         3. BASKET WINS: the basket's footprint is seeded into
+            the ledger first, then the Level Up bill's, so a
+            strategy pick that would take a copy or a plot a
+            basket chain needs loses — and is named as dropped.
+         4. GATES BEFORE SUGGESTIONS: candidates are filtered by
+            bpChainOk (facility levels, module levels, note and
+            detector gates, the whole chain) and by her Step 1
+            counts before any of them is suggested.
+         5. SHOW ITS WORK: every suggested pick carries a
+            pickInfo (what it nets or scores, and what it uses
+            up) that the Why column and the copied plan print,
+            and every dropped candidate is recorded in `dropped`
+            with its reason — surfaced in Step 4 and in Plan
+            Check. No silent drops, no unexplained picks. */
+      var capLeft = {}, capStart = {}, basketUse = {}, levelUse = {}, stratUse = {};
+      var cropUsed = {}, woodPlanted = 0, basketGrossSet = {};
+      var dropped = [], droppedSet = {}, pickInfo = {};
+      BP_PROC.forEach(function(f){ capLeft[f] = facLevel(f) > 0 ? facCount(f) : 0; });
+      function drop(name, reason, kind){
+        if(chosen[name] || droppedSet[name]) return;
+        /* Her own picks are never the strategy's to judge: a
+           recipe she put in the basket, or set by hand on a
+           copy, is never recorded as a strategy drop. */
+        if(inBasket(name)) return;
+        var hand = false;
+        [facPick, extraPick].forEach(function(map){
+          if(!map) return;
+          Object.keys(map).forEach(function(f){ (map[f] || []).forEach(function(v){ if(v === name) hand = true; }); });
+        });
+        if(hand) return;
+        droppedSet[name] = true;
+        dropped.push({ name:name, reason:reason, kind:kind || "fit" });
       }
-      function coinCandidates(){
+      function undrop(name){
+        if(!droppedSet[name]) return;
+        delete droppedSet[name];
+        dropped = dropped.filter(function(d){ return d.name !== name; });
+      }
+      /* One batch of `name`, expanded by the same expandChosen
+         the plan itself is built from: the batches it runs at
+         every facility in its chain, the plots its crops take,
+         and the gathered materials it eats. */
+      var fpCache = {};
+      function fpOf(name){
+        if(fpCache[name]) return fpCache[name];
+        var seed = {}; seed[name] = ITEMS[name].yld;
+        var e = expandChosen(seed);
+        var facB = {}, facStep = {}, crops = {}, gathers = [];
+        Object.keys(e.batches).forEach(function(n){
+          if(!((e.batches[n] || 0) > 0)) return;
+          var f = facCanon(ITEMS[n].facility);
+          facB[f] = (facB[f] || 0) + e.batches[n];
+          (facStep[f] = facStep[f] || []).push(n);
+        });
+        Object.keys(e.gross).forEach(function(n){
+          var ii = ITEMS[n];
+          if(!ii || !((e.gross[n] || 0) > 0)) return;
+          if(ii.kind === "grow") crops[n] = (e.runs[n] === null || e.runs[n] === undefined) ? null : e.runs[n];
+          else if(ii.kind === "gather") gathers.push(n);
+        });
+        var fp = { facB:facB, facStep:facStep, crops:crops, gathers:gathers };
+        fpCache[name] = fp;
+        return fp;
+      }
+      /* Null when one more batch of `name` fits in what the
+         whole plan has left; otherwise the plain reason it does
+         not, naming the binding copy, plot cap or source. */
+      function fpFits(name){
+        var fp = fpOf(name), f, c, i;
+        for(f in fp.facB){
+          if(fp.facB[f] > (capLeft[f] || 0)){
+            if(fp.facB[f] > (capStart[f] || 0)){
+              var claimers = [];
+              if(basketUse[f]) claimers.push("your basket's chain");
+              if(levelUse[f]) claimers.push("the Level Up bill");
+              return "its chain needs " + fp.facB[f] + (fp.facB[f] === 1 ? " batch" : " batches") + " at the " + f + " in one cycle, but only " + (capStart[f] || 0) + " free " + ((capStart[f] || 0) === 1 ? "copy is" : "copies are") + " left" + (claimers.length ? " after " + claimers.join(" and ") + " claimed the rest" : " at your Step 1 counts") + " — it doesn't fit";
+            }
+            var who = [];
+            if(basketUse[f]) who.push("your basket's chain");
+            if(levelUse[f]) who.push("the Level Up bill");
+            if(stratUse[f]) who.push("better picks in this strategy");
+            var stepName = fp.facStep[f][0];
+            return (stepName === name ? "it needs a " + f + " copy of its own" : "its chain needs " + stepName + " at the " + f) + ", but no " + f + " copy is free" +
+              (who.length ? " — " + who.join(" and ") + " claimed the copies first" : " — Step 1 counts no copy to spare");
+          }
+        }
+        for(c in fp.crops){
+          if(fp.crops[c] === null) return "the plots its " + c + " needs can't be counted — that crop's yield isn't verified, so the planner won't guess";
+          var room = cropLevelRoom(c, cropUsed);
+          if(fp.crops[c] > room){
+            var b = cropLevelBinding(c, cropUsed);
+            var emptyRoom = cropLevelRoom(c, {});
+            if(fp.crops[c] > emptyRoom)
+              return "its chain needs " + fp.crops[c] + " " + c + (fp.crops[c] === 1 ? " plot" : " plots") + ", more than your Step 1 caps allow (at most " + Math.max(0, emptyRoom) + " at Lv " + (b ? b.lvl : ITEMS[c].lvl) + "+) — it doesn't fit at your counts";
+            return "its chain needs " + fp.crops[c] + " " + c + (fp.crops[c] === 1 ? " plot" : " plots") + ", but only " + Math.max(0, room) + " left at Lv " + (b ? b.lvl : ITEMS[c].lvl) + "+ under your Step 1 caps — your basket and this plan's earlier picks plant the rest";
+          }
+        }
+        for(i = 0; i < fp.gathers.length; i++){
+          var g = fp.gathers[i];
+          if(g === "Wood Block"){ if(woodPlanted <= 0) return "its chain needs Wood Blocks, and no Woodland trees are planted anywhere in this plan to bring them in"; continue; }
+          if(g === "Mineral Sand"){ if(facCount("Mine") <= 0) return "its chain needs Mineral Sand, and Step 1 counts no Mine to bring it in"; continue; }
+          var gf = facCanon(ITEMS[g].facility);
+          if(facCount(gf) <= 0) return "its chain needs " + g + " from the " + gf + ", and Step 1 counts 0 of them";
+        }
+        return null;
+      }
+      function applyFp(name){
+        var fp = fpOf(name);
+        Object.keys(fp.facB).forEach(function(f){
+          capLeft[f] = (capLeft[f] || 0) - fp.facB[f];
+          stratUse[f] = (stratUse[f] || 0) + fp.facB[f];
+          if(BP_PROC.indexOf(f) > -1) free[f] = Math.max(0, capLeft[f]);
+        });
+        Object.keys(fp.crops).forEach(function(c){
+          cropUsed[c] = (cropUsed[c] || 0) + (fp.crops[c] || 0);
+          if(ITEMS[c].facility === "Woodland") woodPlanted += fp.crops[c] || 0;
+        });
+      }
+      function freeFp(name){
+        var fp = fpOf(name);
+        Object.keys(fp.facB).forEach(function(f){
+          capLeft[f] = (capLeft[f] || 0) + fp.facB[f];
+          stratUse[f] = Math.max(0, (stratUse[f] || 0) - fp.facB[f]);
+          if(BP_PROC.indexOf(f) > -1) free[f] = Math.max(0, capLeft[f]);
+        });
+        Object.keys(fp.crops).forEach(function(c){
+          cropUsed[c] = Math.max(0, (cropUsed[c] || 0) - (fp.crops[c] || 0));
+          if(ITEMS[c].facility === "Woodland") woodPlanted -= fp.crops[c] || 0;
+        });
+      }
+      /* Every ingredient name under a recipe, walked transitively. */
+      function chainNames(name){
+        var out = {}, seen = {};
+        (function walk(n){
+          var it = ITEMS[n];
+          if(!it || it.kind !== "craft") return;
+          Object.keys(it.needs || {}).forEach(function(k){
+            if(!seen[k]){ seen[k] = true; out[k] = true; }
+            walk(k);
+          });
+        })(name);
+        return Object.keys(out);
+      }
+      /* 0: her basket already produces this pick's whole chain.
+         1: part of it. 2: a brand-new chain (or no basket). */
+      function sharedTier(name){
+        if(!basket.length) return 2;
+        var names = chainNames(name);
+        if(!names.length) return 2;
+        var hit = 0;
+        names.forEach(function(k){ if(basketGrossSet[k]) hit++; });
+        if(hit === names.length) return 0;
+        return hit > 0 ? 1 : 2;
+      }
+      /* Why a gated candidate cannot be made, in one plain line:
+         the first gated step in its chain, from the same lock
+         walk the basket picker uses, with detector and hard
+         climate gates checked on top. */
+      function bpGateReason(name){
+        var steps = chainLockSteps(name);
+        if(steps.length) return "can't be made at your Step 1 setup yet — " + chainStepText(steps[0]) + (steps.length > 1 ? " (and " + (steps.length - 1) + " more gated step" + (steps.length > 2 ? "s" : "") + " under it)" : "");
+        var found = null;
+        (function walk(n, seen){
+          if(found || seen[n]) return;
+          seen[n] = true;
+          var it = ITEMS[n];
+          if(!it) return;
+          if(it.detGate && (moduleLevels.resource || 0) < it.detGate){ found = n + " needs Resource Detector Lv " + it.detGate + ", yours Lv " + (moduleLevels.resource || 0); return; }
+          var cg = climateGate(n);
+          if(cg && cg.hard && !climateCovered(n)){ found = climateGateText(n); return; }
+          if(it.kind === "craft") Object.keys(it.needs || {}).forEach(function(k){ walk(k, seen); });
+        })(name, {});
+        if(found) return "can't be made at your Step 1 setup yet — " + found;
+        return "can't be made at your Step 1 setup yet — a step in its chain is gated above your Step 1 levels";
+      }
+      function fpText(name){
+        var fp = fpOf(name), parts = [];
+        Object.keys(fp.facB).forEach(function(f){ parts.push(fp.facB[f] + " " + f + (fp.facB[f] === 1 ? " batch" : " batches")); });
+        var farm = 0, wood = 0;
+        Object.keys(fp.crops).forEach(function(c){
+          if(ITEMS[c].facility === "Farmland") farm += fp.crops[c] || 0;
+          else if(ITEMS[c].facility === "Woodland") wood += fp.crops[c] || 0;
+        });
+        if(farm > 0) parts.push(farm + " Farmland plot" + (farm === 1 ? "" : "s"));
+        if(wood > 0) parts.push(wood + " Woodland plot" + (wood === 1 ? "" : "s"));
+        if(parts.length > 5) parts = parts.slice(0, 5).concat(["more chain steps"]);
+        return parts.join(", ");
+      }
+      function makePickInfo(name, goalId){
+        var it = ITEMS[name], info = { goal:goalId, uses:fpText(name), shared:(sharedTier(name) === 0 && basket.length > 0) };
+        if(goalId === "coins"){
+          var m = bpMargin(name);
+          info.margin = m;
+          info.sell = SELL[name] !== undefined ? SELL[name] * it.yld : null;
+          info.cost = (info.sell !== null && m !== null) ? info.sell - m : null;
+        }
+        if(goalId === "whimsy") info.whimsy = it.whimsy || 0;
+        return info;
+      }
+      /* Claim up to maxB batches of a strategy pick, one batch
+         at a time, each charged its whole chain footprint
+         against the ledger. A pick that cannot fit even once
+         is recorded as dropped, with the reason, when
+         recordDrop is set. */
+      function assign(name, goalId, maxB, recordDrop){
+        var it = ITEMS[name], claimed = 0;
+        while(claimed < maxB){
+          var whyNot = fpFits(name);
+          if(whyNot){ if(recordDrop && claimed === 0) drop(name, whyNot, "fit"); break; }
+          applyFp(name);
+          claimed++;
+        }
+        if(claimed > 0){
+          chosen[name] = (chosen[name] || 0) + claimed * it.yld;
+          if(!assignedGoal[name]){ assignedGoal[name] = goalId; assignedOrder.push(name); }
+          undrop(name);
+          if(!pickInfo[name]) pickInfo[name] = makePickInfo(name, goalId);
+        }
+        return claimed;
+      }
+      /* The money pool, BEFORE judgement: final recipes at her
+         processing facilities that she owns a copy of and that
+         carry a verified sell price. Special (rare-currency)
+         recipes stay out — unless the planner knows she owns
+         the unlock: Flowers in a Bottle's Recipe Note is owned
+         (Nov 29, 2026), so it competes like any other recipe
+         and is held back only by its facility gate in bpChainOk,
+         never by the note she already bought. */
+      function coinPool(){
         return Object.keys(ITEMS).filter(function(n){
           var it = ITEMS[n];
-          /* Special (rare-currency) recipes stay out — unless the
-             planner knows she owns the unlock: Flowers in a Bottle's
-             Recipe Note is owned (Nov 29, 2026), so it competes like
-             any other recipe and is held back only by its facility
-             gate in bpChainOk, never by the note she already bought. */
           return it.kind === "craft" && it.cat && it.cat !== "build" && it.cat !== "growth" && (!it.special || it.noteOwned) &&
-            BP_PROC.indexOf(it.facility) > -1 && bpIsFinal(n) && bpMargin(n) !== null && bpMargin(n) > 0 && bpChainOk(n);
-        }).sort(function(a, b){ var d = bpMargin(b) - bpMargin(a); return d !== 0 ? d : a.localeCompare(b); });
+            BP_PROC.indexOf(it.facility) > -1 && bpIsFinal(n) && facCount(it.facility) > 0 && SELL[n] !== undefined;
+        });
+      }
+      /* Judge one money candidate: gates first, then net value.
+         Returns { margin, tier } for a pick worth suggesting,
+         or null with the drop recorded. */
+      function evalCoin(name){
+        if(!bpChainOk(name)){ drop(name, bpGateReason(name), "gate"); return null; }
+        var m = bpMargin(name);
+        if(m === null){
+          var un = null;
+          Object.keys(ITEMS[name].needs || {}).forEach(function(k){ if(un === null && SELL[k] === undefined) un = k; });
+          drop(name, "its net can't be counted — no verified sell price for " + (un || "an ingredient") + ", so the planner won't guess what it earns", "net");
+          return null;
+        }
+        if(m <= 0){
+          var sell = SELL[name] * ITEMS[name].yld;
+          drop(name, "its ingredients sell for more raw than it does — it sells for " + fmt(sell) + " a batch, its ingredients sell for " + fmt(sell - m) + ", so it nets " + fmt(m) + " a batch", "net");
+          return null;
+        }
+        return { margin:m, tier:sharedTier(name) };
       }
       function coinPass(){
-        var cands = coinCandidates();
-        cands.forEach(function(n){ if(!chosen[n]) assign(n, "coins", 1); });
+        var evaled = [];
+        coinPool().forEach(function(n){
+          if(chosen[n]) return;
+          var e = evalCoin(n);
+          if(e) evaled.push({ name:n, margin:e.margin, tier:e.tier });
+        });
+        evaled.sort(function(a, b){
+          if(a.tier !== b.tier) return a.tier - b.tier;
+          var d = b.margin - a.margin;
+          return d !== 0 ? d : a.name.localeCompare(b.name);
+        });
+        /* One batch apiece first, shared chains and best nets
+           first, so a scarce copy or plot goes to the pick that
+           earns most from it — a pick that no longer fits is
+           dropped here, named with its reason, never silently
+           skipped. */
+        evaled.forEach(function(c){ if(!chosen[c.name]) assign(c.name, "coins", 1, true); });
+        /* Then each facility's leftover copies fill with its
+           best surviving pick, footprint and all. */
         BP_PROC.forEach(function(f){
-          if(!(free[f] > 0)) return;
+          if(!(capLeft[f] > 0)) return;
           var best = null;
-          cands.forEach(function(n){ if(ITEMS[n].facility === f && (!best || bpMargin(n) > bpMargin(best))) best = n; });
-          if(best) assign(best, "coins", free[f]);
+          evaled.forEach(function(c){ if(ITEMS[c.name].facility === f && !best) best = c; });
+          if(best) assign(best.name, "coins", capLeft[f], false);
         });
       }
       /* Whimsy Points goal, the Magical Wonder Night mirror of coinPass:
@@ -11743,14 +12042,36 @@
             BP_PROC.indexOf(it.facility) > -1 && bpIsFinal(n) && bpChainOk(n);
         }).sort(function(a, b){ var d = (ITEMS[b].whimsy || 0) - (ITEMS[a].whimsy || 0); return d !== 0 ? d : a.localeCompare(b); });
       }
+      /* The Whimsy pool before judgement, mirroring coinPool:
+         final event recipes at processing facilities she owns
+         a copy of. Judgement is the same as for money picks —
+         gates first, then the whole-chain footprint against
+         the ledger — ranked by Whimsy Points instead of net. */
+      function whimsyPool(){
+        return Object.keys(ITEMS).filter(function(n){
+          var it = ITEMS[n];
+          return it.kind === "craft" && it.event && it.whimsy > 0 &&
+            BP_PROC.indexOf(it.facility) > -1 && bpIsFinal(n) && facCount(it.facility) > 0;
+        });
+      }
       function whimsyPass(){
-        var cands = whimsyCandidates();
-        cands.forEach(function(n){ if(!chosen[n]) assign(n, "whimsy", 1); });
+        var evaled = [];
+        whimsyPool().forEach(function(n){
+          if(chosen[n]) return;
+          if(!bpChainOk(n)){ drop(n, bpGateReason(n), "gate"); return; }
+          evaled.push({ name:n, whimsy:ITEMS[n].whimsy || 0, tier:sharedTier(n) });
+        });
+        evaled.sort(function(a, b){
+          if(a.tier !== b.tier) return a.tier - b.tier;
+          var d = b.whimsy - a.whimsy;
+          return d !== 0 ? d : a.name.localeCompare(b.name);
+        });
+        evaled.forEach(function(c){ if(!chosen[c.name]) assign(c.name, "whimsy", 1, true); });
         BP_PROC.forEach(function(f){
-          if(!(free[f] > 0)) return;
+          if(!(capLeft[f] > 0)) return;
           var best = null;
-          cands.forEach(function(n){ if(ITEMS[n].facility === f && (!best || (ITEMS[n].whimsy || 0) > (ITEMS[best].whimsy || 0))) best = n; });
-          if(best) assign(best, "whimsy", free[f]);
+          evaled.forEach(function(c){ if(ITEMS[c.name].facility === f && !best) best = c; });
+          if(best) assign(best.name, "whimsy", capLeft[f], false);
         });
       }
       var goalNotes = [];
@@ -11774,6 +12095,28 @@
           if(!it || it.kind !== "grow") return;
           if(it.facility === "Farmland") basketFarmUsed += bPlan.runs[n] || 0;
           else if(it.facility === "Woodland") basketWoodUsed += bPlan.runs[n] || 0;
+        });
+        /* The basket's whole footprint seeds the strategy
+           ledger (whole-plan rule, Dec 2, 2026): every batch
+           its chains run at a processing facility and every
+           plot its crops plant is claimed before any strategy
+           pick is judged, so a pick that would starve a basket
+           chain loses to it. basketGrossSet is what "shared
+           chain" is measured against in sharedTier. */
+        Object.keys(bPlan.batches).forEach(function(n){
+          var f = facCanon(ITEMS[n].facility);
+          if(BP_PROC.indexOf(f) > -1 && (bPlan.batches[n] || 0) > 0){
+            capLeft[f] = Math.max(0, (capLeft[f] || 0) - bPlan.batches[n]);
+            basketUse[f] = (basketUse[f] || 0) + bPlan.batches[n];
+          }
+        });
+        Object.keys(bPlan.gross).forEach(function(n){ if((bPlan.gross[n] || 0) > 0) basketGrossSet[n] = true; });
+        Object.keys(bPlan.runs || {}).forEach(function(n){
+          var it = ITEMS[n];
+          if(it && it.kind === "grow" && (bPlan.runs[n] || 0) > 0){
+            cropUsed[n] = (cropUsed[n] || 0) + bPlan.runs[n];
+            if(it.facility === "Woodland") woodPlanted += bPlan.runs[n];
+          }
         });
       }
       /* Leveling first, when the RV section's toggle is on: the next
@@ -11802,15 +12145,48 @@
           var f = ITEMS[n].facility;
           if(BP_PROC.indexOf(f) > -1 && (lvlExp.batches[n] || 0) > 0) levelingClaim[f] = (levelingClaim[f] || 0) + lvlExp.batches[n];
         });
+        /* The bill's footprint joins the ledger on the same
+           terms: it is required production, claimed ahead of
+           every goal pick below. */
+        Object.keys(lvlExp.batches).forEach(function(n){
+          var f = facCanon(ITEMS[n].facility);
+          if(BP_PROC.indexOf(f) > -1 && (lvlExp.batches[n] || 0) > 0){
+            capLeft[f] = Math.max(0, (capLeft[f] || 0) - lvlExp.batches[n]);
+            levelUse[f] = (levelUse[f] || 0) + lvlExp.batches[n];
+          }
+        });
+        Object.keys(lvlExp.runs || {}).forEach(function(n){
+          var it = ITEMS[n];
+          if(it && it.kind === "grow" && (lvlExp.runs[n] || 0) > 0){
+            cropUsed[n] = (cropUsed[n] || 0) + lvlExp.runs[n];
+            if(it.facility === "Woodland") woodPlanted += lvlExp.runs[n];
+          }
+        });
         goalNotes.push("Strategy: Level Up. Your basket is produced first, then the RV " + rvFrom + " to RV " + lvlBill.next + " bill — this mode's one target: " + Object.keys(lvlBill.needs).map(function(n){ return n + " x" + fmt(lvlBill.needs[n]); }).join(", ") + ", expanded down to the base materials under them. The level itself costs " + fmt(lvlBill.coin) + " Home Coins, set against this plan's earnings in the note above the rates.");
         var lvlLocked = Object.keys(lvlBill.needs).filter(function(n){ return lockInfo(ITEMS[n]); });
         if(lvlLocked.length) goalNotes.push("Heads up: " + lvlLocked.join(", ") + " cannot be made at your RV " + userRV + " setup yet, so that part of the bill is planned ahead, the same way the basket plans locked recipes.");
       }
-      /* The claims come off the cycle's facility slots before goals run. */
-      BP_PROC.forEach(function(f){
-        var c = (basketClaim[f] || 0) + (levelingClaim[f] || 0);
-        if(c > 0) free[f] = Math.max(0, (free[f] || 0) - c);
-      });
+      /* The claims come off the cycle's facility slots before
+         goals run: free[] now simply mirrors the ledger, which
+         the basket and the bill have already been charged
+         against above. Her hand plantings claim their plots in
+         the ledger too, so a strategy chain is judged against
+         the land as she has actually planted it. */
+      BP_PROC.forEach(function(f){ free[f] = Math.max(0, capLeft[f] || 0); });
+      /* The ledger's starting line, snapshotted before any goal
+         pick is judged: fpFits tells "needs more batches than
+         this plan has copies" apart from "the copies were
+         claimed first" by comparing against it. */
+      BP_PROC.forEach(function(f){ capStart[f] = capLeft[f] || 0; });
+      if(typeof layoutPicks !== "undefined"){
+        Object.keys(layoutPicks).forEach(function(n){
+          var it = ITEMS[n];
+          if(it && it.kind === "grow" && (layoutPicks[n] || 0) > 0){
+            cropUsed[n] = (cropUsed[n] || 0) + layoutPicks[n];
+            if(it.facility === "Woodland") woodPlanted += layoutPicks[n];
+          }
+        });
+      }
       /* The ranked cascade runs ONLY in Goals mode. In Level Up mode the
          bill above is the whole job: no goal is filled, and the single
          coinPass() after this block sends everything beyond the basket
@@ -11819,7 +12195,14 @@
         if(!bpGoalOn[gid]) return;
         if(gid === "coins"){ coinPass(); }
         else if(gid === "mega"){
-          if(bpChainOk("Aniipod Mega")) assign("Aniipod Mega", "mega", free["Aniipod Maker"] || 0);
+          if(bpChainOk("Aniipod Mega")){
+            var megaFit = fpFits("Aniipod Mega");
+            if(megaFit){
+              goalNotes.push("Aniipod Mega is switched on, but it is left out of this plan: " + megaFit + ".");
+              drop("Aniipod Mega", megaFit, "fit");
+            }
+            else assign("Aniipod Mega", "mega", capLeft["Aniipod Maker"] || 0, false);
+          }
           else goalNotes.push("Aniipod Mega is switched on, but it cannot be made at your setup yet: it needs Aniipod Maker Lv 3 and Shells from the Mine at Lv 3. Check your Step 1 levels.");
         }
         else if(gid === "xp"){
@@ -11848,8 +12231,8 @@
          by leveling are never displaced: those are already planned. */
       var starDropped = !Object.keys(chosen).some(function(n){ return usesStar(n); });
       if(starDropped && facCount("Starfall Hammock") > 0 && bpChainOk("Advanced Wind Chime")){
-        if((free["Crafting Table"] || 0) > 0){
-          assign("Advanced Wind Chime", "coins", 1);
+        if(!fpFits("Advanced Wind Chime")){
+          assign("Advanced Wind Chime", "coins", 1, false);
           goalNotes.push("Star is factored in: your Starfall Hammock is out at your RV level, so Advanced Wind Chime runs for its chain and the plan gathers the Star it needs at the hammock, flagged on its line. Star: " + UNVERIFIED_FLAG + ".");
         } else {
           var disp = null, dispMargin = Infinity;
@@ -11858,17 +12241,36 @@
             var m = bpMargin(n);
             if(m !== null && m < dispMargin){ dispMargin = m; disp = n; }
           });
+          var starPlaced = false;
           if(disp){
-            chosen[disp] -= ITEMS[disp].yld;
-            if(chosen[disp] <= 0){
-              delete chosen[disp];
-              delete assignedGoal[disp];
-              var di = assignedOrder.indexOf(disp);
-              if(di > -1) assignedOrder.splice(di, 1);
+            /* The displaced batch's footprint goes back to the
+               ledger before the chime's chain is judged, and is
+               re-claimed untouched if the chime still does not
+               fit — the swap is all or nothing. */
+            freeFp(disp);
+            if(!fpFits("Advanced Wind Chime")){
+              chosen[disp] -= ITEMS[disp].yld;
+              var dispGone = false;
+              if(chosen[disp] <= 0){
+                delete chosen[disp];
+                delete assignedGoal[disp];
+                delete pickInfo[disp];
+                var di = assignedOrder.indexOf(disp);
+                if(di > -1) assignedOrder.splice(di, 1);
+                dispGone = true;
+              }
+              assign("Advanced Wind Chime", "coins", 1, false);
+              starPlaced = true;
+              goalNotes.push("Star is factored in: your Starfall Hammock is out at your RV level, so one Crafting Table slot goes to Advanced Wind Chime for its chain and the plan gathers the Star it needs at the hammock, ahead of " + disp + ", the lowest-margin recipe the goals had put on the table. Star: " + UNVERIFIED_FLAG + ".");
+              if(dispGone) drop(disp, "moved aside for Advanced Wind Chime — your Starfall Hammock is out, so the Star chain runs ahead of it in this plan", "fit");
+            } else {
+              applyFp(disp);
             }
-            chosen["Advanced Wind Chime"] = (chosen["Advanced Wind Chime"] || 0) + ITEMS["Advanced Wind Chime"].yld;
-            if(!assignedGoal["Advanced Wind Chime"]){ assignedGoal["Advanced Wind Chime"] = "coins"; assignedOrder.push("Advanced Wind Chime"); }
-            goalNotes.push("Star is factored in: your Starfall Hammock is out at your RV level, so one Crafting Table slot goes to Advanced Wind Chime for its chain and the plan gathers the Star it needs at the hammock, ahead of " + disp + ", the lowest-margin recipe the goals had put on the table. Star: " + UNVERIFIED_FLAG + ".");
+          }
+          if(!starPlaced){
+            var awcWhy = fpFits("Advanced Wind Chime");
+            goalNotes.push("Star: your Starfall Hammock is out at your RV level, but Advanced Wind Chime is left out of this plan — " + awcWhy + ". Star: " + UNVERIFIED_FLAG + ".");
+            drop("Advanced Wind Chime", awcWhy, "fit");
           }
         }
       }
@@ -11918,7 +12320,15 @@
         if(!(plots > 0)) return;
         var ex = null;
         rawPicks.forEach(function(p){ if(p.name === name && p.goal === goal) ex = p; });
-        if(ex) ex.plots += plots; else rawPicks.push({ name:name, plots:plots, goal:goal });
+        if(ex) ex.plots += plots;
+        else {
+          /* The planting shows its work too: what a plot nets
+             after its seed, the same net-value judgement the
+             crafted picks get. */
+          var rit = ITEMS[name];
+          var profit = (SELL[name] !== undefined && SEED_PRICE[rit.seed] !== undefined) ? effYld(rit) * SELL[name] - SEED_PRICE[rit.seed] : null;
+          rawPicks.push({ name:name, plots:plots, goal:goal, profit:profit });
+        }
         rawUsedCounts[name] = (rawUsedCounts[name] || 0) + plots;
       }
       var rawPicks = [];
@@ -12271,6 +12681,7 @@
       var bpMine = mineSetup(bpMineClaims);
 
       bpResult = { mine:bpMine, chosen:chosen, assignedGoal:assignedGoal, assignedOrder:assignedOrder, exp:exp, rawPicks:rawPicks,
+        pickInfo:pickInfo, dropped:dropped,
         seedRows:seedRows, seedRowsBase:seedRowsBase, seedCost:seedCost, coinsCycle:coinsCycle, cycleMins:cycleMins, woodCycle:woodCycle, whimsyCycle:whimsyCycle,
         starSell:starSell, starRecipes:starRecipes,
         megaCycle:megaCycle, rates:rates, flags:flags, farmUsed:farmUsed, woodUsed:woodUsed,
@@ -12297,8 +12708,18 @@
       var exp = res.exp;
       if(res.chosen[name]){
         if(res.assignedGoal[name] === "leveling") return "Made for your Level Up target, the RV " + (res.leveling ? res.leveling.next : "") + " bill, after your basket";
-        if(res.assignedGoal[name] === "mega") return "Made for your Aniipod Mega goal";
-        if(res.assignedGoal[name] === "whimsy") return "Made for your Whimsy Points goal";
+        /* A strategy pick shows its work (whole-plan rule,
+           Dec 2, 2026): what it nets or scores, whether it
+           reuses her basket's chain, and what one batch uses
+           up — all read off the pickInfo recorded when the
+           pick was judged and claimed. */
+        var pi = (res.pickInfo || {})[name];
+        var uses = pi && pi.uses ? " · per batch it uses " + pi.uses : "";
+        var shared = pi && pi.shared ? " · reuses your basket's chain" : "";
+        if(res.assignedGoal[name] === "mega") return "Made for your Aniipod Mega goal" + uses;
+        if(res.assignedGoal[name] === "whimsy") return "Picked for your Whimsy Points goal — worth +" + ((pi && pi.whimsy) || ITEMS[name].whimsy || 0) + " each" + shared + uses;
+        if(pi && pi.margin !== null && pi.margin !== undefined && pi.sell !== null && pi.cost !== null)
+          return "Picked for Home Coins — nets +" + fmt(Math.round(pi.margin)) + " a batch (sells for " + fmt(pi.sell) + ", its ingredients sell for " + fmt(Math.round(pi.cost)) + " raw)" + shared + uses;
         return "Sells directly";
       }
       var ps = exp.parents[name] || [];
@@ -12367,7 +12788,7 @@
       });
       res.rawPicks.forEach(function(p){
         var it = ITEMS[p.name];
-        add(it.facility, p.name, p.plots, p.plots === 1 ? "plot" : "plots", p.goal === "wood" ? "Planted for your Wood Blocks goal, and the harvest sells directly" : p.goal === "whimsy" ? "Planted for your Whimsy Points goal: the raw crop is worth Whimsy Point +1 each, and the harvest sells directly" : "Sells directly");
+        add(it.facility, p.name, p.plots, p.plots === 1 ? "plot" : "plots", (p.goal === "wood" ? "Planted for your Wood Blocks goal, and the harvest sells directly" : p.goal === "whimsy" ? "Planted for your Whimsy Points goal: the raw crop is worth Whimsy Point +1 each, and the harvest sells directly" : "Sells directly") + (p.profit !== null && p.profit !== undefined ? " — nets about +" + fmt(Math.round(p.profit)) + " a plot after the seed" : ""));
       });
       var list = Object.keys(rows).map(function(k){ return rows[k]; });
       var busyFacs = {};
@@ -12543,6 +12964,15 @@
       lines.push("");
       lines.push("Seeds to plant:");
       Object.keys(res.seedRows).sort().forEach(function(n){ lines.push("- " + plantName(n) + ": " + res.seedRows[n] + (res.seedRows[n] === 1 ? " plot, 1 seed" : " plots, " + res.seedRows[n] + " seeds")); });
+      if(res.dropped && res.dropped.length){
+        var kindRankT = { net:0, fit:1, gate:2 };
+        lines.push("");
+        lines.push("Checked and left out on purpose (each judged against the whole plan — net value, chain footprint, Step 1 gates):");
+        res.dropped.slice().sort(function(a, b){
+          var d = (kindRankT[a.kind] || 1) - (kindRankT[b.kind] || 1);
+          return d !== 0 ? d : (a.name < b.name ? -1 : 1);
+        }).forEach(function(d){ lines.push("- " + d.name + " — " + d.reason); });
+      }
       lines.push("");
       lines.push("Flags:");
       res.flags.forEach(function(f){ lines.push("- " + f); });
@@ -12662,7 +13092,7 @@
       }
       if(res.rawPicks.length){
         html += '<p class="sec-sub" style="margin:12px 0 0">Planted to sell, on plots the recipes did not need: ' + res.rawPicks.map(function(p){
-          return "<strong>" + esc(p.name) + (ITEMS[p.name].event ? " 🎃" : "") + "</strong> ×" + p.plots + " plots at " + esc(ITEMS[p.name].facility) + " (" + fmt(SELL[p.name]) + " Home Coins each, " + priceFlagText(p.name) + (p.goal === "whimsy" ? "; planted for your Whimsy Points goal, worth Whimsy Point +1 each raw" : "") + ")";
+          return "<strong>" + esc(p.name) + (ITEMS[p.name].event ? " 🎃" : "") + "</strong> ×" + p.plots + " plots at " + esc(ITEMS[p.name].facility) + " (" + fmt(SELL[p.name]) + " Home Coins each, " + priceFlagText(p.name) + (p.goal === "whimsy" ? "; planted for your Whimsy Points goal, worth Whimsy Point +1 each raw" : "") + (p.profit !== null && p.profit !== undefined ? "; nets about +" + fmt(Math.round(p.profit)) + " a plot after the seed" : "") + ")";
         }).join(", ") + ".</p>";
       }
 
@@ -12705,6 +13135,15 @@
 
       if(res.flags.length){
         html += '<div class="note note-warn"><h4>⚠️ Flags on this plan, read before you spend</h4><p>' + res.flags.map(function(f){ return esc(f); }).join(" ") + "</p></div>";
+      }
+      if(res.dropped && res.dropped.length){
+        var kindRankD = { net:0, fit:1, gate:2 };
+        var dropsSorted = res.dropped.slice().sort(function(a, b){
+          var d = (kindRankD[a.kind] || 1) - (kindRankD[b.kind] || 1);
+          return d !== 0 ? d : (a.name < b.name ? -1 : 1);
+        });
+        html += '<div class="note note-info"><h4>🧠 Checked and left out on purpose</h4><p>Every recipe this strategy considered was judged against the whole plan first — what it actually nets, what its chain uses up, and whether your Step 1 setup can really run it. These did not make the cut:</p><ul class="check-list">' +
+          dropsSorted.map(function(d){ return "<li><strong>" + esc(d.name) + "</strong> — " + esc(d.reason) + "</li>"; }).join("") + "</ul></div>";
       }
       html += '<div class="plan-actions"><button class="btn" id="copyBestBtn" type="button">📋 Copy this best plan</button>' +
         '<button class="btn" id="dlBestBtn" type="button">⬇️ Download best plan (.txt)</button></div>';
