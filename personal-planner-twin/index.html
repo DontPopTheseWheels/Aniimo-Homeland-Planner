@@ -2059,6 +2059,14 @@
        so those two pairs are named outright; every other pair is
        found by stripping "Quick " and checking the base entry is
        a gather at the same station. */
+    /* FAC_ALIAS is defined HERE, ahead of the Quick-gather maps
+       below, because building those maps calls facCanon — and
+       facCanon reads FAC_ALIAS. The alias used to be defined with
+       facCanon much further down the script, so this block ran
+       while FAC_ALIAS was still undefined, threw, and killed the
+       whole script before init could populate the RV level picker
+       (the "RV level selection is broken" bug, Dec 3, 2026). */
+    var FAC_ALIAS = { "Homeland leisure station": "Nimbus Bed" };
     var QUICK_GATHER_ALIAS = { "Quick Fresh Water":"Plain Fresh Water", "Quick Natural Mineral Water":"Natural Mineral Spring" };
     var QUICK_GATHER_OF = {}, QUICK_GATHER_BASE = {};
     Object.keys(ITEMS).forEach(function(n){
@@ -2997,8 +3005,10 @@
        recipe levels and locking keep the station's own rule (the
        leisure station never locks), untouched. Scales gathers at the
        Floral Windmill under its own name (audit, Nov 7, 2026). */
-    var FAC_ALIAS = { "Homeland leisure station": "Nimbus Bed" };
-    function facCanon(f){ return FAC_ALIAS[f] || f; }
+    /* FAC_ALIAS itself is defined earlier in the script, beside
+       the Quick-gather maps — the first facCanon caller — so it is
+       already assigned by the time anything runs. */
+    function facCanon(f){ return (FAC_ALIAS && FAC_ALIAS[f]) || f; }
     function facLevel(facility){
       /* The highest level any copy reaches, per copy group: group
          A's level counts only when group A has copies, group B's
