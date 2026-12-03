@@ -360,6 +360,14 @@
       .sugg-lines p{margin:0;font-weight:600}
       .sugg-plot-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
       .sugg-plot-list li{background:var(--bg-soft);border:2px solid var(--card-line);border-radius:10px;padding:8px 11px;font-weight:700}
+      /* Standing Orders (Dec 3, 2026) */
+      .stand-badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:800;font-family:"Baloo 2",sans-serif;vertical-align:middle;white-space:nowrap}
+      .stand-chain{background:var(--good-bg);color:var(--good)}
+      .stand-fill{background:var(--gold-bg);color:var(--warn)}
+      .stand-bau{background:var(--bg-soft);color:var(--ink-soft)}
+      .stand-time{background:var(--warn-bg);color:var(--warn)}
+      .stand-copies{font-weight:700}
+      .stand-copies .stand-job{display:block;margin:2px 0}
       .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font-weight:800;opacity:0;pointer-events:none;transition:all .25s ease;z-index:50;max-width:92vw;text-align:center}
       .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
       footer{margin-top:44px;border-top:2px solid var(--card-line);padding-top:18px;color:var(--ink-soft);font-weight:600;font-size:.94rem}
@@ -380,6 +388,7 @@
           <div class="step"><span class="n">Step 2</span><br /><b>🧺 Recipe basket</b><p>Pick recipes, no amounts. The planner sizes the whole chain for you.</p></div>
           <div class="step"><span class="n">Step 3</span><br /><b>🎯 One strategy at a time</b><p>One job beyond your basket: <strong>Level Up</strong> pays your next RV bill, <strong>Goals</strong> works down your ranked list. Never both.</p></div>
           <div class="step"><span class="n">Step 4</span><br /><b>⭐ Strategy plan</b><p>Rank goals if you picked Goals. Picking a strategy builds its plan on the spot — and every change after that rebuilds it right away. Right after it, <strong>⚡ Power &amp; E-Mode</strong> lists every facility copy the planner suggests for E-Mode — uncheck any copy to keep it in common mode — and sizes the generators and poles to the copies you leave checked.</p></div>
+          <div class="step"><span class="n">New</span><br /><b>♾️ Standing orders</b><p>Flip <strong>Run until stopped</strong> in the Standing Orders section and the same plan stops counting batches: every facility copy gets <strong>one job to run until you stop it</strong> — chain links share copies in proportion to what they eat, spare copies take the best money job, fields plant in chain proportions, and Plan Check, E-Mode, the layout and the Suggested Layout all follow the standing assignments. Flip it off and everything is exactly as before.</p></div>
           <div class="step"><span class="n">Steps 5–7</span><br /><b>🛠️ Add &amp; Adjust, crew &amp; home</b><p>Add &amp; Adjust places it — Mines included, picked on their block in Facilities out — Team staffs it, leftover crew slots earn Bud Tickets at home.</p></div>
           <div class="step"><span class="n">New</span><br /><b>🗺️ Suggested homeland</b><p>One full grid suggestion for your whole homeland, drawn from your RV level and your Step 1 facilities. It redraws itself whenever anything changes, and facilities your plan is not using stay placed, marked OFF. Follow it or ignore it.</p></div>
           <div class="step"><span class="n">New</span><br /><b>🛒 Buy next</b><p><strong>Buy Next</strong> lists what your RV already allows that your Step 1 boxes say you don't have yet — in buying order, each with what it opens.</p></div>
@@ -395,6 +404,7 @@
         <a href="#basket">🧺 Step 2 · Recipe Basket</a>
         <a href="#strategy">🎯 Step 3 · Strategy</a>
         <a href="#bestplan">⭐ Step 4 · Strategy Plan</a>
+        <a href="#standing">♾️ Standing Orders</a>
         <a href="#power">⚡ Power &amp; E-Mode</a>
         <a href="#growing">🌱 What You're Growing</a>
         <a href="#rv" id="rvNavLink" hidden>🚐 Level Up Bill</a>
@@ -610,6 +620,22 @@
           <p>Sell prices: shop price research (checked Oct 24, 2026).<br /><span class="verdict v-ok">Cross-checked</span> = two sources agree. <span class="verdict v-mix">Single source, spot-check in game</span> = Aniiland only. <span class="verdict v-lock">No verified sell price</span> = can't earn Home Coins.<br />Star items are in but flagged <span class="verdict v-mix">Not verified yet, included because it makes sense</span>; the plan says how much of the rate rests on them. Aniimo XP and Mineral Sand per run have no checked figures — flagged, never made up.</p>
         </div>
         <p class="src" style="margin-top:16px">Plan built? <a href="#power">Next: Power &amp; E-Mode — the planner's call on generators and poles for this plan, below ↓</a> Your Mines are picked from this plan on the Mine block in Facilities out in Step 5, never before it — and they refresh with it on every change.</p>
+      </section>
+
+      <div class="pawdiv" aria-hidden="true">🐾 🐾 🐾</div>
+
+      <!-- ================= STANDING ORDERS ================= -->
+      <section id="standing">
+        <div class="sec-head"><span class="sec-num">♾️</span><h2>♾️ Standing Orders — Run Until Stopped</h2></div>
+        <p class="sec-sub">Most plans don't run for a number of rounds — they run until you stop them. Flip the switch and this plan's output changes shape: instead of batch counts, every facility copy you own gets <strong>one standing job</strong>. The plan is resolved as a whole first, exactly the way the rest of the planner already resolves it — <strong>your basket's chains first, with first claim on copies, plots and sources, then the strategy picks</strong> under the same net-value, scarcity, gate, why-this and left-out rules — and copies are then shared across each chain's links <strong>in proportion to what each link consumes</strong>, so no link starves the next. Copies the chains don't need take the <strong>best remaining money job</strong> for their facility under the same net-value rule, labelled as money fillers; gather posts the plan doesn't drink from are shown as business as usual. Fields plant in chain proportions, Wells split between the waters the plan actually drinks, and a climate-units-needed readout counts Sunlamps, Heat Furnaces and Cooling Units from the zones the standing fields demand. <strong>Plan Check, the ⚡ Power &amp; E-Mode per-copy checklist and its picture, Step 5's per-copy picks and field layout, and the Suggested Layout all work from these standing assignments while the switch is on.</strong> Flip it off and every surface goes back to batch counts, exactly as before — the switch itself is never saved, so each visit starts with it off.</p>
+        <div class="card">
+          <div class="hide-row" style="margin-top:0">
+            <label class="hide-toggle" for="standingToggle"><input type="checkbox" id="standingToggle" /> ♾️ Run until stopped (Standing Orders)</label>
+            <span class="hide-hint">On: the plan below becomes standing assignments — one job per copy, fields in chain proportions, gatherers split by what the plan consumes. Off: batch counts, exactly as before. Your basket, strategy and Step 1 setup are untouched either way, and your own per-copy picks in Step 5 still win on their copies.</span>
+          </div>
+          <div id="standingOut" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+        <p class="src" style="margin-top:16px">Standing set? <a href="#power">Next: Power &amp; E-Mode — sized to your standing copies while the switch is on, below ↓</a></p>
       </section>
 
       <div class="pawdiv" aria-hidden="true">🐾 🐾 🐾</div>
@@ -2334,6 +2360,22 @@
         alwaysList.forEach(function(f){ var c = alwaysCount(f); if(c > 0) fw[f] = Math.max(fw[f] || 0, deployedCount(f, c)); });
         applyAddedPower(fw);
       } catch(e){ /* the panel falls back to whatever was gathered */ }
+      /* Standing Orders (Dec 3, 2026): while the switch is on, the
+         power call — and everything sized from it, the E-Mode
+         per-copy checklist, its picture and the Suggested Layout's
+         on/off marks — works from the standing assignments: every
+         copy standing on a chain job or a money filler counts as
+         working, capped at the Step 1 count like any other copy. */
+      if(typeof standingOn !== "undefined" && standingOn){
+        try {
+          var soW = standingWorkingMap();
+          if(soW) Object.keys(soW).forEach(function(f){
+            if(!(soW[f] > 0)) return;
+            var capW = facCount(f);
+            fw[f] = Math.max(fw[f] || 0, capW > 0 ? Math.min(soW[f], capW) : soW[f]);
+          });
+        } catch(e){ /* the call falls back to the batch-count working set */ }
+      }
       return fw;
     }
     /* The crew-side read of the power call (player's catch, Nov 29,
@@ -5435,7 +5477,7 @@
     }
     function planCheckIssues(){
       var lines = [];
-      [basketChainLines, chainBlockLines, chainCheckLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines, strategyDropLines].forEach(function(fn){
+      [basketChainLines, chainBlockLines, chainCheckLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines, strategyDropLines, standingCheckLines].forEach(function(fn){
         try { fn().forEach(function(l){ lines.push(l); }); } catch(e){ /* one check failing never silences the rest */ }
       });
       return lines;
@@ -5455,6 +5497,9 @@
       var el = document.getElementById("planCheckOut");
       if(!el) return;
       runChainCompletion();
+      /* The Standing Orders panel refreshes on the same pass as
+         every plan rebuild, so it can never sit on an older plan. */
+      if(typeof renderStanding === "function"){ try { renderStanding(); } catch(e){} }
       var sig = planCheckSig();
       if(planCheckCache.sig !== sig) planCheckCache = { sig:sig, issues:planCheckIssues(), has:planCheckHasPlan() };
       var issues = planCheckCache.issues || [];
@@ -5501,6 +5546,16 @@
         if(CLIM_BUILDINGS.indexOf(f) > -1) return;
         need[f] = facilityNeedFromLoad(L, f);
       });
+      /* Standing Orders (Dec 3, 2026): while the switch is on, a
+         named facility's needed copies never read below the copies
+         standing on jobs there, so its Step 5 block, its crew post
+         and its power draw all cover the standing set. */
+      if(typeof standingOn !== "undefined" && standingOn){
+        try {
+          var soM1 = standingWorkingMap();
+          if(soM1) Object.keys(need).forEach(function(f){ if(soM1[f] > 0) need[f] = Math.max(need[f] || 0, Math.min(soM1[f], facCount(f) > 0 ? facCount(f) : soM1[f])); });
+        } catch(e){ /* batch counts stand */ }
+      }
       return need;
     }
     /* The same plan counts for every facility the combined plans work,
@@ -5513,6 +5568,22 @@
         if(f === "Farmland" || f === "Woodland") return;
         if(need[f] === undefined) need[f] = facilityNeedFromLoad(L, f);
       });
+      /* Standing Orders (Dec 3, 2026): while the switch is on,
+         every facility with copies standing on jobs joins this map
+         at its standing count — including a facility whose only
+         standing work is a money filler, which the batch loads
+         never name — so its Step 5 block renders with the standing
+         picks on its copies. */
+      if(typeof standingOn !== "undefined" && standingOn){
+        try {
+          var soM2 = standingWorkingMap();
+          if(soM2) Object.keys(soM2).forEach(function(f){
+            if(!(soM2[f] > 0)) return;
+            var want = Math.min(soM2[f], facCount(f) > 0 ? facCount(f) : soM2[f]);
+            need[f] = Math.max(need[f] || 0, want);
+          });
+        } catch(e){ /* batch counts stand */ }
+      }
       return need;
     }
 
@@ -9021,7 +9092,15 @@
       var planProds = orderForCopies(facilityPlanItems(f).filter(function(n){ var it = ITEMS[n]; return it && it.kind === "gather" && avail.indexOf(n) > -1; }));
       if(!planProds.length) planProds = avail.slice(0, 1);
       var defs = [];
-      for(var i = 0; i < working; i++) defs.push(planProds[Math.min(i, planProds.length - 1)]);
+      /* Standing Orders (Dec 3, 2026): while the switch is on, the
+         copies start on the standing split for this gather post —
+         Wells divided between the waters the plan drinks, the
+         leisure posts on their plan products — and her saved picks
+         below still win, position by position. */
+      if(typeof standingOn !== "undefined" && standingOn){
+        try { var soGE = standingFacEntry(f); if(soGE && soGE.perCopy && soGE.perCopy.length){ var soGD = soGE.perCopy.filter(function(n){ return avail.indexOf(n) > -1; }); for(var si2 = 0; si2 < working && soGD.length; si2++) defs.push(soGD[Math.min(si2, soGD.length - 1)]); } } catch(e){ defs = []; }
+      }
+      if(!defs.length) for(var i = 0; i < working; i++) defs.push(planProds[Math.min(i, planProds.length - 1)]);
       /* Position-preserving re-check: a pick that no longer fits
          her level or RV becomes a blank in ITS OWN slot (the plan's
          assignment fills that copy), never a deletion — deleting
@@ -9165,11 +9244,18 @@
          position by position, blocked or not. */
       var planProds = orderForCopies(facilityPlanItems(f).filter(function(n){ return avail.indexOf(n) > -1 && !isChainBlocked(n); }));
       var defs = [];
-      if(planProds.length){
+      /* Standing Orders (Dec 3, 2026): while the switch is on, the
+         plan's own copies start on the standing assignments for
+         this facility — her saved picks below still win, position
+         by position, exactly as they win over the batch assignment. */
+      if(typeof standingOn !== "undefined" && standingOn){
+        try { var soFE = standingFacEntry(f); if(soFE && soFE.perCopy && soFE.perCopy.length) defs = soFE.perCopy.filter(function(n){ return avail.indexOf(n) > -1; }).slice(0, working); } catch(e){ defs = []; }
+      }
+      if(!defs.length && planProds.length){
         var a = assignProducts(planProds, working);
         defs = a.perCopy.slice();
       }
-      while(defs.length < working) defs.push(planProds[0] || avail.filter(function(n){ return !isChainBlocked(n); })[0] || avail[0]);
+      while(defs.length < working) defs.push(defs[0] || planProds[0] || avail.filter(function(n){ return !isChainBlocked(n); })[0] || avail[0]);
       /* Added copies start on the added-copy defaults (extraPick's
          own list), so the two pickers never disagree on a copy. */
       var exList = extraAssignments(f, Math.max(0, working - planC));
@@ -12149,7 +12235,7 @@
       var scalesNeeded = false;
       if(basket.length && (computePlan().gross["Scales"] || 0) > 0) scalesNeeded = true;
       if(bpResult && (bpResult.exp.gross["Scales"] || 0) > 0) scalesNeeded = true;
-      var combined = combinedLayoutCounts(autoGroups, bpGroups, groups);
+      var combined = standingCombinedCounts(combinedLayoutCounts(autoGroups, bpGroups, groups));
       /* Whole-need climate buildings, packed the field layout's way:
          the fewest zones that cover the plots across every source —
          a building's climate groups packed together whenever that
@@ -14933,7 +15019,7 @@
        board falls back to placing the land on its own. */
     function suggFieldFarm(){
       try {
-        var combined = combinedLayoutCounts(computeBasketLayout(), (typeof bpResult !== "undefined" && bpResult) ? computeBpLayout() : [], computeLayout());
+        var combined = standingCombinedCounts(combinedLayoutCounts(computeBasketLayout(), (typeof bpResult !== "undefined" && bpResult) ? computeBpLayout() : [], computeLayout()));
         var fieldCounts = combined;
         if(layoutMode === "minimum"){
           fieldCounts = {};
@@ -14986,7 +15072,7 @@
     function suggCropQueues(){
       var queues = { Farmland:[], Woodland:[] };
       try {
-        var combined = combinedLayoutCounts(computeBasketLayout(), (typeof bpResult !== "undefined" && bpResult) ? computeBpLayout() : [], computeLayout());
+        var combined = standingCombinedCounts(combinedLayoutCounts(computeBasketLayout(), (typeof bpResult !== "undefined" && bpResult) ? computeBpLayout() : [], computeLayout()));
         var fieldCounts = combined;
         if(layoutMode === "minimum"){
           fieldCounts = {};
@@ -16094,6 +16180,8 @@
         BP_GOALS.forEach(function(g){ bpGoalOn[g.id] = false; });
         alwaysPins = {}; alwaysList = [];
         emodeOff = {};
+        standingOn = false; standingCache = { sig:null, data:null };
+        var stTgl = document.getElementById("standingToggle"); if(stTgl) stTgl.checked = false;
         layoutPicks = {}; layoutAutoAdj = {}; layoutBpAdj = {};
         facExtra = {}; mineExtra = {}; minePick = null; gatherPick = {}; extraPick = {}; facPick = {}; climRemoved = {}; facExtraSig = null;
         activeCat = "all"; hideLocked = false;
@@ -16186,6 +16274,473 @@
         forgetStep1Setup();
         toast("Saved setup forgotten: Step 1 is blank again, like a first visit. Your basket and plan picks were not touched.");
       });
+    /* ============ Standing Orders — Run until stopped (player's ask, Dec 3, 2026) ============
+       The player asked for the planner to plan the way most of her
+       plans actually run: not for a number of rounds, but until she
+       stops them. With the switch ON, the resolved plan — basket
+       chains first with first claim on copies, plots and sources,
+       then the strategy picks under the existing net-value,
+       scarcity, gate, why-this and left-out rules — is turned into
+       standing assignments: one job per facility copy, copies shared
+       across a chain's links in proportion to what each link
+       consumes (loads taken from the plan's own gross amounts), so
+       no link starves the next. Copies the chains don't need take
+       the best remaining money job for that facility under the
+       existing net-value rule (bpMargin, shared-chain-first like the
+       strategy passes), labelled money fillers. Gather posts the
+       plan doesn't drink from stay business as usual. Fields plant
+       in chain proportions: support crops sized to the chains they
+       feed, remaining plots to the plan's main crops, then the best
+       money crop for whatever is left — all inside the per-level
+       plot caps, and the layout's climate packing (center rule)
+       plus the climate-units-needed readout read the same standing
+       counts. Pacing honesty: the planner's craft data carries a
+       verified workload for almost no recipe (Flowers in a Bottle
+       is the one on file), so pacing uses workload where present
+       and otherwise sizes by ingredient ratios and labels the
+       assignment "sized by ingredients — time not verified". No
+       batch time is ever invented. The switch is never saved: every
+       visit starts OFF, and OFF is byte-for-byte the old behaviour —
+       every hook in this build is guarded by standingOn. */
+    var standingOn = false;
+    var standingCache = { sig:null, data:null };
+    var standingComputing = false;
+    var STANDING_GATHER_FACS = ["Well", "Tidewhisper Sandcastle", "Dewy House", "Nimbus Bed", "Starfall Hammock", "Floral Windmill"];
+
+    function standingTimeUnverified(name){
+      var it = ITEMS[name];
+      if(!it) return true;
+      if(it.kind === "grow") return false;               /* grow times are verified in the data */
+      if(it.kind === "craft" && it.workload) return false; /* workload on file */
+      if(it.facility === "Aniipod Maker") return false;    /* verified rate on file */
+      return true;
+    }
+    function standingPacing(name){
+      var it = ITEMS[name];
+      if(!it) return "sized by ingredients — time not verified";
+      if(it.kind === "grow") return it.time ? ("grows in " + it.time + " (verified)") : "sized by ingredients — time not verified";
+      if(it.kind === "craft" && it.workload) return "workload " + fmt(it.workload) + " on file — share sized by ingredient use alongside the rest";
+      if(it.facility === "Aniipod Maker") return "about 4 pods an hour at the base maker (verified rate) — share sized by ingredient use";
+      return "sized by ingredients — time not verified";
+    }
+    /* Share copies across chain links in proportion to their loads
+       (ingredient consumption per plan cycle). Every link gets at
+       least one copy while copies last; links past the copy count
+       queue and take turns. */
+    function standingAllocate(products, copies){
+      var perCopy = [], counts = {}, queued = [];
+      if(!products.length || !(copies > 0)) { queued = products.map(function(p){ return p.name; }); return { perCopy:perCopy, counts:counts, queued:queued }; }
+      if(products.length >= copies){
+        for(var i = 0; i < copies; i++){ perCopy.push(products[i].name); counts[products[i].name] = (counts[products[i].name] || 0) + 1; }
+        for(var q = copies; q < products.length; q++) queued.push(products[q].name);
+        return { perCopy:perCopy, counts:counts, queued:queued };
+      }
+      var totalLoad = products.reduce(function(a, p){ return a + (p.load || 0); }, 0);
+      var shares = products.map(function(p, idx){
+        var raw = totalLoad > 0 ? copies * (p.load || 0) / totalLoad : copies / products.length;
+        return { name:p.name, idx:idx, base:Math.max(1, Math.floor(raw)), frac:raw - Math.floor(raw), load:p.load || 0 };
+      });
+      var used = shares.reduce(function(a, s){ return a + s.base; }, 0);
+      while(used > copies){
+        var cand = null;
+        shares.forEach(function(s){ if(s.base > 1 && (!cand || s.load <= cand.load)) cand = s; });
+        if(!cand) break;
+        cand.base--; used--;
+      }
+      shares.sort(function(a, b){ return (b.frac - a.frac) || (b.load - a.load) || (a.idx - b.idx); });
+      var left = copies - used, si = 0;
+      while(left > 0 && shares.length){ shares[si % shares.length].base++; left--; si++; }
+      shares.sort(function(a, b){ return a.idx - b.idx; });
+      shares.forEach(function(s){ counts[s.name] = s.base; for(var k = 0; k < s.base; k++) perCopy.push(s.name); });
+      return { perCopy:perCopy, counts:counts, queued:queued };
+    }
+    function computeStanding(){
+      var hasPlan = basket.length > 0 || (typeof bpResult !== "undefined" && !!bpResult) || alwaysCrewTotal() > 0;
+      if(!hasPlan) return null;
+      var gross = combinedGrossMap();
+      var grossSet = {};
+      Object.keys(gross).forEach(function(n){ if(gross[n] > 0) grossSet[n] = true; });
+      var heldBack = [];
+      function gateHeld(name){
+        var it = ITEMS[name]; if(!it) return "not in the planner's data";
+        var lk = lockInfo(it); if(lk) return "needs " + facCanon(it.facility) + " Lv " + lk.need + ", yours " + (lk.have === 0 ? "not built" : "Lv " + lk.have);
+        var mg = moduleGateLock(it); if(mg) return "needs " + moduleDisplayName(mg.module) + " Lv " + mg.need + ", yours Lv " + mg.have;
+        var ng = noteGateLock(it); if(ng) return "needs its Dream Spark Recipe Note";
+        if(it.detGate && (moduleLevels.resource || 0) < it.detGate) return "needs Resource Detector Lv " + it.detGate + ", yours Lv " + (moduleLevels.resource || 0);
+        return null;
+      }
+      function chainProducts(f, kindWanted){
+        var out = [];
+        Object.keys(gross).forEach(function(n){
+          var it = ITEMS[n]; if(!it || !(gross[n] > 0)) return;
+          if(facCanon(it.facility) !== facCanon(f)) return;
+          if(it.kind !== kindWanted) return;
+          if(n === "Wood Block" || n === "Mineral Sand") return;
+          var held = gateHeld(n);
+          if(held){ heldBack.push({ name:n, facility:facCanon(f), reason:held }); return; }
+          if(isChainBlocked(n)) return; /* the actively-making rule leaves it out; Plan Check names the missing link */
+          var ey = effYld(it) || 1;
+          out.push({ name:n, load:(kindWanted === "craft" ? gross[n] / it.yld : gross[n] / ey) });
+        });
+        var ordered = orderForCopies(out.map(function(p){ return p.name; }), grossSet);
+        var rank = {}; ordered.forEach(function(n, i){ rank[n] = i; });
+        out.sort(function(a, b){ return ((rank[a.name] || 0) - (rank[b.name] || 0)) || (b.load - a.load) || a.name.localeCompare(b.name); });
+        return out;
+      }
+      function sharedWithPlan(name){
+        var it = ITEMS[name]; if(!it || it.kind !== "craft") return false;
+        var ks = Object.keys(it.needs || {});
+        for(var i = 0; i < ks.length; i++){ var kit = ITEMS[ks[i]]; if(kit && kit.kind === "craft" && !grossSet[ks[i]]) return false; }
+        return true;
+      }
+      function moneyFillerFor(f, assignedNames){
+        var cands = [];
+        Object.keys(ITEMS).forEach(function(n){
+          var it = ITEMS[n];
+          if(!it || it.kind !== "craft" || facCanon(it.facility) !== facCanon(f)) return;
+          if(assignedNames.indexOf(n) > -1) return;
+          if(it.special && !it.noteOwned) return;
+          if(gateHeld(n)) return;
+          if(!bpChainOk(n)) return;
+          var m = bpMargin(n);
+          if(m === null || m <= 0) return;
+          cands.push({ name:n, margin:m, shared:sharedWithPlan(n) });
+        });
+        cands.sort(function(a, b){ var d = (a.shared ? 0 : 1) - (b.shared ? 0 : 1); if(d) return d; var dm = b.margin - a.margin; return dm !== 0 ? dm : a.name.localeCompare(b.name); });
+        return cands[0] || null;
+      }
+      var facMap = {}, working = {};
+      var totals = { chainCopies:0, fillerCopies:0, bauCopies:0, unverified:0, facilities:0 };
+      function noteUnverified(entry){ entry.perCopy.forEach(function(n){ if(standingTimeUnverified(n)) totals.unverified++; }); }
+      BP_PROC.forEach(function(f0){
+        var f = facCanon(f0);
+        var copies = facCount(f);
+        if(!(copies > 0)) return;
+        var entry = { facility:f, copies:copies, kind:"proc", perCopy:[], counts:{}, queued:[], chain:[], filler:null, bau:false };
+        var prods = chainProducts(f, "craft");
+        if(prods.length){
+          var alloc = standingAllocate(prods, copies);
+          entry.perCopy = alloc.perCopy; entry.counts = alloc.counts; entry.queued = alloc.queued;
+          entry.chain = prods.map(function(p){ return p.name; });
+          totals.chainCopies += alloc.perCopy.length;
+        } else {
+          var filler = moneyFillerFor(f, []);
+          if(filler){
+            entry.filler = filler;
+            for(var i = 0; i < copies; i++) entry.perCopy.push(filler.name);
+            entry.counts[filler.name] = copies;
+            totals.fillerCopies += copies;
+          } else { entry.bau = true; totals.bauCopies += copies; }
+        }
+        noteUnverified(entry);
+        facMap[f] = entry;
+        if(entry.perCopy.length) working[f] = entry.perCopy.length;
+        totals.facilities++;
+      });
+      STANDING_GATHER_FACS.forEach(function(f0){
+        var f = facCanon(f0);
+        var copies = facCount(f);
+        if(!(copies > 0)) return;
+        var entry = { facility:f, copies:copies, kind:"gather", perCopy:[], counts:{}, queued:[], chain:[], filler:null, bau:false };
+        var prods = chainProducts(f, "gather");
+        if(prods.length){
+          var alloc = standingAllocate(prods, copies);
+          entry.perCopy = alloc.perCopy; entry.counts = alloc.counts; entry.queued = alloc.queued;
+          entry.chain = prods.map(function(p){ return p.name; });
+          totals.chainCopies += alloc.perCopy.length;
+          working[f] = alloc.perCopy.length;
+        } else { entry.bau = true; totals.bauCopies += copies; }
+        noteUnverified(entry);
+        facMap[f] = entry;
+        totals.facilities++;
+      });
+      var mines = null;
+      try {
+        var ms = currentMinePicks();
+        mines = { count:(ms.count != null ? ms.count : facCount("Mine")), out:(ms.blockOut != null ? ms.blockOut : ms.totalOut) || 0, list:(ms.blockAssignments || ms.assignments || []).slice() };
+      } catch(e){ mines = null; }
+      /* Fields: support crops sized to the chains they feed, the
+         rest of the plots to the plan's main crops, leftovers to
+         the best money crop — all inside the per-level caps. */
+      var consumers = {};
+      Object.keys(grossSet).forEach(function(r){
+        var it = ITEMS[r]; if(!it || it.kind !== "craft") return;
+        Object.keys(it.needs || {}).forEach(function(k){ if(ITEMS[k] && ITEMS[k].kind === "grow") (consumers[k] = consumers[k] || []).push(r); });
+      });
+      var finalSet = {};
+      basket.forEach(function(b){ finalSet[b.name] = true; });
+      if(typeof bpResult !== "undefined" && bpResult && bpResult.chosen) Object.keys(bpResult.chosen).forEach(function(n){ if((bpResult.chosen[n] || 0) > 0) finalSet[n] = true; });
+      function cropRole(name){
+        var cs = (consumers[name] || []).slice().sort();
+        if(!cs.length) return { role:"main", feeds:[] };
+        return { role: cs.some(function(c){ return finalSet[c]; }) ? "main" : "support", feeds:cs };
+      }
+      function moneyCropFor(fac, usedMap){
+        var best = null, bestProfit = 0;
+        Object.keys(ITEMS).forEach(function(n){
+          var it = ITEMS[n];
+          if(!it || it.kind !== "grow" || it.facility !== fac) return;
+          if(lockInfo(it) || moduleGateLock(it)) return;
+          if(it.detGate && (moduleLevels.resource || 0) < it.detGate) return;
+          if(n === "Premium Wheat" && !modulesOwned.premiumWheat) return;
+          if(SELL[n] === undefined || SEED_PRICE[it.seed] === undefined) return;
+          var cand = quickFormFor(n) || n;
+          if(cropLevelRoom(cand, usedMap) <= 0) return;
+          var cit = ITEMS[cand];
+          var profit = effYld(cit) * SELL[cand] - SEED_PRICE[cit.seed];
+          if(profit > bestProfit){ bestProfit = profit; best = cand; }
+        });
+        return best;
+      }
+      function allocLand(fac, demandMap){
+        var total = facCount(fac);
+        var counts = {}, used = {}, left = total;
+        var names = Object.keys(demandMap).filter(function(n){ return ITEMS[n] && ITEMS[n].facility === fac && demandMap[n] > 0; });
+        var byDemand = function(a, b){ return (demandMap[b] - demandMap[a]) || a.localeCompare(b); };
+        var support = names.filter(function(n){ return cropRole(n).role === "support"; }).sort(byDemand);
+        var main = names.filter(function(n){ return cropRole(n).role === "main"; }).sort(byDemand);
+        function give(name, want){
+          if(left <= 0 || want <= 0) return 0;
+          var room = cropLevelRoom(name, used);
+          var take = Math.min(want, left, Math.max(0, room));
+          if(take > 0){ counts[name] = (counts[name] || 0) + take; used[name] = (used[name] || 0) + take; left -= take; }
+          return take;
+        }
+        support.forEach(function(n){ give(n, demandMap[n]); });
+        var mainDemand = main.reduce(function(a, n){ return a + demandMap[n]; }, 0);
+        if(mainDemand <= left) main.forEach(function(n){ give(n, demandMap[n]); });
+        else if(left > 0 && main.length){
+          var ws = main.map(function(n){ return { name:n, w:demandMap[n] }; });
+          var totalW = ws.reduce(function(a, w){ return a + w.w; }, 0);
+          var shares = ws.map(function(w){ var raw = left * w.w / totalW; return { name:w.name, base:Math.floor(raw), frac:raw - Math.floor(raw) }; });
+          shares.forEach(function(s){ var take = Math.min(s.base, Math.max(0, cropLevelRoom(s.name, used)), left); if(take > 0){ counts[s.name] = (counts[s.name] || 0) + take; used[s.name] = (used[s.name] || 0) + take; left -= take; } });
+          shares.sort(function(a, b){ return (b.frac - a.frac) || a.name.localeCompare(b.name); });
+          var guard = 0;
+          while(left > 0 && guard++ < 400){
+            var progressed = false;
+            for(var i = 0; i < shares.length && left > 0; i++){
+              if(cropLevelRoom(shares[i].name, used) > 0){ counts[shares[i].name] = (counts[shares[i].name] || 0) + 1; used[shares[i].name] = (used[shares[i].name] || 0) + 1; left--; progressed = true; }
+            }
+            if(!progressed) break;
+          }
+        }
+        if(left > 0){
+          var mc = moneyCropFor(fac, used);
+          if(mc) give(mc, left);
+        }
+        var rows = Object.keys(counts).sort().map(function(n){
+          var role = cropRole(n);
+          return { name:n, plots:counts[n], demand:demandMap[n] || 0, role:(demandMap[n] ? role.role : "money"), feeds:role.feeds };
+        });
+        return { counts:counts, rows:rows, unplanted:left, total:total };
+      }
+      var demand = {};
+      Object.keys(gross).forEach(function(n){
+        var it = ITEMS[n];
+        if(it && it.kind === "grow" && gross[n] > 0){ var ey = effYld(it); if(ey) demand[n] = Math.ceil(gross[n] / ey - 1e-9); }
+      });
+      var fields = { Farmland:allocLand("Farmland", demand), Woodland:allocLand("Woodland", demand) };
+      var fieldCounts = {};
+      ["Farmland", "Woodland"].forEach(function(fac){ Object.keys(fields[fac].counts).forEach(function(n){ fieldCounts[n] = fields[fac].counts[n]; }); });
+      var climate = [];
+      try {
+        var needC = sharedBuildingNeed(fieldCounts);
+        CLIM_BUILDINGS.forEach(function(b){ var needed = needC.zones[b] || 0; if(needed > 0) climate.push({ building:b, needed:needed, owned:facCount(b) }); });
+      } catch(e){ climate = []; }
+      return { gross:gross, facMap:facMap, working:working, fields:fields, fieldCounts:fieldCounts, climate:climate, mines:mines, totals:totals, heldBack:heldBack };
+    }
+    function getStanding(){
+      if(!standingOn) return null;
+      if(standingComputing) return standingCache.data;
+      var sig = null;
+      try { sig = planCheckSig(); } catch(e){ sig = null; }
+      if(sig && standingCache.sig === sig && standingCache.data) return standingCache.data;
+      standingComputing = true;
+      var data = null;
+      try { data = computeStanding(); } catch(e){ data = null; }
+      standingComputing = false;
+      standingCache = { sig:sig, data:data };
+      return data;
+    }
+    function standingFacEntry(f){
+      var d = getStanding();
+      return d ? (d.facMap[facCanon(f)] || null) : null;
+    }
+    function standingWorkingMap(){
+      var d = getStanding();
+      return d ? d.working : null;
+    }
+    function standingFieldCounts(){
+      var d = getStanding();
+      return (d && d.fieldCounts && Object.keys(d.fieldCounts).length) ? d.fieldCounts : null;
+    }
+    /* Field-count swap for the Step 5 layout, the Suggested
+       Layout's field farm and its crop queues: while Standing
+       Orders is on, the boards draw the standing fields. */
+    function standingCombinedCounts(fallback){
+      if(!standingOn) return fallback;
+      var sc = standingFieldCounts();
+      return sc ? sc : fallback;
+    }
+    function standingCheckLines(){
+      if(!standingOn) return [];
+      var d = getStanding();
+      if(!d) return ["Standing Orders is on, but there is no plan to run yet — pick basket recipes in Step 2 or a strategy in Step 3, and the standing assignments build from that plan"];
+      var lines = [];
+      if(d.totals.unverified > 0) lines.push("Standing Orders: " + d.totals.unverified + (d.totals.unverified === 1 ? " assignment is" : " assignments are") + " sized by ingredients — time not verified: no batch time is invented for them, so their copy shares follow ingredient use, not speed");
+      Object.keys(d.facMap).sort().forEach(function(f){
+        var e = d.facMap[f];
+        if(e.queued && e.queued.length) lines.push("Standing Orders: " + e.queued.join(", ") + " take turns at the " + f + " — the chain has more links than the " + e.copies + (e.copies === 1 ? " copy" : " copies") + " you own, so those links wait for a copy to free up");
+      });
+      d.climate.forEach(function(c){
+        if(c.needed > c.owned) lines.push("Standing Orders: the standing fields need " + c.needed + " " + c.building + (c.needed === 1 ? " zone" : " zones") + " but Step 1 counts " + c.owned + " — crops outside a zone grow without their climate bonus (and Required-light crops don't grow properly at all)");
+      });
+      d.heldBack.forEach(function(h){ lines.push("Standing Orders: " + h.name + " is in the plan but gets no standing copy at the " + h.facility + " — " + h.reason); });
+      return lines;
+    }
+    function standingText(d){
+      var L = [];
+      L.push("♾️ STANDING ORDERS — RUN UNTIL STOPPED");
+      L.push("");
+      L.push("Facilities (one job per copy):");
+      Object.keys(d.facMap).sort().forEach(function(f){
+        var e = d.facMap[f];
+        if(e.bau){ L.push("- " + f + " ×" + e.copies + ": business as usual — the plan drinks nothing from here"); return; }
+        var parts = [];
+        Object.keys(e.counts).forEach(function(n){ parts.push(n + " ×" + e.counts[n] + (e.filler && e.filler.name === n ? " (money filler)" : "")); });
+        L.push("- " + f + " ×" + e.copies + ": " + parts.join(" · "));
+        if(e.queued.length) L.push("    takes turns (more chain links than copies): " + e.queued.join(", "));
+      });
+      if(d.mines && d.mines.list.length){
+        L.push("- Mine ×" + d.mines.count + ": " + d.mines.list.map(function(m, i){ return "Mine " + (i + 1) + " " + m; }).join(" · ") + " (Mineral Sand rides along with every run)");
+      }
+      L.push("");
+      ["Farmland", "Woodland"].forEach(function(fac){
+        var fl = d.fields[fac];
+        L.push(fac + " — " + fl.total + " plots, replant this split every wave:");
+        fl.rows.forEach(function(r){ L.push("- " + r.name + ": " + r.plots + " plots" + (r.role === "support" ? " (support — feeds " + r.feeds.join(", ") + ")" : r.role === "money" ? " (money filler)" : " (main crop)")); });
+        if(fl.unplanted > 0) L.push("- " + fl.unplanted + " plots left unplanted — nothing else fits the level caps");
+        L.push("");
+      });
+      if(d.climate.length){
+        L.push("Climate units needed:");
+        d.climate.forEach(function(c){ L.push("- " + c.building + ": " + c.needed + " zone" + (c.needed === 1 ? "" : "s") + " needed · you have " + c.owned); });
+        L.push("");
+      }
+      L.push("Pacing: copy shares follow ingredient consumption. Assignments with no verified batch time in the planner's data are sized by ingredients — time not verified; no batch time is invented.");
+      return L.join("\n");
+    }
+    function renderStanding(){
+      var el = document.getElementById("standingOut");
+      if(!el) return;
+      if(!standingOn){
+        el.innerHTML = '<div class="empty-plan">♾️ Standing Orders are <strong>off</strong> — the plan reads in batch counts, exactly as before. Flip the switch above and the same plan becomes standing assignments: one job per copy, running until you stop it.</div>';
+        return;
+      }
+      var d = getStanding();
+      if(!d){
+        el.innerHTML = '<div class="empty-plan">♾️ Standing Orders are <strong>on</strong>, but there is no plan to run yet. Pick recipes for your basket in <a href="#basket">Step 2</a> or a strategy in <a href="#strategy">Step 3</a> and the standing assignments build from that plan — basket chains first, then the strategy picks.</div>';
+        return;
+      }
+      var t = d.totals;
+      function chips(){
+        var c = [];
+        c.push('<span class="sum-chip">♾️ ' + t.facilities + ' facilities with standing orders</span>');
+        c.push('<span class="sum-chip">⛓️ ' + t.chainCopies + ' copies on chain jobs</span>');
+        if(t.fillerCopies) c.push('<span class="sum-chip">🪙 ' + t.fillerCopies + ' copies on money fillers</span>');
+        if(t.bauCopies) c.push('<span class="sum-chip">💤 ' + t.bauCopies + ' copies business as usual</span>');
+        if(t.unverified) c.push('<span class="sum-chip">⏳ ' + t.unverified + ' sized by ingredients — time not verified</span>');
+        return '<div class="sum-row">' + c.join("") + '</div>';
+      }
+      function jobCell(e){
+        var out = [];
+        e.perCopy.forEach(function(n, i){
+          var badge = (e.filler && e.filler.name === n) ? '<span class="stand-badge stand-fill">money filler</span>' : '<span class="stand-badge stand-chain">chain job</span>';
+          out.push('<span class="stand-job">Copy ' + (i + 1) + ': <strong>' + esc(n) + '</strong> ' + badge + '</span>');
+        });
+        if(e.bau) out.push('<span class="stand-job">Business as usual <span class="stand-badge stand-bau">plan drinks nothing from here</span></span>');
+        if(e.queued.length) out.push('<span class="stand-job">Takes turns: <strong>' + esc(e.queued.join(", ")) + '</strong> — more chain links than copies</span>');
+        return out.join("");
+      }
+      function basisCell(e){
+        var parts = [];
+        var seen = {};
+        e.perCopy.forEach(function(n){ if(!seen[n]){ seen[n] = true; parts.push(esc(n) + ': ' + esc(standingPacing(n))); } });
+        if(e.filler) parts.push('money filler — earns ' + fmtRate(e.filler.margin) + ' Home Coins a batch after its ingredients, the best remaining net value at this facility');
+        if(e.chain.length > 1) parts.push('copies split in proportion to ingredient use, so no link starves the next');
+        if(e.chain.length === 1) parts.push('the plan\'s only job here — every copy runs it');
+        return parts.join('<br />');
+      }
+      function facTable(kindWanted, heading){
+        var rows = [];
+        Object.keys(d.facMap).sort().forEach(function(f){
+          var e = d.facMap[f];
+          if(e.kind !== kindWanted) return;
+          rows.push('<tr><td><strong>' + esc(f) + '</strong><br /><span class="mini">×' + e.copies + '</span></td><td class="stand-copies">' + jobCell(e) + '</td><td>' + basisCell(e) + '</td></tr>');
+        });
+        if(kindWanted === "gather" && d.mines && d.mines.list.length){
+          rows.push('<tr><td><strong>Mine</strong><br /><span class="mini">×' + d.mines.count + '</span></td><td class="stand-copies">' + d.mines.list.map(function(m, i){ return '<span class="stand-job">Mine ' + (i + 1) + ': <strong>' + esc(m) + '</strong> <span class="stand-badge stand-chain">chain job</span></span>'; }).join("") + '</td><td>' + fmtRate(d.mines.out) + ' ore a full round across your Mines, on the plan\'s own Mine picks — Mineral Sand rides along with every run and never needs a Mine of its own</td></tr>');
+        }
+        if(!rows.length) return "";
+        return '<h4 style="margin:18px 0 8px">' + heading + '</h4><div class="tbl-wrap"><table><thead><tr><th>Facility</th><th>Standing orders — one job per copy</th><th>Basis</th></tr></thead><tbody>' + rows.join("") + '</tbody></table></div>';
+      }
+      function fieldTable(fac, heading){
+        var fl = d.fields[fac];
+        if(!fl.rows.length && !fl.total) return "";
+        var rows = fl.rows.map(function(r){
+          var it = ITEMS[r.name];
+          var role = r.role === "support" ? ('support — feeds ' + esc(r.feeds.join(", "))) : r.role === "money" ? "money filler — best seller for the spare plots" : (r.feeds.length ? ("main crop — for " + esc(r.feeds.join(", "))) : "main crop");
+          if(r.demand && r.plots > r.demand) role += " · " + (r.plots - r.demand) + " past the chain's need, planted to sell";
+          if(r.demand && r.plots < r.demand) role += " · the chain wants " + r.demand + " plots' worth — level caps or plot count hold it to " + r.plots;
+          var clim = it ? climateLabel(it) : "";
+          return '<tr><td><strong>' + esc(r.name) + '</strong></td><td>' + r.plots + ' of ' + fl.total + '</td><td>' + role + '</td><td>' + (clim ? esc(clim) : '—') + '</td><td>' + (it && it.time ? esc(it.time) + ' (verified)' : '—') + '</td></tr>';
+        });
+        if(fl.unplanted > 0) rows.push('<tr><td colspan="5">' + fl.unplanted + ' plot' + (fl.unplanted === 1 ? '' : 's') + ' left unplanted — nothing else fits the level caps</td></tr>');
+        return '<h4 style="margin:18px 0 8px">' + heading + '</h4><div class="tbl-wrap"><table><thead><tr><th>Crop</th><th>Plots</th><th>Role in the chain</th><th>Climate</th><th>Grow time</th></tr></thead><tbody>' + rows.join("") + '</tbody></table></div><p class="mini">Replant this same split every wave — the proportions are the chain\'s, so supply lands in the shape the facilities eat it.</p>';
+      }
+      function climateTable(){
+        if(!d.climate.length) return "";
+        var rows = d.climate.map(function(c){
+          var ok = c.needed <= c.owned;
+          return '<tr><td><strong>' + esc(c.building) + '</strong></td><td>' + c.needed + '</td><td>' + c.owned + '</td><td>' + (ok ? '<span class="verdict v-ok">✓ covered</span>' : '<span class="verdict v-lock">short by ' + (c.needed - c.owned) + '</span>') + '</td></tr>';
+        });
+        return '<h4 style="margin:18px 0 8px">🌡️ Climate units needed</h4><div class="tbl-wrap"><table><thead><tr><th>Climate building</th><th>Zones the standing fields need</th><th>You have (Step 1)</th><th></th></tr></thead><tbody>' + rows.join("") + '</tbody></table></div><p class="mini">Counted from the standing fields with the same zone packing the Step 5 layout uses — a plot counts only when its center sits inside a zone (the center rule), one zone holding up to 16 Farmland or 8 Woodland plots.</p>';
+      }
+      var held = d.heldBack.length ? '<div class="note note-warn"><h4>⏸️ In the plan, but no standing copy</h4><ul>' + d.heldBack.map(function(h){ return '<li><strong>' + esc(h.name) + '</strong> at the ' + esc(h.facility) + ' — ' + esc(h.reason) + '</li>'; }).join("") + '</ul></div>' : "";
+      el.innerHTML =
+        chips() +
+        '<div class="note note-info"><h4>♾️ How these orders were sized</h4><p>The plan was resolved as a whole — basket chains first with first claim on copies, plots and sources, then the strategy picks under the same net-value, scarcity and gate rules — and each facility\'s copies were then shared across its chain links <strong>in proportion to what each link consumes</strong>. Pacing uses the planner\'s own data: where a recipe\'s workload is on file the row says so, and everywhere else the assignment is labelled <strong>"sized by ingredients — time not verified"</strong> — no batch time is invented. Crop rows show their verified grow times. Plan Check, ⚡ Power &amp; E-Mode (checklist and picture), Step 5\'s picks and layout, and the Suggested Layout are all reading these standing assignments right now; your own per-copy picks in Step 5 still win on their copies.</p></div>' +
+        facTable("proc", "🏭 Production facilities") +
+        facTable("gather", "🌊 Gatherers") +
+        fieldTable("Farmland", "🌱 Farmland — standing planting split") +
+        fieldTable("Woodland", "🌲 Woodland — standing planting split") +
+        climateTable() +
+        held +
+        '<div class="btn-row"><button class="btn ghost" type="button" id="copyStandingBtn">📋 Copy the standing orders</button> <button class="btn ghost" type="button" id="dlStandingBtn">⬇️ Download the standing orders</button></div>';
+      var cb = document.getElementById("copyStandingBtn");
+      if(cb) cb.addEventListener("click", function(){ copyText(standingText(d), "Standing orders copied — one job per copy, ready to set up."); });
+      var db = document.getElementById("dlStandingBtn");
+      if(db) db.addEventListener("click", function(){ downloadText("aniimo-standing-orders.txt", standingText(d)); toast("Standing orders downloaded."); });
+    }
+    function refreshStandingSurfaces(){
+      try { renderStanding(); } catch(e){}
+      try { renderPlan(); } catch(e){}
+      try { renderBestPlan(); } catch(e){}
+      try { renderLayout(); } catch(e){}
+      try { renderTeam(); } catch(e){}
+      try { renderSuggestedLayout(); } catch(e){}
+      try { renderPowerPanel(); } catch(e){}
+      try { renderPlanCheck(); } catch(e){}
+    }
+    var standingToggleEl = document.getElementById("standingToggle");
+    if(standingToggleEl) standingToggleEl.addEventListener("change", function(){
+      standingOn = !!standingToggleEl.checked;
+      standingCache = { sig:null, data:null };
+      planCheckCache = { sig:null, issues:null, has:false };
+      refreshStandingSurfaces();
+      toast(standingOn ? "♾️ Standing Orders on — every copy has one job, running until you stop it." : "Standing Orders off — batch counts, exactly as before.");
+    });
+
       renderGoals();
       renderStrategy();
       renderFacilities();
