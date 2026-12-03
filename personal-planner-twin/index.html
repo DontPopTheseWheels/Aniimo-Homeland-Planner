@@ -955,6 +955,7 @@
           <li><strong>Grape Lemon Drink</strong> (from your screenshot, checked against Daily Aniimo): Grapes ×9, Lemon ×16, Deep Rock Spring Water ×6, Bouncy Brew Keg Lv 3, Water worker, workload 243, unit price 2,970. The screenshot's water icon was first read as Plain Fresh Water; the book says Deep Rock Spring Water, and the planner follows the book.</li>
           <li><strong>Full recipe audit (Oct 24, 2026):</strong> the whole Daily Aniimo recipe book (209 rows) was diffed against this planner: 56 verified recipes added, makeable recipes 68 → 124, plus Captain Spud and one middle step (Rose Incense). Every addition carries its facility, level and Worker from the book; RV unlocks follow the verified facility tier tables.</li>
           <li><strong>Recipe-catalog audit (Nov 21, 2026):</strong> every facility's products were checked again, RV levels and facility levels included. 18 recipes that carried no category — Cotton Thread and the other Joy Wheel Loom, Carousel Mill, Simmering Pot, Pickling Jar, Jukebox Dryer and Crafting Table basics — are pickable in the basket again. Silver Ore was added as the Mine's seventh product (Mine Lv 7, unlocks at RV 21). The Premium variants and the five verified Quick gather variants (Quick Sea Salt, Quick Aromathyst, Quick Wool, Quick Pearl, Quick Scales) now have their own entries, each locked until its module or Resource Detector gate is met in Step 1.</li>
+          <li><strong>Quick gathers are the same ingredient, faster (fix, Dec 3, 2026):</strong> a Quick gather entry is its base gathered item at a higher yield per run — Quick Sea Salt brings 23 Sea Salt a run against the base card's 10, Quick Aromathyst 12 against 4, Quick Fresh Water 17 against Plain Fresh Water's 8 — never a different ingredient. The planner now treats them that way everywhere: its own copy assignments (the basket plan's, Step 5's starting picks, added copies and Standing Orders) name the Quick form whenever you meet both its gates — its facility row and its Resource Detector level — and a copy you set to a Quick form by hand counts as actively gathering the base item, at the Quick yield its pick line shows, so Plan Check and the facility blocks no longer call that item queued or missing while a copy is gathering its Quick form. Quick Fresh Water is Plain Fresh Water's form and Quick Natural Mineral Water is Natural Mineral Spring's, named outright because the names alone do not strip to their bases.</li>
           <li><strong>Level variants:</strong> where the book lists an item at several levels with bigger yields, there is <strong>one entry per item at its base level and base yield</strong>, so plans never come up short. Where two different items share ingredients without the Premium pattern (Wind Chime / Advanced Wind Chime, Lemon Incense / Advanced Lemon Incense), both are listed separately and say so.</li>
           <li><strong>Flagged in the audit, never guessed:</strong> (1) Captain Spud has no climate tag — it wasn't in the verified in-game survey. (2) The book lists no prices or blurbs, so none were invented for the additions.</li>
         </ul>
@@ -2030,6 +2031,84 @@
       if(!/^Quick /.test(name)) return null;
       var base = name.replace(/^Quick /, "");
       return QUICK_FORM_OF[base] === name ? base : null;
+    }
+    /* Quick gather forms (player's catch, Dec 3, 2026): the Quick
+       gathers — Quick Sea Salt, Quick Aromathyst, Quick Wool,
+       Quick Pearl, Quick Scales and the five Quick Well waters —
+       are NOT new ingredients. Each one is its base gathered item
+       produced at the same station for a higher yield per run
+       (Quick Sea Salt brings 23 Sea Salt a run against the base
+       card's 10; Quick Aromathyst 12 against 4), behind a Resource
+       Detector gate and its own facility row. The planner used to
+       treat the two names as different items everywhere it picked
+       or checked a gather: its own assignments always named the
+       base card, so she had to swap every copy to the Quick form
+       by hand — and a copy she HAD set to the Quick form by hand
+       then counted as producing nothing the plan needed, so the
+       base item was demoted to "queued" and Plan Check posted
+       holds-up lines for recipes whose ingredient was in fact
+       being gathered ("Sea Salt is queued — Sea Salt Roasted
+       Pumpkin cannot start", with both Sandcastle copies standing
+       on Quick Sea Salt). The maps below are the one equivalence
+       every picker and checker now reads: QUICK_GATHER_OF maps a
+       base gathered item to its Quick entry, and gatherCanon maps
+       any gather name back to the base item recipes actually
+       name. Two Quick entries do not strip to their base by name
+       alone — Quick Fresh Water is Plain Fresh Water's form, and
+       Quick Natural Mineral Water is Natural Mineral Spring's —
+       so those two pairs are named outright; every other pair is
+       found by stripping "Quick " and checking the base entry is
+       a gather at the same station. */
+    var QUICK_GATHER_ALIAS = { "Quick Fresh Water":"Plain Fresh Water", "Quick Natural Mineral Water":"Natural Mineral Spring" };
+    var QUICK_GATHER_OF = {}, QUICK_GATHER_BASE = {};
+    Object.keys(ITEMS).forEach(function(n){
+      var it = ITEMS[n];
+      if(!it || it.kind !== "gather" || !/^Quick /.test(n)) return;
+      var base = QUICK_GATHER_ALIAS[n] || n.replace(/^Quick /, "");
+      var bit = ITEMS[base];
+      if(bit && bit.kind === "gather" && facCanon(bit.facility) === facCanon(it.facility)){
+        QUICK_GATHER_OF[base] = n;
+        QUICK_GATHER_BASE[n] = base;
+      }
+    });
+    /* The Quick gather entry for a base gathered item, but only
+       while BOTH of its gates are met — its facility row
+       (lockInfo) and its Resource Detector gate — else null, the
+       same discipline quickFormFor keeps for the crop formulas. */
+    function quickGatherFor(name){
+      var q = QUICK_GATHER_OF[name];
+      if(!q) return null;
+      var qit = ITEMS[q];
+      if(!qit || lockInfo(qit)) return null;
+      if(qit.detGate && (moduleLevels.resource || 0) < qit.detGate) return null;
+      return q;
+    }
+    /* The base item a Quick gather entry produces, or null when
+       the name is not a Quick gather entry. Structural only — no
+       gate is read — because a copy she has set to a Quick form
+       is producing its base item however the gates later move
+       (a pick that stops fitting her levels is re-checked by the
+       pickers themselves, exactly like every other hand pick). */
+    function quickGatherBaseFor(name){
+      return QUICK_GATHER_BASE[name] || null;
+    }
+    /* The ingredient name a gather name counts as: a Quick
+       gather counts as its base item, every other name as
+       itself. Chain coverage, queue checks and copy tallies read
+       this, so Quick Sea Salt on a copy IS Sea Salt being
+       gathered — at the Quick yield, which the pick's own line
+       and tally already show. */
+    function gatherCanon(name){
+      return QUICK_GATHER_BASE[name] || name;
+    }
+    /* The gather form the planner itself picks for a base item:
+       its Quick form whenever one exists and she meets its gates
+       (player's rule, Dec 3, 2026 — the gather twin of the Quick
+       Formula rule for crops), the base item otherwise. Governs
+       only the planner's own assignments; a copy she set by hand
+       keeps her pick, Quick or base, and either counts. */
+    function gatherPickFor(name){
+      return quickGatherFor(name) || name;
     }
 
     /* Aniipod Maker rate: about 4 pods per hour at the base maker,
@@ -3200,7 +3279,18 @@
         var f = facCanon(it.facility);
         if(f === "Mine" || f === "Farmland" || f === "Woodland") return;
         var w = it.kind === "craft" ? (gross[n] / it.yld) : (effYld(it) ? Math.ceil(gross[n] / effYld(it) - 1e-9) : 1);
-        (prods[f] = prods[f] || []).push({ name:n, w:w });
+        /* A gathered item the plan needs is assigned as its Quick
+           form whenever she meets that form's gates (Dec 3, 2026):
+           the assignment names the Quick entry and its run count
+           is sized at the Quick yield, while the amount owed stays
+           the base item's gross — the Quick form produces that
+           same item, just more of it per run. */
+        var disp = n;
+        if(it.kind === "gather"){
+          var qg = quickGatherFor(n);
+          if(qg){ disp = qg; var qy = effYld(ITEMS[qg]); if(qy) w = Math.ceil(gross[n] / qy - 1e-9); }
+        }
+        (prods[f] = prods[f] || []).push({ name:disp, w:w });
         loads2[f] = (loads2[f] || 0) + w;
       });
       Object.keys(prods).forEach(function(f){
@@ -3209,9 +3299,11 @@
            as a direct ingredient takes a copy before a standalone
            product, so a needed ingredient is never the one left
            queued behind a heavier product. The weight order above
-           still decides inside each group. */
-        var list = sorted.filter(function(x){ return isDirectIngredient(x.name, gross); })
-          .concat(sorted.filter(function(x){ return !isDirectIngredient(x.name, gross); }))
+           still decides inside each group. A Quick gather entry
+           reads through gatherCanon here: recipes name the base
+           item, never the Quick entry. */
+        var list = sorted.filter(function(x){ return isDirectIngredient(gatherCanon(x.name), gross); })
+          .concat(sorted.filter(function(x){ return !isDirectIngredient(gatherCanon(x.name), gross); }))
           .filter(function(x){ return !isChainBlocked(x.name); })
           .map(function(x){ return x.name; });
         var need = Math.max(Math.ceil(loads2[f] - 1e-9), list.length);
@@ -4673,8 +4765,13 @@
        not, whatever the plan's own assignment said. */
     function queuedProductsFor(planProds, assigned){
       var on = {};
-      (assigned || []).forEach(function(n){ if(n && n !== "__off__") on[n] = true; });
-      return (planProds || []).filter(function(n){ return !on[n]; });
+      /* A copy set to a Quick gather form is ON its base item
+         (Dec 3, 2026): Quick Sea Salt on a Sandcastle copy means
+         Sea Salt is being gathered, so Sea Salt is never queued
+         behind it — the holds-up line that claimed otherwise was
+         the bug she screenshotted. */
+      (assigned || []).forEach(function(n){ if(n && n !== "__off__"){ on[n] = true; on[gatherCanon(n)] = true; } });
+      return (planProds || []).filter(function(n){ return !on[n] && !on[gatherCanon(n)]; });
     }
     /* The takes-turns sentence for a queue, in the same words the
        basket plan's summary and assignText already use. */
@@ -5116,14 +5213,19 @@
           var cand = allProds.filter(function(n){ return !bs[n]; });
           assigned = working > 0 ? assignProducts(orderForCopies(cand), working).perCopy : [];
         }
-        (assigned || []).forEach(function(n){ if(n && n !== "__off__") active[n] = true; });
+        /* A Quick gather on a copy actively makes its base item
+           (Dec 3, 2026): both names enter the active set, so a
+           chain needing Sea Salt is covered by a copy gathering
+           Quick Sea Salt, exactly as it is by one gathering the
+           base card. */
+        (assigned || []).forEach(function(n){ if(n && n !== "__off__"){ active[n] = true; active[gatherCanon(n)] = true; } });
       });
       /* Copies she added at facilities the plan never uses: their
          job picks are hers, and what they make is actively made. */
       Object.keys(facExtra || {}).forEach(function(f){
         if(facs[f] || f === "Mine" || f === "Farmland" || f === "Woodland") return;
         if(!pickProductsFor(f).length) return;
-        extraAssignments(f, deployedCount(f, 0)).forEach(function(n){ if(n && n !== "__off__") active[n] = true; });
+        extraAssignments(f, deployedCount(f, 0)).forEach(function(n){ if(n && n !== "__off__"){ active[n] = true; active[gatherCanon(n)] = true; } });
       });
       return active;
     }
@@ -9121,6 +9223,14 @@
       var avail = gatherProductsFor(f);
       if(!avail.length || working <= 0) return [];
       var planProds = orderForCopies(facilityPlanItems(f).filter(function(n){ var it = ITEMS[n]; return it && it.kind === "gather" && avail.indexOf(n) > -1; }));
+      /* The plan's own copies start on the Quick form of each
+         product they gather whenever she meets its gates (Dec 3,
+         2026) — Quick Fresh Water over Plain Fresh Water, Quick
+         Aromathyst over Aromathyst — never the base card she then
+         had to swap by hand. Her saved picks below still win,
+         position by position, Quick or base alike. */
+      var seenPP = {};
+      planProds = planProds.map(function(n){ var q = quickGatherFor(n); return (q && avail.indexOf(q) > -1) ? q : n; }).filter(function(n){ if(seenPP[n]) return false; seenPP[n] = true; return true; });
       if(!planProds.length) planProds = avail.slice(0, 1);
       var defs = [];
       /* Standing Orders (Dec 3, 2026): while the switch is on, the
@@ -9204,6 +9314,10 @@
       if(!avail.length || extraCount <= 0) return [];
       var planProds = orderForCopies(facilityPlanItems(f).filter(function(n){ return avail.indexOf(n) > -1 && !isChainBlocked(n); }));
       var defProd = planProds[0] || avail.filter(function(n){ return !isChainBlocked(n); })[0] || avail[0];
+      /* An added gather copy starts on the Quick form of its
+         default product when she meets its gates (Dec 3, 2026),
+         like every other planner pick. */
+      if(defProd && ITEMS[defProd] && ITEMS[defProd].kind === "gather"){ var qd = quickGatherFor(defProd); if(qd && avail.indexOf(qd) > -1) defProd = qd; }
       var saved = (typeof extraPick !== "undefined" && extraPick && extraPick[f]) ? extraPick[f].map(function(n){ return (n === "__off__" || avail.indexOf(n) > -1) ? n : null; }) : null;
       var list = [];
       for(var i = 0; i < extraCount; i++) list.push(saved && saved[i] ? saved[i] : defProd);
@@ -16832,11 +16946,20 @@
           if(held){ heldBack.push({ name:n, facility:facCanon(f), reason:held }); return; }
           if(isChainBlocked(n)) return; /* the actively-making rule leaves it out; Plan Check names the missing link */
           var ey = effYld(it) || 1;
-          out.push({ name:n, load:(kindWanted === "craft" ? gross[n] / it.yld : gross[n] / ey) });
+          /* A chain gather stands as its Quick form whenever she
+             meets its gates (Dec 3, 2026): the standing order
+             names the Quick entry and its share is sized at the
+             Quick yield — the Wells run Quick Fresh Water, the
+             Dewy House Quick Aromathyst — while the amount the
+             chain drinks stays the base item's gross. */
+          var disp = n;
+          if(kindWanted === "gather"){ var qg2 = quickGatherFor(n); if(qg2){ disp = qg2; ey = effYld(ITEMS[qg2]) || ey; } }
+          out.push({ name:n, disp:disp, load:(kindWanted === "craft" ? gross[n] / it.yld : gross[n] / ey) });
         });
         var ordered = orderForCopies(out.map(function(p){ return p.name; }), grossSet);
         var rank = {}; ordered.forEach(function(n, i){ rank[n] = i; });
         out.sort(function(a, b){ return ((rank[a.name] || 0) - (rank[b.name] || 0)) || (b.load - a.load) || a.name.localeCompare(b.name); });
+        out.forEach(function(p){ p.name = p.disp; });
         return out;
       }
       function sharedWithPlan(name){
