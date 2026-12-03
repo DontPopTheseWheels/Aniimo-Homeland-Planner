@@ -585,7 +585,7 @@
       <!-- ================= STRATEGY PLAN ================= -->
       <section id="bestplan">
         <div class="sec-head"><span class="sec-num">Step 4</span><h2>⭐ Strategy Plan Finder</h2></div>
-        <p class="sec-sub">Your basket takes slots and plots first. The strategy fills what is left. Level Up fills the next RV bill. Goals fills your ranked goals. All makes and earnings show per hour. <strong>Picking a strategy builds this plan on the spot, and any change to your basket, Step 1 setup or goals rebuilds it — plus Mines, layout and crew — right away. Nothing holds onto old picks.</strong></p>
+        <p class="sec-sub">Your basket takes slots and plots first. The strategy fills what is left. Level Up fills the next RV bill. Goals fills your ranked goals. All makes and earnings show per hour. <strong>Picking a strategy builds this plan on the spot, and any change to your basket, Step 1 setup or goals rebuilds it — plus Mines, layout and crew — right away. Nothing holds onto old picks.</strong> Every strategy pick is judged against the whole plan before it is suggested: what it earns <em>after</em> its ingredients (never the headline price alone), whether your Step 1 gates allow it, and whether its whole chain can be staffed with the copies your basket leaves — picks whose ingredients your basket already makes rank first. A pick that fails any of that is left out and named, with its reason, in Plan check at the top of the page; every pick that stays carries its “why” in the Recipes to make table.</p>
 
         <div class="card">
           <div id="goalsInactive">
@@ -5386,9 +5386,56 @@
       });
       return lines;
     }
+    /* Strip line group: the strategy candidates the finder
+       judged and left out BEFORE suggesting (player's rule,
+       Dec 2, 2026) — each with the reason it was dropped: a
+       gate, a negative net value, or no copy left for its chain
+       once her basket and the higher-ranked picks were counted.
+       Read off the strategy plan's own record (bpResult.dropped),
+       so the strip and Step 4 always tell the same story. */
+    function strategyDropLines(resIn){
+      var res = resIn || ((typeof bpResult !== "undefined" && bpResult) ? bpResult : null);
+      if(!res || !res.dropped || !res.dropped.length) return [];
+      var lines = [], gates = [], prices = [], sweeps = {};
+      res.dropped.forEach(function(d){
+        /* The specific drops — a money-losing recipe, a chain
+           link with no copy left, the Star swap, the Mega gate —
+           each get their own line with their own numbers. The
+           repetitive classes (gated recipes, unpriceable recipes,
+           recipes whose facility simply filled up) are grouped
+           into shared lines, names included, so every dropped
+           candidate is still named with its reason without the
+           strip drowning in near-identical lines. */
+        if(d.kind === "gate") gates.push(d);
+        else if(d.kind === "price") prices.push(d);
+        else if(d.kind === "sweep"){ (sweeps[d.detail] = sweeps[d.detail] || []).push(d); }
+        else lines.push(d.name + " left out — " + d.reason);
+      });
+      function chunks(list, size){
+        var out = [];
+        for(var i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+        return out;
+      }
+      chunks(gates, 5).forEach(function(g){
+        lines.push("Left out — can't be made at your setup yet: " + g.map(function(d){
+          var det = d.detail || d.reason;
+          if(det.indexOf(d.name) === 0) det = det.slice(d.name.length).replace(/^\s+/, "");
+          return det.charAt(0) === "(" ? d.name + " " + det : d.name + " — " + det;
+        }).join("; "));
+      });
+      chunks(prices, 6).forEach(function(g){
+        lines.push("Left out — no verified sell price for it or one of its ingredients, so what they'd earn can't be judged: " + g.map(function(d){ return d.name; }).join(", "));
+      });
+      Object.keys(sweeps).sort().forEach(function(f){
+        chunks(sweeps[f], 6).forEach(function(g){
+          lines.push("Left out — every " + f + " copy is taken by your basket or a higher-ranked strategy pick: " + g.map(function(d){ return d.name; }).join(", "));
+        });
+      });
+      return lines;
+    }
     function planCheckIssues(){
       var lines = [];
-      [basketChainLines, chainBlockLines, chainCheckLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines].forEach(function(fn){
+      [basketChainLines, chainBlockLines, chainCheckLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines, strategyDropLines].forEach(function(fn){
         try { fn().forEach(function(l){ lines.push(l); }); } catch(e){ /* one check failing never silences the rest */ }
       });
       return lines;
@@ -12644,6 +12691,75 @@
       var free = {};
       BP_PROC.forEach(function(f){ free[f] = facLevel(f) > 0 ? facCount(f) : 0; });
       var chosen = {}, assignedGoal = {}, assignedOrder = [];
+      /* ============ Critical thinking on the strategy picks
+         (player's rule, Dec 2, 2026) ============
+         The strategy layer judges its own picks against the WHOLE
+         plan before any of them is suggested — the same whole-plan
+         thinking the basket chains already get, never a separate
+         logic that can disagree with the rest of the planner:
+         1. NET VALUE, NOT HEADLINE PRICE: a money pick is judged
+            by what it actually earns per batch — the finished
+            item's sell price minus the sell value of the
+            ingredients it consumes (bpMargin). A recipe whose
+            ingredients are worth more sold raw is never suggested
+            (her own basket picks are exempt — they are hers).
+         2. GATES BEFORE SUGGESTIONS: candidates are filtered by
+            her actual Step 1 counts, facility levels, module
+            levels and caps (bpChainOk, the full chain) before
+            they can be picked — never suggested first, flagged
+            after.
+         3. SCARCITY + SHARED CHAINS: candidates whose crafted
+            ingredients are already being produced by her basket
+            chains rank ahead of ones that start a new chain
+            (shared chains beat new chains), and after the passes
+            every pick is resolved against the whole plan's copy
+            counts — basket products first, then the Level Up
+            bill's, then the strategy picks in ranked order — so
+            the last free copy of a facility is never spent on a
+            low pick a better pick needs, and no suggested recipe
+            is left waiting on an ingredient no copy is free to
+            make. A pick that loses that resolution is dropped
+            HERE, before it is ever suggested, not left for
+            Step 5 to block.
+         4. BASKET WINS: her basket's products already stand in
+            the base product sets the resolution reads, so a
+            strategy pick that would displace or starve a basket
+            chain loses, every time.
+         5. SHOW ITS WORK: every suggested pick carries its
+            "why this" (bpWhy: what it earns after ingredients,
+            and what its chain uses), and every dropped candidate
+            is recorded in `dropped` with its reason and named in
+            Plan Check (strategyDropLines). No silent drops, no
+            unexplained picks. */
+      var dropped = [], droppedSeen = {};
+      function noteDrop(name, reason, kind, detail){
+        if(droppedSeen[name]) return;
+        droppedSeen[name] = true;
+        dropped.push({ name:name, reason:reason, kind:kind || "", detail:detail || "" });
+      }
+      var coinPool = [], whimsyPool = [];
+      /* Products her basket plan already produces (its gross set),
+         filled in by the claims block below: the shared-chain test
+         and the whole-plan resolution both read it. */
+      var bpBasketProds = {};
+      /* A pick is "shared" when every crafted ingredient it needs
+         is already being produced by her basket chains — or it
+         needs no crafted ingredient at all, so it starts no new
+         chain. Shared picks rank ahead of new-chain picks. */
+      function bpSharedWithBasket(name){
+        var it = ITEMS[name];
+        if(!it || it.kind !== "craft") return false;
+        var ks = Object.keys(it.needs || {});
+        for(var i = 0; i < ks.length; i++){
+          var kit = ITEMS[ks[i]];
+          if(kit && kit.kind === "craft" && !bpBasketProds[ks[i]]) return false;
+        }
+        return true;
+      }
+      function bpGateReason(name){
+        var steps = chainLockSteps(name);
+        return steps.length ? chainStepText(steps[0]) : "one of its steps is gated above your Step 1 levels";
+      }
       function assign(name, goalId, maxB){
         var it = ITEMS[name], f = it.facility;
         var can = Math.min(maxB, free[f] || 0);
@@ -12654,24 +12770,55 @@
         return can;
       }
       function coinCandidates(){
-        return Object.keys(ITEMS).filter(function(n){
+        /* The candidate pool, judged before any pick is made
+           (critical-thinking rules 1, 2 and 5 above): every final
+           recipe at a processing facility is classified — gated
+           (named, with the gate), unpriceable (named), or worth
+           less than its own ingredients sold raw (named, with the
+           numbers) — and only the picks that pass all three are
+           returned, ranked shared-chain first, then by net value
+           per batch. Special (rare-currency) recipes stay out of
+           the pool entirely, as before — unless the planner knows
+           she owns the unlock: Flowers in a Bottle's Recipe Note
+           is owned (Nov 29, 2026), so it competes like any other
+           recipe and is held back only by its facility gate in
+           bpChainOk, never by the note she already bought. */
+        var out = [];
+        Object.keys(ITEMS).forEach(function(n){
           var it = ITEMS[n];
-          /* Special (rare-currency) recipes stay out — unless the
-             planner knows she owns the unlock: Flowers in a Bottle's
-             Recipe Note is owned (Nov 29, 2026), so it competes like
-             any other recipe and is held back only by its facility
-             gate in bpChainOk, never by the note she already bought. */
-          return it.kind === "craft" && it.cat && it.cat !== "build" && it.cat !== "growth" && (!it.special || it.noteOwned) &&
-            BP_PROC.indexOf(it.facility) > -1 && bpIsFinal(n) && bpMargin(n) !== null && bpMargin(n) > 0 && bpChainOk(n);
-        }).sort(function(a, b){ var d = bpMargin(b) - bpMargin(a); return d !== 0 ? d : a.localeCompare(b); });
+          if(!(it.kind === "craft" && it.cat && it.cat !== "build" && it.cat !== "growth" && (!it.special || it.noteOwned) &&
+            BP_PROC.indexOf(it.facility) > -1 && bpIsFinal(n))) return;
+          if(!bpChainOk(n)){ var gr = bpGateReason(n); noteDrop(n, "it can't be made at your setup yet — " + gr, "gate", gr); return; }
+          var m = bpMargin(n);
+          if(m === null){ noteDrop(n, "no verified sell price for it or for one of its ingredients, so what it would earn can't be judged", "price"); return; }
+          if(m <= 0){
+            var sellOut = SELL[n] * it.yld;
+            noteDrop(n, "its ingredients would sell for " + fmt(sellOut - m) + " Home Coins raw, more than the finished item's " + fmt(sellOut) + " — crafting it loses " + fmt(-m) + " per batch, so the ingredients earn more sold raw", "value");
+            return;
+          }
+          out.push(n);
+        });
+        out.sort(function(a, b){
+          var sa = bpSharedWithBasket(a) ? 0 : 1, sb = bpSharedWithBasket(b) ? 0 : 1;
+          if(sa !== sb) return sa - sb;
+          var d = bpMargin(b) - bpMargin(a);
+          return d !== 0 ? d : a.localeCompare(b);
+        });
+        coinPool = out;
+        return out;
       }
       function coinPass(){
         var cands = coinCandidates();
         cands.forEach(function(n){ if(!chosen[n]) assign(n, "coins", 1); });
         BP_PROC.forEach(function(f){
           if(!(free[f] > 0)) return;
+          /* Leftover copies go to the facility's best-ranked
+             candidate — the candidate list is already in
+             preference order (shared chains first, then net
+             value), so the first one at this facility is the
+             pick, never just the highest headline margin. */
           var best = null;
-          cands.forEach(function(n){ if(ITEMS[n].facility === f && (!best || bpMargin(n) > bpMargin(best))) best = n; });
+          cands.forEach(function(n){ if(!best && ITEMS[n].facility === f) best = n; });
           if(best) assign(best, "coins", free[f]);
         });
       }
@@ -12681,11 +12828,20 @@
          ranked by Whimsy Points each, one batch apiece first, then each
          facility's leftover slots filled with its best event recipe. */
       function whimsyCandidates(){
-        return Object.keys(ITEMS).filter(function(n){
+        /* Same judging as the coin pool: a gated event dish is
+           named as dropped with its gate, never silently filtered
+           (noteDrop dedupes against the coin pool's records). */
+        var out = [];
+        Object.keys(ITEMS).forEach(function(n){
           var it = ITEMS[n];
-          return it.kind === "craft" && it.event && it.whimsy > 0 &&
-            BP_PROC.indexOf(it.facility) > -1 && bpIsFinal(n) && bpChainOk(n);
-        }).sort(function(a, b){ var d = (ITEMS[b].whimsy || 0) - (ITEMS[a].whimsy || 0); return d !== 0 ? d : a.localeCompare(b); });
+          if(!(it.kind === "craft" && it.event && it.whimsy > 0 &&
+            BP_PROC.indexOf(it.facility) > -1 && bpIsFinal(n))) return;
+          if(!bpChainOk(n)){ var gr = bpGateReason(n); noteDrop(n, "it can't be made at your setup yet — " + gr, "gate", gr); return; }
+          out.push(n);
+        });
+        out.sort(function(a, b){ var d = (ITEMS[b].whimsy || 0) - (ITEMS[a].whimsy || 0); return d !== 0 ? d : a.localeCompare(b); });
+        whimsyPool = out;
+        return out;
       }
       function whimsyPass(){
         var cands = whimsyCandidates();
@@ -12709,6 +12865,11 @@
       var basketClaim = {}, basketFarmUsed = 0, basketWoodUsed = 0;
       if(basket.length){
         var bPlan = computePlan();
+        /* What her basket already produces, for the shared-chain
+           ranking and the whole-plan resolution below: her picks'
+           chains are the ground every strategy pick is judged
+           against. */
+        Object.keys(bPlan.gross || {}).forEach(function(n){ if((bPlan.gross[n] || 0) > 0) bpBasketProds[n] = true; });
         Object.keys(bPlan.batches).forEach(function(n){
           var f = ITEMS[n].facility;
           if(BP_PROC.indexOf(f) > -1 && (bPlan.batches[n] || 0) > 0) basketClaim[f] = (basketClaim[f] || 0) + bPlan.batches[n];
@@ -12764,7 +12925,10 @@
         if(gid === "coins"){ coinPass(); }
         else if(gid === "mega"){
           if(bpChainOk("Aniipod Mega")) assign("Aniipod Mega", "mega", free["Aniipod Maker"] || 0);
-          else goalNotes.push("Aniipod Mega is switched on, but it cannot be made at your setup yet: it needs Aniipod Maker Lv 3 and Shells from the Mine at Lv 3. Check your Step 1 levels.");
+          else {
+            goalNotes.push("Aniipod Mega is switched on, but it cannot be made at your setup yet: it needs Aniipod Maker Lv 3 and Shells from the Mine at Lv 3. Check your Step 1 levels.");
+            noteDrop("Aniipod Mega", "your Aniipod Mega goal is on, but it can't be made at your setup yet — it needs Aniipod Maker Lv 3 and Shells from the Mine at Lv 3", "mega");
+          }
         }
         else if(gid === "xp"){
           goalNotes.push("Aniimo XP is switched on, but no verified XP per recipe figures exist in the sources behind this planner, so no recipe can be picked for XP yet. It is flagged here, never guessed, and the other goals still run as ranked.");
@@ -12778,6 +12942,87 @@
         }
       });
       coinPass(); /* whatever is left always goes to Home Coins */
+
+      /* ============ Whole-plan resolution of the strategy picks
+         (critical-thinking rules 3, 4 and 6) ============
+         The passes above rank picks and hand out each recipe's
+         own facility copies, but a recipe is only really makeable
+         when its WHOLE chain fits the plan: every crafted or
+         gathered step in its chain needs a copy at its own
+         facility, and a facility's copies are claimed in a fixed
+         order — her basket's products first, then the Level Up
+         bill's, then the strategy picks in the ranked order they
+         were assigned. That is the same one-copy-one-product
+         accounting the rest of the planner resolves with
+         (facilityNeedFromLoad's distinct-products rule and the
+         Step 5 copy assignments), read here BEFORE anything is
+         suggested, so Step 4 and Step 5 can never disagree about
+         what is actively being made. Each strategy pick is tried
+         in ranked order: if adding its chain would push any
+         facility past the copies she owns — because her basket
+         or a higher-ranked pick already takes them — the pick is
+         dropped here and named in Plan Check with the link that
+         could not get a copy, instead of being suggested and
+         blocked later. The Level Up bill's items are the plan's
+         target package, seeded ahead like the basket, and are
+         never dropped by this pass. Wood Block and Mineral Sand
+         ride along with their sources, so they claim no copy;
+         crops claim plots, not copies, and keep the plot
+         accounting the passes already do. */
+      (function resolveStrategyPicks(){
+        function addProds(map, gross){
+          Object.keys(gross || {}).forEach(function(n){
+            var it = ITEMS[n];
+            if(!it || !(gross[n] > 0) || it.kind === "grow") return;
+            if(n === "Wood Block" || n === "Mineral Sand") return;
+            var f = facCanon(it.facility);
+            if(!map[f]) map[f] = {};
+            map[f][n] = true;
+          });
+        }
+        var baseProds = {};
+        if(basket.length && typeof bPlan !== "undefined" && bPlan) addProds(baseProds, bPlan.gross);
+        if(typeof lvlExp !== "undefined" && lvlExp) addProds(baseProds, lvlExp.gross);
+        var accepted = {}, acceptedProds = {};
+        Object.keys(chosen).forEach(function(n){ if(assignedGoal[n] === "leveling") accepted[n] = chosen[n]; });
+        addProds(acceptedProds, expandChosen(accepted).gross);
+        assignedOrder.slice().forEach(function(r){
+          if(assignedGoal[r] === "leveling" || !(chosen[r] > 0)) return;
+          var trial = {};
+          Object.keys(accepted).forEach(function(k){ trial[k] = accepted[k]; });
+          trial[r] = (trial[r] || 0) + chosen[r];
+          var trialProds = {};
+          addProds(trialProds, expandChosen(trial).gross);
+          var fail = null;
+          Object.keys(trialProds).forEach(function(f){
+            if(fail) return;
+            var cap = facCount(f);
+            if(!(cap > 0)) return; /* uncounted facility: the gate checks already spoke for it */
+            var union = {}, cnt = 0, newOne = null;
+            [baseProds[f], trialProds[f]].forEach(function(set){
+              Object.keys(set || {}).forEach(function(p){ if(!union[p]){ union[p] = true; cnt++; } });
+            });
+            if(cnt <= cap) return;
+            Object.keys(trialProds[f]).forEach(function(p){
+              if(!newOne && !(baseProds[f] && baseProds[f][p]) && !(acceptedProds[f] && acceptedProds[f][p])) newOne = p;
+            });
+            fail = { f:f, cap:cap, ing:newOne || r };
+          });
+          if(fail){
+            delete chosen[r];
+            delete assignedGoal[r];
+            var ai = assignedOrder.indexOf(r);
+            if(ai > -1) assignedOrder.splice(ai, 1);
+            noteDrop(r, fail.ing === r
+              ? "every " + fail.f + " copy is taken by your basket or a higher-ranked strategy pick, so it can't be actively made"
+              : "no " + fail.f + " copy left to make its " + fail.ing + " — your basket and the strategy picks ranked above it already take all " + fail.cap + " " + (fail.cap === 1 ? "copy" : "copies"),
+              fail.ing === r ? "own" : "chain");
+          } else {
+            accepted[r] = chosen[r];
+            acceptedProds = trialProds;
+          }
+        });
+      })();
 
       /* The Starfall Hammock is never forgotten. It is a facility like
          any other once the RV level unlocks it, and Star is unverified
@@ -12813,9 +13058,20 @@
             chosen["Advanced Wind Chime"] = (chosen["Advanced Wind Chime"] || 0) + ITEMS["Advanced Wind Chime"].yld;
             if(!assignedGoal["Advanced Wind Chime"]){ assignedGoal["Advanced Wind Chime"] = "coins"; assignedOrder.push("Advanced Wind Chime"); }
             goalNotes.push("Star is factored in: your Starfall Hammock is out at your RV level, so one Crafting Table slot goes to Advanced Wind Chime for its chain and the plan gathers the Star it needs at the hammock, ahead of " + disp + ", the lowest-margin recipe the goals had put on the table. Star: " + UNVERIFIED_FLAG + ".");
+            if(!(chosen[disp] > 0)) noteDrop(disp, "its Crafting Table copy went to Advanced Wind Chime, so Star gets gathered for your Starfall Hammock", "star");
           }
         }
       }
+
+      /* Any judged candidate that never got a copy at all — its
+         facility's copies were gone by the time the passes
+         reached it — is named too: no silent drops. Candidates
+         dropped for a more specific reason above keep that
+         reason (noteDrop dedupes). */
+      coinPool.concat(whimsyPool).forEach(function(n){
+        if(chosen[n] || droppedSeen[n]) return;
+        noteDrop(n, "every " + facCanon(ITEMS[n].facility) + " copy is taken by your basket or a higher-ranked strategy pick", "sweep", facCanon(ITEMS[n].facility));
+      });
 
       var exp = expandChosen(chosen);
       var farmUsed = 0, woodUsed = 0;
@@ -13158,6 +13414,7 @@
       }
 
       var flags = goalNotes.slice();
+      if(dropped.length) flags.push("Whole-plan check, before anything was suggested: " + dropped.length + (dropped.length === 1 ? " strategy candidate was" : " strategy candidates were") + " left out — gated above your levels, worth less than their own ingredients sold raw, or with no copy left for their chain after your basket and the higher-ranked picks. Each one is named with its reason in Plan check at the top of the page and in the Left out list under this plan.");
       flags.push("Special unlock recipes are left out of best plans: Rose Shortbread and Potato Kvass take a rare currency unlock, and the planner does not know whether you own them. Flowers in a Bottle is NOT left out on that ground — you own its Dream Spark Recipe Note (bought early at the Dream Spark Exchange), so it is held back only by its Crafting Table Lv 7 gate, exactly like a facility lock, and competes normally once your table reaches Lv 7.");
       if(exp.gross["Star"] > 0) flags.push("Star: " + UNVERIFIED_FLAG + ". Aniimax uses Star too and flags it unverified there, and it is the Starfall Hammock product the Advanced Wind Chime chain needs, so this plan gathers Star at the Starfall Hammock instead of leaving those recipes out." + (starRecipes.length ? " Recipes in this plan that use Star: " + starRecipes.join(", ") + ". " + (cycleMins > 0 ? "They account for " + fmtRate(starSell / cycleMins * 60) + " Home Coins per hour of the counted rate, so that much of the counted rate rests on Star." : "Part of the counted earnings rests on them.") : ""));
       if(seedUnknown.length) flags.push("No seed buy price could be verified for: " + seedUnknown.join(", ") + ". Their seed cost is left out of the Home Coin total rather than guessed.");
@@ -13215,6 +13472,7 @@
       var bpMine = mineSetup(bpMineClaims);
 
       bpResult = { mine:bpMine, chosen:chosen, assignedGoal:assignedGoal, assignedOrder:assignedOrder, exp:exp, rawPicks:rawPicks,
+        dropped:dropped, basketProds:bpBasketProds,
         seedRows:seedRows, seedRowsBase:seedRowsBase, seedCost:seedCost, coinsCycle:coinsCycle, cycleMins:cycleMins, woodCycle:woodCycle, whimsyCycle:whimsyCycle,
         starSell:starSell, starRecipes:starRecipes,
         megaCycle:megaCycle, rates:rates, flags:flags, farmUsed:farmUsed, woodUsed:woodUsed,
@@ -13241,8 +13499,29 @@
       var exp = res.exp;
       if(res.chosen[name]){
         if(res.assignedGoal[name] === "leveling") return "Made for your Level Up target, the RV " + (res.leveling ? res.leveling.next : "") + " bill, after your basket";
-        if(res.assignedGoal[name] === "mega") return "Made for your Aniipod Mega goal";
-        if(res.assignedGoal[name] === "whimsy") return "Made for your Whimsy Points goal";
+        if(res.assignedGoal[name] === "mega") return "Made for your Aniipod Mega goal — pods from Shells gathered at the Mine";
+        if(res.assignedGoal[name] === "whimsy") return "Made for your Whimsy Points goal — worth " + (ITEMS[name].whimsy || 0) + " Whimsy Points each";
+        /* Every money pick shows its work (critical-thinking
+           rule 5): what it earns per batch AFTER its ingredients
+           — never the headline sell price alone — and what its
+           chain uses up, including when the chain is one the
+           basket already runs. */
+        var m = bpMargin(name);
+        if(m !== null && SELL[name] !== undefined){
+          var it = ITEMS[name];
+          var sellOut = SELL[name] * it.yld;
+          var craftedIngs = Object.keys(it.needs || {}).filter(function(k){ return ITEMS[k] && ITEMS[k].kind === "craft"; });
+          var why = "Earns " + fmt(m) + " Home Coins a batch after its ingredients (sells for " + fmt(sellOut) + "; the ingredients alone would sell for " + fmt(sellOut - m) + " raw)";
+          if(craftedIngs.length){
+            var shared = res.basketProds && craftedIngs.every(function(k){ return res.basketProds[k]; });
+            why += shared
+              ? " · its chain (" + craftedIngs.join(", ") + ") is already being made for your basket"
+              : " · uses " + craftedIngs.map(function(k){ return k + " from the " + facCanon(ITEMS[k].facility); }).join(", ");
+          } else {
+            why += " · made straight from crops and gathered materials, no crafted steps under it";
+          }
+          return why;
+        }
         return "Sells directly";
       }
       var ps = exp.parents[name] || [];
@@ -13649,6 +13928,15 @@
 
       if(res.flags.length){
         html += '<div class="note note-warn"><h4>⚠️ Flags on this plan, read before you spend</h4><p>' + res.flags.map(function(f){ return esc(f); }).join(" ") + "</p></div>";
+      }
+      /* The full dropped-candidate record, uncapped: the same
+         lines Plan check carries (grouped the same way), printed
+         here in full so every candidate the finder judged and
+         left out is accounted for even when the strip at the top
+         of the page runs out of room. */
+      if(res.dropped && res.dropped.length){
+        html += '<div class="note note-info"><h4>🚫 Left out before suggesting — and why</h4><p style="margin-bottom:6px">These recipes were judged against the whole plan — your basket first, then your gates, then what each one earns after its ingredients — and left out before any of them was suggested. Nothing here was dropped silently:</p><ul class="check-list">' +
+          strategyDropLines(res).map(function(l){ return "<li>" + esc(l) + "</li>"; }).join("") + "</ul></div>";
       }
       html += '<div class="plan-actions"><button class="btn" id="copyBestBtn" type="button">📋 Copy this best plan</button>' +
         '<button class="btn" id="dlBestBtn" type="button">⬇️ Download best plan (.txt)</button></div>';
