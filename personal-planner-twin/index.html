@@ -978,6 +978,8 @@
           <li><strong>Recipe-catalog audit (Nov 21, 2026):</strong> every facility's products were checked again, RV levels and facility levels included. 18 recipes that carried no category — Cotton Thread and the other Joy Wheel Loom, Carousel Mill, Simmering Pot, Pickling Jar, Jukebox Dryer and Crafting Table basics — are pickable in the basket again. Silver Ore was added as the Mine's seventh product (Mine Lv 7, unlocks at RV 21). The Premium variants and the five verified Quick gather variants (Quick Sea Salt, Quick Aromathyst, Quick Wool, Quick Pearl, Quick Scales) now have their own entries, each locked until its module or Resource Detector gate is met in Step 1.</li>
           <li><strong>Quick gathers are the same ingredient, faster (fix, Dec 3, 2026):</strong> a Quick gather entry is its base gathered item at a higher yield per run — Quick Sea Salt brings 23 Sea Salt a run against the base card's 10, Quick Aromathyst 12 against 4, Quick Fresh Water 17 against Plain Fresh Water's 8 — never a different ingredient. The planner now treats them that way everywhere: its own copy assignments (the basket plan's, Step 5's starting picks, added copies and Standing Orders) name the Quick form whenever you meet both its gates — its facility row and its Resource Detector level — and a copy you set to a Quick form by hand counts as actively gathering the base item, at the Quick yield its pick line shows, so Plan Check and the facility blocks no longer call that item queued or missing while a copy is gathering its Quick form. Quick Fresh Water is Plain Fresh Water's form and Quick Natural Mineral Water is Natural Mineral Spring's, named outright because the names alone do not strip to their bases.</li>
           <li><strong>Coverage you arrange by hand counts (fix, Dec 3, 2026):</strong> the chain check behind Plan Check used to judge a gathered or crafted ingredient only by what the plan's own engines produced — its amounts and its working copies — so coverage she arranged herself never registered: she set Premium Soap on a Phonolfactory Table copy, put out a Nimbus Bed of her own with both copies on Petals, a Carousel Mill on Coconut Oil and a Well on Quick Deep Rock Spring Water, and the strip still called all three ingredients missing. The check now reads the same resolved per-copy assignments the Step 5 blocks show: a recipe or gather she set on any copy (a plan copy, a copy she added by hand, an Always pin), a crop she planted or raised by hand in What you're growing — under its Quick Formula's name too, since Quick Coconut is Coconut growing — and the Mine picks all count as actively covering what they stand on, and the verdict recomputes on the spot with every change, adding a facility included. A link nobody is actually making still flags exactly as before.</li>
+          <li><strong>Pinned means out, everywhere (fix, Dec 3, 2026):</strong> the “Add a facility this plan isn't using” list decided what was out from the plan's copies plus hand-added copies alone, and never read the Always Staffed pins — and pinned Mines never enter the Mine extra-count state at all (they ride in the tail of the one Mine pick list, past the accounted copies), so a Mine pinned at 9 with no plan claim deployed 0 there and was listed “Not out in this plan · 0 copies working” while its Facilities out block, the Always crew total and the layout all counted 9 working. The list now reads the pin the same way the blocks do — a facility counts as out at the larger of its deployed and pinned counts, for every facility — so anything she has put out, by pin or by the list's own stepper, is never listed as not out, and the put-out list, the crew totals and the layout agree. Mine material picks still live only in Set your Mines.</li>
+          <li><strong>Idle plots say why (fix, Dec 3, 2026):</strong> every count she sets by hand stands in the whole-plan totals at her full number — a basket or strategy count she raised, and every crop she added herself — but plots past everything the plan calls for used to sit idle with nothing naming them: her plan planted 33 of her 38 Farmland and 13 of her 19 Woodland and no line anywhere said why the rest stood empty. Plan Check now names each land's idle plots with their reason: the Step 1 level caps (every crop planted is already at the room its level allows — the plots at the level those crops need are all planted, and they cannot grow on the lower plots standing idle), climate cover fully used (every zone of the building the planted crops need is already spoken for), or nothing assigned to fill them (the plan plants only what the basket, the strategy and her hand-added crops call for). While Standing Orders is on, the standing fields fill spare plots by design, so the standing panel names any plots it leaves instead.</li>
           <li><strong>Level variants:</strong> where the book lists an item at several levels with bigger yields, there is <strong>one entry per item at its base level and base yield</strong>, so plans never come up short. Where two different items share ingredients without the Premium pattern (Wind Chime / Advanced Wind Chime, Lemon Incense / Advanced Lemon Incense), both are listed separately and say so.</li>
           <li><strong>Flagged in the audit, never guessed:</strong> (1) Captain Spud has no climate tag — it wasn't in the verified in-game survey. (2) The book lists no prices or blurbs, so none were invented for the additions.</li>
         </ul>
@@ -5624,6 +5626,77 @@
        per-land totals against their caps, and her own per-crop
        counts (What you're growing) that grow less than the
        basket chain needs — including a count set to 0. */
+    /* Strip line group: plots the plan leaves unplanted (player's
+       catch, Dec 3, 2026: her hand-added crops stood in the totals
+       at her full counts — Sugarcane set by her among them — yet
+       the whole plan planted 33 of her 38 Farmland and 13 of her
+       19 Woodland, and nothing anywhere said why the rest stood
+       idle). The plan plants only what the basket, the strategy
+       and her own counts call for, so spare plots are normal —
+       but they are never silent now: one line per land names how
+       many plots stand idle and the reason they cannot simply
+       take more of what is planted — the Step 1 level caps (every
+       crop planted is already at the room its level allows),
+       climate cover (every zone of a building the planted crops
+       need is already spoken for), or nothing assigned to fill
+       them. Skipped while Standing Orders is on: the standing
+       fields fill spare plots with money crops by design, and
+       the Standing Orders panel names any plots it leaves. */
+    function idlePlotLines(){
+      if(typeof standingOn !== "undefined" && standingOn) return [];
+      var lines = [];
+      var countsMap = plantingCountsMap();
+      var t = plantingTotals();
+      var plantedByFac = { Farmland:t.farm, Woodland:t.wood };
+      var need = null;
+      try { need = sharedBuildingNeed(countsMap); } catch(e){ need = null; }
+      ["Farmland", "Woodland"].forEach(function(fac){
+        var cap = facCount(fac);
+        if(cap <= 0) return;
+        var planted = plantedByFac[fac] || 0;
+        var idle = cap - planted;
+        if(idle <= 0) return;
+        var cropsHere = Object.keys(countsMap).filter(function(n){ var ci = ITEMS[n]; return ci && ci.facility === fac && countsMap[n] > 0; });
+        /* Level caps: can any crop planted here still grow into
+           the idle plots? cropLevelRoom reads the land total and
+           the per-level caps together, and the land total still
+           has room (that is what idle means), so a crop with no
+           room left is held by a level cap alone. */
+        var capped = [], bindLvls = {};
+        cropsHere.forEach(function(n){
+          if(cropLevelRoom(n, countsMap) <= 0){
+            capped.push(n);
+            var b = cropLevelBinding(n, countsMap);
+            if(b && b.lvl > 1) bindLvls[b.lvl] = true;
+          }
+        });
+        var allCapped = cropsHere.length > 0 && capped.length === cropsHere.length;
+        /* Climate cover: are the zones of a building these crops
+           need already all spoken for by the plantings standing? */
+        var climBound = null;
+        if(need && need.zones){
+          var seenB = {};
+          cropsHere.forEach(function(n){
+            var g = layoutGroupOf(n);
+            if(!g.building || seenB[g.building]) return;
+            seenB[g.building] = true;
+            var zones = need.zones[g.building] || 0;
+            var ownedB = facCount(g.building);
+            if(zones > 0 && zones >= ownedB) climBound = { building:g.building, zones:zones, owned:ownedB, tag:g.tag };
+          });
+        }
+        var head = fac + ": " + idle + " of your " + cap + " " + fac + (idle === 1 ? " plot is" : " plots are") + " not planted by this plan";
+        if(allCapped){
+          var lvTxt = Object.keys(bindLvls).map(function(k){ return +k; }).sort(function(a, b){ return a - b; }).map(function(L){ return "Lv " + L + "+ (" + plotsAtOrAbove(fac, L) + " of " + cap + " plots)"; }).join(", ");
+          lines.push(head + " — the crops planted here cannot take them: every one is already at the room your Step 1 level caps allow" + (lvTxt ? " — your plots at " + lvTxt + " are all planted, and these crops only grow on plots at their own level or above" : "") + ", and nothing else is assigned to the plots left. Raise a plot's level in Step 1 (⇅ Split levels), or add a crop in What you're growing that fits the plots standing idle.");
+        } else if(climBound){
+          lines.push(head + " — nothing in the plan is assigned to them, and your climate cover is already fully used: the crops planted take " + climBound.zones + " " + climBound.building + (climBound.zones === 1 ? " zone" : " zones") + " of the " + climBound.owned + " you have in Step 1, so more " + climBound.tag + " crops would plant outside their cover. Add crops in What you're growing to fill the idle plots.");
+        } else {
+          lines.push(head + " — nothing in the plan is assigned to them: the plan plants only what your basket, your strategy and your hand-added crops call for, no more. Add a crop, or raise a count, in What you're growing and the idle plots fill on the spot.");
+        }
+      });
+      return lines;
+    }
     function plantingCheckLines(){
       var lines = [];
       var t = plantingTotals();
@@ -5852,7 +5925,7 @@
     }
     function planCheckIssues(){
       var lines = [];
-      [basketChainLines, chainBlockLines, chainCheckLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines, mixGoalCheckLines, strategyDropLines, (typeof standingCheckLines === "function" ? standingCheckLines : function(){ return []; })].forEach(function(fn){
+      [basketChainLines, chainBlockLines, chainCheckLines, queuedCheckLines, plantingCheckLines, idlePlotLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines, mixGoalCheckLines, strategyDropLines, (typeof standingCheckLines === "function" ? standingCheckLines : function(){ return []; })].forEach(function(fn){
         try { fn().forEach(function(l){ lines.push(l); }); } catch(e){ /* one check failing never silences the rest */ }
       });
       return lines;
@@ -12176,7 +12249,22 @@
         if(CLIM_BUILDINGS.indexOf(f) > -1) planC = Math.min(climateUsed ? (climateUsed[f] || 0) : 0, owned);
         else if(usedCounts && FAC_ANIIMO.some(function(fa){ return fa.facility === f; })) planC = Math.min(usedCounts[f] || 0, owned);
         else planC = (allNeed && allNeed[f]) || 0;
-        if(deployedCount(f, planC) > 0) return;
+        /* Out is out, however it got out (player's catch, Dec 3,
+           2026): the blocks above read a facility's working count
+           as max(deployed, pin) — a copy pinned in Always Staffed
+           is out and staffed even when no recipe uses it — but
+           this list read deployedCount alone, which is plan copies
+           plus hand-added ones. Pinned Mines never enter mineExtra
+           (they ride in the Mine pick list's tail, past the
+           accounted list), so a Mine pinned at 9 with no plan claim
+           deployed 0 here and was listed "Not out in this plan ·
+           0 copies working" while its own block, the Always crew
+           total and the layout all counted 9 working. Read the pin
+           the same way the blocks do, for every facility: anything
+           she has put out — pinned, or added from this very list —
+           is never listed as not out. */
+        var pinC = (typeof alwaysCount === "function") ? alwaysCount(f) : 0;
+        if(Math.max(deployedCount(f, planC), pinC) > 0) return;
         rows.push(f);
       }
       Object.keys(FAC_RV).forEach(function(f){ if(f !== "Farmland" && f !== "Woodland") consider(f); });
