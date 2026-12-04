@@ -212,6 +212,13 @@
       .done{color:var(--good);font-weight:800}
       .summary-strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
       .sum-chip{background:var(--card);border:2px solid var(--card-line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow)}
+      /* Standing Orders summary strip: the same chips in a row of
+         their own — a wrapping flex row, so every pill stays one
+         intact box (its text wraps inside its own border, or the
+         row wraps to a second line) instead of a bare inline span
+         spilling its second line over the card below. */
+      .sum-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:14px}
+      .sum-row .sum-chip{flex:0 1 auto;max-width:100%;font-weight:700}
       .sum-chip b{font-family:"Baloo 2",sans-serif;font-size:1.25rem;display:block}
       .sum-chip span{font-size:.82rem;color:var(--ink-soft);font-weight:800}
       .craft-steps{display:flex;flex-direction:column;gap:10px;margin-top:12px}
@@ -472,7 +479,7 @@
           <p class="src" style="margin-top:4px">Counts fill from your RV too, or type your own. Source: Aniiland roadmap ladder (RV 7 unlock also backed by GameWith); the steps rest on Aniiland alone, so each count carries the single-source flag.<br />The layout puts out only the buildings the plan needs — never more than these counts.</p>
           <div class="fac-grid" id="climGrid"></div>
           <h4 style="margin-top:20px">🗄️ Storage, hatching &amp; power — counts from your RV</h4>
-          <p class="src" style="margin-top:4px">Storage Units, Hatchinators and Crackle Power Poles have no level of their own — just a count, and it fills from your RV like every other count on this card. <strong>Crackle Generators do have a level</strong>, so beside their count there is a <strong>Lv box</strong> too: fill sets it to the highest level your RV allows, or type the level your Generators actually are — their level sets how much power each one supplies (Lv 1 = 600, up to Lv 5 = 1,500), and the power call reads the count <em>and</em> the level from these boxes. The same boxes feed everything else: the Suggested Layout reads the Storage Unit and Hatchinator counts from here (its own two boxes are these same counts), and the power call reads the Generator count and level and the Power Pole count from here — it treats them as what you <em>have</em>, never as what to put out. Source: Aniiland's building-count table, cross-checked against AniimoTools' RV level lists — Storage 4 at RV 12 in both — and your own RV 17 totals.</p>
+          <p class="src" style="margin-top:4px">Storage Units, Hatchinators and Crackle Power Poles have no level of their own — just a count, and it fills from your RV like every other count on this card. <strong>Crackle Generators do have a level</strong>, so beside their count there is a <strong>Lv box</strong> too: fill sets it to the highest level your RV allows, or type the level your Generators actually are — their level sets how much power each one supplies (Lv 1 = 600, up to Lv 5 = 1,500), and the power call reads the count <em>and</em> the level from these boxes. <strong>Generators at two different levels?</strong> Tap <strong>⇅ Split levels</strong> under the Generator's boxes: the two groups <strong>add</strong> — <strong>1 at Lv 4 + 1 at Lv 3 = 2</strong> — and the grid's supply is the sum of each copy's own level (1,200 + 1,000 = 2,200), never one level counted for both. The same boxes feed everything else: the Suggested Layout reads the Storage Unit and Hatchinator counts from here (its own two boxes are these same counts), and the power call reads the Generator count and level and the Power Pole count from here — it treats them as what you <em>have</em>, never as what to put out. Source: Aniiland's building-count table, cross-checked against AniimoTools' RV level lists — Storage 4 at RV 12 in both — and your own RV 17 totals.</p>
           <div class="fac-grid" id="extraGrid"></div>
           <h4 style="margin-top:20px">🧩 Your module levels — RV Cabin &amp; Rooftop Loft</h4>
           <p class="src" style="margin-top:4px">Fill sets these too, or type each level. Only checked yields are used. The RV Cabin components — Ecological Module, Kitchen Module, Resource Detector, Crafting Module and <strong>Rest Module</strong> — and the Rooftop Loft components — Plant Research Module, Incubation Reaction Module, Signal Transmitter and Power Module — are listed here with the RV condition for each level, from your in-game panels (Nov 28, 2026); no effect rates are shown where your panels named only the unlock. <strong>Rest Module</strong> is the Cabin sofa module (yours Lv 3, +10% max stamina); its upgrade costs weren't on your panel, so none are shown. <strong>Incubation Reaction Module has no levels to climb</strong> — it is a single unlock, so its control below is a simple Have it / Don't have it toggle, not a level box.</p>
@@ -952,7 +959,7 @@
           <li><strong>Seeds to have ready (While you're away):</strong> crops keep replanting on their own as long as seeds last (player-confirmed). The list is the layout's planted plots per crop times the grow rounds that fit in the hours typed, rounds rounded up, using the grow times already in this planner's data. A crop with no verified grow time is listed as not verified instead of counted. Magical Wonder Night seeds ride along in the same list at 4 Weird Jelly Beans per seed, with a combined bean total when both event crops are planted, and their one-round bean cost (plots × 4) shows even with no hours typed. Beans are display only: no Home Coin figure counts them.</li>
           
           <li><strong>Power headroom (caps and copies fixed Nov 7, 2026):</strong> power unlocks at <strong>RV 12</strong> (Power Module Lv 1; <a href="https://aniimotools.dev/systems/homeland/rv-levels/">AniimoTools, RV Levels</a> and <a href="https://aniiland.wintira.win/guides/rv-level-roadmap">Aniiland's RV roadmap</a> agree), and generator levels follow the module: Lv 1 at RV 12, Lv 2 at RV 14, Lv 3 at RV 16, Lv 4 at RV 18, Lv 5 at RV 20. Draw (<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3806795108">Steam Community RV/Homeland Guide</a>): a building on E-mode costs <strong>15 × its level</strong>; Mine, Well, Aniipod Maker and Dance Pad Polisher cost <strong>30 × level</strong>. Plan outputs count the buildings each plan runs, at the levels entered in Step 1; Farmland and Woodland plots draw nothing. Supply per Crackle Generator by its level: <strong>Lv 1 = 600, Lv 2 = 800, Lv 3 = 1000, Lv 4 = 1200, Lv 5 = 1500</strong> (AniimoTools' generator page and the game-data extraction agree). Generator copies: <strong>1 before RV 15, 2 from RV 15, 3 from RV 18</strong>. Fill from RV level uses the right copy count for the picked RV. Spare power raises grid speed up to <strong>120%</strong>; over the total supply, everything on the grid slows below 100%. Power zone sizes stay as measured: Crackle Generator covers 11 × 11, Power Pole covers 7 × 7 (the older 22 × 22 / 14 × 14 figures were the same zones counted in half-square cells).</li>
-          <li><strong>Power &amp; E-Mode — the planner decides (player's ask, Nov 27, 2026):</strong> what the pieces do is from the game's own help texts via aniimo.guide, cross-checked with the extracted game data (the lookup the player was shown the same day): the Crackle Generator makes the grid's supply but needs <strong>one Lightning Aniimo working it</strong>, its output capped by its level; the Crackle Power Pole is a relay only — no power of its own, it stretches the grid and must overlap an already-powered area; from RV 12 a processing facility inside the grid can run in <strong>E-Mode</strong> on a timer instead of an Aniimo. The decision rules are the planner's own, stated in the Power &amp; E-Mode section and applied identically in the basket plan, the strategy plan, the Step 5 facility blocks, the Step 6 crew note, the Power panel and the Suggested Layout note: only the twelve processing facilities (Carousel Mill, Crafting Table, Woodworking Bench, Chimney Kiln, Blazing Stove, Simmering Pot, Claw Game Cooker, Jukebox Dryer, Pickling Jar, Joy Wheel Loom, Phonolfactory Table, Bouncy Brew Keg) can be switched; copies are taken cheapest-draw first under the fewest generators that hold them and never past supply; a grid is only recommended when copies switched minus generators out nets at least 2 Aniimo; Mines, Wells, Aniipod Makers and Dance Pad Polishers are never switched (30 × level — the standing player advice is never to E-Mode Mines or the Well), gather posts are never switched (their family gates need an Aniimo standing there), and climate units, fields and passive pieces are never switched. Poles follow the cluster rule: switched-on machines sit inside their generator's 11 × 11, so a call needs no poles unless the switched-on set spans more than five facility kinds, and then only ⌈(kinds − 5) / 3⌉, at most 6 — a placement heuristic of the planner's, flagged as such, never the Step 1 count. The generator count and level the call may use are the Step 1 boxes (what she has — the level entered in the Lv box beside the Generator count since Nov 28, 2026, filled to the RV ladder's cap and flagged when typed above it); generators and poles beyond the call stay in storage. Since Nov 29, 2026 the ON/OFF reading below is historical: the toggle was replaced the same day by the per-copy checklist in the next entry, and the crew now follows her checked copies through the effective call. (Player's catch, Nov 29, 2026 — the crew kept staffing switched machines like the Carousel Mill and Simmering Pot while they sat in the generator area — is what first made the crew follow the call at all:) the crew itself follows the call: every facility the call switches in full loses its Aniimo post in every crew mode and stands in the Put out list as a ⚡ E-Mode row at 0 heads, one Lightning Aniimo per generator the call puts out stands in the list instead (locked to its post, never hauling), and the crew totals, the Home &amp; Bud Tickets split and the Plan Check all read from those same picks — the Step 6 note then just states the net change and the Bud Tickets those Aniimo earn at home at the verified Step 7 rates. The old all-on power line — every building counted as if on E-Mode, warning of a slowdown nobody chose — is retired; the all-on draw survives only as the contrast figure inside each call. No exact speed percentage is computed from headroom: the game states only that spare power speeds the grid up to 120% at most, so the call names headroom bands in words and invents no formula.</li>
+          <li><strong>Power &amp; E-Mode — the planner decides (player's ask, Nov 27, 2026):</strong> what the pieces do is from the game's own help texts via aniimo.guide, cross-checked with the extracted game data (the lookup the player was shown the same day): the Crackle Generator makes the grid's supply but needs <strong>one Lightning Aniimo working it</strong>, its output capped by its level; the Crackle Power Pole is a relay only — no power of its own, it stretches the grid and must overlap an already-powered area; from RV 12 a processing facility inside the grid can run in <strong>E-Mode</strong> on a timer instead of an Aniimo. The decision rules are the planner's own, stated in the Power &amp; E-Mode section and applied identically in the basket plan, the strategy plan, the Step 5 facility blocks, the Step 6 crew note, the Power panel and the Suggested Layout note: only the twelve processing facilities (Carousel Mill, Crafting Table, Woodworking Bench, Chimney Kiln, Blazing Stove, Simmering Pot, Claw Game Cooker, Jukebox Dryer, Pickling Jar, Joy Wheel Loom, Phonolfactory Table, Bouncy Brew Keg) can be switched; copies are taken cheapest-draw first under the fewest generators that hold them and never past supply; a grid is only recommended when copies switched minus generators out nets at least 2 Aniimo; Mines, Wells, Aniipod Makers and Dance Pad Polishers are never switched (30 × level — the standing player advice is never to E-Mode Mines or the Well), gather posts are never switched (their family gates need an Aniimo standing there), and climate units, fields and passive pieces are never switched. Poles follow the cluster rule: switched-on machines sit inside their generator's 11 × 11, so a call needs no poles unless the switched-on set spans more than five facility kinds, and then only ⌈(kinds − 5) / 3⌉, at most 6 — a placement heuristic of the planner's, flagged as such, never the Step 1 count. The generator count and level the call may use are the Step 1 boxes (what she has — the level entered in the Lv box beside the Generator count since Nov 28, 2026, filled to the RV ladder's cap and flagged when typed above it — and since Dec 3, 2026 the Generator carries the same ⇅ Split levels adding groups as the facilities: with a split set, each copy supplies at its own level, the call sums the copies strongest-first, and Buy Next counts only the lower-level copies as left to upgrade); generators and poles beyond the call stay in storage. Since Nov 29, 2026 the ON/OFF reading below is historical: the toggle was replaced the same day by the per-copy checklist in the next entry, and the crew now follows her checked copies through the effective call. (Player's catch, Nov 29, 2026 — the crew kept staffing switched machines like the Carousel Mill and Simmering Pot while they sat in the generator area — is what first made the crew follow the call at all:) the crew itself follows the call: every facility the call switches in full loses its Aniimo post in every crew mode and stands in the Put out list as a ⚡ E-Mode row at 0 heads, one Lightning Aniimo per generator the call puts out stands in the list instead (locked to its post, never hauling), and the crew totals, the Home &amp; Bud Tickets split and the Plan Check all read from those same picks — the Step 6 note then just states the net change and the Bud Tickets those Aniimo earn at home at the verified Step 7 rates. The old all-on power line — every building counted as if on E-Mode, warning of a slowdown nobody chose — is retired; the all-on draw survives only as the contrast figure inside each call. No exact speed percentage is computed from headroom: the game states only that spare power speeds the grid up to 120% at most, so the call names headroom bands in words and invents no formula.</li>
           <li><strong>E-Mode per-copy checklist — the toggle is gone (player's ask, Nov 29, 2026):</strong> when the planner's call suggests E-Mode, every suggested facility copy is listed once per copy in Power &amp; E-Mode (2 suggested Bouncy Brew Kegs = 2 lines), starting checked; unchecking a copy puts just that copy back in common mode — Aniimo-staffed, its draw off the grid — and the whole planner (power line in both plans, crew, Step 5 blocks and layout, Suggested Layout clustering and its power line, the drawn E-Mode picture) follows the checked set through one effective call. The Crackle Generator and Power Pole numbers are then suggested from the checked copies alone: fewest generators whose supply covers the checked demand (with the count that would hold the full 120% speed named when it is higher), and poles only when the checked set spreads past one cluster. Unchecking every copy suggests no generators and no poles at all.</li>
           <li><strong>Family gates are hard requirements (deep-dive audit, Nov 7, 2026):</strong> Sea Salt and Quick Sea Salt need the Susuta family; Pearl and Quick Pearl need Shelly; Aromathyst and Quick Aromathyst need Dewy; Wool and Quick Wool need Nimbi; Petals needs Iris; Star needs Celestis; Scales and Quick Scales need Flutternym. Sweet Cone needs Sugar and Gold-Speck Cap needs Coinwisp, each labelled <span class="verdict v-mix">single-source</span> wherever shown. The recipe picker shows each gated recipe's family need, the Team Helper's crew slot for a gated recipe reads as a family-only requirement (for example "Leisure worker, Susuta family ONLY"), and copied plan text lists the family requirement lines. Jello, Premium Jello, Dye and Dried Flowers eat Petals, which only the Iris family makes; Woolen Yarn eats Wool, which only the Nimbi family makes: when a plan includes one of these and the input is not also being made in the plan, the plan warns that it depends on that family's production. No unlock RV is stated for Quick Pearl: that figure is unresolved.</li>
           <li><strong>Climate and light gates on recipes (audit, Nov 7, 2026):</strong> Scales and Quick Scales are hard-gated on Light: the plan must include a Sunlamp covering the Floral Windmill in Step 5 · Add & Adjust, and the plan warns if it is missing. Pearl and Quick Pearl want Warmth +1: without Heat Furnace coverage of the Sandcastle they run at 80%, and the adjusted per-hour figure is shown, labelled. Star wants Cool -1: 80% without Cooling Unit coverage. Sweet Cone wants Cold -2: 50% without. Gold-Speck Cap wants Warmth +1: 80% without.</li>
@@ -2161,14 +2168,28 @@
     var POWER_HIGH_DRAW = { "Mine":true, "Well":true, "Aniipod Maker":true, "Dance Pad Polisher":true };
     var POWER_GEN_CAPS = { 1:600, 2:800, 3:1000, 4:1200, 5:1500 };
     var GEN_MAX_LEVEL = 5;
+    /* Split generator levels — ADDING groups, the facility split
+       design applied to the one extra with a level (player's ask,
+       Dec 3, 2026): her two Crackle Generators stand at different
+       levels (1 × Lv 4 and 1 × Lv 3), so one Lv box cannot say
+       what her grid makes. genSplit = { n, lvl } means group B is
+       n copies at lvl; group A is the remaining copies at the Lv
+       box's level (genLevel below). The count in extraCounts
+       always holds the TOTAL (group A + group B), exactly like
+       facCounts, and total grid supply is the SUM of each copy's
+       own level output — her grid is 1,200 + 1,000 = 2,200, not
+       twice either level. With no split set, every copy stands at
+       the Lv box's level, exactly as before. Saved and restored
+       with the rest of Step 1 under the same key. */
+    var genSplit = null;
     /* The generator level the player entered in the Step 1 Lv box
-       beside the Generator count (extraLevels). Fill from RV sets
-       it to the most the picked RV allows (powerGenLevel below);
-       Manual fill and a fresh page leave it at 0 for her to type,
-       exactly like every other facility's Lv box. The power call
-       reads THIS level — what her generators actually are — so a
-       Lv 3 generator at RV 18 supplies 1,000, not the RV cap's
-       1,200. */
+       beside the Generator count (extraLevels) — with a split
+       open, Group 1's level. Fill from RV sets it to the most the
+       picked RV allows (powerGenLevel below); Manual fill and a
+       fresh page leave it at 0 for her to type, exactly like every
+       other facility's Lv box. The power call reads the entered
+       levels — what her generators actually are — so a Lv 3
+       generator at RV 18 supplies 1,000, not the RV cap's 1,200. */
     function genLevel(){
       return extraLevels["Crackle Generator"] || 0;
     }
@@ -2189,12 +2210,132 @@
       return extraCountFor("Crackle Generator", rv) || 0;
     }
     function powerGenSupply(rv){
-      /* Total supply if every generator she HAS were out, at the
-         level she entered in Step 1 — count and level both read
-         from the Step 1 boxes, like the power call itself. */
-      var lvl = genLevel();
-      if(!lvl) return 0;
-      return (facCount("Crackle Generator") || 0) * (POWER_GEN_CAPS[lvl] || 0);
+      /* Total supply if every generator she HAS were out, each at
+         its own entered level — count and level(s) both read from
+         the Step 1 boxes and summed copy by copy, like the power
+         call itself. */
+      return genSupplyAt(genTotal());
+    }
+    /* The Generator split, read the same way the facility splits
+       are read everywhere else. */
+    function genTotal(){ return facCount("Crackle Generator") || 0; }
+    function genGroupBCount(){
+      var total = genTotal();
+      if(!genSplit) return 0;
+      return Math.max(0, Math.min(genSplit.n || 0, total));
+    }
+    function genGroupACount(){ return genTotal() - genGroupBCount(); }
+    /* The split as it stands, in adding groups — or null when
+       there is no working split (none entered, no copies, either
+       group at 0, or the two levels equal, which is one level
+       said twice). Mirrors facSplitOf. */
+    function genSplitOf(){
+      if(!genSplit) return null;
+      var total = genTotal();
+      var n = Math.max(0, Math.min(genSplit.n || 0, total));
+      if(total <= 0 || n <= 0 || total - n <= 0) return null;
+      var lvl = Math.max(0, genSplit.lvl || 0), main = genLevel();
+      if(lvl === main) return null;
+      return { n:n, lvl:lvl, rest:total - n, mainLvl:main, total:total };
+    }
+    /* Per-level copy groups for the generators: group A at the
+       Lv box's level, group B at its split level; with no split,
+       every copy stands at the Lv box's level. Mirrors
+       landLevelGroups. */
+    function genLevelGroups(){
+      var total = genTotal();
+      if(total <= 0) return [];
+      if(!genSplit) return [{ lvl:Math.max(0, genLevel() || 0), n:total }];
+      var b = Math.max(0, Math.min(genSplit.n || 0, total));
+      var groups = [];
+      if(total - b > 0) groups.push({ lvl:Math.max(0, genLevel() || 0), n:total - b });
+      if(b > 0) groups.push({ lvl:Math.max(0, genSplit.lvl || 0), n:b });
+      return groups;
+    }
+    /* The highest level any generator copy reaches (a group only
+       counts when it has copies) — the figure the "no level
+       entered" tests and the single-level displays read. Mirrors
+       facLevel. */
+    function genLevelAny(){
+      if(genTotal() <= 0) return genLevel();
+      var best = null;
+      genLevelGroups().forEach(function(g){ if(g.n > 0) best = best === null ? g.lvl : Math.max(best, g.lvl); });
+      return best === null ? genLevel() : best;
+    }
+    /* Every owned copy's own supply, strongest first. */
+    function genOutputsDesc(){
+      var outs = [];
+      genLevelGroups().forEach(function(g){ for(var i = 0; i < g.n; i++) outs.push(POWER_GEN_CAPS[g.lvl] || 0); });
+      outs.sort(function(a, b){ return b - a; });
+      return outs;
+    }
+    /* The supply from putting g generators out: her strongest
+       copies first, each at its own level, summed. A g past the
+       copies she owns (a suggestion can outrun her count) counts
+       the extra copies at her highest level, the old uniform
+       assumption. */
+    function genSupplyAt(g){
+      var outs = genOutputsDesc();
+      var top = POWER_GEN_CAPS[genLevelAny()] || 0;
+      var sum = 0;
+      for(var i = 0; i < g; i++) sum += i < outs.length ? outs[i] : top;
+      return sum;
+    }
+    /* The fewest generators whose summed supply holds a demand. */
+    function genGensForDemand(demand){
+      if(!(demand > 0)) return 0;
+      if(!(POWER_GEN_CAPS[genLevelAny()] > 0)) return 0;
+      var g = 1;
+      while(genSupplyAt(g) < demand && g < 99) g++;
+      return g;
+    }
+    /* The level of the g-th generator a call puts out (0-based,
+       strongest first) — the E-Mode picture names each drawn
+       generator at its own level. */
+    function genLevelAt(g){
+      var left = g;
+      var groups = genLevelGroups().slice().sort(function(a, b){ return (POWER_GEN_CAPS[b.lvl] || 0) - (POWER_GEN_CAPS[a.lvl] || 0); });
+      for(var i = 0; i < groups.length; i++){
+        if(left < groups[i].n) return groups[i].lvl;
+        left -= groups[i].n;
+      }
+      return genLevelAny();
+    }
+    /* How the g generators a call puts out read, strongest copies
+       first: one level — "Lv 4, 1,200 each"; split levels — the
+       groups among those g, "1 at Lv 4 (1,200) + 1 at Lv 3
+       (1,000)". */
+    function genOutPhrase(g){
+      var byLvl = {}, left = g;
+      genLevelGroups().slice().sort(function(a, b){ return (POWER_GEN_CAPS[b.lvl] || 0) - (POWER_GEN_CAPS[a.lvl] || 0); }).forEach(function(gr){
+        if(left <= 0) return;
+        var take = Math.min(gr.n, left);
+        if(take > 0){ byLvl[gr.lvl] = (byLvl[gr.lvl] || 0) + take; left -= take; }
+      });
+      if(left > 0){ var top = genLevelAny(); byLvl[top] = (byLvl[top] || 0) + left; }
+      var lvls = Object.keys(byLvl).map(Number).sort(function(a, b){ return b - a; });
+      if(lvls.length === 1) return "Lv " + lvls[0] + ", " + fmt(POWER_GEN_CAPS[lvls[0]] || 0) + " each";
+      return lvls.map(function(l){ return byLvl[l] + " at Lv " + l + " (" + fmt(POWER_GEN_CAPS[l] || 0) + ")"; }).join(" + ");
+    }
+    /* Short form of the split's adding line, for totals displays:
+       "1 at Lv 4 + 1 at Lv 3 = 2" — or "" when no split stands. */
+    function genSplitTotalText(){
+      if(!genSplit) return "";
+      var total = genTotal();
+      var b = Math.max(0, Math.min(genSplit.n || 0, total));
+      var a = total - b;
+      return a + " at Lv " + genLevel() + " + " + b + " at Lv " + Math.max(0, genSplit.lvl || 0) + " = " + total;
+    }
+    /* The adding line under the Generator's split boxes, in her
+       format, with the summed supply spelled out. */
+    function genSplitRestText(){
+      if(!genSplit) return "";
+      var total = genTotal();
+      var b = Math.max(0, Math.min(genSplit.n || 0, total));
+      var a = total - b;
+      var mainLvl = genLevel(), bLvl = Math.max(0, genSplit.lvl || 0);
+      var supA = a * (POWER_GEN_CAPS[mainLvl] || 0), supB = b * (POWER_GEN_CAPS[bLvl] || 0);
+      return a + " at Lv " + mainLvl + " + " + b + " at Lv " + bLvl + " = " + total + " total. Each Generator supplies at its own level, so the grid makes " + fmt(supA) + " + " + fmt(supB) + " = " + fmt(supA + supB) + " in all; the power call puts the strongest copies out first, and Buy Next counts only the copies still at the lower level as left to upgrade.";
     }
     function powerUsed(facWorking){
       var used = 0;
@@ -2270,11 +2411,16 @@
        section panel, the facility blocks) need, so every place on the
        page gives the same call for the same plan. */
     function powerPlan(facWorking){
-      /* The generator level is the one entered in Step 1 (genLevel),
-         NOT the RV ladder's cap: her generators supply at the level
-         they actually are. powerGenLevel(userRV) rides along as
-         rvGenLvl so the panels can name the RV cap beside it. */
-      var genLvl = genLevel();
+      /* The generator levels are the ones entered in Step 1, NOT
+         the RV ladder's cap: her generators supply at the levels
+         they actually are — with a split, each copy at its own
+         level, summed copy by copy through genSupplyAt (strongest
+         copies out first). genLvl is the highest level any copy
+         reaches (genLevelAny): the figure the "no level entered"
+         test and the single-level displays read. perGen is that
+         top copy's supply. powerGenLevel(userRV) rides along as
+         rvGenLvl so the panels can name the RV cap beside them. */
+      var genLvl = genLevelAny();
       var perGen = genLvl ? (POWER_GEN_CAPS[genLvl] || 0) : 0;
       var gensOwned = Math.max(0, Math.min(facCount("Crackle Generator") || 0, powerGenCopies(userRV) || 0));
       var polesOwned = facCount("Crackle Power Pole") || 0;
@@ -2292,7 +2438,7 @@
       cand.sort(function(a, b){ return a.per - b.per || a.f.localeCompare(b.f); });
       skipHigh.sort(function(a, b){ return a.f.localeCompare(b.f); });
       var allOn = powerUsed(facWorking);
-      var plan = { genLvl:genLvl, rvGenLvl:powerGenLevel(userRV), perGen:perGen, gensOwned:gensOwned, polesOwned:polesOwned,
+      var plan = { genLvl:genLvl, rvGenLvl:powerGenLevel(userRV), perGen:perGen, genSplit:genSplitOf(), gensOwned:gensOwned, polesOwned:polesOwned,
         cand:cand, skipHigh:skipHigh, skipGather:skipGather, skipClimate:skipClimate, allOn:allOn,
         use:false, gens:0, poles:0, chosen:[], demand:0, supply:0, loadPct:0, freed:0, net:0, reason:"" };
       if(genLvl === 0 || !cand.length) return plan;
@@ -2305,7 +2451,7 @@
       cand.forEach(function(c){ for(var i = 0; i < c.copies; i++) units.push({ f:c.f, per:c.per }); });
       var best = null;
       for(var g = 1; g <= gensOwned; g++){
-        var supply = g * perGen, demand = 0, taken = [];
+        var supply = genSupplyAt(g), demand = 0, taken = [];
         for(var u = 0; u < units.length; u++){
           if(demand + units[u].per > supply) continue;
           demand += units[u].per; taken.push(units[u]);
@@ -2383,12 +2529,14 @@
         eff.gens = 0; eff.poles = 0; eff.supply = 0; eff.loadPct = 0; eff.net = 0; eff.gensFor120 = 0;
         return eff;
       }
-      var gens = Math.max(1, Math.ceil(demand / base.perGen));
+      /* Fewest generators whose own supplies — summed copy by
+         copy, strongest first — hold the checked demand. */
+      var gens = Math.max(1, genGensForDemand(demand));
       eff.gens = gens;
-      eff.supply = gens * base.perGen;
+      eff.supply = genSupplyAt(gens);
       eff.loadPct = eff.supply ? Math.round(100 * demand / eff.supply) : 0;
       eff.net = freed - gens;
-      eff.gensFor120 = Math.max(gens, Math.ceil(demand * 1.2 / base.perGen));
+      eff.gensFor120 = Math.max(gens, genGensForDemand(demand * 1.2));
       var kinds = chosen.length;
       eff.poles = kinds <= 5 ? 0 : Math.min(Math.ceil((kinds - 5) / 3), 6);
       return eff;
@@ -2436,7 +2584,7 @@
         return '<div class="note note-info"><h4>⚡ Power &amp; E-Mode: the planner\'s call — not worth it for this plan</h4><p>Best case, the grid frees <strong>' + pp.freed + (pp.freed === 1 ? " machine" : " machines") + '</strong> but the ' + (pp.gens === 1 ? "generator it needs costs" : "generators it needs cost") + ' <strong>' + pp.gens + ' Lightning Aniimo</strong> to run — a net gain of ' + pp.net + ', under the 2 a grid has to earn to be worth its space and its Aniimo. Keep the generators in storage for this plan; the machines keep their Aniimo and run at full speed. ' + powerSkipText(pp) + ' <a href="#power">Full power section ↓</a></p></div>';
       }
       var chosenTxt = pp.chosen.map(function(c){ return "<strong>" + esc(c.f) + "</strong>" + (c.of > c.copies ? " ×" + c.copies + " of " + c.of : " ×" + c.copies) + " (" + fmt(c.total) + ")"; }).join(", ");
-      return '<div class="note note-teal"><h4>⚡ Power &amp; E-Mode: the planner\'s call — a small grid earns its place here</h4><p>Switch on: ' + chosenTxt + '. That is <strong>' + fmt(pp.demand) + ' power</strong> against <strong>' + fmt(pp.supply) + '</strong> from <strong>' + pp.gens + (pp.gens === 1 ? " Crackle Generator" : " Crackle Generators") + ' Lv ' + pp.genLvl + '</strong> (' + fmt(pp.perGen) + ' each) — ' + pp.loadPct + '% loaded, ' + powerHeadroomBand(pp.loadPct) + '. The grid frees <strong>' + pp.freed + (pp.freed === 1 ? " machine Aniimo" : " machine Aniimo") + '</strong>; the ' + (pp.gens === 1 ? "generator" : "generators") + ' take' + (pp.gens === 1 ? "s" : "") + ' <strong>' + pp.gens + ' Lightning Aniimo</strong>, so the plan is <strong>' + pp.net + ' Aniimo better off</strong>. ' + '<strong>These are your picks:</strong> ' + pp.freed + ' of the ' + emodeSuggestedTotal(pp) + ' suggested copies are in E-Mode' + (pp.freed < emodeSuggestedTotal(pp) ? ' — the rest you unchecked run in common mode on their Aniimo' : '') + '. Uncheck or re-check copies in <a href="#power">Power &amp; E-Mode</a> and this plan follows. ' +
+      return '<div class="note note-teal"><h4>⚡ Power &amp; E-Mode: the planner\'s call — a small grid earns its place here</h4><p>Switch on: ' + chosenTxt + '. That is <strong>' + fmt(pp.demand) + ' power</strong> against <strong>' + fmt(pp.supply) + '</strong> from <strong>' + pp.gens + (pp.gens === 1 ? " Crackle Generator" : " Crackle Generators") + '</strong> — ' + genOutPhrase(pp.gens) + ' — ' + pp.loadPct + '% loaded, ' + powerHeadroomBand(pp.loadPct) + '. The grid frees <strong>' + pp.freed + (pp.freed === 1 ? " machine Aniimo" : " machine Aniimo") + '</strong>; the ' + (pp.gens === 1 ? "generator" : "generators") + ' take' + (pp.gens === 1 ? "s" : "") + ' <strong>' + pp.gens + ' Lightning Aniimo</strong>, so the plan is <strong>' + pp.net + ' Aniimo better off</strong>. ' + '<strong>These are your picks:</strong> ' + pp.freed + ' of the ' + emodeSuggestedTotal(pp) + ' suggested copies are in E-Mode' + (pp.freed < emodeSuggestedTotal(pp) ? ' — the rest you unchecked run in common mode on their Aniimo' : '') + '. Uncheck or re-check copies in <a href="#power">Power &amp; E-Mode</a> and this plan follows. ' +
         (pp.poles === 0 ? '<strong>No Power Poles needed</strong>: sit the switched-on machines together inside the generator\'s 11 × 11 and the grid reaches them all. ' : 'Stretch it with <strong>' + pp.poles + (pp.poles === 1 ? " Power Pole" : " Power Poles") + '</strong> only if some switched-on machines cannot sit by the generator — each pole (1.5 × 1.5, covers 7 × 7) must overlap an already-powered area. ') +
         (pp.gensOwned > pp.gens ? 'Your other ' + (pp.gensOwned - pp.gens) + (pp.gensOwned - pp.gens === 1 ? " generator stays" : " generators stay") + ' in storage. ' : '') +
         powerSkipText(pp) + ' Switching <em>everything</em> on would draw ' + fmt(pp.allOn) + ' and slow the whole grid — that is exactly what the pick avoids. <a href="#power">Full power section ↓</a></p></div>';
@@ -2578,7 +2726,8 @@
         var gx = genStartX + g * 4, gy = genY;
         covers.push({ x:gx + 1 - 5.5, y:gy + 1 - 5.5, w:11, h:11, kind:"gen" });
         eMark(gx, gy, 2, 2);
-        pieces.push({ name:"Crackle Generator", x:gx, y:gy, w:2, h:2, col:["#f6cf8b","#c98f2e"], tip:"Crackle Generator — makes the grid's power, Lv " + pp.genLvl + " cap " + fmt(pp.perGen) + " · 1 Lightning Aniimo works it · covers 11 × 11 around itself · its own 2 × 2 is occupied ground: nothing is drawn over it" });
+        var gLvlAt = genLevelAt(g);
+        pieces.push({ name:"Crackle Generator", x:gx, y:gy, w:2, h:2, col:["#f6cf8b","#c98f2e"], tip:"Crackle Generator — makes the grid's power, Lv " + gLvlAt + " cap " + fmt(POWER_GEN_CAPS[gLvlAt] || 0) + " · 1 Lightning Aniimo works it · covers 11 × 11 around itself · its own 2 × 2 is occupied ground: nothing is drawn over it" });
       }
       /* Poles straddling a generator's coverage edge, each
          stretching a 7 × 7 further out — right side first, then
@@ -2693,7 +2842,9 @@
         }
         return;
       }
-      var head = '<p class="fac-state" aria-live="polite">⚡ At RV ' + userRV + ': your Crackle Generators are <strong>Lv ' + pp.genLvl + '</strong> (the Step 1 Lv box; RV ' + userRV + ' allows up to Lv ' + pp.rvGenLvl + ') · one Crackle Generator supplies ' + fmt(pp.perGen) + ' · you have ' + pp.gensOwned + (pp.gensOwned === 1 ? " Generator" : " Generators") + ' and ' + pp.polesOwned + (pp.polesOwned === 1 ? " Power Pole" : " Power Poles") + ' in Step 1 · this plan runs ' + pp.cand.reduce(function(a, c){ return a + c.copies; }, 0) + ' switchable machine copies' + (ppBase.use ? ' · ⚡ Your E-Mode picks: <strong>' + pp.freed + ' of ' + emodeSuggestedTotal(pp) + ' suggested copies in E-Mode</strong> · suggested for those picks: <strong>' + pp.gens + (pp.gens === 1 ? " Crackle Generator" : " Crackle Generators") + ', ' + (pp.poles === 0 ? "no Power Poles" : pp.poles + (pp.poles === 1 ? " Power Pole" : " Power Poles")) + '</strong>' : '') + '</p>';
+      var head = '<p class="fac-state" aria-live="polite">⚡ At RV ' + userRV + ': ' + (pp.genSplit
+        ? 'your Crackle Generators stand at <strong>' + esc(genSplitTotalText()) + '</strong> (the Step 1 split boxes; RV ' + userRV + ' allows up to Lv ' + pp.rvGenLvl + ') · they supply ' + genOutPhrase(pp.gensOwned) + ' — ' + fmt(powerGenSupply(userRV)) + ' in all if every one were out'
+        : 'your Crackle Generators are <strong>Lv ' + pp.genLvl + '</strong> (the Step 1 Lv box; RV ' + userRV + ' allows up to Lv ' + pp.rvGenLvl + ') · one Crackle Generator supplies ' + fmt(pp.perGen)) + ' · you have ' + pp.gensOwned + (pp.gensOwned === 1 ? " Generator" : " Generators") + ' and ' + pp.polesOwned + (pp.polesOwned === 1 ? " Power Pole" : " Power Poles") + ' in Step 1 · this plan runs ' + pp.cand.reduce(function(a, c){ return a + c.copies; }, 0) + ' switchable machine copies' + (ppBase.use ? ' · ⚡ Your E-Mode picks: <strong>' + pp.freed + ' of ' + emodeSuggestedTotal(pp) + ' suggested copies in E-Mode</strong> · suggested for those picks: <strong>' + pp.gens + (pp.gens === 1 ? " Crackle Generator" : " Crackle Generators") + ', ' + (pp.poles === 0 ? "no Power Poles" : pp.poles + (pp.poles === 1 ? " Power Pole" : " Power Poles")) + '</strong>' : '') + '</p>';
       if(!pp.cand.length){
         panel.innerHTML = head + '<div class="note note-info" style="margin-top:12px"><h4>The call: no grid for this plan</h4><p>Your current plan — basket, strategy and anything you added in Step 5 — runs <strong>no processing machines</strong>, so E-Mode has nothing to take over. Leave every generator and pole in storage. ' + powerSkipText(pp) + ' Pick a basket with cooking or crafting in it and the call is worked out again on the spot.</p></div>';
         return;
@@ -2730,7 +2881,7 @@
       });
       var suggTotal = emodeSuggestedTotal(pp);
       var summaryHtml = pp.use
-        ? '<p style="margin-top:12px"><strong>🎛️ Suggested for your picks — ' + pp.freed + ' of ' + suggTotal + ' suggested copies in E-Mode:</strong> put out <strong>' + pp.gens + (pp.gens === 1 ? " Crackle Generator" : " Crackle Generators") + ' Lv ' + pp.genLvl + '</strong> (' + fmt(pp.perGen) + ' supply each, <strong>' + fmt(pp.supply) + ' in all</strong>) and <strong>' + (pp.poles === 0 ? "no Power Poles" : pp.poles + (pp.poles === 1 ? " Power Pole" : " Power Poles")) + '</strong>. Your checked copies draw <strong>' + fmt(pp.demand) + ' power</strong> — ' + pp.loadPct + '% of that supply, ' + powerHeadroomBand(pp.loadPct) + '.' + (pp.gensFor120 > pp.gens ? ' One more generator (' + pp.gensFor120 + ' in all) would hold the full 120% speed at this demand.' : ' That sizing already holds the full 120% speed.') + (pp.gens > pp.gensOwned ? ' <strong>⚠️ You own ' + pp.gensOwned + (pp.gensOwned === 1 ? " Generator" : " Generators") + ' in Step 1</strong> — the suggestion is what the picks need; with only your own out, the grid would run short, so either raise the Step 1 count or uncheck copies until the demand fits.' : '') + (pp.poles > pp.polesOwned ? ' <strong>⚠️ You own ' + pp.polesOwned + (pp.polesOwned === 1 ? " Power Pole" : " Power Poles") + ' in Step 1</strong> — that is the reach the picks ask for.' : '') + '</p>' +
+        ? '<p style="margin-top:12px"><strong>🎛️ Suggested for your picks — ' + pp.freed + ' of ' + suggTotal + ' suggested copies in E-Mode:</strong> put out <strong>' + pp.gens + (pp.gens === 1 ? " Crackle Generator" : " Crackle Generators") + '</strong> — ' + genOutPhrase(pp.gens) + ', <strong>' + fmt(pp.supply) + ' supply in all</strong> — and <strong>' + (pp.poles === 0 ? "no Power Poles" : pp.poles + (pp.poles === 1 ? " Power Pole" : " Power Poles")) + '</strong>. Your checked copies draw <strong>' + fmt(pp.demand) + ' power</strong> — ' + pp.loadPct + '% of that supply, ' + powerHeadroomBand(pp.loadPct) + '.' + (pp.gensFor120 > pp.gens ? ' One more generator (' + pp.gensFor120 + ' in all) would hold the full 120% speed at this demand.' : ' That sizing already holds the full 120% speed.') + (pp.gens > pp.gensOwned ? ' <strong>⚠️ You own ' + pp.gensOwned + (pp.gensOwned === 1 ? " Generator" : " Generators") + ' in Step 1</strong> — the suggestion is what the picks need; with only your own out, the grid would run short, so either raise the Step 1 count or uncheck copies until the demand fits.' : '') + (pp.poles > pp.polesOwned ? ' <strong>⚠️ You own ' + pp.polesOwned + (pp.polesOwned === 1 ? " Power Pole" : " Power Poles") + ' in Step 1</strong> — that is the reach the picks ask for.' : '') + '</p>' +
           '<p style="margin-top:8px">Aniimo on your picks: <strong>' + pp.freed + ' freed</strong> off the checked machines, <strong>' + pp.gens + ' Lightning Aniimo</strong> onto the ' + (pp.gens === 1 ? "generator" : "generators") + ' — <strong>net ' + pp.net + ' Aniimo better off</strong>' + (pp.net > 0 ? ', and those ' + pp.net + ' can live at home earning Bud Tickets instead (120 a day each if regular, 180 Sparkling or Prismana, 270 both)' : '') + '. Unchecked copies keep their Aniimo and are staffed and laid out in common mode, and a facility with only some copies checked keeps its crew post for those copies.</p>'
         : '<p style="margin-top:12px"><strong>🎛️ Suggested for your picks — 0 of ' + suggTotal + ' suggested copies in E-Mode:</strong> no grid. Put out <strong>no Crackle Generators and no Power Poles</strong> for this plan: every suggested copy is back in common mode on its Aniimo. Check any copy above and the generator and pole suggestion is sized to it on the spot.</p>';
       var pictureHtml = "";
@@ -2746,7 +2897,7 @@
           if(em.polesSkipped){
             unTxt += ' ' + em.polesSkipped + (em.polesSkipped === 1 ? " Power Pole" : " Power Poles") + ' could not be drawn without landing on a generator or another pole, so ' + (em.polesSkipped === 1 ? "it is" : "they are") + ' left out of the picture — in game, stand ' + (em.polesSkipped === 1 ? "it" : "them") + ' on clear ground that overlaps a powered area, never on top of the generator or a machine.';
           }
-          return '<p style="margin-top:12px"><strong>📐 Suggested E-Mode layout — power only, drawn from your picks:</strong> ' + (pp.poles === 0 ? 'the copies you left checked sit together inside the generator\'s 11 × 11 (the gold area) — one cluster, <strong>no Power Poles at all</strong>. ' : 'most checked copies sit inside the generator\'s 11 × 11 (the gold area), and <strong>' + pp.poles + (pp.poles === 1 ? " Power Pole stretches" : " Power Poles stretch") + '</strong> the grid further (the teal 7 × 7 areas) — each pole overlaps an already-powered area, because a pole only passes power on that way. ') + 'The generator is 2 × 2 and takes 1 Lightning Aniimo: use a strong Lightning Aniimo so it runs at its Lv ' + pp.genLvl + ' cap of ' + fmt(pp.perGen) + '. ' + (pp.gensOwned > pp.gens ? 'Your other ' + (pp.gensOwned - pp.gens) + (pp.gensOwned - pp.gens === 1 ? " generator stays" : " generators stay") + ' in storage — the suggestion above is sized to your picks, and more generators would only spend more Lightning Aniimo. ' : '') + (pp.polesOwned > pp.poles ? 'The rest of your ' + pp.polesOwned + ' poles stay in storage too. ' : '') + '<strong>The Suggested Layout clusters these same checked copies inside this same coverage; copies you unchecked are laid out Aniimo-run.</strong></p>' +
+          return '<p style="margin-top:12px"><strong>📐 Suggested E-Mode layout — power only, drawn from your picks:</strong> ' + (pp.poles === 0 ? 'the copies you left checked sit together inside the generator\'s 11 × 11 (the gold area) — one cluster, <strong>no Power Poles at all</strong>. ' : 'most checked copies sit inside the generator\'s 11 × 11 (the gold area), and <strong>' + pp.poles + (pp.poles === 1 ? " Power Pole stretches" : " Power Poles stretch") + '</strong> the grid further (the teal 7 × 7 areas) — each pole overlaps an already-powered area, because a pole only passes power on that way. ') + 'The generator is 2 × 2 and takes 1 Lightning Aniimo: ' + (pp.genSplit ? 'each one runs at its own level\'s cap — ' + genOutPhrase(pp.gens) + ' — so stand a strong Lightning Aniimo on each one. ' : 'use a strong Lightning Aniimo so it runs at its Lv ' + pp.genLvl + ' cap of ' + fmt(pp.perGen) + '. ') + (pp.gensOwned > pp.gens ? 'Your other ' + (pp.gensOwned - pp.gens) + (pp.gensOwned - pp.gens === 1 ? " generator stays" : " generators stay") + ' in storage — the suggestion above is sized to your picks, and more generators would only spend more Lightning Aniimo. ' : '') + (pp.polesOwned > pp.poles ? 'The rest of your ' + pp.polesOwned + ' poles stay in storage too. ' : '') + '<strong>The Suggested Layout clusters these same checked copies inside this same coverage; copies you unchecked are laid out Aniimo-run.</strong></p>' +
           '<div class="emode-board">' + em.svg + '</div>' +
           '<p class="src" style="margin-top:8px">Gold = a Crackle Generator\'s 11 × 11 coverage · Teal = a Power Pole\'s 7 × 7 coverage · every checked-in facility is drawn at its true size, inside a powered area. The generator\'s own 2 × 2 and each pole\'s own 1.5 × 1.5 are occupied ground, so nothing is ever drawn over them. The board\'s front edge is labelled FRONT along the bottom, same as the main Suggested Layout. Hover or tap any piece and it names itself.' + unTxt + '</p>';
         })();
@@ -2921,7 +3072,7 @@
           Object.keys(crewGate.modules).forEach(function(id){ mods[id] = !!crewGate.modules[id]; });
         }
         localStorage.setItem(STEP1_SAVE_KEY, JSON.stringify({
-          v:1, userRV:userRV, facLevels:facLevels, facCounts:facCounts, facSplit:facSplit,
+          v:1, userRV:userRV, facLevels:facLevels, facCounts:facCounts, facSplit:facSplit, genSplit:genSplit,
           climCounts:climCounts, extraCounts:extraCounts, extraLevels:extraLevels,
           moduleLevels:moduleLevels, crewModules:mods
         }));
@@ -2949,6 +3100,11 @@
           if(n > 0){ facSplit[f] = { n:n, lvl:lvl }; any = true; }
         });
       }
+      genSplit = null;
+      if(d.genSplit && typeof d.genSplit === "object"){
+        var gn = step1Num(d.genSplit.n), glv = Math.min(GEN_MAX_LEVEL, step1Num(d.genSplit.lvl));
+        if(gn > 0){ genSplit = { n:gn, lvl:glv }; any = true; }
+      }
       Object.keys(CLIM_COUNT).forEach(function(b){ climCounts[b] = pickNum(d.climCounts, b); });
       Object.keys(EXTRA_COUNT).forEach(function(n){ extraCounts[n] = pickNum(d.extraCounts, n); });
       extraLevels["Crackle Generator"] = Math.min(GEN_MAX_LEVEL, pickNum(d.extraLevels, "Crackle Generator"));
@@ -2974,6 +3130,7 @@
       /* A fill sets every copy to the one top level, so any split
          entered by hand goes away with it. */
       facSplit = {};
+      genSplit = null;
       Object.keys(FAC_RV).forEach(function(f){
         facLevels[f] = maxFacLevel(f, rv) || 0;
         facCounts[f] = rvMaxFacCount(f, rv);
@@ -8295,6 +8452,7 @@
     function manualFill(){
       if(!userRV){ toast("Pick your RV level first — manual fill lists what that RV allows, starting at 0."); return; }
       facSplit = {};
+      genSplit = null;
       Object.keys(FAC_RV).forEach(function(f){ facLevels[f] = 0; facCounts[f] = 0; });
       Object.keys(CLIM_COUNT).forEach(function(b){ climCounts[b] = 0; });
       Object.keys(EXTRA_COUNT).forEach(function(n){ extraCounts[n] = 0; });
@@ -8322,7 +8480,7 @@
         parts.push(st ? f + " " + st : f + " " + facCount(f));
       });
       ["Cooling Unit", "Heat Furnace", "Sunlamp"].forEach(function(b){ parts.push(b + " " + facCount(b)); });
-      Object.keys(EXTRA_COUNT).forEach(function(n){ parts.push(n === "Crackle Generator" ? n + " " + facCount(n) + " at Lv " + genLevel() : n + " " + facCount(n)); });
+      Object.keys(EXTRA_COUNT).forEach(function(n){ parts.push(n === "Crackle Generator" ? n + " " + (genSplitTotalText() ? genSplitTotalText() : facCount(n) + " at Lv " + genLevel()) : n + " " + facCount(n)); });
       return "🏭 Your facility totals at RV " + userRV + " — the Step 1 boxes as they stand: " + parts.join(" · ");
     }
     function updateRvTotalsLine(){
@@ -8392,6 +8550,11 @@
       document.querySelectorAll("[data-extra-lvl]").forEach(function(inp){
         if(inp.getAttribute("data-extra-lvl") === name) inp.value = extraLevels[name];
       });
+      if(name === "Crackle Generator"){
+        /* Group 1's level feeds the split's adding line too. */
+        var gRest = document.querySelector("[data-gen-split-rest]");
+        if(gRest && genSplit) gRest.textContent = genSplitRestText();
+      }
       updateAboveFlag("extra-lvl:" + name, extraLevels[name] > powerGenLevel(userRV));
       setFacProvenance("Facilities changed by hand — the lists use the boxes exactly as they stand");
       refreshAfterStage3();
@@ -8415,7 +8578,7 @@
           var gCopies = facCount("Crackle Generator");
           var gLvl = genLevel();
           pf.textContent = "⚡ Power at RV " + userRV + ": " + gCopies + (gCopies === 1 ? " Crackle Generator" : " Crackle Generators") + " in the Step 1 boxes below" +
-            (gLvl > 0 ? ", at Lv " + gLvl + " (" + fmt(POWER_GEN_CAPS[gLvl]) + " supply each, " + fmt(powerGenSupply(userRV)) + " if every one were out)" : " — but no Generator level entered yet: set the Lv box beside the Generator count (RV " + userRV + " allows up to Lv " + rvGLvl + ") so the planner knows what each one supplies") +
+            (genSplitOf() ? ", standing at " + genSplitTotalText() + " — " + genOutPhrase(gCopies) + ", " + fmt(powerGenSupply(userRV)) + " supply in all if every one were out" : (gLvl > 0 ? ", at Lv " + gLvl + " (" + fmt(POWER_GEN_CAPS[gLvl]) + " supply each, " + fmt(powerGenSupply(userRV)) + " if every one were out)" : " — but no Generator level entered yet: set the Lv box beside the Generator count (RV " + userRV + " allows up to Lv " + rvGLvl + ") so the planner knows what each one supplies")) +
             ", and " + facCount("Crackle Power Pole") + " Crackle Power Poles. RV " + userRV + " allows up to ×" + powerGenCopies(userRV) + " Generators at Lv " + rvGLvl + ". You do not put them all out: the planner's power call (Power & E-Mode, after Step 4) reads the Generator count and level in these boxes and your plan's machines, and calls for only the generators and poles that earn their place — the rest stay in storage. Generator size 2 × 2, covers 11 × 11, and takes 1 Lightning Aniimo each. Power Pole size 1.5 × 1.5, covers 7 × 7, makes no power of its own.";
         }
       }
@@ -8649,6 +8812,75 @@
           refreshAfterStage3();
         });
       });
+      /* The Crackle Generator's count commit — its own, not the
+         shared commitExtraCount, because with a split open the box
+         shows Group 1's count and the total the planner counts is
+         Group 1 + Group 2 (the facility rule, applied to the one
+         extra with a level). The RV hard cap applies to the total.
+         A total of 0 ends the split, like a facility's. */
+      function commitGenCount(v){
+        var xgEl = document.getElementById("extraGrid");
+        var groupB = genGroupBCount();
+        var hasSplit = !!genSplit;
+        var val = isNaN(v) ? 0 : Math.max(0, Math.floor(v));
+        var cappedTo = null;
+        if(userRV > 0){
+          var mxGn = extraCountFor("Crackle Generator", userRV) || 0;
+          var maxGroup = hasSplit ? Math.max(0, mxGn - groupB) : mxGn;
+          if(val > maxGroup){ val = maxGroup; cappedTo = mxGn; }
+        }
+        var newTotal = hasSplit ? val + groupB : val;
+        extraCounts["Crackle Generator"] = newTotal;
+        if(newTotal <= 0 && genSplit) genSplit = null;
+        if(xgEl){
+          var showVal = genSplit ? genGroupACount() : newTotal;
+          xgEl.querySelectorAll("[data-gen-count]").forEach(function(inp){ inp.value = showVal; });
+          xgEl.querySelectorAll("[data-gen-count-dec]").forEach(function(btn){ btn.disabled = showVal <= 0; });
+          xgEl.querySelectorAll("[data-gen-count-inc]").forEach(function(btn){ btn.disabled = userRV > 0 && newTotal >= (extraCountFor("Crackle Generator", userRV) || 0); });
+          xgEl.querySelectorAll("[data-gen-split-inc]").forEach(function(btn){ btn.disabled = userRV > 0 && newTotal >= (extraCountFor("Crackle Generator", userRV) || 0); });
+          var rstG = xgEl.querySelector("[data-gen-split-rest]");
+          if(rstG) rstG.textContent = genSplit ? genSplitRestText() : "";
+        }
+        updateAboveFlag("extra-count:Crackle Generator", newTotal > (extraCountFor("Crackle Generator", userRV) || 0));
+        setFacProvenance("Facilities changed by hand — the lists use the boxes exactly as they stand");
+        refreshAfterStage3();
+        if(cappedTo !== null) toast("Crackle Generator capped at " + cappedTo + " total — that's the most RV " + userRV + " allows.");
+        if(newTotal <= 0 && !genSplit && hasSplit) renderFacilities();
+      }
+      /* Group 2's count commit for the Generator split, mirroring
+         commitFacSplitN: the total is Group 1 + Group 2, capped at
+         the RV maximum total; Group 2 at 0 folds the split away. */
+      function commitGenSplitN(v){
+        if(!genSplit) return;
+        var xgEl2 = document.getElementById("extraGrid");
+        var groupA = genGroupACount();
+        var n = isNaN(v) ? 0 : Math.max(0, Math.floor(v));
+        var cappedTo = null;
+        if(userRV > 0){
+          var mxGS = extraCountFor("Crackle Generator", userRV) || 0;
+          if(groupA + n > mxGS){ n = Math.max(0, mxGS - groupA); cappedTo = mxGS; }
+        }
+        if(n <= 0){
+          extraCounts["Crackle Generator"] = groupA;
+          genSplit = null;
+          renderFacilities();
+        } else {
+          genSplit.n = n;
+          extraCounts["Crackle Generator"] = groupA + n;
+          if(xgEl2){
+            var inpG2 = xgEl2.querySelector("[data-gen-split-n]");
+            if(inpG2) inpG2.value = n;
+            var rstG2 = xgEl2.querySelector("[data-gen-split-rest]");
+            if(rstG2) rstG2.textContent = genSplitRestText();
+            xgEl2.querySelectorAll("[data-gen-split-dec]").forEach(function(btn){ btn.disabled = n <= 0; });
+            xgEl2.querySelectorAll("[data-gen-split-inc]").forEach(function(btn){ btn.disabled = userRV > 0 && extraCounts["Crackle Generator"] >= (extraCountFor("Crackle Generator", userRV) || 0); });
+            xgEl2.querySelectorAll("[data-gen-count-inc]").forEach(function(btn){ btn.disabled = userRV > 0 && extraCounts["Crackle Generator"] >= (extraCountFor("Crackle Generator", userRV) || 0); });
+          }
+        }
+        setFacProvenance("Facilities changed by hand — the lists use the boxes exactly as they stand");
+        refreshAfterStage3();
+        if(cappedTo !== null) toast("Crackle Generator capped at " + cappedTo + " total — that's the most RV " + userRV + " allows.");
+      }
       /* Climate building counts: counts only, no levels. Like the
          facilities above they are editable boxes filled from the RV
          level (CLIM_COUNT, from the Aniiland RV roadmap). The Layout
@@ -8744,7 +8976,28 @@
           sub += facSizeNote(n);
           var lvlHtml = "";
           if(n === "Crackle Generator"){
-            lvlHtml = ' <span class="src">Lv</span> <input type="number" class="fac-num" min="0" max="' + GEN_MAX_LEVEL + '" value="' + genLevel() + '" data-extra-lvl="' + escA(n) + '" aria-label="' + escA(n) + ' level" />' + aboveFlagHtml("extra-lvl:" + n, genLevel() > powerGenLevel(userRV));
+            /* Split levels for the Generator — the same adding
+               groups the facilities use (player's ask, Dec 3,
+               2026): the top Count / Lv boxes are Group 1, the
+               split box below is Group 2, and the two group counts
+               ADD into the extraCounts total everything reads. Its
+               count commits through commitGenCount (not the shared
+               commitExtraCount) so the box shows Group 1's count
+               while a split stands, exactly like a facility's main
+               box; its Lv box is Group 1's level, committed
+               through commitExtraLevel like always. */
+            var gA = genGroupACount(), gB = genGroupBCount();
+            var gSplitHtml;
+            if(genSplit){
+              gSplitHtml = '<span class="fac-split"><span class="split-line"><span class="src">+ Group 2</span> <span class="count-step"><button type="button" class="cnt-btn" data-gen-split-dec aria-label="One fewer Crackle Generator in group 2"' + (gB <= 0 ? " disabled" : "") + '>−</button><input type="number" class="fac-num" min="0" value="' + gB + '" data-gen-split-n aria-label="How many Crackle Generators are in group 2" /><button type="button" class="cnt-btn" data-gen-split-inc aria-label="One more Crackle Generator in group 2"' + (userRV > 0 && facCount(n) >= maxC ? " disabled" : "") + '>+</button></span> <span class="src">at Lv</span> <input type="number" class="fac-num" min="0" max="' + GEN_MAX_LEVEL + '" value="' + Math.max(0, genSplit.lvl || 0) + '" data-gen-split-lvl aria-label="Group 2 level for Crackle Generator" /></span>' +
+                '<span class="split-line" style="margin-top:6px"><span class="split-rest" data-gen-split-rest>' + esc(genSplitRestText()) + '</span><button type="button" class="unpin-btn" data-gen-split-del>✕ Back to one level</button></span></span>';
+            } else {
+              gSplitHtml = '<button type="button" class="split-btn" data-gen-split-add>⇅ Split levels — some of my Crackle Generators are at a different level</button>';
+            }
+            var gMainCount = genSplit ? gA : facCount(n);
+            lvlHtml = ' <span class="src">' + (genSplit ? "Group 1 · Lv" : "Lv") + '</span> <input type="number" class="fac-num" min="0" max="' + GEN_MAX_LEVEL + '" value="' + genLevel() + '" data-extra-lvl="' + escA(n) + '" aria-label="' + escA(n) + (genSplit ? ' group 1 level' : ' level') + '" />' + aboveFlagHtml("extra-lvl:" + n, genLevel() > powerGenLevel(userRV));
+            return '<div class="fac-item"><span><span class="nm">' + esc(n) + '</span><span class="kd">' + sub + '</span></span>' +
+              '<span class="fac-ctl"><span class="src">' + (genSplit ? "Group 1 · Count" : "Count") + '</span> <span class="count-step"><button type="button" class="cnt-btn" data-gen-count-dec aria-label="One fewer ' + escA(n) + '"' + (gMainCount <= 0 ? " disabled" : "") + '>−</button><input type="number" class="fac-num" min="0" value="' + gMainCount + '" data-gen-count aria-label="' + escA(n) + (genSplit ? ' group 1 count' : ' count') + '" /><button type="button" class="cnt-btn" data-gen-count-inc aria-label="One more ' + escA(n) + '"' + (userRV > 0 && facCount(n) >= maxC ? " disabled" : "") + '>+</button></span>' + aboveFlagHtml("extra-count:" + n, facCount(n) > maxC) + lvlHtml + '</span>' + gSplitHtml + '</div>';
           }
           return '<div class="fac-item"><span><span class="nm">' + esc(n) + '</span><span class="kd">' + sub + '</span></span>' +
             '<span class="fac-ctl"><span class="src">Count</span> <span class="count-step"><button type="button" class="cnt-btn" data-extra-count-dec="' + escA(n) + '" aria-label="One fewer ' + escA(n) + '"' + (facCount(n) <= 0 ? " disabled" : "") + '>−</button><input type="number" class="fac-num" min="0" value="' + facCount(n) + '" data-extra-count="' + escA(n) + '" aria-label="' + escA(n) + ' count" /><button type="button" class="cnt-btn" data-extra-count-inc="' + escA(n) + '" aria-label="One more ' + escA(n) + '"' + (userRV > 0 && facCount(n) >= maxC ? " disabled" : "") + '>+</button></span>' + aboveFlagHtml("extra-count:" + n, facCount(n) > maxC) + lvlHtml + '</span></div>';
@@ -8769,6 +9022,67 @@
           btn.addEventListener("click", function(){
             var n = btn.getAttribute("data-extra-count-dec");
             commitExtraCount(n, (extraCounts[n] || 0) - 1);
+          });
+        });
+        /* The Crackle Generator's own controls: its count (Group
+           1's count while a split stands) and the split group's
+           boxes, committed through commitGenCount /
+           commitGenSplitN above. Adding a split ADDS Group 2 on
+           top — one copy, one level above Group 1's Lv (or Lv 1
+           when that is 0), capped at the RV maximum total —
+           exactly the facility split's add. */
+        xg.querySelectorAll("[data-gen-count]").forEach(function(inp){
+          inp.addEventListener("change", function(){ commitGenCount(parseInt(inp.value, 10)); });
+        });
+        xg.querySelectorAll("[data-gen-count-inc]").forEach(function(btn){
+          btn.addEventListener("click", function(){ commitGenCount(genGroupACount() + 1); });
+        });
+        xg.querySelectorAll("[data-gen-count-dec]").forEach(function(btn){
+          btn.addEventListener("click", function(){ commitGenCount(genGroupACount() - 1); });
+        });
+        xg.querySelectorAll("[data-gen-split-add]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var main = genLevel();
+            genSplit = { n:1, lvl: main > 0 ? Math.min(GEN_MAX_LEVEL, main + 1) : 1 };
+            if(userRV > 0){
+              var mxGA = extraCountFor("Crackle Generator", userRV) || 0;
+              if((extraCounts["Crackle Generator"] || 0) + 1 > mxGA) genSplit.n = Math.max(0, mxGA - (extraCounts["Crackle Generator"] || 0));
+            }
+            extraCounts["Crackle Generator"] = (extraCounts["Crackle Generator"] || 0) + (genSplit.n || 0);
+            if((genSplit.n || 0) <= 0){ genSplit = null; toast("Crackle Generator is already at the most RV " + userRV + " allows — step Group 1 down first, then split."); renderFacilities(); return; }
+            renderFacilities();
+            setFacProvenance("Facilities changed by hand — the lists use the boxes exactly as they stand");
+            refreshAfterStage3();
+            toast("Crackle Generator split into two adding groups: set Group 1 and Group 2 counts and levels — the line under them shows the total and the supply it makes.");
+          });
+        });
+        xg.querySelectorAll("[data-gen-split-del]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            genSplit = null;
+            renderFacilities();
+            setFacProvenance("Facilities changed by hand — the lists use the boxes exactly as they stand");
+            refreshAfterStage3();
+          });
+        });
+        xg.querySelectorAll("[data-gen-split-n]").forEach(function(inp){
+          inp.addEventListener("change", function(){ commitGenSplitN(parseInt(inp.value, 10)); });
+        });
+        xg.querySelectorAll("[data-gen-split-inc]").forEach(function(btn){
+          btn.addEventListener("click", function(){ if(genSplit) commitGenSplitN((genSplit.n || 0) + 1); });
+        });
+        xg.querySelectorAll("[data-gen-split-dec]").forEach(function(btn){
+          btn.addEventListener("click", function(){ if(genSplit) commitGenSplitN((genSplit.n || 0) - 1); });
+        });
+        xg.querySelectorAll("[data-gen-split-lvl]").forEach(function(inp){
+          inp.addEventListener("change", function(){
+            if(!genSplit) return;
+            var v = parseInt(inp.value, 10);
+            genSplit.lvl = isNaN(v) ? 0 : Math.max(0, Math.min(GEN_MAX_LEVEL, v));
+            inp.value = genSplit.lvl;
+            var rst = xg.querySelector("[data-gen-split-rest]");
+            if(rst) rst.textContent = genSplitRestText();
+            setFacProvenance("Facilities changed by hand — the lists use the boxes exactly as they stand");
+            refreshAfterStage3();
           });
         });
       }
@@ -10115,26 +10429,37 @@
       return fac + " plantings are already at your Step 1 cap of " + facCount(fac) + (facCount(fac) === 1 ? " plot" : " plots") + " — take a plot off another " + fac + " planting, or raise the " + fac + " count in Step 1.";
     }
     /* Room a hand-added crop can still grow into: the land's free
-       plots, plus the plots the strategy plan's plant-and-sell
-       filler (its "coins" raw picks — spare-land filler by
-       definition) is sitting on on that land. Her hand planting
-       displaces filler when she raises it, and the strategy
-       rebuild then fills around her count (findBestPlan claims
-       hand plantings before the filler), so the total still never
-       passes the Step 1 cap. Basket and strategy-recipe plantings
-       are never displaceable — only the filler is. */
+       plots, plus the plots the strategy plan's spare-land
+       plantings are sitting on on that land. Every raw pick is a
+       spare-land planting by construction — the plan itself lists
+       them as "planted to sell, on plots the recipes did not
+       need" — whichever goal's pass planted them: the Home Coins
+       filler, Whimsy Points' event crops, Max Event Crops, the
+       Wood Blocks trees. Her hand planting displaces any of them
+       when she raises it, and the strategy rebuild then fills
+       around her count (findBestPlan claims hand plantings before
+       every pass), so the total still never passes the Step 1
+       cap. Basket and strategy-recipe plantings are never
+       displaceable — they live in the plan's expansion, never in
+       its raw picks. (Fix, Dec 3, 2026: only the "coins" picks
+       used to count as displaceable, so with Whimsy Points or Max
+       Event Crops on, those goals' passes planted every spare
+       plot first, the coins filler got none, and a crop she added
+       by hand was stuck at the count it landed with — its +
+       stepper dead and typed numbers clamped back — even though
+       the land was only full of spare-land filler.) */
     function manualRoomLeft(name){
       var it = ITEMS[name];
       if(!it || (it.facility !== "Farmland" && it.facility !== "Woodland")) return 0;
       /* The same total and per-level caps as plotRoomLeft, worked
-         out on a counts map with the displaceable filler taken back
-         out: her hand planting may claim a plot the filler sits on
-         at any level the filler was using, and the level caps then
-         judge what is left exactly as they judge any planting. */
+         out on a counts map with the displaceable spare-land
+         plantings taken back out: her hand planting may claim a
+         plot a spare-land planting sits on at any level it was
+         using, and the level caps then judge what is left exactly
+         as they judge any planting. */
       var counts = plantingCountsMap();
       if(typeof bpResult !== "undefined" && bpResult && bpResult.rawPicks){
         bpResult.rawPicks.forEach(function(p){
-          if(p.goal !== "coins") return;
           var pit = ITEMS[p.name];
           if(pit && pit.facility === it.facility && counts[p.name]) counts[p.name] = Math.max(0, counts[p.name] - p.plots);
         });
@@ -12959,7 +13284,7 @@
           rv: userRV || 0,
           fc: Object.keys(FAC_RV).map(function(f){ return [f, facCount(f), facLevel(f)]; }),
           cc: Object.keys(CLIM_COUNT).map(function(b){ return [b, facCount(b)]; }),
-          gl: genLevel(),
+          gl: genLevel() + "/" + (genSplit ? (genSplit.n || 0) + "@" + (genSplit.lvl || 0) : "-"),
           ml: MODULE_DEFS.map(function(d){ return [d.id, moduleLevels[d.id] || 0]; }),
           pw: modulesOwned.premiumWheat ? 1 : 0,
           /* Her Step 5 plot counts are strategy-plan inputs too: a
@@ -16473,12 +16798,29 @@
       /* The Crackle Generator's level (the Lv box beside its count
          in Step 1): an owned generator below the level her RV
          allows is an upgrade like any facility level — each level
-         raises every generator's supply. */
+         raises that generator's supply. With a split the copies
+         are read group by group, like a facility's: only the
+         copies still at the lower level are listed as left to
+         upgrade, with their count named. */
       if(facCount("Crackle Generator") > 0){
-        var gHave = genLevel(), gMaxL = powerGenLevel(rv);
-        if(gMaxL > 0 && gHave < gMaxL){
-          levelRows.push({ name:"Crackle Generator", badge:"Upgrade", change:"Lv " + gHave + " → Lv " + (gHave + 1) + (gMaxL > gHave + 1 ? " (RV " + rv + " allows Lv " + gMaxL + ")" : ""),
-            why:"Raises each Generator's supply from " + fmt(POWER_GEN_CAPS[gHave] || 0) + " to " + fmt(POWER_GEN_CAPS[gHave + 1] || 0) + " — a bigger grid, or the same grid with more spare power to run it faster." });
+        var gMaxL2 = powerGenLevel(rv);
+        var gSp = genSplitOf();
+        if(gSp){
+          var gLowLvl = Math.min(gSp.lvl, gSp.mainLvl);
+          if(gMaxL2 > 0 && gLowLvl < gMaxL2){
+            var gLowN = gSp.lvl < gSp.mainLvl ? gSp.n : gSp.rest;
+            var gHighLvl = Math.max(gSp.lvl, gSp.mainLvl), gHighN = facCount("Crackle Generator") - gLowN;
+            levelRows.push({ name:"Crackle Generator", badge:"Upgrade",
+              change:gLowN + " of " + facCount("Crackle Generator") + " copies still Lv " + gLowLvl + " → Lv " + (gLowLvl + 1) + (gMaxL2 > gLowLvl + 1 ? " (RV " + rv + " allows Lv " + gMaxL2 + ")" : ""),
+              why:"Raises those copies' supply from " + fmt(POWER_GEN_CAPS[gLowLvl] || 0) + " to " + fmt(POWER_GEN_CAPS[gLowLvl + 1] || 0) + " — a bigger grid, or the same grid with more spare power to run it faster. " +
+                "Your groups add up — " + genSplitTotalText() + " total — and the " + gHighN + (gHighN === 1 ? " copy" : " copies") + " at Lv " + gHighLvl + " are never listed as left to upgrade: only the lower-level copies count, read copy by copy." });
+          }
+        } else {
+          var gHave = genLevel();
+          if(gMaxL2 > 0 && gHave < gMaxL2){
+            levelRows.push({ name:"Crackle Generator", badge:"Upgrade", change:"Lv " + gHave + " → Lv " + (gHave + 1) + (gMaxL2 > gHave + 1 ? " (RV " + rv + " allows Lv " + gMaxL2 + ")" : ""),
+              why:"Raises each Generator's supply from " + fmt(POWER_GEN_CAPS[gHave] || 0) + " to " + fmt(POWER_GEN_CAPS[gHave + 1] || 0) + " — a bigger grid, or the same grid with more spare power to run it faster." });
+          }
         }
       }
       levelRows.sort(function(a, b){ return a.name.localeCompare(b.name); });
@@ -16735,6 +17077,7 @@
           userRV = 0;
           syncRvFrom();
           facSplit = {};
+          genSplit = null;
           Object.keys(FAC_RV).forEach(function(f){ facLevels[f] = 0; facCounts[f] = 0; });
           Object.keys(CLIM_COUNT).forEach(function(b){ climCounts[b] = 0; });
           Object.keys(EXTRA_COUNT).forEach(function(n){ extraCounts[n] = 0; });
@@ -16896,6 +17239,7 @@
         userRV = 0; syncRvFrom();
         if(rvSel) rvSel.value = "";
         facSplit = {};
+        genSplit = null;
         Object.keys(FAC_RV).forEach(function(f){ facLevels[f] = 0; facCounts[f] = 0; });
         Object.keys(CLIM_COUNT).forEach(function(b){ climCounts[b] = 0; });
         Object.keys(EXTRA_COUNT).forEach(function(n){ extraCounts[n] = 0; });
