@@ -245,6 +245,18 @@
       .pick-card{width:100%;text-align:left;font:inherit;color:var(--ink);flex-wrap:wrap}
       .pick-card.picked{border-color:var(--good);background:#fbfef9}
       .pick-card .pick-main{flex:1 1 150px;min-width:0}
+      /* What You're Growing panel grid (player's design, Dec 3,
+         2026): every crop has a panel with its one total — planted
+         panels stand out in the crop's own layout-board colours,
+         zero panels stay muted so the planted set reads at a
+         glance. */
+      .grow-card{width:100%;text-align:left;font:inherit;color:var(--ink);flex-wrap:wrap;align-items:flex-start}
+      .grow-card.planted{border-color:var(--gc1,#888);background:color-mix(in srgb,var(--gc0,#eee) 20%,#fff)}
+      .grow-card .pick-main{flex:1 1 130px;min-width:0}
+      .grow-card .grow-harvest{flex:1 1 100%;margin-top:2px}
+      .grow-card .grow-tag{flex:1 1 100%}
+      .grow-land-head{margin:18px 0 0;font-size:1.02rem}
+      .grow-land-total{font-weight:800}
       .pick-add{flex:none;font:inherit;font-size:.85rem;font-weight:800;color:var(--ink);border:2px solid var(--card-line);border-radius:999px;padding:8px 14px;background:#fff;cursor:pointer;min-height:44px}
       .pick-add:hover{border-color:var(--accent);color:var(--accent)}
       .pick-remove{flex:none;font:inherit;font-size:.8rem;font-weight:800;color:var(--ink-faint);border:none;background:none;cursor:pointer;text-decoration:underline;padding:6px 2px;min-height:44px}
@@ -746,14 +758,8 @@
       <!-- ================= WHAT YOU'RE GROWING ================= -->
       <section id="growing">
         <div class="sec-head"><span class="sec-num">After Step 4</span><h2>🌱 What You're Growing</h2></div>
-        <p class="sec-sub">Every planting in your whole plan, in <strong>one list in one place</strong>: the crops your basket needs, the crops your strategy plan adds, and any crops you add by hand — grouped by where they came from, with <strong>one set of totals</strong> for all of them together, held against your Step 1 Farmland and Woodland counts. Set how many plots of each you grow with its − and + buttons (or type the number between them): <strong>your number wins</strong> over the planner's count — basket counts drive the basket plan, strategy counts drive the strategy plan — and the layout in Step 5 and your crew rebuild from your counts on the spot. <strong>The caps are hard:</strong> plantings can never pass your Step 1 counts — and each crop is also capped by the plots at its own level: a crop only grows on a plot at its level or above, so with Woodland split 8 at Lv 6 + 10 at Lv 5, a Lv 6 crop like Cocoa caps at 8 plots even though you have 18 Woodland in all. + stops at the cap, a typed number over it is set to the most that fits, and lowering a Step 1 land count (or a plot level in a split) below what's planted trims the plantings over the new cap (the planner's own plantings first, then yours, largest first) and names every cut in a note beside the totals. Your counts live only while this page is open.</p>
+        <p class="sec-sub">Every crop on <strong>one panel, with one count</strong>: the crops your basket needs, the crops your strategy plan adds, and any crops you plant by hand are already added together on the crop's panel — never two lists with two different numbers for the same crop — with <strong>one set of totals</strong> for all of them together, held against your Step 1 Farmland and Woodland counts. Every crop has a panel, planted or not: a panel at 0 grows nothing, and stepping it up plants that crop yourself. Set how many plots of each you grow with its panel's − and + buttons (or type the number between them): <strong>your number wins</strong> over the planner's count — that one count drives the basket plan, the strategy plan, the layout in Step 5, Plan Check and your crew, and they all rebuild from your counts on the spot. <strong>The caps are hard:</strong> plantings can never pass your Step 1 counts — and each crop is also capped by the plots at its own level: a crop only grows on a plot at its level or above, so with Woodland split 8 at Lv 6 + 10 at Lv 5, a Lv 6 crop like Cocoa caps at 8 plots even though you have 18 Woodland in all. + stops at the cap, a typed number over it is set to the most that fits, and lowering a Step 1 land count (or a plot level in a split) below what's planted trims the plantings over the new cap (the planner's own plantings first, then yours, largest first) and names every cut in a note beside the totals. Your counts live only while this page is open.</p>
         <div id="growingOut"></div>
-
-        <div class="card" style="margin-top:16px">
-          <h3>✋ Add extra crops by hand <span class="src">(optional, never needed for layout help)</span></h3>
-          <p class="sec-sub" style="margin-bottom:0">Extras only — your layout already comes from your basket and plan. Tap <strong>+ Add</strong> on a crop to add one plot — its <strong>− and + buttons and a number box appear right on its card here</strong>, so you can set how many plots of it you want straight away, without going anywhere else. The same crops also list in <strong>"Your extra crops, added by hand"</strong> right under this picker, with the same − / + and number controls: both places set the same count, so change it in whichever one you're looking at. Stepping down to 0, or tapping Remove, takes the crop back off.</p>
-          <div id="layoutPicker"></div>
-        </div>
 
         <div id="layoutManualOut"></div>
 
@@ -983,6 +989,8 @@
           <li><strong>Level variants:</strong> where the book lists an item at several levels with bigger yields, there is <strong>one entry per item at its base level and base yield</strong>, so plans never come up short. Where two different items share ingredients without the Premium pattern (Wind Chime / Advanced Wind Chime, Lemon Incense / Advanced Lemon Incense), both are listed separately and say so.</li>
           <li><strong>Flagged in the audit, never guessed:</strong> (1) Captain Spud has no climate tag — it wasn't in the verified in-game survey. (2) The book lists no prices or blurbs, so none were invented for the additions.</li>
           <li><strong>Every change counts everywhere — a full source-by-consumer audit (player's standing rule, Dec 3, 2026):</strong> her rule, stated after the day's fixes kept turning out to be one defect in different clothes: a change made anywhere in the planner must be recognised and counted by every part of the planner that depends on it, adjusting the plan on the spot, no reload. The audit walked every change source — Step 1 counts, levels, split-level groups, module levels and climate counts; the basket; goal toggles and goal order; the strategy choice; Step 5 hand picks on plan copies; hand-added facilities and copies; Always Staffed pins; hand-added and hand-changed crop counts, Quick-named plantings included; the E-Mode per-copy checklist; Mine picks; the Standing Orders switch — against every consumer: the chain-gap and chain-blocked verdicts, Plan Check, the Step 4 strategy plan, Step 5 assignments, Standing Orders, the power call and E-Mode picture, crew and team picks, the Suggested Layout, Buy Next, and the copied plan texts. Most pairs already held (the basket, goals, strategy, plot steppers, per-copy picks and Mine picks all rebuild their readers on the spot, and today's earlier fixes — chain gaps reading the resolved picks, the add-a-facility list reading the pins, Quick aliases, the Plan Check signature — were re-verified, not regressed: a Mine pinned at 1 reads “1 working · 1 Always pinned” on its Step 5 block, and the Always crew total moves the plan crew to make room). Three consumers were still reading stale or partial state, all fixed: <strong>(1) Step 4's own power line ignored the E-Mode checklist and the Step 1 power counts.</strong> The strategy plan rebuilds only when its input signature changes, and that signature covered neither her per-copy E-Mode picks nor the storage / generator / pole counts: unchecking every suggested copy left Step 4 still printing “22 of the 22 suggested copies are in E-Mode” while the Power panel beside it said no grid, and stepping the Generator count down left Step 4 calling for two generators she no longer counted. The signature now signs the checklist picks, those counts, the split-level groups, copies added or taken away by hand, climate copies taken away, and the Always pins, so Step 4 rebuilds on any of them — verified live: uncheck-all now turns both plans' power lines to “your picks — no grid”, and one fewer Generator re-calls Step 4 at 960 power against the one generator's 1,000, 16 suggested copies in place of 20. <strong>(2) Standing Orders was invisible to the rest of the planner.</strong> Its switch state and helpers were declared inside the page's init block, so every hook the planner reads them through — all typeof-guarded — saw them as undefined and never fired: the panel repainted only when its own switch flipped and then sat on that plan, Plan Check never carried the standing lines and never dropped the idle-plot lines while standing was on, Step 5's resolvers never read the standing assignments, and neither the layout nor the Suggested Layout ever drew the standing fields. The switch state now lives at the top level and the helpers are published there, so the whole planner reads them: verified live — flipping the switch on removes the idle-plot lines and brings the standing line into Plan Check, and removing the basket recipe afterwards empties the standing panel on the spot, no switch flip needed. <strong>(3) The caches behind Plan Check did not sign the switch itself:</strong> the chain-gap, chain-blocked, Plan Check and standing caches all key on one signature, and it now includes the Standing Orders switch, so no verdict computed under one mode can be served under the other. Baseline and final page-error audits for this round: zero page errors before and after.</li>
+          <li><strong>One total per crop — the growing lists merged (player's rule, Dec 3, 2026):</strong> her words: "each thing no matter what part of the planner it comes from gets one total." Her screenshots showed why: she set Magic Pumpkin 17, Cocoa 15, Cotton 3, Quick Rice 2 and Cranberry 3 in the growing lists, and "Your whole plan, in all" and the layout zones planted different numbers (Magic Pumpkin 12, Cocoa 17, Cotton 1, Quick Rice 1) with nothing saying so. Two defects, both fixed. <strong>(1) Three lists, three numbers.</strong> What You're Growing kept a basket list, a strategy-plan list and a hand-added list, each with its own count for the same crop, and the totals re-added them into a number she never set; with Standing Orders on, the totals and layout swapped in the standing field split — a fourth set of numbers — while her rows kept hers. The three lists — and the separate "Add extra crops by hand" picker, a fourth place a count could be set — are now ONE panel grid (her design call, Dec 3, 2026): every crop has a panel, Farmland crops first, then Woodland, showing its one count (the portions added together, 0 included) with one stepper set, its climate note, and its harvest line while planted; planted panels stand out in the crop's layout-board colours, zero panels stay muted, and a line over each land's panels totals it against her Step 1 cap. A change on a panel peels the strategy plan's share first, then the basket's, then her hand picks. The plan totals, the summary chips, the layout zones, Plan Check and the copied plan text all derive from that same counts map — the totals no longer sum the old groups separately. <strong>(2) Standing Orders re-split her counts away.</strong> The standing field allocation now plants any crop whose combined count she changed — stepped, typed, zeroed or added by hand — FIRST, at exactly her count, and the chain-proportion split fills only the plots she has not claimed; a set count the Step 1 plot levels cannot fit is cut to what fits and named in Plan Check, never silently re-split. The cap-trim note also survives the re-render now (it is keyed to the trimmed planting state), so a trim can no longer happen with the note wiped before the final paint.</li>
+          <li><strong>The panel grid's missing helpers — the freeze behind the screenshots above (repair, Dec 3, 2026):</strong> the merged grid called three helpers that were never defined — the planted panels' harvest line and the Quick-pair note's two tests — so the first render with any crop planted stopped dead halfway: the facility blocks (written earlier in the same pass) and the Suggested Layout (redrawn from the basket change itself) kept updating, while What You're Growing, the whole-plan totals, the layout zones and Plan Check sat frozen at the last all-zero paint, and her edits registered underneath with nothing on those surfaces moving. That is the exact shape of her report — the numbers changed in some places and not others, with nothing saying why. The helpers are defined now, beside the grid; the layout's Copy and Download buttons and the Standing Orders copy/download buttons called three more helpers that were likewise missing (the layout plan text wrapper, and the shared copy/download helpers) and those are defined too. Verified live after the repair: with a basket planted, setting a panel count by typing and by stepper repainted the panel, the land totals, the whole-plan totals, the layout and Plan Check in the same pass.</li>
         </ul>
         <p>Companion pages: the Aniimo Master Guide and the Aniimo Quick-Reference Graphics carry the combat, traits, RV Parks and myth-busting reference that this planner builds on.</p>
       </footer>
@@ -1000,6 +1008,21 @@
       var t = document.getElementById("toast");
       t.textContent = msg; t.classList.add("show");
       setTimeout(function(){ t.classList.remove("show"); }, 2400);
+    }
+    /* Copy / download helpers for the plain-text outputs (the
+       Standing Orders buttons call these): the same clipboard and
+       Blob patterns the plan copy buttons use inline. */
+    function copyText(txt, msg){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){ toast(msg || "Copied."); }, function(){ toast("Copy was blocked here. The download button works too."); });
+      } else { toast("Copy is not available here. The download button works too."); }
+    }
+    function downloadText(filename, txt){
+      var blob = new Blob([txt], { type:"text/plain" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
     }
 
     /* ============ facility RV tiers (AniimoTools station tables) ============
@@ -5323,7 +5346,7 @@
        were not stepped down, and the plots one chain pass needs
        fit inside the land's spare Step 1 cap, the plots are
        added as hand-added extras (layoutPicks — the same list
-       her own extra crops use, shown under “Added by hand” in
+       her own extra crops use, shown in the one growing list in
        What you're growing, hers to step down). Anything else —
        no cap room, a gate, a missing facility, a Mine pick that
        is hers — is never forced: it stays a flagged gap. Runs
@@ -5365,7 +5388,7 @@
       chainCompleteSig = planCheckSig();
       if(added.length){
         chainGapCache.sig = null;
-        toast("🌱 Plan check added plantings so a recipe chain can start: " + added.join(", ") + " — under Added by hand in What you're growing.");
+        toast("🌱 Plan check added plantings so a recipe chain can start: " + added.join(", ") + " — in the one growing list in What you're growing.");
       }
     }
     /* ============ Actively-making rule (player's rule, Dec 2, 2026) ============
@@ -5970,7 +5993,7 @@
     function chainAutoAddedLine(){
       var names = Object.keys(chainAutoAdded).filter(function(n){ return (layoutPicks[n] || 0) >= (chainAutoAdded[n] || 0) && (chainAutoAdded[n] || 0) > 0; }).sort();
       if(!names.length) return "";
-      return '<p style="margin-top:8px">🌱 <strong>Chain check added:</strong> ' + names.map(function(n){ return esc(n) + " ×" + chainAutoAdded[n] + (chainAutoAdded[n] === 1 ? " plot" : " plots"); }).join(", ") + ' — plantings a picked recipe needed, added under “Added by hand” in <a href="#growing">What you\'re growing</a> because your Step 1 cap had room. Step them down there if you don\'t want them.</p>';
+      return '<p style="margin-top:8px">🌱 <strong>Chain check added:</strong> ' + names.map(function(n){ return esc(n) + " ×" + chainAutoAdded[n] + (chainAutoAdded[n] === 1 ? " plot" : " plots"); }).join(", ") + ' — plantings a picked recipe needed, added to the one list in <a href="#growing">What you\'re growing</a> because your Step 1 cap had room. Step them down there if you don\'t want them.</p>';
     }
     /* The strip itself: one short strip near the top of the
        plan, repainted on every render that rebuilds a plan
@@ -8574,7 +8597,7 @@
       syncModulesFromLevels();
       renderModulePanels();
       if(typeof renderAlways === "function") renderAlways();
-      renderAll(); renderCrops(); renderLayoutPicker(); renderLayout(); renderRvPlan();
+      renderAll(); renderCrops(); renderLayout(); renderRvPlan();
       if(typeof renderSuggestedLayout === "function") renderSuggestedLayout();
       if(typeof renderTeam === "function") renderTeam();
       /* Rebuild + refresh on the spot: a Step 1 change recomputes the
@@ -9293,7 +9316,7 @@
             btn.textContent = nowOwned ? "✓ Have it" : "Don't have it yet";
             setFacProvenance("Facilities changed by hand — the lists use the boxes exactly as they stand");
             syncModulesFromLevels();
-            renderModulePanels(); renderAll(); renderCrops(); renderLayoutPicker(); renderLayout();
+            renderModulePanels(); renderAll(); renderCrops(); renderLayout();
             refreshStrategyPlan();
             toast(def.name + (nowOwned ? " marked as owned — it's a single unlock, no levels." : " marked as not owned.") + " Plan refreshed on the spot.");
           });
@@ -9310,7 +9333,7 @@
             updateAboveFlag("modlvl:" + id, moduleLevels[id] > rvMaxModuleLevel(def, userRV));
             setFacProvenance("Facilities changed by hand — the lists use the boxes exactly as they stand");
             syncModulesFromLevels();
-            renderModulePanels(); renderAll(); renderCrops(); renderLayoutPicker(); renderLayout();
+            renderModulePanels(); renderAll(); renderCrops(); renderLayout();
             /* A module level is Step 1 setup: rebuild the strategy
                plan (and Mines / crew through it) on the spot too. */
             refreshStrategyPlan();
@@ -10545,6 +10568,15 @@
        planner-calculated plantings first, then the counts she set
        herself, largest first, and the trim is named in a note. */
     var plotTrimNote = "";
+    /* The trim note is keyed to the planting state it produced
+       (Dec 3, 2026): a plot change re-renders the layout more than
+       once, and the old flow cleared the note in the first render,
+       so the final paint trimmed her counts with nothing on the
+       page saying so. The note now stands while the plantings
+       still match the trimmed state, and clears itself the moment
+       anything changes. */
+    var plotTrimSig = null;
+    function plantingSig(){ return JSON.stringify(plantingCountsMap()); }
     function plantingEntries(){
       var entries = [];
       var bb = basketBaseRuns();
@@ -10580,6 +10612,79 @@
       var map = {};
       plantingEntries().forEach(function(e){ map[e.name] = (map[e.name] || 0) + e.count; });
       return map;
+    }
+    /* ============ One total per crop (player's rule, Dec 3, 2026) ============
+       "Each thing no matter what part of the planner it comes from
+       gets one total." The What You're Growing list no longer keeps
+       a basket count, a strategy-plan count and a hand-added count
+       for the same crop side by side: there is ONE row per crop with
+       ONE count — the portions already added together — and that
+       count is the number the plan totals, the layout zones, Plan
+       Check and the copied plan text all read. The portions still
+       exist underneath (they are what the two plan engines read),
+       stacked hand picks at the bottom, the basket's share, then
+       the strategy plan's share on top; her stepper on the merged
+       row sets the total, and the change peels or fills from the
+       top — strategy share first, then the basket's, then her hand
+       picks — so the basket's guaranteed plantings move last. */
+    function growBases(){ return { bk: basketBaseRuns(), bp: bpBaseRuns() }; }
+    function growPortions(n, bases){
+      bases = bases || growBases();
+      var bkBase = bases.bk[n] || 0, bpBase = bases.bp[n] || 0;
+      return {
+        bkBase: bkBase, bpBase: bpBase, planner: bkBase + bpBase,
+        bk: bkBase > 0 ? Math.max(0, bkBase + (layoutAutoAdj[n] || 0)) : 0,
+        bp: bpBase > 0 ? Math.max(0, bpBase + (layoutBpAdj[n] || 0)) : 0,
+        mn: layoutPicks[n] || 0,
+        hasBk: bkBase > 0, hasBp: bpBase > 0
+      };
+    }
+    function growTotal(n, bases){ var p = growPortions(n, bases); return p.bk + p.bp + p.mn; }
+    /* The merged counts map ({crop: her one total}), the shape the
+       totals, the layout and the copied text already read. */
+    function growCountsMap(){
+      var bases = growBases(), seen = {}, map = {};
+      [bases.bk, bases.bp, layoutAutoAdj, layoutBpAdj, layoutPicks].forEach(function(src){
+        Object.keys(src).forEach(function(n){ seen[n] = true; });
+      });
+      Object.keys(seen).forEach(function(n){ var t = growTotal(n, bases); if(t > 0) map[n] = t; });
+      return map;
+    }
+    /* Crops the plans plant that she has set to 0 in all: kept
+       visible in the merged list's strip so they are never lost. */
+    function growZeroedCrops(){
+      var bases = growBases(), seen = {};
+      [bases.bk, bases.bp].forEach(function(src){ Object.keys(src).forEach(function(n){ seen[n] = true; }); });
+      return Object.keys(seen).filter(function(n){
+        var p = growPortions(n, bases);
+        return p.planner > 0 && (p.bk + p.bp + p.mn) <= 0;
+      }).sort();
+    }
+    /* Room for one more plot on a crop's merged row: plan portions
+       judge by the land's caps together; a crop that is only hers
+       judges by the hand-added room, which may claim a plot the
+       strategy plan's plant-and-sell filler is sitting on. */
+    function growRoomLeft(n){
+      var p = growPortions(n);
+      return (p.hasBk || p.hasBp) ? plotRoomLeft(n) : manualRoomLeft(n);
+    }
+    /* Set the merged row's one count (see the stacking rule above). */
+    function setGrowCount(n, v){
+      v = Math.max(0, Math.floor(v) || 0);
+      var p = growPortions(n);
+      var bpNew = Math.min(p.bp, v);
+      var bkNew = Math.min(p.bk, v - bpNew);
+      var mnNew = v - bpNew - bkNew;
+      if(mnNew > p.mn){
+        var extra = mnNew - p.mn;
+        if(p.hasBp) bpNew += extra;
+        else if(p.hasBk) bkNew += extra;
+        else mnNew = p.mn + extra;
+        if(p.hasBp || p.hasBk) mnNew = p.mn;
+      }
+      if(p.hasBp) layoutBpAdj[n] = bpNew - p.bpBase;
+      if(p.hasBk) layoutAutoAdj[n] = bkNew - p.bkBase;
+      if(mnNew > 0) layoutPicks[n] = mnNew; else delete layoutPicks[n];
     }
     function plotRoomLeft(name){
       var it = ITEMS[name];
@@ -10691,6 +10796,7 @@
         trimmed.forEach(function(t){ byName[t.name] = (byName[t.name] || 0) + t.cut; });
         var parts = Object.keys(byName).sort().map(function(n){ return n + " −" + byName[n]; });
         plotTrimNote = "✂️ Trimmed to fit your Step 1 plot caps — the land totals and the per-level caps (a crop only takes plots at its own level or above): " + parts.join(", ") + " (planner-calculated plantings first, then your own counts, largest first). Raise the Farmland or Woodland count in Step 1, or a plot's level there, to grow more.";
+        plotTrimSig = plantingSig();
         toast(plotTrimNote);
       }
       return trimmed;
@@ -12443,6 +12549,28 @@
       return lines;
     }
 
+    /* The copied / downloaded layout plan (the Copy and Download
+       buttons over the layout call this): layoutText's own words
+       for the layout on show, with the whole-plan totals worked
+       out from the same combined counts map the page reads, so
+       the text can never disagree with the layout above it.
+       (Repair, Dec 3, 2026: the buttons called this wrapper but
+       only layoutText was ever defined, so both buttons threw
+       instead of copying.) */
+    function layoutPlanText(autoGroups, bpGroups, groups, plan, combined){
+      if(!plan) return "No layout yet — pick basket recipes in Step 2 or a strategy in Step 3 first.";
+      combined = combined || {};
+      var totalFarm = 0, totalWood = 0;
+      Object.keys(combined).forEach(function(n){
+        var it = ITEMS[n];
+        if(!it) return;
+        if(it.facility === "Farmland") totalFarm += combined[n];
+        else if(it.facility === "Woodland") totalWood += combined[n];
+      });
+      var totalB = sharedBuildingNeed(combined).total;
+      return layoutText(plan, combined, totalFarm, totalWood, totalB).join("\n");
+    }
+
     /* Square tips: every square in a layout grid names itself on
        hover or tap, in plain words, through the page's data-tip
        system (hover on desktop, tap toggles on touch, focus works
@@ -12578,209 +12706,6 @@
       return html;
     }
 
-    function renderLayoutPicker(){
-      var el = document.getElementById("layoutPicker");
-      if(!el) return;
-      var html = "";
-      ["Farmland", "Woodland"].forEach(function(fac){
-        var names = Object.keys(ITEMS).filter(function(n){ return ITEMS[n].kind === "grow" && ITEMS[n].facility === fac; }).sort();
-        html += '<h4 style="margin-top:18px">' + (fac === "Farmland" ? "🌾 Farmland crops" : "🌳 Woodland crops") + ' <span class="src">each plot is ' + PLOT_TILES[fac] + " tiles</span></h4>" +
-          '<div class="pick-grid">' + names.map(function(n){
-            var kd = climateLabel(n);
-            if(n === "Premium Wheat" && !modulesOwned.premiumWheat) kd += " · not switched on: needs RV 12 + Farmland Lv 6 in Step 1";
-            /* Quick Formula entries carry BOTH gates on their label:
-               the Ecological Module unlock and the facility row the
-               formula lives in (Nov 27, 2026). */
-            var qit = ITEMS[n];
-            if(qit.moduleGate) kd += " · Quick gate: Ecological Module Lv " + qit.moduleGate + " + " + qit.facility + " Lv " + qit.lvl + " row · ×" + qit.yld + " per seed · " + qit.time + (moduleGateLock(qit) ? " · 🔒 Ecological gate not met yet" : "") + (lockInfo(qit) ? " · 🔒 " + qit.facility + " row not met yet" : "");
-            var picked = !!layoutPicks[n];
-            var cnt = layoutPicks[n] || 0;
-            /* The quantity lives ON the card (player's ask, Dec 3,
-               2026): the old card was a tap-on / tap-off toggle that
-               only ever set 1 plot, and the only way to change the
-               count was a stepper in the separate list below — she
-               added a crop to change a plan-chosen planting and had
-               no way to set how many. A picked card now carries the
-               same − / number / + steppers as its row in "Your extra
-               crops, added by hand" below (both write layoutPicks),
-               so the count is set right where the crop was added. */
-            var ctl = picked
-              ? '<span class="adj-wrap"><button type="button" class="adj-btn" data-pick-dec="' + escA(n) + '" aria-label="One fewer ' + escA(n) + ' plot">−</button>' +
-                '<input type="number" class="plot-input" data-pick-input="' + escA(n) + '" value="' + cnt + '" min="0" step="1" inputmode="numeric" aria-label="Plots of ' + escA(n) + ' — type how many to grow" />' +
-                '<span class="adj-count">plots</span>' +
-                '<button type="button" class="adj-btn" data-pick-inc="' + escA(n) + '" aria-label="One more ' + escA(n) + ' plot"' + (manualRoomLeft(n) <= 0 ? " disabled" : "") + '>+</button></span>' +
-                '<button type="button" class="pick-remove" data-pick-remove="' + escA(n) + '" aria-label="Remove ' + escA(n) + '">Remove</button>'
-              : '<button type="button" class="pick-add" data-pick-add="' + escA(n) + '" aria-label="Add one plot of ' + escA(n) + '">+ Add</button>';
-            return '<div class="stock-item pick-card' + (picked ? " picked" : "") + '"><span class="pick-main"><span class="nm">' + (picked ? "✓ " : "") + esc(n) + '</span><span class="kd">' + esc(kd) + '</span></span>' + ctl + "</div>";
-          }).join("") + "</div>";
-      });
-      el.innerHTML = html;
-      el.querySelectorAll("[data-pick-add]").forEach(function(btn){ btn.addEventListener("click", function(){
-        var n = btn.getAttribute("data-pick-add");
-        /* Adding a plot is a + step: it stops at the Step 1 land
-           cap like every other + (hard cap, Nov 24, 2026) — with
-           one exception: it may claim a plot the strategy plan's
-           plant-and-sell filler is sitting on, because her hand
-           plantings claim land before that filler (manualRoomLeft).
-           It starts at 1 plot, and the − / + steppers and number box
-           that appear on its card set the count from there. */
-        if(manualRoomLeft(n) <= 0){ toast(capToastFor(n)); return; }
-        layoutPicks[n] = 1;
-        refreshAfterPlotChange();
-      }); });
-      el.querySelectorAll("[data-pick-inc]").forEach(function(btn){ btn.addEventListener("click", function(){
-        var n = btn.getAttribute("data-pick-inc");
-        if(manualRoomLeft(n) <= 0){ toast(capToastFor(n)); return; }
-        layoutPicks[n] = (layoutPicks[n] || 0) + 1;
-        refreshAfterPlotChange();
-      }); });
-      el.querySelectorAll("[data-pick-dec]").forEach(function(btn){ btn.addEventListener("click", function(){
-        var n = btn.getAttribute("data-pick-dec");
-        var v = (layoutPicks[n] || 0) - 1;
-        if(v <= 0) delete layoutPicks[n]; else layoutPicks[n] = v;
-        refreshAfterPlotChange();
-      }); });
-      el.querySelectorAll("[data-pick-remove]").forEach(function(btn){ btn.addEventListener("click", function(){
-        delete layoutPicks[btn.getAttribute("data-pick-remove")];
-        refreshAfterPlotChange();
-      }); });
-      el.querySelectorAll("[data-pick-input]").forEach(function(inp){ inp.addEventListener("change", function(){
-        var n = inp.getAttribute("data-pick-input");
-        var v = parseInt(inp.value, 10);
-        if(isNaN(v) || v < 0){ renderLayoutPicker(); return; }
-        /* Typed counts clamp to the cap exactly like the growing
-           list's number boxes (hard cap, Nov 24, 2026): the most
-           that fits is this crop's current count plus its room. */
-        var allowed = Math.max(0, (layoutPicks[n] || 0) + manualRoomLeft(n));
-        if(v > allowed){
-          v = allowed;
-          toast(n + " set to " + v + (v === 1 ? " plot" : " plots") + " — the cap was hit: " + capToastFor(n));
-        }
-        if(v <= 0) delete layoutPicks[n]; else layoutPicks[n] = v;
-        refreshAfterPlotChange();
-      }); });
-    }
-
-    function layoutPlanText(autoGroups, bpGroups, groups, plan){
-      var lines = ["Aniimo homeland layout plan"];
-      if(plan){
-        lines.push("");
-        var allG = autoGroups.concat(bpGroups || [], groups);
-        var tFarm = allG.reduce(function(a, g){ return a + g.farm; }, 0), tWood = allG.reduce(function(a, g){ return a + g.wood; }, 0);
-        var tB = sharedBuildingNeed(combinedLayoutCounts(autoGroups, bpGroups, groups)).total;
-        layoutText(plan, combinedLayoutCounts(autoGroups, bpGroups, groups), tFarm, tWood, tB).forEach(function(l){ lines.push(l); });
-      }
-      /* One source for the counts (player's decision, Nov 27, 2026):
-         the copied plan carries no per-source count lists any more —
-         no "From your basket" and no "From your best plan" sections.
-         Crop plot counts live in the What You're Growing list only,
-         and this text reads the same combined counts that list sets
-         (the per-crop totals in the layout text above are those
-         counts); the totals below are worked out from them. */
-      var combinedTxt = combinedLayoutCounts(autoGroups, bpGroups || [], groups);
-      var totalFarm = 0, totalWood = 0;
-      Object.keys(combinedTxt).forEach(function(n){
-        if(!ITEMS[n]) return;
-        if(ITEMS[n].facility === "Farmland") totalFarm += combinedTxt[n];
-        else if(ITEMS[n].facility === "Woodland") totalWood += combinedTxt[n];
-      });
-      var totalPlotTiles = plotTilesFor(totalFarm, totalWood);
-      var sharedTxt = sharedBuildingNeed(combinedTxt);
-      var totalB = sharedTxt.total;
-      var totalBuildingTiles = Object.keys(sharedTxt.zones).reduce(function(a, b){ return a + sharedTxt.zones[b] * buildingTiles(b); }, 0);
-      lines.push("");
-      lines.push("Totals (the whole need; the layout above plants the best full field, and the rest is replanted into that same layout as harvests complete, until these totals are met): " + totalFarm + " Farmland plots, " + totalWood + " Woodland plots, " + totalB + " climate building zones if it were all planted at once (plots that need the same building share its zones in that figure)");
-      lines.push("Space in all: " + (totalPlotTiles + totalBuildingTiles) + " grid tiles, plots " + totalPlotTiles + " tiles plus the buildings themselves " + totalBuildingTiles + " tiles. Building tiles use the measured footprints from your placement screenshots (Oct 24, 2026): Cooling Unit 2 x 2 = 4 tiles, Heat Furnace 1 x 1 = 1 tile, Sunlamp 1 x 1 = 1 tile.");
-      lines.push("Packing assumes plots edge to edge with no paths.");
-      var facLines = [];
-      var planClim = plan ? fieldBuildings(plan.field) : null;
-      var planNeed = facilityNeedCounts();
-      FAC_ANIIMO.forEach(function(fa){
-        var base = facCount(fa.facility);
-        if(planClim && CLIM_BUILDINGS.indexOf(fa.facility) > -1) base = Math.min(planClim[fa.facility] || 0, base);
-        else base = Math.min(planNeed[fa.facility] || 0, base);
-        var c = deployedCount(fa.facility, base);
-        var pinC = alwaysCount(fa.facility);
-        if(pinC > 0){
-          /* The pinned copies are listed in the Always section below;
-             here only the copies working above the pin are named, so
-             no copy is listed twice. */
-          var abovePin = Math.max(c, pinC) - pinC;
-          if(abovePin > 0) facLines.push("- " + fa.facility + " x" + abovePin + " more working, on top of the Always copies: " + (fa.job ? "1 " + fa.job + " Aniimo each" : "1 Aniimo each, type not verified yet"));
-          return;
-        }
-        if(c > 0) facLines.push("- " + fa.facility + " x" + c + (c - base > 0 ? " working (" + base + " for the plan + " + (c - base) + " added by you)" : " needed for this plan") + ": " + (fa.job ? "1 " + fa.job + " Aniimo each" : "1 Aniimo each, type not verified yet"));
-      });
-      var aLinesL = alwaysTextLines();
-      if(aLinesL.length){
-        lines.push("");
-        lines.push("Always staffed (staffed first, counted in your Aniimo limit, and never trimmed):");
-        aLinesL.forEach(function(l){ lines.push(l); });
-        lines.push("Always crew: " + alwaysCrewTotal() + " Aniimo.");
-      }
-      if(facLines.length){
-        lines.push("");
-        lines.push("Facilities this plan uses, 1 Aniimo each, also in your crew:");
-        facLines.forEach(function(l){ lines.push(l); });
-      }
-      lines.push("");
-      lines.push("More crew:");
-      CREW_EXTRA.forEach(function(x){ lines.push("- " + x.label + " (" + x.type + "): " + x.text); });
-      return lines.join("\n");
-    }
-
-    function layoutGroupHtml(grp, mode){
-      var auto = mode === "basket" || mode === "bp";
-      var dp = mode === "bp" ? "data-bpadj" : "data-adj";
-      var info = grp.info, style = GROUP_STYLE[info.key];
-      var need = info.building ? CLIMATE_RV[info.building] : null;
-      var locked = !!(need && userRV < need);
-      var title = info.building ? (style.emoji + " " + info.tag + " (" + info.strength + ") · " + info.building) : "🌱 No special environment needed";
-      var s = '<div class="layout-group' + (locked ? " locked" : "") + '"><h3>' + esc(title) + "</h3>";
-      if(locked) s += '<div class="lock-note" style="margin-top:8px">🔒 ' + esc(info.building) + " unlocks at RV " + need + ": your RV picker is set to RV " + userRV + ". Still counted, so you can lay out ahead of the unlock.</div>";
-      s += '<p class="crops-line">' + grp.crops.map(function(n){
-        var it = ITEMS[n], c = grp.counts[n];
-        var lk = auto ? lockInfo(it) : null;
-        var chunk;
-        if(auto){
-          chunk = (lk ? '<span class="crop-locked">' + esc(n) + "</span>" : esc(n)) + ' <span class="src">(' + it.facility + ')</span> ' +
-            '<span class="adj-wrap"><button type="button" class="adj-btn" ' + dp + '-dec="' + escA(n) + '" aria-label="One fewer ' + escA(n) + ' plot">−</button>' +
-            '<span class="adj-count">' + c + (c === 1 ? " plot" : " plots") + '</span>' +
-            '<button type="button" class="adj-btn" ' + dp + '-inc="' + escA(n) + '" aria-label="One more ' + escA(n) + ' plot"' + (plotRoomLeft(n) <= 0 ? " disabled" : "") + '>+</button></span>';
-        } else {
-          chunk = esc(n) + ' <span class="src">(' + it.facility + ", " + c + (c === 1 ? " plot" : " plots") + ")</span>";
-        }
-        if(lk) chunk += ' <span class="verdict v-lock">🔒 needs ' + esc(it.facility) + " Lv " + lk.need + " (yours " + (lk.have === 0 ? "not built" : "Lv " + lk.have) + ") · that level unlocks at RV " + lk.rv + " · still counted</span>";
-        if(auto && n === "Premium Wheat" && !modulesOwned.premiumWheat) chunk += ' <span class="src">not switched on: needs RV 12 + Farmland Lv 6 in Step 1</span>';
-        return chunk;
-      }).join(" · ") + "</p>";
-      /* One short line per group: plots, space and zones together. The
-         old repeated Space, zones-needed and whole-need paragraphs are
-         folded into this line and the once-at-the-top note. */
-      var line = "Plots: " + grp.farm + " Farmland · " + grp.wood + " Woodland · Space: " + fmt(grp.totalTiles) + " grid tiles (plots " + fmt(grp.plotTiles) + (grp.buildings ? " + buildings " + fmt(grp.buildingTiles) : "") + ")";
-      if(info.building){
-        line += " · " + esc(info.building) + " zones: " + grp.buildings;
-        if(grp.overlapNote) line += " · " + esc(overlapNoteText(grp.overlapNote));
-        if(info.building === "Sunlamp") line += " · Sunlamp overlays temperature zones: ground counted once, one Sunlamp per light zone";
-      } else {
-        line += " · No climate building needed";
-      }
-      s += '<p class="totals">' + line + "</p>";
-      /* A small grid with the accounting: one zone grid per land type
-         this group plants. A possible overlap band is words only, in
-         the line above -- it never replaces a grid. */
-      var maps = "";
-      if(info.building){
-        if(grp.farm) maps += zoneMapsHtml(grp, "Farmland", grp.farm, grp.zonesFarm);
-        if(grp.wood) maps += zoneMapsHtml(grp, "Woodland", grp.wood, grp.zonesWood);
-      } else {
-        if(grp.farm) maps += '<div class="zone-map">' + patchSvg("Farmland", grp.farm, style, grp.crops.filter(function(n){ return ITEMS[n] && ITEMS[n].facility === "Farmland"; }).map(function(n){ return { count:grp.counts[n], name:n, tip:"Grow " + n + " here · " + n + ", " + grp.counts[n] + (grp.counts[n] === 1 ? " plot" : " plots") + ", grows anywhere, no climate building needed" }; })) + '<div class="cap">Farmland: ' + grp.farm + (grp.farm === 1 ? " plot" : " plots") + "</div></div>";
-        if(grp.wood) maps += '<div class="zone-map">' + patchSvg("Woodland", grp.wood, style, grp.crops.filter(function(n){ return ITEMS[n] && ITEMS[n].facility === "Woodland"; }).map(function(n){ return { count:grp.counts[n], name:n, tip:"Grow " + n + " here · " + n + ", " + grp.counts[n] + (grp.counts[n] === 1 ? " plot" : " plots") + ", grows anywhere, no climate building needed" }; })) + '<div class="cap">Woodland: ' + grp.wood + (grp.wood === 1 ? " plot" : " plots") + "</div></div>";
-      }
-      if(maps) s += '<div class="zone-maps">' + maps + "</div>";
-      return s + "</div>";
-    }
-
     /* A plot-count change is a plan change (player's ask): it
        rebuilds everything a basket or Step 1 change rebuilds — the
        strategy plan first (its input signature includes these
@@ -12790,7 +12715,6 @@
     function refreshAfterPlotChange(){
       markBpStale();
       renderAll();
-      renderLayoutPicker();
       renderLayout();
       renderTeam();
     }
@@ -12879,26 +12803,136 @@
       }
       wirePlotInput("data-adj-input", function(n){ return (basketBaseRuns()[n] || 0) + (layoutAutoAdj[n] || 0); }, function(n, v){ layoutAutoAdj[n] = v - (basketBaseRuns()[n] || 0); });
       wirePlotInput("data-bpadj-input", function(n){ return (bpBaseRuns()[n] || 0) + (layoutBpAdj[n] || 0); }, function(n, v){ layoutBpAdj[n] = v - (bpBaseRuns()[n] || 0); });
+      /* The merged growing list's controls (one total per crop,
+         Dec 3, 2026): the stepper and the typed number set the
+         crop's one total through setGrowCount, which peels or
+         fills the strategy share, then the basket's, then her
+         hand picks — the same distribution everywhere the merged
+         stepper appears (the growing list and the picker cards). */
+      scope.querySelectorAll("[data-grow-inc]").forEach(function(btn){ btn.addEventListener("click", function(){
+        var n = btn.getAttribute("data-grow-inc");
+        if(growRoomLeft(n) <= 0){ toast(capToastFor(n)); return; }
+        setGrowCount(n, growTotal(n) + 1);
+        refreshAfterPlotChange();
+      }); });
+      scope.querySelectorAll("[data-grow-dec]").forEach(function(btn){ btn.addEventListener("click", function(){
+        var n = btn.getAttribute("data-grow-dec");
+        setGrowCount(n, growTotal(n) - 1);
+        refreshAfterPlotChange();
+      }); });
+      scope.querySelectorAll("[data-grow-reset]").forEach(function(btn){ btn.addEventListener("click", function(){
+        var n = btn.getAttribute("data-grow-reset");
+        delete layoutAutoAdj[n]; delete layoutBpAdj[n]; delete layoutPicks[n];
+        refreshAfterPlotChange();
+      }); });
+      wirePlotInput("data-grow-input", function(n){ return growTotal(n); }, function(n, v){ setGrowCount(n, v); }, growRoomLeft);
       wirePlotInput("data-manual-input", function(n){ return layoutPicks[n] || 0; }, function(n, v){
         if(v <= 0) delete layoutPicks[n]; else layoutPicks[n] = v;
-        renderLayoutPicker();
-      }, manualRoomLeft);
+        }, manualRoomLeft);
     }
-    function zeroedHtml(zeroed, bp){
+    function zeroedHtml(zeroed){
       if(!zeroed.length) return "";
-      var attr = bp ? "data-bpadj-inc" : "data-adj-inc";
       return '<div class="adj-zero"><span>Set to 0 by you:</span>' + zeroed.map(function(n){
-        return '<span>' + esc(plantName(n)) + ' <button type="button" class="adj-btn" ' + attr + '="' + escA(n) + '" aria-label="Bring back one ' + escA(plantName(n)) + ' plot">+</button></span>';
-      }).join("") + '<span class="src">Tap + to add plots back. The ' + (bp ? "best plan" : "basket") + ' count underneath is unchanged.</span></div>';
+        return '<span>' + esc(plantName(n)) + ' <button type="button" class="adj-btn" data-grow-inc="' + escA(n) + '" aria-label="Bring back one ' + escA(plantName(n)) + ' plot">+</button></span>';
+      }).join("") + '<span class="src">Tap + to add plots back. The planner count underneath is unchanged.</span></div>';
     }
 
     /* The counts behind the one layout, as plain lists — deliberately
        not grids, so they never read as extra layouts. The layout above
        is the only layout; these rows are its accounting, with the same
        − and + steppers the grids used to carry. */
+    /* A planted panel's harvest line: her plots × the crop's yield
+       per plot, the same words the Step 5 rows carry, with the
+       Woodland trees' Wood Blocks riding along. (Repair, Dec 3,
+       2026: this helper — and isQuickCrop / quickPairOf below —
+       were called by the panel grid but never defined, so the
+       first planted panel threw mid-render: renderLayout died
+       after the facility blocks were written but before the
+       growing grid, the layout totals and Plan Check could
+       repaint, and every later change looked ignored by exactly
+       those surfaces while the blocks and the Suggested Layout
+       kept updating. The helpers live here now, beside the grid
+       that calls them.) */
+    function harvestLineFor(n, c){
+      var it = ITEMS[n];
+      if(!it || !(c > 0)) return "";
+      var ey = effYld(it);
+      if(!ey) return "";
+      var woodPer = it.facility === "Woodland" ? woodPerPlot(n) : null;
+      return "Harvest: " + c + (c === 1 ? " plot" : " plots") + " × " + ey + " per plot = ≈ " + fmt(ey * c) + " " + plantName(n) + " per planting" + (woodPer ? " · plus ≈ " + fmt(c * woodPer) + " Wood Blocks from the trees" : "");
+    }
+    /* A Quick entry itself (Quick Rice, Quick Lemon, …), as
+       opposed to the base crop it is the formula planting of. */
+    function isQuickCrop(n){ return !!quickBaseFor(n); }
+    /* The planting a Quick entry pairs with: its base crop — same
+       seed, same kind of plot, same grow time, so the two planted
+       together ripen and harvest together. */
+    function quickPairOf(n){ return quickBaseFor(n); }
+    /* What You're Growing, the panel grid (player's design,
+       Dec 3, 2026): EVERY crop has a panel — Farmland crops first,
+       then Woodland — showing its ONE total (0 included), its
+       climate note, and, while it is planted, its harvest line.
+       Planted panels stand out in the crop's own layout-board
+       colours; zero panels stay muted. The panel steppers are the
+       one-total controls (data-grow-*), so a count set here is the
+       count every surface reads — this grid replaced both the
+       per-source lists and the add-by-hand picker; there is no
+       second place where a crop count lives. */
+    function growGridHtml(counts){
+      var bases = growBases();
+      var pcm = plantingCountsMap();
+      var pcmRaw = null;
+      function roomLeft(n, gp){
+        if(gp.hasBk || gp.hasBp) return cropLevelRoom(n, pcm);
+        if(!pcmRaw){
+          pcmRaw = {}; Object.keys(pcm).forEach(function(k){ pcmRaw[k] = pcm[k]; });
+          if(typeof bpResult !== "undefined" && bpResult && bpResult.rawPicks) Object.keys(bpResult.rawPicks).forEach(function(k){ if(pcmRaw[k] !== undefined) pcmRaw[k] = Math.max(0, pcmRaw[k] - (bpResult.rawPicks[k] || 0)); });
+        }
+        return cropLevelRoom(n, pcmRaw);
+      }
+      var html = "";
+      ["Farmland", "Woodland"].forEach(function(fac){
+        var crops = Object.keys(ITEMS).filter(function(n){ var it = ITEMS[n]; return it && it.kind === "grow" && it.facility === fac; }).sort();
+        if(!crops.length) return;
+        var landTotal = 0;
+        crops.forEach(function(n){ landTotal += counts[n] || 0; });
+        html += '<h4 class="grow-land-head">' + (fac === "Farmland" ? "🌾 Farmland" : "🌲 Woodland") + ' — <span class="grow-land-total">' + fac + ": " + landTotal + " of " + facCount(fac) + " plots</span></h4>";
+        html += '<div class="stock-grid">';
+        crops.forEach(function(n){
+          var c = counts[n] || 0;
+          var gp = growPortions(n, bases);
+          var changed = (layoutAutoAdj[n] || 0) !== 0 || (layoutBpAdj[n] || 0) !== 0 || (layoutPicks[n] || 0) > 0;
+          var cc = cropColor(n);
+          var kd = climateLabel(n);
+          if(n === "Premium Wheat" && !modulesOwned.premiumWheat) kd += " · not switched on: needs RV 12 + Farmland Lv 6 in Step 1";
+          var yours = (changed && gp.planner > 0)
+            ? '<span class="grow-tag"><span class="verdict v-mix">✋ set by you</span> <span class="src">planner counted ' + gp.planner + (gp.planner === 1 ? " plot" : " plots") + '</span> <button type="button" class="adj-reset" data-grow-reset="' + escA(n) + '" aria-label="Reset ' + escA(n) + ' to the planner count of ' + gp.planner + '">↺ reset</button></span>'
+            : "";
+          html += '<div class="stock-item grow-card' + (c > 0 ? " planted" : "") + '"' + (c > 0 ? ' style="--gc0:' + cc[0] + ';--gc1:' + cc[1] + '"' : "") + '>' +
+            '<span class="pick-main"><span class="nm">' + esc(plantName(n)) + '</span><span class="kd">' + esc(kd) + '</span></span>' +
+            '<span class="adj-wrap"><button type="button" class="adj-btn" data-grow-dec="' + escA(n) + '" aria-label="One fewer ' + escA(plantName(n)) + ' plot">−</button>' +
+            '<input type="number" class="plot-input" data-grow-input="' + escA(n) + '" value="' + c + '" min="0" step="1" inputmode="numeric" aria-label="Plots of ' + escA(plantName(n)) + ' — type how many to grow" />' +
+            '<span class="adj-count">plots</span>' +
+            '<button type="button" class="adj-btn" data-grow-inc="' + escA(n) + '" aria-label="One more ' + escA(plantName(n)) + ' plot"' + (roomLeft(n, gp) <= 0 ? " disabled" : "") + '>+</button></span>' +
+            yours +
+            (c > 0 ? '<span class="src grow-harvest">' + esc(harvestLineFor(n, c)) + '</span>' : "") +
+            "</div>";
+        });
+        html += "</div>";
+      });
+      /* The Quick-pair note the per-crop rows used to carry: two
+         Quick crops planted together ripen and harvest together. */
+      /* Each pair is named once by construction: only the Quick
+         entry passes isQuickCrop, and its pair is its base crop,
+         so no alphabetical dedupe is needed (or wanted — it
+         silently dropped most pairs). */
+      var pairNames = Object.keys(counts).filter(function(n){ return counts[n] > 0 && isQuickCrop(n) && (counts[quickPairOf(n)] || 0) > 0; });
+      if(pairNames.length) html += '<p class="src" style="margin-top:10px">⏱️ Quick pair planted: ' + pairNames.map(function(n){ return esc(plantName(n)) + " + " + esc(plantName(quickPairOf(n))); }).join("; ") + ' — Quick crops ripen and harvest together, so a pair counts as one planting.</p>';
+      return html;
+    }
     function layoutSourceListHtml(groups, mode){
-      var auto = mode === "basket" || mode === "bp";
-      var dp = mode === "bp" ? "data-bpadj" : (mode === "manual" ? "data-manual" : "data-adj");
+      var auto = mode === "basket" || mode === "bp" || mode === "merged";
+      var dp = mode === "bp" ? "data-bpadj" : (mode === "manual" ? "data-manual" : (mode === "merged" ? "data-grow" : "data-adj"));
       /* The planner's own counts and her changes to them, per crop:
          a row whose count she changed says so — "set by you", the
          count the planner worked out, and a one-tap reset back to
@@ -12906,6 +12940,22 @@
          no tag. */
       var bases = mode === "basket" ? basketBaseRuns() : (mode === "bp" ? bpBaseRuns() : {});
       var adjs = mode === "basket" ? layoutAutoAdj : (mode === "bp" ? layoutBpAdj : {});
+      if(mode === "merged"){
+        /* The one list: the planner count a row is measured against
+           is the two plans' counts added together (her hand picks
+           are hers, not the planner's), and the "set by you" tag
+           fires off her portion changes, not off the displayed
+           total — while Standing Orders is on the displayed total
+           is the standing count, which for a crop she has not set
+           is the split's number, not a change she made. */
+        var gBases = growBases();
+        bases = {}; adjs = {};
+        groups.forEach(function(g0){ Object.keys(g0.counts).forEach(function(n0){
+          var gp = growPortions(n0, gBases);
+          bases[n0] = gp.planner;
+          adjs[n0] = ((layoutAutoAdj[n0] || 0) !== 0 || (layoutBpAdj[n0] || 0) !== 0 || (layoutPicks[n0] || 0) > 0) ? 1 : 0;
+        }); });
+      }
       if(!groups.length) return "";
       /* Every crop in this one list with its count, so a row can
          name its Quick Formula pair row in the same list (below). */
@@ -12975,9 +13025,9 @@
           var count = '<span class="adj-wrap"><button type="button" class="adj-btn" ' + dp + '-dec="' + escA(n) + '" aria-label="One fewer ' + escA(dispName) + ' plot">−</button>' +
             '<input type="number" class="plot-input" ' + dp + '-input="' + escA(n) + '" value="' + c + '" min="0" step="1" inputmode="numeric" aria-label="Plots of ' + escA(dispName) + ' — type how many to grow" />' +
             '<span class="adj-count">plots</span>' +
-            '<button type="button" class="adj-btn" ' + dp + '-inc="' + escA(n) + '" aria-label="One more ' + escA(dispName) + ' plot"' + (((mode === "manual" ? manualRoomLeft(n) : plotRoomLeft(n)) <= 0) ? " disabled" : "") + '>+</button></span>';
+            '<button type="button" class="adj-btn" ' + dp + '-inc="' + escA(n) + '" aria-label="One more ' + escA(dispName) + ' plot"' + (((mode === "manual" ? manualRoomLeft(n) : (mode === "merged" ? growRoomLeft(n) : plotRoomLeft(n))) <= 0) ? " disabled" : "") + '>+</button></span>';
           var adj = auto ? (adjs[n] || 0) : 0;
-          var yours = (auto && adj !== 0 && bases[n] !== undefined)
+          var yours = (auto && adj !== 0 && bases[n] !== undefined && (mode !== "merged" || bases[n] > 0))
             ? ' <span class="verdict v-mix">✋ set by you</span> <span class="src">planner counted ' + bases[n] + (bases[n] === 1 ? " plot" : " plots") + '</span> <button type="button" class="adj-reset" ' + dp + '-reset="' + escA(n) + '" aria-label="Reset ' + escA(n) + ' to the planner count of ' + bases[n] + '">↺ reset</button>'
             : "";
           /* A Quick Formula row names its Ecological gate beside the
@@ -13035,12 +13085,25 @@
         autoNote = '<p class="sec-sub" style="margin:8px 0 0">Your basket is set, but its plan needs no crops grown right now: everything in it runs on gathered or crafted materials alone. Plot counts here follow the plan\'s Grow list, so the two always agree.</p>';
       }
       var anyGroups = !!(autoGroups.length || bpGroups.length || groups.length);
+      /* One total per crop (player's rule, Dec 3, 2026): the totals
+         below are derived from the SAME combined counts map the
+         growing list, the layout zones and the copied text read —
+         never a separate sum of the per-source groups, which could
+         (and did) drift from the per-crop line beside them. While
+         Standing Orders is on, that map is the standing field
+         counts, so the chips, the cap totals and the per-crop line
+         still agree on the one number. */
+      var combined = (typeof standingCombinedCounts === "function" ? standingCombinedCounts : function(x){ return x; })(combinedLayoutCounts(autoGroups, bpGroups, groups));
+      if(Object.keys(combined).length) anyGroups = true;
       var totalFarm = 0, totalWood = 0, totalB = 0, totalPlotTiles = 0, totalBuildingTiles = 0, distinct = {};
-      autoGroups.concat(bpGroups, groups).forEach(function(g){
-        totalFarm += g.farm; totalWood += g.wood; totalB += g.buildings;
-        totalPlotTiles += g.plotTiles; totalBuildingTiles += g.buildingTiles;
-        g.crops.forEach(function(n){ distinct[n] = true; });
+      Object.keys(combined).forEach(function(n){
+        var it = ITEMS[n];
+        if(!it) return;
+        distinct[n] = true;
+        if(it.facility === "Farmland") totalFarm += combined[n];
+        else if(it.facility === "Woodland") totalWood += combined[n];
       });
+      totalPlotTiles = plotTilesFor(totalFarm, totalWood);
       /* The Starfall Hammock joins the layout whenever a plan gathers
          Star and the RV level has the hammock out: it stands in the
          layout's field, inside a Cooling Unit zone (see
@@ -13053,7 +13116,6 @@
       var scalesNeeded = false;
       if(basket.length && (computePlan().gross["Scales"] || 0) > 0) scalesNeeded = true;
       if(bpResult && (bpResult.exp.gross["Scales"] || 0) > 0) scalesNeeded = true;
-      var combined = (typeof standingCombinedCounts === "function" ? standingCombinedCounts : function(x){ return x; })(combinedLayoutCounts(autoGroups, bpGroups, groups));
       /* Whole-need climate buildings, packed the field layout's way:
          the fewest zones that cover the plots across every source —
          a building's climate groups packed together whenever that
@@ -13151,47 +13213,32 @@
           '<span class="cap-chip' + (farmOver > 0 ? " over" : "") + '">🌾 Farmland <b>' + fmt(totalFarm) + " / " + fmt(farmCap) + "</b> plots" + (farmOver > 0 ? " — over by " + fmt(farmOver) : "") + "</span>" +
           '<span class="cap-chip' + (woodOver > 0 ? " over" : "") + '">🌳 Woodland <b>' + fmt(totalWood) + " / " + fmt(woodCap) + "</b> plots" + (woodOver > 0 ? " — over by " + fmt(woodOver) : "") + "</span>" +
           lvlChips +
-          (plotTrimNote
+          ((plotTrimNote && plotTrimSig === plantingSig())
             ? '<span style="flex:1 1 280px;font-weight:800;color:var(--warn);font-size:.92rem">' + esc(plotTrimNote) + "</span>"
             : '<span class="src">Running totals for the whole plan, held at the plot counts you set in Step 1: + stops at the cap and a typed number over it is set to the most that fits. Change any planting with its − and + buttons (or type its number) and these totals update on the spot.</span>') +
           "</div>";
-        plotTrimNote = "";
         html += '<p class="src" style="margin-top:10px">🌱 Every planting behind this layout — from your basket, your strategy plan and your own hand-added crops — is counted and set in <a href="#growing">the growing list after Step 4</a>: change any count there and this layout rebuilds from it on the spot.</p>';
       }
       var bestHtml = anyGroups ? layoutHtml(plan, combined, totalFarm, totalWood, totalB) : "";
       var facOutEl = document.getElementById("layoutFacOut");
       if(facOutEl) facOutEl.innerHTML = anyGroups ? facilityBlocksForPlan(plan) : "";
-      if(!hasAuto && !groups.length){
-        html += '<p class="sec-sub" style="margin:0">Your layout shows here once you pick basket recipes, pick a strategy (its plan builds on the spot), or add extra crops by hand in the growing list above. It fills in on its own. It is one layout, fitted to the plots you have. Nothing to fill out here.</p>';
-        growHtml += '<p class="sec-sub" style="margin:8px 0 0">Nothing growing yet. Pick recipes in Step 2 and the crops they need land here in their own group; pick a strategy in Step 3 and, once its plan builds in Step 4, its plantings join as a second group; or add a crop by hand with the picker under this list. Every planting is set here, in this one place — there is no second list to keep in step.</p>';
-      } else if(hasAuto) {
-      growHtml += '<h3 class="layout-sec-head">🧺 From your basket</h3>';
-      if(autoGroups.length) growHtml += '<p class="sec-sub" style="margin:8px 0 0">These counts fill in from your basket. They feed the one layout in Step 5, after your extra crops. They are not another layout.<br />Tap − and + on any crop to change how many plots of it you grow — your number wins over the planner\'s count, and it drives the whole plan, not just the layout: the basket plan above, the strategy plan, the harvest line under each crop (your plots × its yield), the layout in Step 5 and your crew all rebuild from your count on the spot. You can also type the number between the buttons. More for extras. Fewer if some are already grown. Your change sticks to that crop when the basket updates its count. One hard limit: Farmland plantings in all can never pass your Step 1 Farmland count, and Woodland plantings your Woodland count — + stops at the cap, and a typed number over it is set to the most that fits.</p>';
-      growHtml += autoGroups.length
-        ? layoutSourceListHtml(autoGroups, "basket")
-        : autoNote;
-      growHtml += zeroedHtml(zeroed, false);
-      if(hasBp){
-        growHtml += '<h3 class="layout-sec-head">⭐ From your strategy plan</h3>';
-        growHtml += '<p class="src" style="margin:8px 0 0">↻ Refreshed on the spot from your current basket, setup and goals — change any of them and this group rebuilds right away.</p>';
-        if(bpGroups.length){
-          growHtml += '<p class="sec-sub" style="margin:8px 0 0">The seeds to plant from the strategy plan built for what you have picked now, kept as their own count list: never merged with the basket list above or your own picks below, and not another layout — the one layout in Step 5 already combines them. Plot counts are the plan\'s own, worked out the same way as the basket\'s, and the − and + buttons work the same way here: your change sticks to that crop when the plan rebuilds, and it drives that plan — its harvests, rates, Mines and crew — the same way basket counts drive the basket plan.</p>';
-          growHtml += layoutSourceListHtml(bpGroups, "bp");
-        } else if(!bpZeroed.length){
-          growHtml += '<div class="empty-plan">This strategy plan plants nothing: every recipe in it runs on gathered materials alone, so it has no seeds to lay out. A plan that grows crops shows its seeds here as soon as it builds.</div>';
-        }
-        growHtml += zeroedHtml(bpZeroed, true);
+      /* The one growing list (player's rule, Dec 3, 2026): one row
+         per crop, one count — the combined map the totals and the
+         layout read, grouped by climate. The old three lists (from
+         your basket / from your strategy plan / added by hand) each
+         carried their own count for the same crop, and the totals
+         re-added them into a third number she never set; they are
+         gone. Her stepper on a row sets the one total through
+         setGrowCount, and every surface downstream reads it. */
+      if(!anyGroups){
+        html += '<p class="sec-sub" style="margin:0">Your layout shows here once you pick basket recipes, pick a strategy (its plan builds on the spot), or set a count on any crop panel in What you\'re growing above. It fills in on its own. It is one layout, fitted to the plots you have. Nothing to fill out here.</p>';
       }
-      }
+      growHtml += '<h3 class="layout-sec-head">🌱 Everything you\'re growing — one count per crop</h3>';
+      growHtml += '<p class="sec-sub" style="margin:8px 0 0">Every crop has a panel — Farmland crops first, then Woodland — with its <strong>one count</strong>: the plantings from your basket, from your strategy plan and from your own hand are already added together on the panel, and there is no second place anywhere with a different number for the same crop. A panel at 0 grows nothing; step it up to plant it yourself. Tap − and + on any panel to change how many plots of it you grow, or type the number between the buttons: <strong>your number is the number everything uses</strong> — the basket plan, the strategy plan, the harvest line on each planted panel (your plots × its yield), the totals above, the layout in Step 5, Plan Check and your crew all read this one count and rebuild from it on the spot. A change peels the strategy plan\'s share of a crop first, then the basket\'s share, then your hand-added plots, so your basket\'s plantings are the last to move. More for extras; fewer if some are already grown. One hard limit: Farmland plantings in all can never pass your Step 1 Farmland count, and Woodland plantings your Woodland count — + stops at the cap, and a typed number over it is set to the most that fits. The line over each land\'s panels totals that land against your Step 1 count.</p>';
+      if(typeof standingOn !== "undefined" && standingOn) growHtml += '<p class="sec-sub" style="margin:8px 0 0">♾️ <strong>Standing Orders is on:</strong> these counts are the standing field counts — a crop you have set yourself is planted at exactly your count, and the crops you have not set carry the standing split. Set any count here and it becomes yours, planted exactly, while the switch is on.</p>';
+      growHtml += growGridHtml(combined);
       var mHtml = "";
-      if(groups.length){
-        mHtml += '<h3 class="layout-sec-head">✋ Your extra crops, added by hand</h3>' +
-          '<p class="sec-sub" style="margin:8px 0 0">Every crop you added with the picker above lands here. Tap − and + on any crop here to set how many plots of it you grow (or type the number between the buttons) — the same count its card in the picker above shows, and changing either place changes both. Stepping down to 0 takes the crop back off.</p>' +
-          layoutSourceListHtml(groups, "manual");
-      } else if(anyGroups){
-        mHtml += '<p class="sec-sub" style="margin:14px 0 0">No extra crops added by hand, and none are needed: extras only. The automatic groups above already cover the layout.</p>';
-      }
-      if(anyGroups || zeroed.length || bpZeroed.length){
+      if(anyGroups){
         mHtml += '<div class="plan-actions"><button class="btn" id="copyLayoutBtn" type="button">📋 Copy this layout plan</button>' +
           '<button class="btn" id="dlLayoutBtn" type="button">⬇️ Download layout plan (.txt)</button>' +
           (Object.keys(layoutPicks).length ? '<button class="btn" id="clearLayoutBtn" type="button">Clear your extra crops</button>' : "") + "</div>";
@@ -13207,13 +13254,13 @@
       var copyBtn = document.getElementById("copyLayoutBtn");
       if(copyBtn){
         copyBtn.addEventListener("click", function(){
-          var txt = layoutPlanText(autoGroups, bpGroups, groups, plan);
+          var txt = layoutPlanText(autoGroups, bpGroups, groups, plan, combined);
           if(navigator.clipboard && navigator.clipboard.writeText){
             navigator.clipboard.writeText(txt).then(function(){ toast("Layout plan copied."); }, function(){ toast("Copy was blocked here. The download button works too."); });
           } else { toast("Copy is not available here. The download button works too."); }
         });
         document.getElementById("dlLayoutBtn").addEventListener("click", function(){
-          var blob = new Blob([layoutPlanText(autoGroups, bpGroups, groups, plan)], { type:"text/plain" });
+          var blob = new Blob([layoutPlanText(autoGroups, bpGroups, groups, plan, combined)], { type:"text/plain" });
           var a = document.createElement("a");
           a.href = URL.createObjectURL(blob); a.download = "aniimo-layout-plan.txt";
           document.body.appendChild(a); a.click();
@@ -13223,7 +13270,7 @@
       }
       var clearBtn = document.getElementById("clearLayoutBtn");
       if(clearBtn) clearBtn.addEventListener("click", function(){
-        layoutPicks = {}; refreshAfterPlotChange(); toast("Your extra crops cleared. The automatic groups above are untouched.");
+        layoutPicks = {}; refreshAfterPlotChange(); toast("Your extra crops cleared — the hand-added plots come off the list. The planner's own plantings stay.");
       });
       renderAway();
       /* The Suggested board's farm pieces name their crops from this
@@ -17391,8 +17438,7 @@
         renderAll();
         renderMines();
         renderCrops();
-        renderLayoutPicker();
-        renderLayout();
+          renderLayout();
         if(typeof renderSuggestedLayout === "function") renderSuggestedLayout();
         renderRvPlan();
         if(typeof renderTeam === "function") renderTeam();
@@ -17681,11 +17727,12 @@
         if(!cs.length) return { role:"main", feeds:[] };
         return { role: cs.some(function(c){ return finalSet[c]; }) ? "main" : "support", feeds:cs };
       }
-      function moneyCropFor(fac, usedMap){
+      function moneyCropFor(fac, usedMap, skipSet){
         var best = null, bestProfit = 0;
         Object.keys(ITEMS).forEach(function(n){
           var it = ITEMS[n];
           if(!it || it.kind !== "grow" || it.facility !== fac) return;
+          if(skipSet && skipSet[n] !== undefined) return;
           if(lockInfo(it) || moduleGateLock(it)) return;
           if(it.detGate && (moduleLevels.resource || 0) < it.detGate) return;
           if(n === "Premium Wheat" && !modulesOwned.premiumWheat) return;
@@ -17701,10 +17748,6 @@
       function allocLand(fac, demandMap){
         var total = facCount(fac);
         var counts = {}, used = {}, left = total;
-        var names = Object.keys(demandMap).filter(function(n){ return ITEMS[n] && ITEMS[n].facility === fac && demandMap[n] > 0; });
-        var byDemand = function(a, b){ return (demandMap[b] - demandMap[a]) || a.localeCompare(b); };
-        var support = names.filter(function(n){ return cropRole(n).role === "support"; }).sort(byDemand);
-        var main = names.filter(function(n){ return cropRole(n).role === "main"; }).sort(byDemand);
         function give(name, want){
           if(left <= 0 || want <= 0) return 0;
           var room = cropLevelRoom(name, used);
@@ -17712,6 +17755,24 @@
           if(take > 0){ counts[name] = (counts[name] || 0) + take; used[name] = (used[name] || 0) + take; left -= take; }
           return take;
         }
+        /* Her set counts are planted FIRST, at exactly her count
+           (one total per crop, Dec 3, 2026): the proportional split
+           below fills only the plots she has not claimed, and a set
+           crop is never re-split, topped up or dropped by it. A
+           set count the level caps cannot fit is cut to what fits
+           and recorded in setCuts, which Plan Check names. */
+        var pinnedHere = {};
+        Object.keys(herSet).forEach(function(n){ if(ITEMS[n] && ITEMS[n].facility === fac) pinnedHere[n] = herSet[n]; });
+        Object.keys(pinnedHere).forEach(function(n){
+          var want = pinnedHere[n];
+          if(want <= 0) return;
+          var got = give(n, want);
+          if(got < want) setCuts.push({ name:n, want:want, got:got });
+        });
+        var names = Object.keys(demandMap).filter(function(n){ return ITEMS[n] && ITEMS[n].facility === fac && demandMap[n] > 0 && pinnedHere[n] === undefined; });
+        var byDemand = function(a, b){ return (demandMap[b] - demandMap[a]) || a.localeCompare(b); };
+        var support = names.filter(function(n){ return cropRole(n).role === "support"; }).sort(byDemand);
+        var main = names.filter(function(n){ return cropRole(n).role === "main"; }).sort(byDemand);
         support.forEach(function(n){ give(n, demandMap[n]); });
         var mainDemand = main.reduce(function(a, n){ return a + demandMap[n]; }, 0);
         if(mainDemand <= left) main.forEach(function(n){ give(n, demandMap[n]); });
@@ -17737,7 +17798,7 @@
            the rest for stockpile — so the standing planting IS
            the goal's planting, the way the batch plan's is. */
         if(left > 0 && typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap && bpResult.goalOnSnap.maxcrops){
-          var evCrops = eventTaggedCrops().filter(function(c){ return ITEMS[c].facility === fac && !lockInfo(ITEMS[c]) && !moduleGateLock(ITEMS[c]); });
+          var evCrops = eventTaggedCrops().filter(function(c){ return ITEMS[c].facility === fac && pinnedHere[c] === undefined && !lockInfo(ITEMS[c]) && !moduleGateLock(ITEMS[c]); });
           if(evCrops.length){
             var evTot = evCrops.reduce(function(a, c){ return a + (demandMap[c] || 0); }, 0);
             var evLeft = left;
@@ -17759,15 +17820,39 @@
           }
         }
         if(left > 0){
-          var mc = moneyCropFor(fac, used);
+          var mc = moneyCropFor(fac, used, pinnedHere);
           if(mc) give(mc, left);
         }
         var rows = Object.keys(counts).sort().map(function(n){
           var role = cropRole(n);
-          return { name:n, plots:counts[n], demand:demandMap[n] || 0, role:(demandMap[n] ? role.role : "money"), feeds:role.feeds };
+          return { name:n, plots:counts[n], demand:demandMap[n] || 0, role:(demandMap[n] ? role.role : "money"), feeds:role.feeds, setByUser:(pinnedHere[n] !== undefined && pinnedHere[n] > 0) };
         });
         return { counts:counts, rows:rows, unplanted:left, total:total };
       }
+      /* Her set counts, combined across the basket list, the
+         strategy list and her hand picks (one total per crop,
+         Dec 3, 2026): any crop whose combined count differs from
+         what the plans calculated — stepped, typed, zeroed, or
+         added by hand — is hers, and the standing fields plant it
+         at exactly that count (allocLand's pinning above). */
+      var herSet = {}, setCuts = [];
+      (function(){
+        var planComb = {}, herComb = {};
+        plantingEntries().forEach(function(e){
+          planComb[e.name] = (planComb[e.name] || 0) + e.base;
+          herComb[e.name] = (herComb[e.name] || 0) + e.count;
+        });
+        var bkB = basketBaseRuns(), bpB = bpBaseRuns();
+        basketZeroedCrops().forEach(function(n){ planComb[n] = (planComb[n] || 0) + (bkB[n] || 0); });
+        bpZeroedCrops().forEach(function(n){ planComb[n] = (planComb[n] || 0) + (bpB[n] || 0); });
+        var seenS = {};
+        Object.keys(planComb).forEach(function(n){ seenS[n] = true; });
+        Object.keys(herComb).forEach(function(n){ seenS[n] = true; });
+        Object.keys(seenS).forEach(function(n){
+          var h = herComb[n] || 0, p = planComb[n] || 0;
+          if(h !== p) herSet[n] = h;
+        });
+      })();
       var demand = {};
       Object.keys(gross).forEach(function(n){
         var it = ITEMS[n];
@@ -17781,7 +17866,7 @@
         var needC = sharedBuildingNeed(fieldCounts);
         CLIM_BUILDINGS.forEach(function(b){ var needed = needC.zones[b] || 0; if(needed > 0) climate.push({ building:b, needed:needed, owned:facCount(b) }); });
       } catch(e){ climate = []; }
-      return { gross:gross, facMap:facMap, working:working, fields:fields, fieldCounts:fieldCounts, climate:climate, mines:mines, totals:totals, heldBack:heldBack };
+      return { gross:gross, facMap:facMap, working:working, fields:fields, fieldCounts:fieldCounts, climate:climate, mines:mines, totals:totals, heldBack:heldBack, setCuts:setCuts };
     }
     function getStanding(){
       if(!standingOn) return null;
@@ -17822,6 +17907,7 @@
       if(!d) return ["Standing Orders is on, but there is no plan to run yet — pick basket recipes in Step 2 or a strategy in Step 3, and the standing assignments build from that plan"];
       var lines = [];
       if(d.totals.unverified > 0) lines.push("Standing Orders: " + d.totals.unverified + (d.totals.unverified === 1 ? " assignment is" : " assignments are") + " sized by ingredients — time not verified: no batch time is invented for them, so their copy shares follow ingredient use, not speed");
+      (d.setCuts || []).forEach(function(c){ lines.push("Standing Orders: you set " + c.name + " at " + c.want + (c.want === 1 ? " plot" : " plots") + " in What you're growing, but the standing fields fit only " + c.got + " under your Step 1 plot levels — the layout plants " + c.got + ", not your " + c.want + ". Raise the plot levels in Step 1, or lower your count, to plant your full count."); });
       Object.keys(d.facMap).sort().forEach(function(f){
         var e = d.facMap[f];
         if(e.queued && e.queued.length) lines.push("Standing Orders: " + e.queued.join(", ") + " take turns at the " + f + " — the chain has more links than the " + e.copies + (e.copies === 1 ? " copy" : " copies") + " you own, so those links wait for a copy to free up");
@@ -17933,6 +18019,7 @@
         var rows = fl.rows.map(function(r){
           var it = ITEMS[r.name];
           var role = r.role === "support" ? ('support — feeds ' + esc(r.feeds.join(", "))) : r.role === "money" ? "money filler — best seller for the spare plots" : (r.feeds.length ? ("main crop — for " + esc(r.feeds.join(", "))) : "main crop");
+          if(r.setByUser) role += " · planted at the count you set in What you're growing";
           if(it && it.event && typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap && bpResult.goalOnSnap.maxcrops) role = "Max Event Crops goal — maximum event planting: feeds the plan's event recipes first, the rest stockpiles";
           if(r.demand && r.plots > r.demand) role += " · " + (r.plots - r.demand) + " past the chain's need, planted to sell";
           if(r.demand && r.plots < r.demand) role += " · the chain wants " + r.demand + " plots' worth — level caps or plot count hold it to " + r.plots;
@@ -18028,7 +18115,6 @@
       renderAll();
       renderMines();
       renderCrops();
-      renderLayoutPicker();
       renderLayout();
       renderSuggestedLayout();
       renderRvPlan();
