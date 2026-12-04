@@ -977,6 +977,7 @@
           <li><strong>Recipe-catalog audit (Nov 21, 2026):</strong> every facility's products were checked again, RV levels and facility levels included. 18 recipes that carried no category — Cotton Thread and the other Joy Wheel Loom, Carousel Mill, Simmering Pot, Pickling Jar, Jukebox Dryer and Crafting Table basics — are pickable in the basket again. Silver Ore was added as the Mine's seventh product (Mine Lv 7, unlocks at RV 21). The Premium variants and the five verified Quick gather variants (Quick Sea Salt, Quick Aromathyst, Quick Wool, Quick Pearl, Quick Scales) now have their own entries, each locked until its module or Resource Detector gate is met in Step 1.</li>
           <li><strong>Level variants:</strong> where the book lists an item at several levels with bigger yields, there is <strong>one entry per item at its base level and base yield</strong>, so plans never come up short. Where two different items share ingredients without the Premium pattern (Wind Chime / Advanced Wind Chime, Lemon Incense / Advanced Lemon Incense), both are listed separately and say so.</li>
           <li><strong>Flagged in the audit, never guessed:</strong> (1) Captain Spud has no climate tag — it wasn't in the verified in-game survey. (2) The book lists no prices or blurbs, so none were invented for the additions.</li>
+          <li><strong>Every change counts, wherever it comes from (full audit, Dec 3, 2026):</strong> her standing rule — a change made anywhere in the planner must be recognized and counted by every part that depends on it, on the spot, with no reload — was audited source by source against every consumer. Sources checked: Step 1 counts, levels, split levels, module levels and climate counts; basket picks; goal toggles and goal order; the strategy choice; Step 5 hand picks on plan copies; hand-added facilities and copies; Always Staffed pins; hand-added and hand-changed crop counts, Quick-named plantings included; the E-Mode per-copy checklist; and Mine picks in Set your Mines. Consumers checked: chain gaps, Plan Check, the Step 4 strategy plan, Step 5 assignments, Standing Orders, the power call and E-Mode picture, crew and team picks, the Suggested Layout, Buy Next and the copied plan text. Three stale readers were found and fixed. (1) Plan Check's saved answer never noticed Step 5 climate take-aways: taking a Cooling Unit away in Step 5 shrank its zones in the layout, but Plan Check kept its old verdict and never named the plots the full zones were holding back — its change signature now includes the take-away counts and the Best/Minimum layout mode, and the Best/Minimum buttons repaint Plan Check themselves. Verified live: with Quick Maple Syrup planted past the Cooling Unit zones, taking one unit away raised the held-plot line in Plan Check in the same session, and handing it back cleared it. (2) The strategy plan's rebuild signature skipped the Storage / Hatchinator / Crackle Generator / Crackle Power Pole counts, even though the power call inside that plan reads the Generator and Pole counts — those counts are in the signature now, and stepping the Generator count in Step 1 updates the power panel on the spot. (3) Everything else was re-proven live in one session, no reload: a basket pick covered its chain; a hand pick set to Off raised its chain gap and restoring it cleared the gap; a Mine added by hand and re-picked to a new material moved its tally; an Always pin of the Mine showed as working in its block, its pick list and the crew; an E-Mode copy unchecked shrank the generator suggestion and re-staffed its Aniimo; a goal switched on added its recipes to the plan and reordered goals renumbered the claim order; picking the Goals strategy built Step 4 on the spot. Page errors: none, before or after.</li>
         </ul>
         <p>Companion pages: the Aniimo Master Guide and the Aniimo Quick-Reference Graphics carry the combat, traits, RV Parks and myth-busting reference that this planner builds on.</p>
       </footer>
@@ -5356,7 +5357,18 @@
            later (found Dec 2, 2026, verifying the strategy
            judgement lines: the plan was built and Step 4 full,
            while the strip still claimed nothing was picked). */
-        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facExtra, (typeof mineExtra !== "undefined" ? mineExtra : null), facSplit, (typeof genSplit !== "undefined" ? genSplit : null), alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {})]) +
+        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facExtra, (typeof mineExtra !== "undefined" ? mineExtra : null), facSplit, (typeof genSplit !== "undefined" ? genSplit : null), alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {}),
+          /* Climate units taken away or handed back by hand in
+             Step 5 (climRemoved) and the Best / Minimum layout
+             mode both feed the strip's own lines — the idle-plot
+             and climate-cover lines read the field layout the
+             take-away re-packs, and the crew lines read the
+             climate zones the mode on show staffs — but neither
+             stood in this signature, so a take-away or a mode
+             toggle left the strip serving the issues cached
+             before it while the layout and crew beside it moved
+             on (full source-by-consumer audit, Dec 3, 2026). */
+          (typeof climRemoved !== "undefined" ? climRemoved : null), (typeof layoutMode !== "undefined" ? layoutMode : "")]) +
           "|bp:" + ((typeof bpResult !== "undefined" && bpResult) ? (bpBuiltSig || "built") : "none") +
           "|standing:" + ((typeof standingOn !== "undefined" && standingOn) ? "1" : "0");
       } catch(e){
@@ -7496,8 +7508,8 @@
     document.getElementById("teamBestBtn").addEventListener("click", function(){ teamMode = "best"; renderTeam(); renderPlanCheck(); });
     document.getElementById("teamMinBtn").addEventListener("click", function(){ teamMode = "minimum"; renderTeam(); renderPlanCheck(); });
     var layoutBestBtn = document.getElementById("layoutBestBtn"), layoutMinBtn = document.getElementById("layoutMinBtn");
-    if(layoutBestBtn) layoutBestBtn.addEventListener("click", function(){ layoutMode = "best"; renderLayout(); renderTeam(); if(typeof renderSuggestedLayout === "function") renderSuggestedLayout(); });
-    if(layoutMinBtn) layoutMinBtn.addEventListener("click", function(){ layoutMode = "minimum"; renderLayout(); renderTeam(); if(typeof renderSuggestedLayout === "function") renderSuggestedLayout(); });
+    if(layoutBestBtn) layoutBestBtn.addEventListener("click", function(){ layoutMode = "best"; renderLayout(); renderTeam(); if(typeof renderSuggestedLayout === "function") renderSuggestedLayout(); if(typeof renderPlanCheck === "function") renderPlanCheck(); });
+    if(layoutMinBtn) layoutMinBtn.addEventListener("click", function(){ layoutMode = "minimum"; renderLayout(); renderTeam(); if(typeof renderSuggestedLayout === "function") renderSuggestedLayout(); if(typeof renderPlanCheck === "function") renderPlanCheck(); });
     /* E-Mode checklist (Power & E-Mode section): one checkbox per
        suggested copy. A tick change flips just that copy between
        E-Mode and common mode, then every surface that reads the
@@ -12555,6 +12567,15 @@
           rv: userRV || 0,
           fc: Object.keys(FAC_RV).map(function(f){ return [f, facCount(f), facLevel(f)]; }),
           cc: Object.keys(CLIM_COUNT).map(function(b){ return [b, facCount(b)]; }),
+          /* The no-level counts (Storage Units, Hatchinators,
+             Generators, Power Poles) stand in the signature too:
+             the power call reads the Generator and Pole counts,
+             and every surface the call feeds — the crew's E-Mode
+             rows above all — is checked against this signature's
+             caches, so a Step 1 edit to one of those counts must
+             move the signature like any facility count does
+             (full source-by-consumer audit, Dec 3, 2026). */
+          ec: Object.keys(EXTRA_COUNT).map(function(n){ return [n, facCount(n)]; }),
           gl: genLevel(), gs: genSplit ? (genSplit.n + "@" + genSplit.lvl) : "",
           ml: MODULE_DEFS.map(function(d){ return [d.id, moduleLevels[d.id] || 0]; }),
           pw: modulesOwned.premiumWheat ? 1 : 0,
