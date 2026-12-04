@@ -961,6 +961,7 @@
           <li><strong>Active chains, basket first (player's rule, Dec 2, 2026):</strong> the plan is worked out as a whole, not section by section. Her basket's chains claim copies first — every ingredient recipe on a facility copy, every crop planted, every gathered item sourced — and only the copies and capacity left over feed the strategy plan's own suggestions. A recipe the planner itself suggests is assigned to a copy only when its FULL ingredient chain is actively being made in the same plan: an ingredient that is merely queued (no copy free to make it) does not count as being made, so the end recipe is left out of the assignments instead of sitting on a copy it cannot start from, and Plan Check names it with the exact missing link ("Caramel Nut Chips left out — no Jukebox Dryer copy free to make its Nuts"), with the same line on its facility's block in Step 5. Her basket picks and any recipe she sets by hand on a copy are never removed or overridden by this rule: they stay exactly as she put them, and when one of their chains genuinely cannot be covered — a facility she does not own, a gate she has not met, a cap reached — Plan Check names the item and the missing link rather than dropping it quietly.</li>
           <li><strong>Crackle Generator split levels (player's ask, Dec 3, 2026):</strong> her generators stand at two levels (1 × Lv 4 and 1 × Lv 3), so the Generator card in Step 1 carries the same ⇅ Split levels adding groups as the facility cards: Group 1 at the Lv box's level, Group 2 at its own, the two counts adding to the total. Every supply figure is then a sum over copies at their own levels — total supply if all were out, the power call's sizing (fewest generators whose combined supply covers the demand, strongest copies out first), the E-Mode picture's per-generator caps, and Buy Next, which lists only the lower-level group as left to upgrade. With no split set, every copy stands at the Lv box's level and the math is the single-level math it always was. Fill, Manual fill and Start fresh clear the split with the rest of Step 1.</li>
           <li><strong>Hand-added crops under Standing Orders (player's report, fixed Dec 3, 2026):</strong> with Standing Orders on, adding a crop by hand in What You're Growing used to break the layout counts — the standing split's counts reader walked the hand-added crop groups one level too deep, threw, and the whole refresh died on the spot, so the crop never got its row and its plot count could never be changed. The reader now walks the groups the way the batch counts do: a hand-added crop appears under “Added by hand” in What You're Growing with its own − and + steppers (and a typeable count), exactly as it does with Standing Orders off, and rides along on top of the standing split in the layout.</li>
+          <li><strong>Chain coverage reads your actual copies and plantings (player's report, fixed Dec 3, 2026):</strong> the chain check behind Plan Check and the Step 5 Chain gap rows used to judge a gathered or made ingredient only by the basket and strategy plans' own totals — so a recipe she covered herself still read as uncovered: her Carousel Mill copy set to Coconut Oil, her Well copy on Quick Deep Rock Spring Water and both copies of a Nimbus Bed she put out herself, set to Petals, were all still named as missing for Premium Soap. The check now reads the same resolved per-copy pick lists the Step 5 blocks print — plan assignments, her hand-set picks on plan copies, and the jobs on copies she added by hand, Quick forms counting as their base item — so a copy she can see making or gathering an ingredient counts as making or gathering it, and the verdict updates on the spot with every change: a pick changed, a copy added or taken back, a crop planted, stepped or removed. Plantings get the same reading: a crop planted under its Quick Formula's name (Quick Coconut) counts as growing the base crop (Coconut), so the check no longer plants a second base planting on top of hers or calls the crop ungrown while it stands planted.</li>
           <li><strong>Quick gather variants are the same ingredient, faster (player's reports, fixed Dec 3, 2026):</strong> a Quick gather entry — Quick Sea Salt, Quick Aromathyst, Quick Fresh Water, Quick Wool, Quick Pearl, Quick Scales and the Quick Well waters — is its base item gathered at a higher rate, not a different ingredient. The planner now treats it that way everywhere: a copy set to the Quick form counts as gathering the base item in every chain, queue and Plan Check reading (her Sandcastles on Quick Sea Salt cover Sea Salt, so Sea Salt Roasted Pumpkin is no longer told the salt is merely queued; her Dewy House on Quick Aromathyst covers the incenses' Aromathyst), and when the planner itself defaults a gather copy — the batch plan's copy lines, the Step 5 gather defaults, Standing Orders — it picks the Quick form whenever the Resource Detector gate is met, the Quick-preference rule extended from crops to gathers. Her own per-copy picks are never rewritten: a copy she set by hand stays exactly as she set it, base form or Quick.</li>
           <li><strong>Family gates are hard requirements (deep-dive audit, Nov 7, 2026):</strong> Sea Salt and Quick Sea Salt need the Susuta family; Pearl and Quick Pearl need Shelly; Aromathyst and Quick Aromathyst need Dewy; Wool and Quick Wool need Nimbi; Petals needs Iris; Star needs Celestis; Scales and Quick Scales need Flutternym. Sweet Cone needs Sugar and Gold-Speck Cap needs Coinwisp, each labelled <span class="verdict v-mix">single-source</span> wherever shown. The recipe picker shows each gated recipe's family need, the Team Helper's crew slot for a gated recipe reads as a family-only requirement (for example "Leisure worker, Susuta family ONLY"), and copied plan text lists the family requirement lines. Jello, Premium Jello, Dye and Dried Flowers eat Petals, which only the Iris family makes; Woolen Yarn eats Wool, which only the Nimbi family makes: when a plan includes one of these and the input is not also being made in the plan, the plan warns that it depends on that family's production. No unlock RV is stated for Quick Pearl: that figure is unresolved.</li>
           <li><strong>Climate and light gates on recipes (audit, Nov 7, 2026):</strong> Scales and Quick Scales are hard-gated on Light: the plan must include a Sunlamp covering the Floral Windmill in Step 5 · Add & Adjust, and the plan warns if it is missing. Pearl and Quick Pearl want Warmth +1: without Heat Furnace coverage of the Sandcastle they run at 80%, and the adjusted per-hour figure is shown, labelled. Star wants Cool -1: 80% without Cooling Unit coverage. Sweet Cone wants Cold -2: 50% without. Gold-Speck Cap wants Warmth +1: 80% without.</li>
@@ -5358,7 +5359,7 @@
            later (found Dec 2, 2026, verifying the strategy
            judgement lines: the plan was built and Step 4 full,
            while the strip still claimed nothing was picked). */
-        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, (typeof genSplit !== "undefined" ? genSplit : null), alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {})]) +
+        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facExtra, (typeof mineExtra !== "undefined" ? mineExtra : null), facSplit, (typeof genSplit !== "undefined" ? genSplit : null), alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {})]) +
           "|bp:" + ((typeof bpResult !== "undefined" && bpResult) ? (bpBuiltSig || "built") : "none") +
           "|standing:" + ((typeof standingOn !== "undefined" && standingOn) ? "1" : "0");
       } catch(e){
@@ -5416,12 +5417,24 @@
     /* Everything the chain walk reads, gathered once per pass:
        the combined gross, the planting entries by crop, the Mine
        pick list and how many Mines are out, the working facility
-       counts, her per-crop plot targets, and how many Woodland
-       plots are planted (Wood Blocks ride along with those). */
+       counts, her per-crop plot targets, how many Woodland
+       plots are planted (Wood Blocks ride along with those), and
+       the on-copy map: what the resolved per-copy picks — the
+       plan's and hers alike — are actually making or gathering. */
     function chainContext(){
       var plantings = {}, woodPlantings = 0;
       plantingEntries().forEach(function(e){
         plantings[e.name] = (plantings[e.name] || 0) + e.count;
+        /* A Quick planting IS the base crop growing (player's
+           report, fixed Dec 3, 2026): when she plants the Quick
+           form of a crop by hand — Quick Coconut from the picker —
+           the chain check credits the base crop too, the same way
+           a Quick gather counts as its base item. Without this the
+           check called Coconut "not grown" while her Quick Coconut
+           stood planted, and the chain completion planted a second,
+           base planting on top of hers. */
+        var qb = quickBaseFor(e.name);
+        if(qb) plantings[qb] = (plantings[qb] || 0) + e.count;
         if(ITEMS[e.name] && ITEMS[e.name].facility === "Woodland") woodPlantings += e.count;
       });
       var ms = null;
@@ -5436,8 +5449,63 @@
         plantings: plantings, woodPlantings: woodPlantings,
         mineAssign: ms ? (ms.blockAssignments || ms.assignments || []) : [],
         minesOut: ms ? (ms.blockOut != null ? ms.blockOut : (ms.totalOut || 0)) : 0,
-        working: working, userPlots: userPlots
+        working: working, userPlots: userPlots,
+        onCopy: chainOnCopyMap()
       };
+    }
+    /* What is actually ON a copy right now, across every facility
+       the plans or her own hands put out — the same resolved pick
+       lists the Step 5 blocks print (gatherAssignments for the
+       gather facilities, facAssignments for the rest, her saved
+       picks winning position by position, copies she added by
+       hand included at their deployed counts). Built for the
+       chain check (player's report, fixed Dec 3, 2026): the check
+       used to judge a gathered or crafted ingredient only by the
+       two plans' gross totals, and a product she set on a copy
+       herself — Coconut Oil on her Carousel Mill, Petals on a
+       Nimbus Bed she put out, the Well's Quick Deep Rock Spring
+       Water — never enters either plan's gross, so a fully
+       covered recipe still read as missing all three. A Quick
+       gather on a copy registers its base item and the base's
+       Quick form alongside the literal pick, the Dec 3 Quick
+       recognition rule, so the check and the blocks can never
+       disagree about what a copy is gathering or making. */
+    function chainOnCopyMap(){
+      var onCopy = {};
+      try {
+        var needAll = allFacilityNeedCounts();
+        var needNamed = facilityNeedCounts();
+        var facs = {};
+        Object.keys(needAll).forEach(function(f){ facs[f] = true; });
+        Object.keys(needNamed).forEach(function(f){ facs[f] = true; });
+        [facExtra, facPick, gatherPick, extraPick].forEach(function(map){
+          if(map) Object.keys(map).forEach(function(f){ facs[f] = true; });
+        });
+        alwaysList.forEach(function(f){ facs[f] = true; });
+        Object.keys(facs).forEach(function(f){
+          if(f === "Mine" || f === "Farmland" || f === "Woodland") return;
+          var planC = Math.min((needAll[f] !== undefined ? needAll[f] : (needNamed[f] || 0)), facCount(f));
+          var working = Math.max(deployedCount(f, planC), alwaysCount(f));
+          if(!(working > 0)) return;
+          var assigned = [];
+          if(isGatherPickFac(f)) assigned = gatherAssignments(f, planC, working);
+          else if(pickProductsFor(f).length) assigned = facAssignments(f, Math.max(planC, alwaysCount(f)), working);
+          else return;
+          assigned.forEach(function(n){
+            if(!n || n === "__off__") return;
+            onCopy[n] = true;
+            var gb = gatherBaseFor(n);
+            if(gb){
+              onCopy[gb] = true;
+              var gq = quickGatherFor(gb);
+              if(gq) onCopy[gq] = true;
+            }
+            var qf = quickGatherFor(n);
+            if(qf) onCopy[qf] = true;
+          });
+        });
+      } catch(e){ /* the gross + working test still runs on its own */ }
+      return onCopy;
     }
     /* One ingredient's coverage verdict: null when the plan
        accounts for it, otherwise { kind, reason } with the plain
@@ -5483,12 +5551,24 @@
           return null;
         }
         if(facCount(f) <= 0) return { kind:"gather-nocount", reason:"cannot be gathered — Step 1 counts 0 " + f };
-        if(!inGross || !((ctx.working[f] || 0) > 0)) return { kind:"gather-missing", reason:"not gathered in this plan — no " + f + " copy is gathering it" };
+        /* A copy actually set to gather it — by the plan, by her
+           hand on a plan copy, or on a copy she added herself —
+           covers it, whether or not either plan's gross ever
+           counted it (player's report, fixed Dec 3, 2026: her
+           Nimbus Bed copies on Petals and her Well copy on Quick
+           Deep Rock Spring Water still read as "no copy is
+           gathering it"). ctx.onCopy is built from the same pick
+           lists the Step 5 blocks print, Quick forms included. */
+        if(!(ctx.onCopy && ctx.onCopy[ing]) && (!inGross || !((ctx.working[f] || 0) > 0))) return { kind:"gather-missing", reason:"not gathered in this plan — no " + f + " copy is gathering it" };
         return null;
       }
       /* A crafted ingredient: produced by another facility. */
       if(facCount(f) <= 0) return { kind:"craft-nocount", reason:"cannot be made — Step 1 counts 0 " + f };
-      if(!inGross || !((ctx.working[f] || 0) > 0)) return { kind:"craft-missing", reason:"not produced in this plan — no " + f + " copy is making it" };
+      /* The same recognition for a made ingredient (player's
+         report, fixed Dec 3, 2026): her Carousel Mill copy set to
+         Coconut Oil by hand IS a copy making Coconut Oil, even
+         though no plan gross counts it. */
+      if(!(ctx.onCopy && ctx.onCopy[ing]) && (!inGross || !((ctx.working[f] || 0) > 0))) return { kind:"craft-missing", reason:"not produced in this plan — no " + f + " copy is making it" };
       return null;
     }
     /* The full gap list for the plans as they stand: one entry
