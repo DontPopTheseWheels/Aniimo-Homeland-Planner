@@ -601,12 +601,6 @@
           <p class="src" style="margin-top:8px">Picked? <a href="#bestplan">Next: Step 4 — rank goals (Goals mode); the plan is already built below and rebuilds as you rank ↓</a> Your Mines are picked from that plan on the Mine block in Facilities out, in Step 5 · Add &amp; Adjust below. The Level Up bill follows in Level Up mode.</p>
         </div>
 
-        <div class="card" style="margin-top:16px">
-          <h3>🎯 Plan Goals — Mix &amp; Match</h3>
-          <p class="sec-sub" style="margin-bottom:0">Separate from the strategy above, and they stack with it: turn on any mix of these three goals and rank them with the ↑ ↓ arrows. The plan claims resources in this order — <strong>your hand-picked basket first, then your goals in the order you stack them, then money fill</strong> — and a goal never removes a hand pick or a Level Up item. Every goal starts off, every change rebuilds the plan on the spot, and nothing is saved between sessions.</p>
-          <div class="goal-list" id="planGoalList"></div>
-          <div id="planGoalReadout" aria-live="polite"></div>
-        </div>
       </section>
 
       <div class="pawdiv" aria-hidden="true">🐾 🐾 🐾</div>
@@ -618,12 +612,13 @@
 
         <div class="card">
           <div id="goalsInactive">
-            <div class="empty-plan">🎯 Your goals show here when <strong>Goals</strong> is picked. <a href="#strategy">Pick a strategy above</a>. In Level Up mode, goals play no part. The plan aims at the next RV bill instead.</div>
+            <div class="empty-plan">🎯 One stack for every goal, below. Home Coins, Aniimo XP, Aniipod Mega, Wood Blocks, Mineral Sand and Whimsy Points run when <strong>Goals</strong> is picked as your strategy. <a href="#strategy">Pick a strategy above</a>. 🎃 Event Recipes, 🌾 Max Event Crops and 🚐 Next Level stack with either strategy — and with no strategy picked. In Level Up mode the ranked strategy goals play no part; the plan aims at the next RV bill instead.</div>
           </div>
-          <div id="goalsPanel" hidden>
+          <div id="goalsPanel">
           <h3>🎯 Rank your goals</h3>
-          <p class="sec-sub" style="margin-bottom:0">Every goal starts off — nothing is saved or pre-picked. Turn on the goals you want and rank them with the ↑ ↓ arrows. Goal 1 fills first, then the next with what is left; leftovers go to Home Coins. All off is allowed. Every toggle or arrow rebuilds the plan on the spot.</p>
+          <p class="sec-sub" style="margin-bottom:0">Every goal in <strong>one stack</strong> — nothing is saved or pre-picked, and every goal starts off. Turn on the goals you want and rank them all together with the ↑ ↓ arrows. The plan claims resources in this order — <strong>your hand-picked basket first, then your goals in the one stacked order below, then money fill</strong> — so a goal claims in exactly the position you stack it, whichever list it used to live on. A goal never removes a hand pick or a Level Up item. All off is allowed. Every toggle or arrow rebuilds the plan on the spot.</p>
           <div class="goal-list" id="goalList"></div>
+          <div id="planGoalReadout" aria-live="polite"></div>
           </div>
           <div class="plan-actions">
             <button class="btn btn-primary" id="findBestBtn" type="button" disabled>↻ Refresh the plan now</button>
@@ -3886,10 +3881,10 @@
       } else {
         lines.push("Mines: pick them on the Mine block in Facilities out in Step 5 · Add & Adjust — they come from your basket and your strategy plan together, and refresh on the spot when either changes." + (basketMineNames.length ? " This basket alone needs " + basketMineNames.join(", ") + " from the Mine." : ""));
       }
-      lines.push("Strategy: " + (strategy === "levelup" ? "Level Up — target: the RV " + rvNext() + " bill (see below)" : strategy === "goals" ? "Goals — ranked: " + (typeof bpGoalOrder !== "undefined" ? bpGoalOrder.map(function(gid, i){ return (i + 1) + ". " + bpGoalDef(gid).name + (bpGoalOn[gid] ? "" : " (off)"); }).join(", ") : "") : "none picked yet") + ". Your basket below is planned first in both modes.");
+      lines.push("Strategy: " + (strategy === "levelup" ? "Level Up — target: the RV " + rvNext() + " bill (see below)" : strategy === "goals" ? "Goals — ranked: " + (typeof goalOrderAll !== "undefined" ? goalOrderAll.map(function(gid, i){ return (i + 1) + ". " + anyGoalDef(gid).name + (anyGoalOn(gid) ? "" : " (off)"); }).join(", ") : "") : "none picked yet") + ". Your basket below is planned first in both modes.");
       if(typeof planGoalsAnyOn === "function" && planGoalsAnyOn()){
         lines.push("");
-        lines.push("Plan goals (stacked in your order, claimed after your hand picks and before money fill — a goal never removes a hand pick or a Level Up item):");
+        lines.push("Plan goals (stacked in the one goal stack, claimed after your hand picks and before money fill — a goal never removes a hand pick or a Level Up item):");
         goalReadoutLines().forEach(function(l){ lines.push("- " + l); });
       }
       if(levelingOn && rvHasNext()){
@@ -9759,7 +9754,8 @@
         g: bpGoalOrder.join(","),
         on: bpGoalOrder.map(function(g){ return bpGoalOn[g] ? 1 : 0; }).join(""),
         pg: (typeof planGoalOrder !== "undefined" ? planGoalOrder.join(",") : ""),
-        pgo: (typeof planGoalOrder !== "undefined" ? planGoalOrder.map(function(g){ return planGoalOn[g] ? 1 : 0; }).join("") : "")
+        pgo: (typeof planGoalOrder !== "undefined" ? planGoalOrder.map(function(g){ return planGoalOn[g] ? 1 : 0; }).join("") : ""),
+        ua: (typeof goalOrderAll !== "undefined" ? goalOrderAll.join(",") : "")
       });
     }
     function syncFacExtras(){
@@ -12404,6 +12400,7 @@
           s: strategy || "", lv: !!levelingOn,
           go: bpGoalOrder.join(","), on: bpGoalOrder.map(function(g){ return bpGoalOn[g] ? 1 : 0; }).join(""),
           pg: (typeof planGoalOrder !== "undefined" ? planGoalOrder.join(",") : ""), pgo: (typeof planGoalOrder !== "undefined" ? planGoalOrder.map(function(g){ return planGoalOn[g] ? 1 : 0; }).join("") : ""),
+          ua: (typeof goalOrderAll !== "undefined" ? goalOrderAll.join(",") : ""),
           rv: userRV || 0,
           fc: Object.keys(FAC_RV).map(function(f){ return [f, facCount(f), facLevel(f)]; }),
           cc: Object.keys(CLIM_COUNT).map(function(b){ return [b, facCount(b)]; }),
@@ -12443,35 +12440,44 @@
       if(t.getAttribute("data-modlvl") || t.getAttribute("data-fac-count") || t.getAttribute("data-fac-lvl") || t.getAttribute("data-clim-count") || t.getAttribute("data-extra-lvl") || t.id === "rvLevel") refreshStrategyPlan();
     });
 
+    /* One stack, one refresh: any goal toggle or arrow — ranked
+       goal or plan goal — repaints the stack and rebuilds every
+       surface the goals feed, on the spot. */
+    function refreshAfterGoalChange(){
+      renderGoals();
+      refreshAfterPlanGoalChange();
+    }
     function renderGoals(){
       var el = document.getElementById("goalList");
       if(!el) return;
-      el.innerHTML = bpGoalOrder.map(function(gid, i){
-        var g = bpGoalDef(gid), on = !!bpGoalOn[gid];
+      el.innerHTML = goalOrderAll.map(function(gid, i){
+        var g = anyGoalDef(gid), on = anyGoalOn(gid);
         return '<div class="goal-row' + (on ? "" : " off") + '"><span class="rank">' + (i + 1) + '</span>' +
           '<label class="goal-toggle"><input type="checkbox" data-goal-toggle="' + gid + '"' + (on ? " checked" : "") + ' /> <span>' + (on ? "On" : "Off") + '</span></label>' +
           '<span class="gname">' + esc(g.name) + '</span><span class="gdesc">' + esc(g.desc) + '</span>' +
           '<span class="goal-move"><button type="button" data-goal-up="' + i + '" aria-label="Move ' + esc(g.name) + ' up"' + (i === 0 ? " disabled" : "") + '>↑</button>' +
-          '<button type="button" data-goal-down="' + i + '" aria-label="Move ' + esc(g.name) + ' down"' + (i === bpGoalOrder.length - 1 ? " disabled" : "") + '>↓</button></span></div>';
+          '<button type="button" data-goal-down="' + i + '" aria-label="Move ' + esc(g.name) + ' down"' + (i === goalOrderAll.length - 1 ? " disabled" : "") + '>↓</button></span></div>';
       }).join("");
       el.querySelectorAll("[data-goal-toggle]").forEach(function(inp){
         inp.addEventListener("change", function(){
-          bpGoalOn[inp.getAttribute("data-goal-toggle")] = !!inp.checked;
-          renderGoals(); markBpStale();
+          setAnyGoalOn(inp.getAttribute("data-goal-toggle"), !!inp.checked);
+          refreshAfterGoalChange();
         });
       });
       el.querySelectorAll("[data-goal-up]").forEach(function(btn){
         btn.addEventListener("click", function(){
           var i = +btn.getAttribute("data-goal-up");
-          var t = bpGoalOrder[i]; bpGoalOrder[i] = bpGoalOrder[i - 1]; bpGoalOrder[i - 1] = t;
-          renderGoals(); markBpStale();
+          var t = goalOrderAll[i]; goalOrderAll[i] = goalOrderAll[i - 1]; goalOrderAll[i - 1] = t;
+          syncGoalOrders();
+          refreshAfterGoalChange();
         });
       });
       el.querySelectorAll("[data-goal-down]").forEach(function(btn){
         btn.addEventListener("click", function(){
           var i = +btn.getAttribute("data-goal-down");
-          var t = bpGoalOrder[i]; bpGoalOrder[i] = bpGoalOrder[i + 1]; bpGoalOrder[i + 1] = t;
-          renderGoals(); markBpStale();
+          var t = goalOrderAll[i]; goalOrderAll[i] = goalOrderAll[i + 1]; goalOrderAll[i + 1] = t;
+          syncGoalOrders();
+          refreshAfterGoalChange();
         });
       });
     }
@@ -13450,7 +13456,12 @@
         var rl = rateRow("coins"); rl.name = "Home Coins (production beyond the bill)"; rl.rank = "Leftovers"; rates.push(rl);
         var rw = rateRow("wood"); rw.rank = "—"; rates.push(rw);
       } else {
-        bpGoalOrder.forEach(function(gid, i){ if(bpGoalOn[gid]){ var r = rateRow(gid); r.rank = i + 1; rates.push(r); } });
+        /* Ranks are places in the ONE stack: a switched-on ranked
+           goal keeps the number she stacked it at, even with plan
+           goals interleaved around it. The plan goals themselves
+           have no rate row — their makes ride in the basket plan
+           above, sized by the same stack order. */
+        goalOrderAll.forEach(function(gid, i){ if(!isPlanGoal(gid) && bpGoalOn[gid]){ var r = rateRow(gid); r.rank = i + 1; rates.push(r); } });
         if(!bpGoalOn.coins){ var rc = rateRow("coins"); rc.rank = "Leftovers"; rates.push(rc); }
       }
 
@@ -13495,12 +13506,12 @@
         if(assignedGoal[n] === "leveling") return;
         var best = 99;
         (exp.parents[n] || []).forEach(function(p){
-          var r = bpGoalOrder.indexOf(assignedGoal[p]);
+          var r = goalOrderAll.indexOf(assignedGoal[p]);
           if(r > -1 && r < best) best = r;
         });
         bpMineEntries.push({ name:n, rank:best === 99 ? 50 : best, gross:exp.gross[n], sandGoal:false });
       });
-      if(strategy === "goals" && bpGoalOn.sand) bpMineEntries.push({ name:"Mineral Sand", rank:bpGoalOrder.indexOf("sand"), gross:0, sandGoal:true });
+      if(strategy === "goals" && bpGoalOn.sand) bpMineEntries.push({ name:"Mineral Sand", rank:goalOrderAll.indexOf("sand"), gross:0, sandGoal:true });
       bpMineEntries.sort(function(a, b){ var d = a.rank - b.rank; return d !== 0 ? d : (b.gross - a.gross); });
       var bpMineClaims = [];
       bpMineEntries.forEach(function(e){
@@ -13518,8 +13529,8 @@
         megaCycle:megaCycle, rates:rates, flags:flags, farmUsed:farmUsed, woodUsed:woodUsed,
         farmCount:facCount("Farmland"), woodCount:facCount("Woodland"),
         strategy: strategy,
-        goalOrderSnap: bpGoalOrder.slice(),
-        goalOnSnap: (function(){ var o = {}; Object.keys(bpGoalOn).forEach(function(k){ o[k] = bpGoalOn[k]; }); return o; })(),
+        goalOrderSnap: goalOrderAll.slice(),
+        goalOnSnap: goalOnMap(),
         leveling: lvlBill ? { from:rvFrom, next:lvlBill.next, coin:lvlBill.coin, needs:lvlBill.needs } : null,
         claims: (basket.length || lvlBill) ? {
           basketItems: basket.map(function(b){ return b.name; }),
@@ -13718,7 +13729,7 @@
 
     function bpPlanText(res){
       var lines = [];
-      var snapOrder = res.goalOrderSnap || bpGoalOrder, snapOn = res.goalOnSnap || bpGoalOn;
+      var snapOrder = res.goalOrderSnap || goalOrderAll, snapOn = res.goalOnSnap || goalOnMap();
       lines.push(res.strategy === "levelup" ? "Aniimo strategy plan — Strategy: Level Up" : "Aniimo strategy plan — Strategy: Goals");
       lines.push("Setup used: " + (userRV ? "RV " + userRV : "no RV level picked") + ", Ecological Lv " + moduleLevels.ecological + ", Kitchen Lv " + moduleLevels.kitchen + ", Resource Detector Lv " + moduleLevels.resource + ", Crafting Lv " + moduleLevels.crafting + ", with your Step 1 facility counts and levels.");
       var aLinesB = alwaysTextLines();
@@ -13730,7 +13741,7 @@
       if(res.strategy === "levelup" && res.leveling){
         lines.push("Target: the RV " + res.leveling.from + " to RV " + res.leveling.next + " bill — " + fmt(res.leveling.coin) + " Home Coins + " + Object.keys(res.leveling.needs).map(function(n){ return n + " x" + fmt(res.leveling.needs[n]); }).join(", ") + ", expanded down to the base materials under them. Your basket is produced first, then the bill; production beyond the bill goes to Home Coins. The bill is a one-time target package and stays outside the per-hour income rates below" + (res.coinsCycle > 0 ? (res.cycleMins > 0 ? "; the coin part alone is about " + fmtRate(Math.ceil(res.leveling.coin / (res.coinsCycle * 60 / res.cycleMins) * 10) / 10) + " hours at this plan's counted rate." : "; no time estimate is shown for the coin part, because this plan has no per-hour rate.") : "."));
       } else {
-        lines.push("Goals in your ranked order: " + snapOrder.map(function(gid, i){ return (i + 1) + ". " + bpGoalDef(gid).name + (snapOn[gid] ? "" : " (off)"); }).join(", ") + ". The plan fills goal 1 as far as it can, then the next with what is left; whatever is left at the end goes to Home Coins. The leveling bill plays no part in this mode.");
+        lines.push("Goals in your ranked order: " + snapOrder.map(function(gid, i){ return (i + 1) + ". " + anyGoalDef(gid).name + (snapOn[gid] ? "" : " (off)"); }).join(", ") + ". The plan fills goal 1 as far as it can, then the next with what is left; whatever is left at the end goes to Home Coins. The leveling bill plays no part in this mode.");
       }
       if(res.claims && res.claims.basketItems.length){
         lines.push("Planned first: your basket (" + res.claims.basketItems.join(", ") + ") already uses " + res.claims.basketFacs.join(", ") + " and plants " + res.claims.basketFarmUsed + " Farmland and " + res.claims.basketWoodUsed + " Woodland plots. " + (res.strategy === "levelup" ? "The bill and the Home Coin leftovers below are produced from the remaining capacity only." : "Goal recipes below are picked from the remaining capacity only."));
@@ -13837,11 +13848,11 @@
         (bpPerHH > 0
           ? '<div class="sum-chip"><b>' + fmtRate(res.coinsCycle * bpPerHH) + '</b><span>counted Home Coins per hour, after seed costs</span></div>' + (res.whimsyCycle > 0 ? '<div class="sum-chip"><b>🎃 ' + fmtRate(res.whimsyCycle * bpPerHH) + '</b><span>Whimsy Points per hour</span></div>' : '') + '</div>'
           : '<div class="sum-chip"><b>—</b><span>no per-hour rate for this plan — it grows no crops, and craft and gather times are not verified</span></div></div>');
-      var snapOrderR = res.goalOrderSnap || bpGoalOrder, snapOnR = res.goalOnSnap || bpGoalOn;
+      var snapOrderR = res.goalOrderSnap || goalOrderAll, snapOnR = res.goalOnSnap || goalOnMap();
       html += '<p class="src" style="margin-top:10px">Setup used: ' + (userRV ? "RV " + userRV : "no RV level picked") + ", Ecological Lv " + moduleLevels.ecological + ", Kitchen Lv " + moduleLevels.kitchen + ", Resource Detector Lv " + moduleLevels.resource + ", Crafting Lv " + moduleLevels.crafting + ", and your Step 1 facility counts and levels. " +
         (res.strategy === "levelup" && res.leveling
           ? "Strategy: <strong>Level Up</strong> — target: the RV " + res.leveling.next + " bill (" + fmt(res.leveling.coin) + " Home Coins + " + Object.keys(res.leveling.needs).map(function(n){ return esc(n) + " ×" + fmt(res.leveling.needs[n]); }).join(", ") + "). Your basket is planned first; production beyond the bill goes to Home Coins."
-          : "Strategy: <strong>Goals</strong> — in your ranked order: " + snapOrderR.map(function(gid, i){ return (i + 1) + ". " + esc(bpGoalDef(gid).name) + (snapOnR[gid] ? "" : " (off)"); }).join(", ") + ". The leveling bill plays no part in this mode.") + "</p>";
+          : "Strategy: <strong>Goals</strong> — in your ranked order: " + snapOrderR.map(function(gid, i){ return (i + 1) + ". " + esc(anyGoalDef(gid).name) + (snapOnR[gid] ? "" : " (off)"); }).join(", ") + ". The leveling bill plays no part in this mode.") + "</p>";
       if(res.strategy === "levelup" && res.leveling){
         var tb = computeRvBill();
         var perH = res.cycleMins > 0 ? 60 / res.cycleMins : 0;
@@ -14046,14 +14057,17 @@
        standingCheckLines. Off, none of those readers change their
        answers at all. */
 
-    /* ============ Plan Goals — mix & match (Dec 3, 2026) ============
-       Three stackable goals in the Step 3 Goals picker, separate
-       from the strategy (Level Up / ranked Goals) and stacking with
-       it: Event Recipes, Max Event Crops and Next Level, each with
-       its own toggle and rank arrows. The claim order is the one
-       the whole planner already runs: her hand-picked basket first,
-       then the goals in her stacked order, then money fill — and a
-       goal never removes a hand pick or a Level Up item. The goal
+    /* ============ Plan Goals (Dec 3, 2026) ============
+       Three stackable goals — Event Recipes, Max Event Crops and
+       Next Level — stacking with the strategy (Level Up / ranked
+       Goals). They used to sit in their own Step 3 picker; they
+       now live in the ONE Step 4 goal stack beside the six ranked
+       goals (see goalOrderAll below), ranked with the same
+       toggles and ↑ ↓ arrows, claiming in their stacked position.
+       The claim order is the one the whole planner already runs:
+       her hand-picked basket first, then the goals in her stacked
+       order, then money fill — and a goal never removes a hand
+       pick or a Level Up item. The goal
        contributions join the basket plan's own seed (goalSeedEntries
        below, read by computePlanRaw / computePlan), so every surface
        that reads the plan — crew, Mines, layout, power, Plan Check,
@@ -14085,6 +14099,36 @@
     ];
     var planGoalOrder = ["eventRecipes", "maxEventCrops", "nextLevel"];
     var planGoalOn = { eventRecipes:false, maxEventCrops:false, nextLevel:false };
+    /* ============ ONE goal stack (Dec 3, 2026) ============
+       The two pickers are merged, the way her personal planner
+       has it: every goal — the six ranked strategy goals and
+       these three — lives in ONE stack in Step 4, with one claim
+       order. goalOrderAll is the single source of truth for that
+       order; bpGoalOrder and planGoalOrder are kept as its two
+       filtered projections (the strategy cascade and the plan-goal
+       seed/readout machinery still read them), re-derived by
+       syncGoalOrders() after every move in the one stack, so a
+       goal claims in exactly the position she stacks it —
+       Event Recipes ranked between Whimsy Points and Home Coins
+       claims between them. Claim order overall is unchanged in
+       shape: her hand-picked basket first, then the goals in the
+       one stacked order, then money fill. */
+    var goalOrderAll = ["coins", "xp", "mega", "wood", "sand", "whimsy", "eventRecipes", "maxEventCrops", "nextLevel"];
+    function isPlanGoal(id){ return PLAN_GOALS.some(function(g){ return g.id === id; }); }
+    function anyGoalDef(id){ return bpGoalDef(id) || planGoalDef(id); }
+    function anyGoalOn(id){ return isPlanGoal(id) ? !!planGoalOn[id] : !!bpGoalOn[id]; }
+    function setAnyGoalOn(id, on){
+      if(isPlanGoal(id)) planGoalOn[id] = !!on; else bpGoalOn[id] = !!on;
+    }
+    function goalOnMap(){
+      var o = {};
+      goalOrderAll.forEach(function(id){ o[id] = anyGoalOn(id); });
+      return o;
+    }
+    function syncGoalOrders(){
+      bpGoalOrder = goalOrderAll.filter(function(id){ return !isPlanGoal(id); });
+      planGoalOrder = goalOrderAll.filter(function(id){ return isPlanGoal(id); });
+    }
     /* Event seed price: event-tagged crops' seeds cost 4 Weird
        Jelly Beans each at the Seed Shop — the same figure the
        While You're Away seed list already uses for them. */
@@ -14173,8 +14217,15 @@
       var out = [];
       try {
         var gc = planGoalsCompute();
-        if(gc.eventRecipes) gc.eventRecipes.added.forEach(function(n){ out.push({ name:n }); });
-        if(gc.nextLevel) gc.nextLevel.added.forEach(function(a){ out.push({ name:a.name, amount:a.qty }); });
+        /* The seed joins in the ONE stacked order (gc.order is the
+           plan-goal projection of goalOrderAll): a goal's entries
+           claim in exactly the position she stacked that goal,
+           after her hand picks and before the goals stacked below
+           it — never in a fixed list order of their own. */
+        gc.order.forEach(function(id){
+          if(id === "eventRecipes" && gc.eventRecipes) gc.eventRecipes.added.forEach(function(n){ out.push({ name:n }); });
+          if(id === "nextLevel" && gc.nextLevel) gc.nextLevel.added.forEach(function(a){ out.push({ name:a.name, amount:a.qty }); });
+        });
       } catch(e){ out = []; }
       goalSeedBusy = false;
       return out;
@@ -14240,8 +14291,14 @@
       var out = [];
       if(!planGoalsAnyOn()) return out;
       var gc = planGoalsCompute();
-      gc.order.forEach(function(id, idx){
-        var rank = (idx + 1) + ". ";
+      /* Numbered by place in the ONE stack: the rank is this
+         goal's position among all switched-on goals in
+         goalOrderAll, so an interleaved stack reads interleaved
+         here too — Event Recipes stacked second of three on-goals
+         is line "2.", wherever its old list would have put it. */
+      var onAll = goalOrderAll.filter(function(id){ return anyGoalOn(id); });
+      gc.order.forEach(function(id){
+        var rank = (onAll.indexOf(id) + 1) + ". ";
         if(id === "eventRecipes" && gc.eventRecipes){
           var er = gc.eventRecipes, parts = [];
           if(er.added.length) parts.push("added " + er.added.join(", "));
@@ -14307,13 +14364,13 @@
       var el = document.getElementById("planGoalReadout");
       if(!el) return;
       if(!planGoalsAnyOn()){
-        el.innerHTML = '<p class="src" style="margin-top:10px">All three goals are off — the plan is your basket, your strategy and money fill, exactly as before.</p>';
+        el.innerHTML = "";
         return;
       }
       var lines = [];
       try { lines = goalReadoutLines(); } catch(e){ lines = []; }
       el.innerHTML = '<h4 style="margin-top:14px">🎯 Goals in this plan</h4>' +
-        '<p class="src">Claim order: your hand picks first, then these goals in your stacked order, then money fill. A goal never removes a hand pick or a Level Up item.</p>' +
+        '<p class="src">Claim order: your hand picks first, then your goals in the one stacked order above, then money fill. A goal never removes a hand pick or a Level Up item. Each line below is numbered by its place among all your switched-on goals in that stack.</p>' +
         '<ul class="check-list">' + lines.map(function(l){ return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>";
     }
     function refreshAfterPlanGoalChange(){
@@ -14326,38 +14383,11 @@
       if(typeof renderSuggestedLayout === "function") renderSuggestedLayout();
       if(typeof renderPlanCheck === "function") renderPlanCheck();
     }
+    /* The plan goals no longer have a list of their own — they are
+       rows in the one Step 4 stack, rendered by renderGoals. This
+       name stays for its existing callers and now only repaints
+       the "Goals in this plan" readout under that stack. */
     function renderPlanGoals(){
-      var el = document.getElementById("planGoalList");
-      if(el){
-        el.innerHTML = planGoalOrder.map(function(gid, i){
-          var g = planGoalDef(gid), on = !!planGoalOn[gid];
-          return '<div class="goal-row' + (on ? "" : " off") + '"><span class="rank">' + (i + 1) + '</span>' +
-            '<label class="goal-toggle"><input type="checkbox" data-pgoal-toggle="' + gid + '"' + (on ? " checked" : "") + ' /> <span>' + (on ? "On" : "Off") + '</span></label>' +
-            '<span class="gname">' + esc(g.name) + '</span><span class="gdesc">' + esc(g.desc) + '</span>' +
-            '<span class="goal-move"><button type="button" data-pgoal-up="' + i + '" aria-label="Move ' + esc(g.name) + ' up"' + (i === 0 ? " disabled" : "") + '>↑</button>' +
-            '<button type="button" data-pgoal-down="' + i + '" aria-label="Move ' + esc(g.name) + ' down"' + (i === planGoalOrder.length - 1 ? " disabled" : "") + '>↓</button></span></div>';
-        }).join("");
-        el.querySelectorAll("[data-pgoal-toggle]").forEach(function(inp){
-          inp.addEventListener("change", function(){
-            planGoalOn[inp.getAttribute("data-pgoal-toggle")] = !!inp.checked;
-            refreshAfterPlanGoalChange();
-          });
-        });
-        el.querySelectorAll("[data-pgoal-up]").forEach(function(btn){
-          btn.addEventListener("click", function(){
-            var i = +btn.getAttribute("data-pgoal-up");
-            var t = planGoalOrder[i]; planGoalOrder[i] = planGoalOrder[i - 1]; planGoalOrder[i - 1] = t;
-            refreshAfterPlanGoalChange();
-          });
-        });
-        el.querySelectorAll("[data-pgoal-down]").forEach(function(btn){
-          btn.addEventListener("click", function(){
-            var i = +btn.getAttribute("data-pgoal-down");
-            var t = planGoalOrder[i]; planGoalOrder[i] = planGoalOrder[i + 1]; planGoalOrder[i + 1] = t;
-            refreshAfterPlanGoalChange();
-          });
-        });
-      }
       renderPlanGoalReadout();
     }
 
@@ -14878,7 +14908,7 @@
       });
       if(planGoalsAnyOn()){
         lines.push("");
-        lines.push("Plan goals in this plan (stacked in your order, claimed after your hand picks and before money fill):");
+        lines.push("Plan goals in this plan (stacked in the one goal stack, claimed after your hand picks and before money fill):");
         goalReadoutLines().forEach(function(l){ lines.push("- " + l); });
       }
       if(typeof bpResult !== "undefined" && bpResult && bpResult.dropped && bpResult.dropped.length){
@@ -15070,8 +15100,14 @@
       var rvSec = document.getElementById("rv"), rvNav = document.getElementById("rvNavLink");
       if(rvSec) rvSec.hidden = strategy !== "levelup";
       if(rvNav) rvNav.hidden = strategy !== "levelup";
+      /* One goal stack for every goal (Dec 3, 2026): the panel is
+         always on the page now — the Event Recipes / Max Event
+         Crops / Next Level goals stack with either strategy, so
+         their toggles must stay reachable outside Goals mode too.
+         The note above it shows whenever Goals is not the picked
+         strategy, saying which goals wait for that mode. */
       var gp = document.getElementById("goalsPanel"), gi = document.getElementById("goalsInactive");
-      if(gp) gp.hidden = strategy !== "goals";
+      if(gp) gp.hidden = false;
       if(gi) gi.hidden = strategy === "goals";
       var fb = document.getElementById("findBestBtn"), fh = document.getElementById("findBestHint");
       if(fb){
@@ -17295,6 +17331,7 @@
         BP_GOALS.forEach(function(g){ bpGoalOn[g.id] = false; });
         planGoalOrder = PLAN_GOALS.map(function(g){ return g.id; });
         PLAN_GOALS.forEach(function(g){ planGoalOn[g.id] = false; });
+        goalOrderAll = BP_GOALS.map(function(g){ return g.id; }).concat(PLAN_GOALS.map(function(g){ return g.id; }));
         alwaysPins = {}; alwaysList = [];
         emodeOff = {};
         layoutPicks = {}; layoutAutoAdj = {}; layoutBpAdj = {};
