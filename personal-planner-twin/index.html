@@ -977,6 +977,7 @@
           <li><strong>Full recipe audit (Oct 24, 2026):</strong> the whole Daily Aniimo recipe book (209 rows) was diffed against this planner: 56 verified recipes added, makeable recipes 68 → 124, plus Captain Spud and one middle step (Rose Incense). Every addition carries its facility, level and Worker from the book; RV unlocks follow the verified facility tier tables.</li>
           <li><strong>Recipe-catalog audit (Nov 21, 2026):</strong> every facility's products were checked again, RV levels and facility levels included. 18 recipes that carried no category — Cotton Thread and the other Joy Wheel Loom, Carousel Mill, Simmering Pot, Pickling Jar, Jukebox Dryer and Crafting Table basics — are pickable in the basket again. Silver Ore was added as the Mine's seventh product (Mine Lv 7, unlocks at RV 21). The Premium variants and the five verified Quick gather variants (Quick Sea Salt, Quick Aromathyst, Quick Wool, Quick Pearl, Quick Scales) now have their own entries, each locked until its module or Resource Detector gate is met in Step 1.</li>
           <li><strong>Quick gathers are the same ingredient, faster (fix, Dec 3, 2026):</strong> a Quick gather entry is its base gathered item at a higher yield per run — Quick Sea Salt brings 23 Sea Salt a run against the base card's 10, Quick Aromathyst 12 against 4, Quick Fresh Water 17 against Plain Fresh Water's 8 — never a different ingredient. The planner now treats them that way everywhere: its own copy assignments (the basket plan's, Step 5's starting picks, added copies and Standing Orders) name the Quick form whenever you meet both its gates — its facility row and its Resource Detector level — and a copy you set to a Quick form by hand counts as actively gathering the base item, at the Quick yield its pick line shows, so Plan Check and the facility blocks no longer call that item queued or missing while a copy is gathering its Quick form. Quick Fresh Water is Plain Fresh Water's form and Quick Natural Mineral Water is Natural Mineral Spring's, named outright because the names alone do not strip to their bases.</li>
+          <li><strong>Coverage you arrange by hand counts (fix, Dec 3, 2026):</strong> the chain check behind Plan Check used to judge a gathered or crafted ingredient only by what the plan's own engines produced — its amounts and its working copies — so coverage she arranged herself never registered: she set Premium Soap on a Phonolfactory Table copy, put out a Nimbus Bed of her own with both copies on Petals, a Carousel Mill on Coconut Oil and a Well on Quick Deep Rock Spring Water, and the strip still called all three ingredients missing. The check now reads the same resolved per-copy assignments the Step 5 blocks show: a recipe or gather she set on any copy (a plan copy, a copy she added by hand, an Always pin), a crop she planted or raised by hand in What you're growing — under its Quick Formula's name too, since Quick Coconut is Coconut growing — and the Mine picks all count as actively covering what they stand on, and the verdict recomputes on the spot with every change, adding a facility included. A link nobody is actually making still flags exactly as before.</li>
           <li><strong>Level variants:</strong> where the book lists an item at several levels with bigger yields, there is <strong>one entry per item at its base level and base yield</strong>, so plans never come up short. Where two different items share ingredients without the Premium pattern (Wind Chime / Advanced Wind Chime, Lemon Incense / Advanced Lemon Incense), both are listed separately and say so.</li>
           <li><strong>Flagged in the audit, never guessed:</strong> (1) Captain Spud has no climate tag — it wasn't in the verified in-game survey. (2) The book lists no prices or blurbs, so none were invented for the additions.</li>
         </ul>
@@ -5071,7 +5072,7 @@
     var chainCompleteSig = null;
     function planCheckSig(){
       try {
-        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {})]);
+        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {}), (typeof facExtra !== "undefined" ? facExtra : {}), (typeof mineExtra !== "undefined" ? mineExtra : {}), (typeof climRemoved !== "undefined" ? climRemoved : {})]);
       } catch(e){
         return basket.map(function(b){ return b.name; }).join(",") + "|" + Object.keys(facCounts).map(function(f){ return f + facCounts[f] + "/" + facLevels[f]; }).join(",");
       }
@@ -5183,7 +5184,17 @@
         if(facCount(f) <= 0) return { kind:"grow-noland", reason:"cannot be grown — Step 1 counts 0 " + f };
         var up = ctx.userPlots[ing];
         if(up && up.plots === 0 && up.need > 0) return { kind:"grow-zero", reason:"your planting count for it is set to 0 in What you're growing" };
-        if(!inGross && !(ctx.plantings[ing] > 0)) return { kind:"grow-missing", reason:"not grown in this plan — no " + f + " planting grows it" };
+        /* A planting of the crop's Quick Formula entry IS the crop
+           growing (the gather twin of this rule landed Dec 3, 2026
+           as gatherCanon): the picker offers the Quick entries as
+           their own cards, so a crop she adds by hand can stand in
+           the plantings under its Quick name while the recipe names
+           the base crop. */
+        var planted = (ctx.plantings[ing] || 0) > 0 || (typeof QUICK_FORM_OF !== "undefined" && QUICK_FORM_OF[ing] && (ctx.plantings[QUICK_FORM_OF[ing]] || 0) > 0);
+        if(!inGross && !planted){
+          if(ctx.active && ctx.active[ing]) return null;
+          return { kind:"grow-missing", reason:"not grown in this plan — no " + f + " planting grows it" };
+        }
         return null;
       }
       if(it.kind === "gather"){
@@ -5194,12 +5205,34 @@
           return null;
         }
         if(facCount(f) <= 0) return { kind:"gather-nocount", reason:"cannot be gathered — Step 1 counts 0 " + f };
-        if(!inGross || !((ctx.working[f] || 0) > 0)) return { kind:"gather-missing", reason:"not gathered in this plan — no " + f + " copy is gathering it" };
+        if(!inGross || !((ctx.working[f] || 0) > 0)){
+          /* Her own coverage counts (player's report, Dec 3, 2026:
+             she put out a Nimbus Bed herself, both copies set to
+             Petals, and the strip still said no copy was gathering
+             it): the gross-and-working test above only sees what
+             the plan's own engines produce, so a copy she set by
+             hand — on a plan copy, on a copy she added, on an
+             Always pin — never registered. The resolved assignments
+             (ctx.active, attached by chainGapAnalysis from the same
+             resolver the actively-making rule reads) are the truth
+             about what is actually being gathered: an ingredient
+             standing on any copy is covered, Quick form included
+             (resolveActiveSet files both names). */
+          if(ctx.active && (ctx.active[ing] || ctx.active[gatherCanon(ing)])) return null;
+          return { kind:"gather-missing", reason:"not gathered in this plan — no " + f + " copy is gathering it" };
+        }
         return null;
       }
       /* A crafted ingredient: produced by another facility. */
       if(facCount(f) <= 0) return { kind:"craft-nocount", reason:"cannot be made — Step 1 counts 0 " + f };
-      if(!inGross || !((ctx.working[f] || 0) > 0)) return { kind:"craft-missing", reason:"not produced in this plan — no " + f + " copy is making it" };
+      if(!inGross || !((ctx.working[f] || 0) > 0)){
+        /* The same hand-coverage rule as the gather branch above:
+           a Carousel Mill copy she set to Coconut Oil by hand is
+           making Coconut Oil, whether the plan's engines ever
+           asked for it or not. */
+        if(ctx.active && ctx.active[ing]) return null;
+        return { kind:"craft-missing", reason:"not produced in this plan — no " + f + " copy is making it" };
+      }
       return null;
     }
     /* The full gap list for the plans as they stand: one entry
@@ -5208,6 +5241,19 @@
        Step 5 can flag it. */
     function chainGapAnalysis(){
       var ctx = chainContext();
+      /* What is ACTIVELY covered, resolved from the same per-copy
+         assignments the Step 5 blocks show (resolveActiveSet: plan
+         assignments, her facPick / gatherPick / extraPick picks,
+         copies she added by hand, Always pins, her plantings, the
+         Mine picks). ingredientGap reads it as the fallback for its
+         plan-only gross test, so coverage she arranged by hand —
+         a Mill set to Coconut Oil, a Well on Quick Deep Rock
+         Spring Water, a Nimbus Bed she put out herself on Petals,
+         a crop she planted to feed a recipe — clears the gap
+         exactly like coverage the plan arranged itself. Attached
+         here only: the actively-making fixpoint keeps judging from
+         its own per-iteration set, never from this one. */
+      try { ctx.active = resolveActiveSet(ctx); } catch(e){ ctx.active = null; }
       var gaps = [], seen = {};
       suggestedRecipes().forEach(function(r){
         chainNodes(r).forEach(function(ing){
@@ -5363,7 +5409,12 @@
        so this verdict and the Step 5 blocks always agree. */
     function resolveActiveSet(ctx){
       var active = {};
-      Object.keys(ctx.plantings || {}).forEach(function(n){ if((ctx.plantings[n] || 0) > 0) active[n] = true; });
+      /* A planting under a Quick Formula's own name grows its base
+         crop (Quick Coconut IS Coconut, at the formula's harvest):
+         both names enter the set, the way a Quick gather files its
+         base item below, so a crop she planted by hand under either
+         name covers a recipe that names the crop. */
+      Object.keys(ctx.plantings || {}).forEach(function(n){ if((ctx.plantings[n] || 0) > 0){ active[n] = true; var qb = quickBaseFor(n); if(qb) active[qb] = true; } });
       if((ctx.woodPlantings || 0) > 0 || (ctx.gross["Wood Block"] || 0) > 0) active["Wood Block"] = true;
       if((ctx.minesOut || 0) > 0) active["Mineral Sand"] = true;
       (ctx.mineAssign || []).forEach(function(n){ if(n) active[n] = true; });
@@ -5377,15 +5428,25 @@
       Object.keys(facs).forEach(function(f){
         if(f === "Mine" || f === "Farmland" || f === "Woodland") return;
         var allProds = facilityPlanItems(f);
-        if(!allProds.length) return;
         var planC = Math.min((needAll[f] !== undefined ? needAll[f] : (needNamed[f] || 0)), facCount(f));
         var working = Math.max(deployedCount(f, planC), alwaysCount(f));
         var assigned;
         if(isGatherPickFac(f)){
-          var gAvail = gatherProductsFor(f);
-          var planProdsG = allProds.filter(function(n){ var it = ITEMS[n]; return it && it.kind === "gather" && gAvail.indexOf(n) > -1; });
-          if(!planProdsG.length) return;
+          /* Gather copies count what their Step 5 block says they
+             gather — her saved pick first, the plan default
+             otherwise — whether or not the plan itself uses this
+             facility (player's report, Dec 3, 2026). The old code
+             bailed on any facility with no plan products before
+             this branch ran, so a Nimbus Bed she put out by hand
+             and set to Petals never entered the active set, and
+             Plan Check kept calling Petals ungathered; the same
+             bail hid a hand-set Well. gatherAssignments is the
+             block's own resolver, defaults and Quick forms
+             included, so the verdict now reads the same copies
+             the block shows. */
           assigned = working > 0 ? gatherAssignments(f, planC, working) : [];
+        } else if(!allProds.length){
+          return;
         } else if(pickProductsFor(f).length){
           var pAvail = pickProductsFor(f);
           if(!allProds.some(function(n){ return pAvail.indexOf(n) > -1; })) return;
