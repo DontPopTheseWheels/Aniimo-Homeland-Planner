@@ -982,6 +982,7 @@
           <li><strong>Idle plots say why (fix, Dec 3, 2026):</strong> every count she sets by hand stands in the whole-plan totals at her full number — a basket or strategy count she raised, and every crop she added herself — but plots past everything the plan calls for used to sit idle with nothing naming them: her plan planted 33 of her 38 Farmland and 13 of her 19 Woodland and no line anywhere said why the rest stood empty. Plan Check now names each land's idle plots with their reason: the Step 1 level caps (every crop planted is already at the room its level allows — the plots at the level those crops need are all planted, and they cannot grow on the lower plots standing idle), climate cover fully used (every zone of the building the planted crops need is already spoken for), or nothing assigned to fill them (the plan plants only what the basket, the strategy and her hand-added crops call for). While Standing Orders is on, the standing fields fill spare plots by design, so the standing panel names any plots it leaves instead.</li>
           <li><strong>Level variants:</strong> where the book lists an item at several levels with bigger yields, there is <strong>one entry per item at its base level and base yield</strong>, so plans never come up short. Where two different items share ingredients without the Premium pattern (Wind Chime / Advanced Wind Chime, Lemon Incense / Advanced Lemon Incense), both are listed separately and say so.</li>
           <li><strong>Flagged in the audit, never guessed:</strong> (1) Captain Spud has no climate tag — it wasn't in the verified in-game survey. (2) The book lists no prices or blurbs, so none were invented for the additions.</li>
+          <li><strong>Every change counts everywhere — a full source-by-consumer audit (player's standing rule, Dec 3, 2026):</strong> her rule, stated after the day's fixes kept turning out to be one defect in different clothes: a change made anywhere in the planner must be recognised and counted by every part of the planner that depends on it, adjusting the plan on the spot, no reload. The audit walked every change source — Step 1 counts, levels, split-level groups, module levels and climate counts; the basket; goal toggles and goal order; the strategy choice; Step 5 hand picks on plan copies; hand-added facilities and copies; Always Staffed pins; hand-added and hand-changed crop counts, Quick-named plantings included; the E-Mode per-copy checklist; Mine picks; the Standing Orders switch — against every consumer: the chain-gap and chain-blocked verdicts, Plan Check, the Step 4 strategy plan, Step 5 assignments, Standing Orders, the power call and E-Mode picture, crew and team picks, the Suggested Layout, Buy Next, and the copied plan texts. Most pairs already held (the basket, goals, strategy, plot steppers, per-copy picks and Mine picks all rebuild their readers on the spot, and today's earlier fixes — chain gaps reading the resolved picks, the add-a-facility list reading the pins, Quick aliases, the Plan Check signature — were re-verified, not regressed: a Mine pinned at 1 reads “1 working · 1 Always pinned” on its Step 5 block, and the Always crew total moves the plan crew to make room). Three consumers were still reading stale or partial state, all fixed: <strong>(1) Step 4's own power line ignored the E-Mode checklist and the Step 1 power counts.</strong> The strategy plan rebuilds only when its input signature changes, and that signature covered neither her per-copy E-Mode picks nor the storage / generator / pole counts: unchecking every suggested copy left Step 4 still printing “22 of the 22 suggested copies are in E-Mode” while the Power panel beside it said no grid, and stepping the Generator count down left Step 4 calling for two generators she no longer counted. The signature now signs the checklist picks, those counts, the split-level groups, copies added or taken away by hand, climate copies taken away, and the Always pins, so Step 4 rebuilds on any of them — verified live: uncheck-all now turns both plans' power lines to “your picks — no grid”, and one fewer Generator re-calls Step 4 at 960 power against the one generator's 1,000, 16 suggested copies in place of 20. <strong>(2) Standing Orders was invisible to the rest of the planner.</strong> Its switch state and helpers were declared inside the page's init block, so every hook the planner reads them through — all typeof-guarded — saw them as undefined and never fired: the panel repainted only when its own switch flipped and then sat on that plan, Plan Check never carried the standing lines and never dropped the idle-plot lines while standing was on, Step 5's resolvers never read the standing assignments, and neither the layout nor the Suggested Layout ever drew the standing fields. The switch state now lives at the top level and the helpers are published there, so the whole planner reads them: verified live — flipping the switch on removes the idle-plot lines and brings the standing line into Plan Check, and removing the basket recipe afterwards empties the standing panel on the spot, no switch flip needed. <strong>(3) The caches behind Plan Check did not sign the switch itself:</strong> the chain-gap, chain-blocked, Plan Check and standing caches all key on one signature, and it now includes the Standing Orders switch, so no verdict computed under one mode can be served under the other. Baseline and final page-error audits for this round: zero page errors before and after.</li>
         </ul>
         <p>Companion pages: the Aniimo Master Guide and the Aniimo Quick-Reference Graphics carry the combat, traits, RV Parks and myth-busting reference that this planner builds on.</p>
       </footer>
@@ -5068,13 +5069,44 @@
        with the Step 1 counts or caps, facilities in the plan with
        no Aniimo staffed, and split-level totals that do not match
        the facility count. */
+    /* Standing Orders switch state, declared at the top level on
+       purpose (standing-rule audit, Dec 3, 2026): the Standing
+       Orders block itself lives inside init() at the bottom of
+       this script, and as first shipped the switch state and its
+       helpers were declared there too — local to init, invisible
+       to the rest of the planner. Every hook the planner reads
+       them through is a typeof guard (idlePlotLines dropping the
+       idle-plot lines while standing is on, facilityNeedCounts'
+       standing floor, currentPlanWorking's standing merge, the
+       Step 5 resolvers' standingFacEntry, the layout's and the
+       Suggested Layout's standingCombinedCounts, this strip's
+       standingCheckLines and its renderStanding refresh), so
+       each one silently saw "undefined" and never fired: the
+       panel repainted only when its own switch flipped and then
+       sat on that plan while everything else moved, and Plan
+       Check never carried a standing line. The state is declared
+       here and the helpers are published onto window from inside
+       init (see the note there), so the switch is a change source
+       like any other: every consumer recognises it on the spot. */
+    var standingOn = false;
     var chainAutoAdded = {};   /* crop -> plots the chain check itself added (layoutPicks) */
     var chainGapCache = { sig:null, gaps:[] };
     var planCheckCache = { sig:null, issues:null, has:false };
     var chainCompleteSig = null;
+    /* The one signature every whole-plan cache keys on — the chain
+       gaps, the chain-blocked map, the Plan Check strip, the chain
+       completion pass and the Standing Orders cache all read it, so
+       anything signed here is recognised by all of them at once.
+       The Standing Orders switch itself is signed (Dec 3, 2026
+       standing-rule audit): while it is on, the standing working
+       map feeds currentPlanWorking, which the chain walk and the
+       crew both read — before this, flipping the switch reset the
+       standing and Plan Check caches by hand in its own handler
+       but left the chain caches holding verdicts computed under
+       the other mode. */
     function planCheckSig(){
       try {
-        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {}), (typeof facExtra !== "undefined" ? facExtra : {}), (typeof mineExtra !== "undefined" ? mineExtra : {}), (typeof climRemoved !== "undefined" ? climRemoved : {})]);
+        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {}), (typeof facExtra !== "undefined" ? facExtra : {}), (typeof mineExtra !== "undefined" ? mineExtra : {}), (typeof climRemoved !== "undefined" ? climRemoved : {}), (typeof standingOn !== "undefined" ? !!standingOn : false)]);
       } catch(e){
         return basket.map(function(b){ return b.name; }).join(",") + "|" + Object.keys(facCounts).map(function(f){ return f + facCounts[f] + "/" + facLevels[f]; }).join(",");
       }
@@ -13439,7 +13471,32 @@
           /* Her Step 5 plot counts are strategy-plan inputs too: a
              stepper tap changes this signature, so the plan rebuilds
              on the spot like it does for any other change. */
-          pa: [layoutAutoAdj, layoutBpAdj, layoutPicks]
+          pa: [layoutAutoAdj, layoutBpAdj, layoutPicks],
+          /* Every other hand-set state the plan, its Working column
+             or its power line reads, signed the same way (player's
+             standing rule, Dec 3, 2026: a change made anywhere is
+             counted everywhere it matters). The storage / power
+             counts (xc) feed the power call's supply and the
+             Suggested Layout; the split groups (sp) feed the
+             per-level caps; copies added or taken away by hand
+             (fx / mn / cr) feed the Working column through
+             facExtraFor and deployedCount; her E-Mode checklist
+             picks (em) feed Step 4's own power line — before this,
+             unchecking every copy left Step 4 still printing the
+             old call ("22 of the 22 suggested copies are in
+             E-Mode") because refreshStrategyPlan's signature never
+             changed and it early-returned; and her Always Staffed
+             pins (ap / al) feed the crew the plan is sized around.
+             Signing them here signs them for Plan Check too, whose
+             signature builds on this one. */
+          xc: Object.keys(EXTRA_COUNT).map(function(n){ return [n, facCount(n)]; }),
+          sp: facSplit,
+          fx: (typeof facExtra !== "undefined" ? facExtra : {}),
+          mn: (typeof mineExtra !== "undefined" ? mineExtra : {}),
+          cr: (typeof climRemoved !== "undefined" ? climRemoved : {}),
+          em: (typeof emodeOff !== "undefined" ? emodeOff : {}),
+          ap: (typeof alwaysPins !== "undefined" ? alwaysPins : {}),
+          al: (typeof alwaysList !== "undefined" ? alwaysList : [])
         });
       } catch(e){ return ""; }
     }
@@ -17431,7 +17488,13 @@
        batch time is ever invented. The switch is never saved: every
        visit starts OFF, and OFF is byte-for-byte the old behaviour —
        every hook in this build is guarded by standingOn. */
-    var standingOn = false;
+    /* standingOn itself is declared at the top level (see the
+       note beside its declaration, up by the chain caches): this
+       block lives inside init(), and a var here would shadow the
+       top-level one — the switch would flip a private copy the
+       rest of the planner can never see. The cache and the
+       re-entry flag stay local: only the code in this block
+       touches them. */
     var standingCache = { sig:null, data:null };
     var standingComputing = false;
     var STANDING_GATHER_FACS = ["Well", "Tidewhisper Sandcastle", "Dewy House", "Nimbus Bed", "Starfall Hammock", "Floral Windmill"];
@@ -17924,6 +17987,25 @@
       try { renderPowerPanel(); } catch(e){}
       try { renderPlanCheck(); } catch(e){}
     }
+    /* Publish the standing helpers at the top level (standing-rule
+       audit, Dec 3, 2026): they are defined inside init(), so
+       without this the rest of the planner — which reaches them
+       by bare name through typeof guards — can never see them,
+       and every standing hook in Plan Check, Step 5, the power
+       call, the layout and the Suggested Layout stays dead. The
+       functions keep closing over this block's own cache; only
+       their names go top-level, alongside the top-level
+       standingOn they read. */
+    window.computeStanding = computeStanding;
+    window.getStanding = getStanding;
+    window.standingFacEntry = standingFacEntry;
+    window.standingWorkingMap = standingWorkingMap;
+    window.standingFieldCounts = standingFieldCounts;
+    window.standingCombinedCounts = standingCombinedCounts;
+    window.standingCheckLines = standingCheckLines;
+    window.standingText = standingText;
+    window.renderStanding = renderStanding;
+    window.refreshStandingSurfaces = refreshStandingSurfaces;
     var standingToggleEl = document.getElementById("standingToggle");
     if(standingToggleEl) standingToggleEl.addEventListener("change", function(){
       standingOn = !!standingToggleEl.checked;
