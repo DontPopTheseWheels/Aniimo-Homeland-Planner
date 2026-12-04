@@ -957,6 +957,8 @@
           <li><strong>Crackle Generator split levels (player's ask, Dec 3, 2026):</strong> her generators stand at two levels (1 × Lv 4 and 1 × Lv 3), so the Generator card in Step 1 carries the same ⇅ Split levels adding groups as the facility cards: Group 1 at the Lv box's level, Group 2 at its own, the two counts adding to the total. Every supply figure is then a sum over copies at their own levels — total supply if all were out, the power call's sizing (fewest generators whose combined supply covers the demand, strongest copies out first), the E-Mode picture's per-generator caps, and Buy Next, which lists only the lower-level group as left to upgrade. With no split set, every copy stands at the Lv box's level and the math is the single-level math it always was. Fill, Manual fill and Start fresh clear the split with the rest of Step 1.</li>
           <li><strong>Hand-added crops under Standing Orders (player's report, fixed Dec 3, 2026):</strong> with Standing Orders on, adding a crop by hand in What You're Growing used to break the layout counts — the standing split's counts reader walked the hand-added crop groups one level too deep, threw, and the whole refresh died on the spot, so the crop never got its row and its plot count could never be changed. The reader now walks the groups the way the batch counts do: a hand-added crop appears under “Added by hand” in What You're Growing with its own − and + steppers (and a typeable count), exactly as it does with Standing Orders off, and rides along on top of the standing split in the layout.</li>
           <li><strong>Chain coverage reads your actual copies and plantings (player's report, fixed Dec 3, 2026):</strong> the chain check behind Plan Check and the Step 5 Chain gap rows used to judge a gathered or made ingredient only by the basket and strategy plans' own totals — so a recipe she covered herself still read as uncovered: her Carousel Mill copy set to Coconut Oil, her Well copy on Quick Deep Rock Spring Water and both copies of a Nimbus Bed she put out herself, set to Petals, were all still named as missing for Premium Soap. The check now reads the same resolved per-copy pick lists the Step 5 blocks print — plan assignments, her hand-set picks on plan copies, and the jobs on copies she added by hand, Quick forms counting as their base item — so a copy she can see making or gathering an ingredient counts as making or gathering it, and the verdict updates on the spot with every change: a pick changed, a copy added or taken back, a crop planted, stepped or removed. Plantings get the same reading: a crop planted under its Quick Formula's name (Quick Coconut) counts as growing the base crop (Coconut), so the check no longer plants a second base planting on top of hers or calls the crop ungrown while it stands planted.</li>
+          <li><strong>Hand-set crop counts plant in full, and idle plots say why (player's report, fixed Dec 3, 2026):</strong> she added crops by hand and the plan still left plots standing empty — 5 Farmland and 6 Woodland in her shot — with nothing anywhere saying why, and a crop the field layout could not plant at all (its climate zones full, or the land filled ahead of it) used to vanish from the layout altogether while the readout still claimed everything fitted. Now every count she sets is planted in full or the shortfall is named: a per-level trim keeps a record Plan Check reads back ("trimmed to fit the Farmland level cap — only N of your plots stand at that level or above"), a crop planted at zero plots is named in the layout and in Plan Check with its reason, and Plan Check names every plot left idle with its reason told apart — level cap, climate cover (plantings waiting on full zones), or nothing assigned to fill it.</li>
+          <li><strong>Pinned facilities are out everywhere (player's report, fixed Dec 3, 2026):</strong> a Mine pinned at 9 copies in Always Staffed still appeared in the layout's "Add a facility this plan isn't using" list reading "Not out in this plan · 0 copies working", because that list's out-test never counted the pin — pinned Mines least of all, since pinned Mine copies ride the Mine pick list's tail and never enter the added-Mine count. The list now floors its test at the pin like every other surface in the layout, so a facility she has put out — pinned in Always Staffed or added by hand — reads as out in the put-out list, the crew totals and the layout alike, never "not out / 0 working" while pinned.</li>
           <li><strong>Quick gather variants are the same ingredient, faster (player's reports, fixed Dec 3, 2026):</strong> a Quick gather entry — Quick Sea Salt, Quick Aromathyst, Quick Fresh Water, Quick Wool, Quick Pearl, Quick Scales and the Quick Well waters — is its base item gathered at a higher rate, not a different ingredient. The planner now treats it that way everywhere: a copy set to the Quick form counts as gathering the base item in every chain, queue and Plan Check reading (her Sandcastles on Quick Sea Salt cover Sea Salt, so Sea Salt Roasted Pumpkin is no longer told the salt is merely queued; her Dewy House on Quick Aromathyst covers the incenses' Aromathyst), and when the planner itself defaults a gather copy — the batch plan's copy lines, the Step 5 gather defaults, Standing Orders — it picks the Quick form whenever the Resource Detector gate is met, the Quick-preference rule extended from crops to gathers. Her own per-copy picks are never rewritten: a copy she set by hand stays exactly as she set it, base form or Quick.</li>
           <li><strong>Family gates are hard requirements (deep-dive audit, Nov 7, 2026):</strong> Sea Salt and Quick Sea Salt need the Susuta family; Pearl and Quick Pearl need Shelly; Aromathyst and Quick Aromathyst need Dewy; Wool and Quick Wool need Nimbi; Petals needs Iris; Star needs Celestis; Scales and Quick Scales need Flutternym. Sweet Cone needs Sugar and Gold-Speck Cap needs Coinwisp, each labelled <span class="verdict v-mix">single-source</span> wherever shown. The recipe picker shows each gated recipe's family need, the Team Helper's crew slot for a gated recipe reads as a family-only requirement (for example "Leisure worker, Susuta family ONLY"), and copied plan text lists the family requirement lines. Jello, Premium Jello, Dye and Dried Flowers eat Petals, which only the Iris family makes; Woolen Yarn eats Wool, which only the Nimbi family makes: when a plan includes one of these and the input is not also being made in the plan, the plan warns that it depends on that family's production. No unlock RV is stated for Quick Pearl: that figure is unresolved.</li>
           <li><strong>Climate and light gates on recipes (audit, Nov 7, 2026):</strong> Scales and Quick Scales are hard-gated on Light: the plan must include a Sunlamp covering the Floral Windmill in Step 5 · Add & Adjust, and the plan warns if it is missing. Pearl and Quick Pearl want Warmth +1: without Heat Furnace coverage of the Sandcastle they run at 80%, and the adjusted per-hour figure is shown, labelled. Star wants Cool -1: 80% without Cooling Unit coverage. Sweet Cone wants Cold -2: 50% without. Gold-Speck Cap wants Warmth +1: 80% without.</li>
@@ -5730,6 +5732,82 @@
       });
       return lines;
     }
+    /* Strip line group: plots standing idle, and crops the one
+       layout could not plant at all (player's report, Dec 3,
+       2026: she added crops by hand, yet 5 Farmland and 6
+       Woodland plots stood empty with nothing anywhere saying
+       why — and a crop squeezed out of the field entirely by
+       full climate zones used to vanish from the layout without
+       a word). Every idle plot gets its reason named here, told
+       apart: a per-level cap trimmed the plantings (the trim
+       record trimPlantingsToCaps keeps), climate cover is full
+       so plantings wait on zones, or nothing in the plan is
+       assigned to fill the plots. Under Standing Orders the
+       standing split names its own unassigned plots, so there
+       only the unplanted-crop and trim lines run. */
+    function idlePlotLines(){
+      var lines = [];
+      var combined = null, plan = null;
+      try {
+        combined = combinedLayoutCounts(computeBasketLayout(), (typeof bpResult !== "undefined" && bpResult) ? computeBpLayout() : [], computeLayout());
+        if(combined && Object.keys(combined).length) plan = computeFieldLayout(combined, false, false);
+      } catch(e){ plan = null; }
+      if(plan){
+        (plan.notPlanted || []).forEach(function(u){
+          lines.push(plantName(u.name) + " is not planted at all in this layout — " + (u.reason === "climate"
+            ? "its " + u.building + " zones are full (Step 1 counts " + (plan.owned[u.building] || 0) + "): it plants as harvests free the zones, or add a " + u.building + " in Step 1"
+            : "the " + u.facility + " filled with the plantings ahead of it: it plants as harvests free plots"));
+        });
+      }
+      /* Level-cap trims, read off the trim record — an entry is
+         only read while the crop's count still stands where the
+         trim left it, so a count she has changed since is never
+         reported as trimmed. */
+      var countsNow = plantingCountsMap();
+      var trimByFac = {};
+      (plotTrimRecord || []).forEach(function(r){
+        if((countsNow[r.name] || 0) !== r.now) return;
+        (trimByFac[r.fac] = trimByFac[r.fac] || []).push(r);
+      });
+      Object.keys(trimByFac).sort().forEach(function(fac){
+        trimByFac[fac].forEach(function(r){
+          lines.push(plantName(r.name) + " stands at " + r.now + (r.now === 1 ? " plot" : " plots") + ", not " + (r.now + r.cut) + " — " + r.cut + (r.cut === 1 ? " plot was" : " plots were") + " trimmed to fit the " + fac + " level cap: only " + r.cap + " of your " + facCount(fac) + " " + fac + (facCount(fac) === 1 ? " plot stands" : " plots stand") + " at Lv " + r.lvl + " or above in Step 1, and a Lv " + r.lvl + " crop can only grow on those plots. Raise a " + fac + " plot's level in Step 1 (⇅ Split levels) to plant the full count");
+        });
+      });
+      if(!plan || (typeof standingOn !== "undefined" && standingOn)) return lines;
+      [["Farmland", plan.farmAvail, plan.field.farmUsed], ["Woodland", plan.woodAvail, plan.field.woodUsed]].forEach(function(cfg){
+        var fac = cfg[0], cap = cfg[1], usedOnce = cfg[2];
+        if(cap <= 0) return;
+        var need = 0;
+        Object.keys(combined).forEach(function(n){ if(ITEMS[n] && ITEMS[n].facility === fac) need += combined[n]; });
+        var idle = cap - need;
+        if(idle > 0){
+          if(trimByFac[fac] && trimByFac[fac].length){
+            lines.push(idle + " " + fac + (idle === 1 ? " plot stands" : " plots stand") + " idle — level cap: the plantings trimmed by the level cap (the trim line above) would have filled " + (idle === 1 ? "it" : "them") + ". A crop that fits the plots standing at their levels could still fill " + (idle === 1 ? "it" : "them") + " — add one in What you're growing");
+          } else {
+            lines.push(idle + " " + fac + (idle === 1 ? " plot stands" : " plots stand") + " idle — nothing assigned to fill " + (idle === 1 ? "it" : "them") + ": this plan calls for " + need + " of your " + cap + " " + fac + " plots. Add a crop in What you're growing or step a count up and " + (idle === 1 ? "it plants" : "they plant"));
+          }
+          return;
+        }
+        /* The whole need fills the land, but the one layout
+           cannot plant it all at once: the plots standing empty
+           in the field are waiting on climate zones. */
+        var idleOnce = cap - usedOnce;
+        if(idleOnce <= 0) return;
+        if((plan.notPlanted || []).some(function(u){ return u.facility === fac; })) return;
+        var held = (plan.remainder || []).filter(function(r){
+          if(r.facility !== fac) return false;
+          var B = layoutGroupOf(r.name).building;
+          return !!(B && plan.buildingCut && plan.buildingCut[B]);
+        });
+        if(held.length){
+          var bs = {};
+          held.forEach(function(r){ bs[layoutGroupOf(r.name).building] = true; });
+          lines.push(idleOnce + " " + fac + (idleOnce === 1 ? " plot stands" : " plots stand") + " empty in this layout — climate cover: " + held.map(function(r){ return plantName(r.name) + " ×" + r.left; }).join(", ") + " cannot plant at once because the " + Object.keys(bs).sort().join(" and ") + " zones are full at your Step 1 counts. They plant as harvests free the zones");
+        }
+      });
+      return lines;
+    }
     /* Strip line group 4: a facility in the plan with no Aniimo
        staffed. Read off the crew picks Step 6 itself shows (the
        mode on show, fitted the same way), so the strip and the
@@ -5852,7 +5930,7 @@
     }
     function planCheckIssues(){
       var lines = [];
-      [chainCheckLines, leftOutCheckLines, strategyDropLines, queuedCheckLines, plantingCheckLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines, standingCheckLines, goalCheckLines].forEach(function(fn){
+      [chainCheckLines, leftOutCheckLines, strategyDropLines, queuedCheckLines, plantingCheckLines, idlePlotLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines, standingCheckLines, goalCheckLines].forEach(function(fn){
         try { fn().forEach(function(l){ lines.push(l); }); } catch(e){ /* one check failing never silences the rest */ }
       });
       return lines;
@@ -9503,6 +9581,19 @@
        planner-calculated plantings first, then the counts she set
        herself, largest first, and the trim is named in a note. */
     var plotTrimNote = "";
+    /* The last trim's per-crop record, kept for Plan Check
+       (player's report, Dec 3, 2026): when a per-level cap trims
+       a planting — hers included — the trimmed count itself is
+       all the growing list ever shows afterwards, so without
+       this record the cut and its level-cap reason vanish the
+       moment the toast fades. One entry per trimmed crop:
+       { name, fac, cut, lvl, cap, now, userCut } — the level
+       whose cap bound, that cap, the count the trim left, and
+       whether any of the cut came off a count she set herself.
+       Rebuilt only when a trim actually cuts; the Plan Check
+       reader checks each entry against the crop's current
+       count, so an entry she has since changed is ignored. */
+    var plotTrimRecord = [];
     function plantingEntries(){
       var entries = [];
       var bb = basketBaseRuns();
@@ -9595,6 +9686,7 @@
     }
     function trimPlantingsToCaps(){
       var trimmed = [];
+      var trimDetail = [];
       ["Farmland", "Woodland"].forEach(function(fac){
         /* Every cap the land carries, tightest first (Nov 29,
            2026): the per-level caps from the highest row down —
@@ -9624,6 +9716,7 @@
               var cut = Math.min(e[key], excess);
               if(cut <= 0) return;
               applyPlotCut(e, cut);
+              trimDetail.push({ name:e.name, fac:fac, lvl:L, cap:cap, cut:cut, user:key === "user" });
               e[key] -= cut;
               excess -= cut;
               trimmed.push({ name:e.name, cut:cut, fac:fac });
@@ -9634,6 +9727,22 @@
         }
       });
       if(trimmed.length){
+        /* The Plan Check record: only cuts a per-level cap (Lv 2+)
+           made — a cut at the land's total can leave no plot idle,
+           but a level cap can, and it is the cut whose reason
+           (which level, how many plots stand there) would
+           otherwise be lost. */
+        var recAfter = plantingCountsMap();
+        var recBy = {};
+        trimDetail.forEach(function(d){
+          if(d.lvl <= 1) return;
+          var r = recBy[d.name];
+          if(!r){ r = recBy[d.name] = { name:d.name, fac:d.fac, cut:0, lvl:0, cap:0, now:0, userCut:false }; }
+          r.cut += d.cut;
+          if(d.lvl >= r.lvl){ r.lvl = d.lvl; r.cap = d.cap; }
+          if(d.user) r.userCut = true;
+        });
+        plotTrimRecord = Object.keys(recBy).map(function(n){ var r = recBy[n]; r.now = recAfter[n] || 0; return r; });
         var byName = {};
         trimmed.forEach(function(t){ byName[t.name] = (byName[t.name] || 0) + t.cut; });
         var parts = Object.keys(byName).sort().map(function(n){ return n + " −" + byName[n]; });
@@ -10559,6 +10668,28 @@
       var remainder = Object.keys(counts).filter(function(n){ return (planted[n] || 0) > 0 && (planted[n] || 0) < counts[n]; }).map(function(n){
         return { name:n, facility:ITEMS[n].facility, left:counts[n] - planted[n], total:counts[n] };
       }).sort(function(a, b){ return b.left - a.left || (a.name < b.name ? -1 : 1); });
+      /* Crops the layout could not plant AT ALL (player's report,
+         Dec 3, 2026): a crop whose count stands in the plan but
+         which got zero plots here — its climate building's zones
+         filled before its turn, or the land filled with the
+         plantings ahead of it — used to vanish from the layout
+         without a word: it is not in the remainder (that list
+         starts at one plot planted), not in unplaced (that list
+         is only for a land count of 0), and the readout below it
+         still claimed everything fitted. They are named now,
+         here and in Plan Check, with the reason told apart:
+         "climate" when its building's zones were cut full,
+         "land" when the land itself filled first. */
+      var notPlanted = [];
+      Object.keys(counts).forEach(function(n){
+        if((counts[n] || 0) <= 0 || (planted[n] || 0) > 0) return;
+        if(unplaced.some(function(u){ return u.name === n; })) return;
+        var grpN = null;
+        groups.forEach(function(g){ if(g.crops.indexOf(n) > -1) grpN = g; });
+        var BN = grpN ? grpN.info.building : null;
+        notPlanted.push({ name:n, facility:ITEMS[n].facility, count:counts[n], building:BN || null, reason:(BN && buildingCut[BN]) ? "climate" : "land" });
+      });
+      notPlanted.sort(function(a, b){ return b.count - a.count || (a.name < b.name ? -1 : 1); });
       /* Whole-plan grow time: everything in the layout grows side by
          side, so one planting takes as long as its slowest crop; a crop
          whose total passes the plots the layout gives it is replanted
@@ -10601,7 +10732,7 @@
         field.windmill = { own:wmOwn, covered:hasSL || wmOwn };
       }
       return {
-        field:field, planted:planted, remainder:remainder, unplaced:unplaced, notes:notes,
+        field:field, planted:planted, remainder:remainder, unplaced:unplaced, notPlanted:notPlanted, buildingCut:buildingCut, notes:notes,
         farmAvail:farmAvail, woodAvail:woodAvail, owned:owned,
         totalMins:totalMins, bottleneck:bottleneck, overField:remainder.length > 0
       };
@@ -11276,7 +11407,19 @@
         if(CLIM_BUILDINGS.indexOf(f) > -1) planC = Math.min(climateUsed ? (climateUsed[f] || 0) : 0, owned);
         else if(usedCounts && FAC_ANIIMO.some(function(fa){ return fa.facility === f; })) planC = Math.min(usedCounts[f] || 0, owned);
         else planC = (allNeed && allNeed[f]) || 0;
-        if(deployedCount(f, planC) > 0) return;
+        /* Out is out, however it got out (player's report, Dec 3,
+           2026): a facility counts as out on the plan's count, on
+           copies added by hand, OR on its Always Staffed pin.
+           deployedCount alone never sees the pin — pinned Mines
+           least of all, since pinned Mine copies ride the pick
+           list's tail and never enter mineExtra — so a Mine pinned
+           at 9 copies still landed in this list reading "Not out in
+           this plan · 0 copies working" while its block above
+           showed all 9 working and the Always crew counted them.
+           Every other surface in this layout already floors the
+           working count at the pin; this list does too now, so a
+           pinned facility never gets a row here. */
+        if(Math.max(deployedCount(f, planC), alwaysCount(f)) > 0) return;
         rows.push(f);
       }
       Object.keys(FAC_RV).forEach(function(f){ if(f !== "Farmland" && f !== "Woodland") consider(f); });
@@ -11331,7 +11474,7 @@
       plan.notes.forEach(function(n){ s += '<p class="totals" style="margin-top:10px">' + esc(n) + "</p>"; });
       if(plan.overField){
         s += '<p class="totals" style="margin-top:10px"><strong>Your whole plan needs more plots than one field holds, so plant it like this:</strong> set out the layout below, leave it running, and as each harvest comes in, replant the same layout until the whole-plan totals above are met. Still to grow after the first planting: ' + plan.remainder.map(function(x){ return esc(plantName(x.name)) + " ×" + fmt(x.left) + ' <span class="src">(' + x.facility + ")</span>"; }).join(" · ") + ".</p>";
-      } else if(!plan.unplaced.length){
+      } else if(!plan.unplaced.length && !(plan.notPlanted && plan.notPlanted.length)){
         s += '<p class="totals" style="margin-top:10px"><strong>Everything in your whole plan fits in this one layout.</strong> Plant the layout below and you are growing the whole plan at once.</p>';
       }
       if(f.windmill && !f.windmill.covered){
@@ -11376,6 +11519,13 @@
           return esc(plantName(u.name)) + " (" + fmt(u.count) + " " + u.facility + " plots)";
         }).join(" · ") + ". Your RV level allows 0 plots of their land, so there is nowhere to plant these until a higher RV opens them.</p>";
       }
+      if(plan.notPlanted && plan.notPlanted.length){
+        s += '<p class="totals" style="margin-top:10px"><span class="layout-warn">Not planted in this layout:</span> ' + plan.notPlanted.map(function(u){
+          return "<strong>" + esc(plantName(u.name)) + "</strong> ×" + fmt(u.count) + " " + u.facility + (u.count === 1 ? " plot" : " plots") + " — " + (u.reason === "climate"
+            ? "its " + esc(u.building) + " zones are full in this layout, so it plants as harvests free the zones (or add a " + esc(u.building) + " in Step 1)"
+            : "the " + u.facility + " filled with the plantings ahead of it, so it plants as harvests free plots");
+        }).join(" · ") + ".</p>";
+      }
       return s;
     }
 
@@ -11390,7 +11540,7 @@
       lines.push("Estimated growing time in all: about " + fmtDur(plan.totalMins) + ". Basis: everything in the layout grows side by side, so one planting takes as long as its slowest crop (most crops 40 minutes, Wheat 4 minutes, Potato and Willow Wood 10 minutes 40 seconds); a crop whose total passes the plots the layout gives it is replanted into the same layout as its harvests come in, each replanting adding its grow time again, and the crops run side by side, so the whole plan takes as long as the longest of those chains" + (plan.bottleneck ? " (here, " + plan.bottleneck + ")" : "") + ".");
       plan.notes.forEach(function(n){ lines.push(n); });
       if(plan.overField) lines.push("Your whole plan needs more plots than one field holds: plant the layout below, leave it running, and as each harvest comes in, replant the same layout until the whole-plan totals are met. Still to grow after the first planting: " + plan.remainder.map(function(x){ return plantName(x.name) + " x" + x.left + " (" + x.facility + ")"; }).join("; ") + ".");
-      else if(!plan.unplaced.length) lines.push("Everything in your whole plan fits in this one layout.");
+      else if(!plan.unplaced.length && !(plan.notPlanted && plan.notPlanted.length)) lines.push("Everything in your whole plan fits in this one layout.");
       var hasPlots = f.entries.some(function(e){ return e.farm + e.wood > 0; });
       if(hasPlots || f.hammock || f.windmill){
         lines.push("");
@@ -11416,6 +11566,7 @@
           " Only the buildings out here are staffed in the crew, 1 Aniimo per building out, so a building that stays in costs no Aniimo.");
       }
       if(plan.unplaced.length) lines.push("Not in the layout: " + plan.unplaced.map(function(u){ return plantName(u.name) + " (" + u.count + " " + u.facility + " plots)"; }).join("; ") + ". The Step 1 plot count for that land is 0.");
+      if(plan.notPlanted && plan.notPlanted.length) lines.push("Not planted in this layout: " + plan.notPlanted.map(function(u){ return plantName(u.name) + " x" + u.count + " " + u.facility + (u.count === 1 ? " plot" : " plots") + " — " + (u.reason === "climate" ? "its " + u.building + " zones are full in this layout; it plants as harvests free the zones (or add a " + u.building + " in Step 1)" : "the " + u.facility + " filled with the plantings ahead of it; it plants as harvests free plots"); }).join("; ") + ".");
       return lines;
     }
 
