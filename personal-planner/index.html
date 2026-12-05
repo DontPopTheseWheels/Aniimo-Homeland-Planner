@@ -765,7 +765,7 @@
       <!-- ================= WHAT YOU'RE GROWING ================= -->
       <section id="growing">
         <div class="sec-head"><span class="sec-num">After Step 4</span><h2>🌱 What You're Growing</h2></div>
-        <p class="sec-sub">Every crop on <strong>one panel, with one count</strong>: the crops your basket needs, the crops your strategy plan adds, and any crops you plant by hand are already added together on the crop's panel — never two lists with two different numbers for the same crop — with <strong>one set of totals</strong> for all of them together, held against your Step 1 Farmland and Woodland counts. Every crop has a panel, planted or not: a panel at 0 grows nothing, and stepping it up plants that crop yourself. Set how many plots of each you grow with its panel's − and + buttons (or type the number between them): <strong>your number wins</strong> over the planner's count — that one count drives the basket plan, the strategy plan, the layout in Step 5, Plan Check and your crew, and they all rebuild from your counts on the spot. <strong>The caps are hard:</strong> plantings can never pass your Step 1 counts — and each crop is also capped by the plots at its own level: a crop only grows on a plot at its level or above, so with Woodland split 8 at Lv 6 + 10 at Lv 5, a Lv 6 crop like Cocoa caps at 8 plots even though you have 18 Woodland in all. + stops at the cap, a typed number over it is set to the most that fits, and lowering a Step 1 land count (or a plot level in a split) below what's planted trims the plantings over the new cap (the planner's own plantings first, then yours, largest first) and names every cut in a note beside the totals. <strong>No auto-fill:</strong> when you lower a crop count, the plots you free stay <strong>empty</strong> for you to assign — the planner never moves them into other crops, and no other crop's number changes unless you change it. What it would have planted on the freed plots is written on the crop's panel as a 💡 <strong>suggestion</strong> instead — words only, never planted, never counted — and it takes effect only if you tap <strong>Plant</strong> on the suggestion or step the crop up yourself. Your counts live only while this page is open.</p>
+        <p class="sec-sub">Every crop on <strong>one panel, with one count</strong>: the crops your basket needs, the crops your strategy plan adds, and any crops you plant by hand are already added together on the crop's panel — never two lists with two different numbers for the same crop — with <strong>one set of totals</strong> for all of them together, held against your Step 1 Farmland and Woodland counts. Every crop has a panel, planted or not: a panel at 0 grows nothing, and stepping it up plants that crop yourself. Set how many plots of each you grow with its panel's − and + buttons (or type the number between them): <strong>your number wins</strong> over the planner's count — that one count drives the basket plan, the strategy plan, the layout in Step 5, Plan Check and your crew, and they all rebuild from your counts on the spot. <strong>The caps are hard:</strong> plantings can never pass your Step 1 counts — and each crop is also capped by the plots at its own level: a crop only grows on a plot at its level or above, so with Woodland split 8 at Lv 6 + 10 at Lv 5, a Lv 6 crop like Cocoa caps at 8 plots even though you have 18 Woodland in all. + stops at your maximum allowed. A number you type stands exactly as typed: if it passes your maximum allowed, Plan Check names it with the maximum — your number is never rewritten, trimmed or moved into another crop to make it fit. Lowering a Step 1 land count (or a plot level in a split) below what's planted still trims the plantings over the new cap — the planner's own plantings only, first and largest first, every cut named in a note beside the totals; a number you set by hand is never the one trimmed. <strong>No auto-fill:</strong> when you lower a crop count, the plots you free stay <strong>empty</strong> for you to assign — the planner never moves them into other crops, and no other crop's number changes unless you change it. What it would have planted on the freed plots is written on the crop's panel as a 💡 <strong>suggestion</strong> instead — words only, never planted, never counted — and it takes effect only if you tap <strong>Plant</strong> on the suggestion or step the crop up yourself. Your counts live only while this page is open.</p>
         <div id="growingOut"></div>
 
         <div id="layoutManualOut"></div>
@@ -996,10 +996,11 @@
           <li><strong>Level variants:</strong> where the book lists an item at several levels with bigger yields, there is <strong>one entry per item at its base level and base yield</strong>, so plans never come up short. Where two different items share ingredients without the Premium pattern (Wind Chime / Advanced Wind Chime, Lemon Incense / Advanced Lemon Incense), both are listed separately and say so.</li>
           <li><strong>Flagged in the audit, never guessed:</strong> (1) Captain Spud has no climate tag — it wasn't in the verified in-game survey. (2) The book lists no prices or blurbs, so none were invented for the additions.</li>
           <li><strong>Every change counts everywhere — a full source-by-consumer audit (player's standing rule, Dec 3, 2026):</strong> her rule, stated after the day's fixes kept turning out to be one defect in different clothes: a change made anywhere in the planner must be recognised and counted by every part of the planner that depends on it, adjusting the plan on the spot, no reload. The audit walked every change source — Step 1 counts, levels, split-level groups, module levels and climate counts; the basket; goal toggles and goal order; the strategy choice; Step 5 hand picks on plan copies; hand-added facilities and copies; Always Staffed pins; hand-added and hand-changed crop counts, Quick-named plantings included; the E-Mode per-copy checklist; Mine picks; the Standing Orders switch — against every consumer: the chain-gap and chain-blocked verdicts, Plan Check, the Step 4 strategy plan, Step 5 assignments, Standing Orders, the power call and E-Mode picture, crew and team picks, the Suggested Layout, Buy Next, and the copied plan texts. Most pairs already held (the basket, goals, strategy, plot steppers, per-copy picks and Mine picks all rebuild their readers on the spot, and today's earlier fixes — chain gaps reading the resolved picks, the add-a-facility list reading the pins, Quick aliases, the Plan Check signature — were re-verified, not regressed: a Mine pinned at 1 reads “1 working · 1 Always pinned” on its Step 5 block, and the Always crew total moves the plan crew to make room). Three consumers were still reading stale or partial state, all fixed: <strong>(1) Step 4's own power line ignored the E-Mode checklist and the Step 1 power counts.</strong> The strategy plan rebuilds only when its input signature changes, and that signature covered neither her per-copy E-Mode picks nor the storage / generator / pole counts: unchecking every suggested copy left Step 4 still printing “22 of the 22 suggested copies are in E-Mode” while the Power panel beside it said no grid, and stepping the Generator count down left Step 4 calling for two generators she no longer counted. The signature now signs the checklist picks, those counts, the split-level groups, copies added or taken away by hand, climate copies taken away, and the Always pins, so Step 4 rebuilds on any of them — verified live: uncheck-all now turns both plans' power lines to “your picks — no grid”, and one fewer Generator re-calls Step 4 at 960 power against the one generator's 1,000, 16 suggested copies in place of 20. <strong>(2) Standing Orders was invisible to the rest of the planner.</strong> Its switch state and helpers were declared inside the page's init block, so every hook the planner reads them through — all typeof-guarded — saw them as undefined and never fired: the panel repainted only when its own switch flipped and then sat on that plan, Plan Check never carried the standing lines and never dropped the idle-plot lines while standing was on, Step 5's resolvers never read the standing assignments, and neither the layout nor the Suggested Layout ever drew the standing fields. The switch state now lives at the top level and the helpers are published there, so the whole planner reads them: verified live — flipping the switch on removes the idle-plot lines and brings the standing line into Plan Check, and removing the basket recipe afterwards empties the standing panel on the spot, no switch flip needed. <strong>(3) The caches behind Plan Check did not sign the switch itself:</strong> the chain-gap, chain-blocked, Plan Check and standing caches all key on one signature, and it now includes the Standing Orders switch, so no verdict computed under one mode can be served under the other. Baseline and final page-error audits for this round: zero page errors before and after.</li>
-          <li><strong>One total per crop — the growing lists merged (player's rule, Dec 3, 2026):</strong> her words: "each thing no matter what part of the planner it comes from gets one total." Her screenshots showed why: she set Magic Pumpkin 17, Cocoa 15, Cotton 3, Quick Rice 2 and Cranberry 3 in the growing lists, and "Your whole plan, in all" and the layout zones planted different numbers (Magic Pumpkin 12, Cocoa 17, Cotton 1, Quick Rice 1) with nothing saying so. Two defects, both fixed. <strong>(1) Three lists, three numbers.</strong> What You're Growing kept a basket list, a strategy-plan list and a hand-added list, each with its own count for the same crop, and the totals re-added them into a number she never set; with Standing Orders on, the totals and layout swapped in the standing field split — a fourth set of numbers — while her rows kept hers. The three lists — and the separate "Add extra crops by hand" picker, a fourth place a count could be set — are now ONE panel grid (her design call, Dec 3, 2026): every crop has a panel, Farmland crops first, then Woodland, showing its one count (the portions added together, 0 included) with one stepper set, its climate note, and its harvest line while planted; planted panels stand out in the crop's layout-board colours, zero panels stay muted, and a line over each land's panels totals it against her Step 1 cap. A change on a panel peels the strategy plan's share first, then the basket's, then her hand picks. The plan totals, the summary chips, the layout zones, Plan Check and the copied plan text all derive from that same counts map — the totals no longer sum the old groups separately. <strong>(2) Standing Orders re-split her counts away.</strong> The standing field allocation now plants any crop whose combined count she changed — stepped, typed, zeroed or added by hand — FIRST, at exactly her count, and the chain-proportion split fills only the plots she has not claimed; a set count the Step 1 plot levels cannot fit is cut to what fits and named in Plan Check, never silently re-split. The cap-trim note also survives the re-render now (it is keyed to the trimmed planting state), so a trim can no longer happen with the note wiped before the final paint.</li>
+          <li><strong>One total per crop — the growing lists merged (player's rule, Dec 3, 2026):</strong> her words: "each thing no matter what part of the planner it comes from gets one total." Her screenshots showed why: she set Magic Pumpkin 17, Cocoa 15, Cotton 3, Quick Rice 2 and Cranberry 3 in the growing lists, and "Your whole plan, in all" and the layout zones planted different numbers (Magic Pumpkin 12, Cocoa 17, Cotton 1, Quick Rice 1) with nothing saying so. Two defects, both fixed. <strong>(1) Three lists, three numbers.</strong> What You're Growing kept a basket list, a strategy-plan list and a hand-added list, each with its own count for the same crop, and the totals re-added them into a number she never set; with Standing Orders on, the totals and layout swapped in the standing field split — a fourth set of numbers — while her rows kept hers. The three lists — and the separate "Add extra crops by hand" picker, a fourth place a count could be set — are now ONE panel grid (her design call, Dec 3, 2026): every crop has a panel, Farmland crops first, then Woodland, showing its one count (the portions added together, 0 included) with one stepper set, its climate note, and its harvest line while planted; planted panels stand out in the crop's layout-board colours, zero panels stay muted, and a line over each land's panels totals it against her Step 1 cap. A count she sets on a panel is an absolute pin (see the pin rule below): the number itself, never a share peeled off a plan count. The plan totals, the summary chips, the layout zones, Plan Check and the copied plan text all derive from that same counts map — the totals no longer sum the old groups separately. <strong>(2) Standing Orders re-split her counts away.</strong> The standing field allocation now plants any crop whose combined count she changed — stepped, typed, zeroed or added by hand — FIRST, at exactly her count, and the chain-proportion split fills only the plots she has not claimed; a set count the Step 1 plot levels cannot fit is cut to what fits and named in Plan Check, never silently re-split. The cap-trim note also survives the re-render now (it is keyed to the trimmed planting state), so a trim can no longer happen with the note wiped before the final paint.</li>
           <li><strong>The panel grid's missing helpers — the freeze behind the screenshots above (repair, Dec 3, 2026):</strong> the merged grid called three helpers that were never defined — the planted panels' harvest line and the Quick-pair note's two tests — so the first render with any crop planted stopped dead halfway: the facility blocks (written earlier in the same pass) and the Suggested Layout (redrawn from the basket change itself) kept updating, while What You're Growing, the whole-plan totals, the layout zones and Plan Check sat frozen at the last all-zero paint, and her edits registered underneath with nothing on those surfaces moving. That is the exact shape of her report — the numbers changed in some places and not others, with nothing saying why. The helpers are defined now, beside the grid; the layout's Copy and Download buttons and the Standing Orders copy/download buttons called three more helpers that were likewise missing (the layout plan text wrapper, and the shared copy/download helpers) and those are defined too. Verified live after the repair: with a basket planted, setting a panel count by typing and by stepper repainted the panel, the land totals, the whole-plan totals, the layout and Plan Check in the same pass.</li>
           <li><strong>No auto-fill — her numbers, her choice (player's rule, Dec 4, 2026):</strong> her words: "as I was changing numbers it would auto put them in other crops… the user should be able to pick where the extra crops go — no auto filling", and "yeah, Woodland keeps trying to force numbers". The strategy plan's spare-plot passes (the Wood Blocks trees, the Whimsy crops, Max Event Crops and the plant-and-sell money filler) budgeted their land from the basket plan WITH her reductions applied, so every plot she freed by lowering a crop — a basket tree on Woodland above all — was planted into another crop on the next rebuild; the Standing Orders field allocation refilled freed plots the same way with its event-crop and money-crop fills; and the chain check silently added plantings of its own into the growing list when a hand-set recipe's chain was missing a crop. The rule now: the passes budget against the plans WITHOUT her reductions, and the plots her edits free are held out of that budget — they stay empty for her to assign, and no other crop's count moves unless she moves it; everything she did not free plants exactly as before. What the passes would have planted on the held plots is not hidden: the same passes run once more over just those plots in suggestion mode, and the result stands on the crop's panel in What You're Growing as a 💡 suggestion — words only, never planted, never counted in any total — taking effect only if she taps Plant on the suggestion or steps the crop up herself. The chain check's plantings became suggestions the same way, and the strategy plan's notes name the held plots and what was suggested for them.</li>
           <li><strong>A need is not a planting — Premium Potato Soup (player's catch, Dec 4, 2026):</strong> both Blazing Stove copies stood "for the plan" on Premium Potato Soup while Potato grew 0 plots and her Farmland stood 38 of 38 with her own counts. Two leaks let an uncovered recipe onto copies. (1) The chain check judged a crop covered when the plan's gross merely NEEDED it — the expansion's requirement amounts — even when the final plantings grew none of it; coverage for a grow ingredient is now judged on the final growing counts only (her hand-set numbers included, Quick Formula plantings counting as their crop, as before), so the soup is left out and Plan Check names the exact missing link: "Premium Potato Soup left out — Potato: not grown in this plan — no Farmland planting grows it". (2) The Step 5 copy fill's last-resort fallback ended in the first available recipe, quietly resurrecting a left-out recipe when it was a facility's only plan product; the fallback now ends at Off — a copy with nothing actively covered to run stands idle, in the batch assignments, the added-copy defaults and the Standing Orders picks alike.</li>
+          <li><strong>Absolute pins — her number is the number (player's rule, Dec 4, 2026):</strong> her words: "it needs to not auto change numbers and let the user do it as long as they are within there maximum aloud". Her screen recording showed why the no-auto-fill fix was not enough: Cocoa stood at 17, she set it to 10, then 8 — and the panel's own "planner counted" note slid 17 → 14 → 12 under her edits, because her number was stored as differences against plan counts both engines re-derive on every rebuild. One click on Quick Coconut's + then moved Quick Coconut +2 AND her set Cocoa −2 in the same pass: the re-derived Scorching split shifted, and her stored differences rode the new bases to numbers she never set. The rule now: a count she sets on a panel is stored as the number itself — an absolute pin. Neither plan engine reads pins, so no rebuild, basket scaling, goal pass, zone packing or Standing Orders split can re-derive a base under her number; every surface that shows or judges a count — the panels, the land totals, the layout, Plan Check, the chain verdicts, the standing fields — reads the pin through the one totals. Editing one crop changes that crop's number and no other: freed plots stay empty, and a land may sit below its cap. The only bound on her number is her maximum allowed — the Step 1 land total and the plots at the crop's level or above: a pin over that maximum is named in Plan Check with the maximum, never trimmed, rewritten or absorbed into another crop. The ↺ reset on a pinned panel takes the pin off and the planner's count stands again. Three sibling defects fell with the same root. <strong>(1) Chain verdicts read portions, not totals:</strong> Magic Pumpkin stood at 10 on its panel while the chain check called it "set to 0" — it read the basket plan's per-portion target, the share the old peel order had left in that one plan; the verdict now judges a pinned crop at its pin, so Magic Pumpkin Cake, Honey-Glazed Pumpkin Cup and Gleam Fruit Nectar judge their chains against the counts she actually set. <strong>(2) Two panels for one crop:</strong> Rice and Quick Rice stood as separate panels with separate counts (0 and 3) — a Quick Formula entry is its base crop, so the counts are merged under the base crop everywhere and the Quick entry gets no panel of its own; the same merge ends the double count that let Quick-keyed plantings eat the level caps twice. <strong>(3) + greyed below the maximum:</strong> panel room was judged on the batch portions map — in Standing Orders mode a different, fuller set of numbers than the panels display — so + stood disabled while her lands stood below their caps; room is now judged on the very counts the panels display, and the planner's own fills and suggestions reserve nothing against her, so + stays live all the way to the true cap on both lands, in batch mode and standing mode alike.</li>
         </ul>
         <p>Companion pages: the Aniimo Master Guide and the Aniimo Quick-Reference Graphics carry the combat, traits, RV Parks and myth-busting reference that this planner builds on.</p>
       </footer>
@@ -3303,12 +3304,26 @@
       if(!it || it.kind !== "grow") return null;
       var fac = it.facility;
       if(fac !== "Farmland" && fac !== "Woodland") return null;
+      /* A planting stands at its Quick Formula's row level
+         whenever the formula is live for her: the one-total
+         counts key plantings by the base crop, but the plots
+         they stand on are the formula's row (Quick Rice takes a
+         Farmland Lv 6 plot, not a Lv 3 one) — the same judgement
+         the fill passes make with quickFormFor. Judging the
+         merged count at the base row instead would understate
+         the high-row usage and overstate the room left. */
+      function lvlOf(n){
+        var ci = ITEMS[n];
+        if(!ci) return 0;
+        var q = (typeof quickFormFor === "function") ? quickFormFor(n) : null;
+        return q && ITEMS[q] ? ITEMS[q].lvl : ci.lvl;
+      }
       var best = null;
-      for(var L = 1; L <= Math.max(1, it.lvl); L++){
+      for(var L = 1; L <= Math.max(1, lvlOf(name)); L++){
         var used = 0;
         Object.keys(counts || {}).forEach(function(n){
           var ci = ITEMS[n];
-          if(ci && ci.facility === fac && ci.lvl >= L) used += counts[n] || 0;
+          if(ci && ci.facility === fac && lvlOf(n) >= L) used += counts[n] || 0;
         });
         var cap = plotsAtOrAbove(fac, L);
         var room = cap - used;
@@ -5143,7 +5158,13 @@
        the other mode. */
     function planCheckSig(){
       try {
-        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {}), (typeof facExtra !== "undefined" ? facExtra : {}), (typeof mineExtra !== "undefined" ? mineExtra : {}), (typeof climRemoved !== "undefined" ? climRemoved : {}), (typeof standingOn !== "undefined" ? !!standingOn : false)]);
+        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {}), (typeof facExtra !== "undefined" ? facExtra : {}), (typeof mineExtra !== "undefined" ? mineExtra : {}), (typeof climRemoved !== "undefined" ? climRemoved : {}), (typeof standingOn !== "undefined" ? !!standingOn : false)]) + "|pins:" + JSON.stringify(typeof growPins !== "undefined" ? growPins : {});
+        /* Her pins are signed HERE, not in bpInputSignature: the
+           strategy plan must NOT rebuild when she sets a number
+           (its re-derivation is what used to move her numbers),
+           but every cache keyed on this signature — Plan Check,
+           the chain verdicts, the standing plan — must rebuild,
+           because they all read her pinned counts. */
       } catch(e){
         return basket.map(function(b){ return b.name; }).join(",") + "|" + Object.keys(facCounts).map(function(f){ return f + facCounts[f] + "/" + facLevels[f]; }).join(",");
       }
@@ -5214,6 +5235,25 @@
       var userPlots = {};
       var bp = computePlan();
       (bp.userPlots || []).forEach(function(u){ userPlots[u.name] = u; });
+      /* Her absolute pins judge as the numbers she set (player's
+         catch, Dec 4, 2026): Magic Pumpkin stood at 10 on its
+         panel while this judge read the basket plan's per-portion
+         target for it — the share of her count the old peel order
+         had left in that one plan, which was 0 — and reported
+         "your planting count for it is set to 0". A pinned crop's
+         entry here is the pin itself: its plots, its harvest
+         (pin × yield) and the basket chain's need for it, the
+         same number its panel shows and every other surface
+         reads. */
+      if(typeof growPins !== "undefined"){
+        var rawG = null;
+        Object.keys(growPins).forEach(function(n){
+          var it = ITEMS[n];
+          if(!it || it.kind !== "grow") return;
+          if(!rawG) rawG = computePlanRaw();
+          userPlots[n] = { name:n, plots:growPins[n], harvest:growPins[n] * (effYld(it) || 0), need:(rawG.gross && rawG.gross[n]) || (userPlots[n] ? userPlots[n].need : 0) };
+        });
+      }
       return {
         gross: combinedGrossMap(),
         plantings: plantings, woodPlantings: woodPlantings,
@@ -5812,6 +5852,37 @@
       });
       return lines;
     }
+    /* Her absolute pins, named where they stand (player's rule,
+       Dec 4, 2026): the only bound on a number she sets is her
+       maximum allowed — the land's Step 1 total and the plots at
+       the crop's level or above. A pin over that maximum is
+       named here, with the maximum; her number is never trimmed,
+       rewritten or absorbed into another crop to make it fit. A
+       pin under what the basket chain needs is named too —
+       judged on the pin itself, not on a portion of it. This is
+       its own Plan Check group, listed FIRST, because the strip
+       shows only the first 15 issues: a line about HER number
+       must never be the one folded into "…and N more". */
+    function pinCheckLines(){
+      var lines = [];
+      if(typeof growPins === "undefined") return lines;
+      var countsMap = plantingCountsMap();
+      var pinRawGross = null;
+      Object.keys(growPins).sort().forEach(function(n){
+        var it = ITEMS[n];
+        if(!it || it.kind !== "grow") return;
+        var pin = growPins[n];
+        var others = {};
+        Object.keys(countsMap).forEach(function(k){ if(k !== n) others[k] = countsMap[k]; });
+        var maxAllowed = cropLevelRoom(n, others);
+        if(pin > maxAllowed) lines.push(n + ": you set " + pin + (pin === 1 ? " plot" : " plots") + " in What you're growing, over its maximum allowed " + maxAllowed + " — the bound is your Step 1 " + it.facility + " total and the plots standing at Lv " + it.lvl + " or above. Your number stands exactly as you set it: nothing trims it and nothing moves it into another crop. Lower it, or raise the " + it.facility + " count or its plot levels in Step 1, to plant it all.");
+        if(!pinRawGross) pinRawGross = computePlanRaw().gross || {};
+        var needG = pinRawGross[n] || 0;
+        if(pin === 0 && needG > 0) lines.push(n + ": your planting count is 0, but the basket chain needs about " + fmt(Math.ceil(needG - 1e-9)) + " — nothing of it will grow");
+        else if(pin > 0 && needG > 0 && pin * (effYld(it) || 0) < needG - 1e-9) lines.push(n + ": your count grows about " + fmt(pin * (effYld(it) || 0)) + " per planting, less than the " + fmt(Math.ceil(needG - 1e-9)) + " the basket chain needs — the chain will be short of it");
+      });
+      return lines;
+    }
     /* Strip line group 4: a facility in the plan with no Aniimo
        staffed. Read off the crew picks Step 6 itself shows (the
        mode on show, fitted the same way), so the strip and the
@@ -6010,7 +6081,7 @@
     }
     function planCheckIssues(){
       var lines = [];
-      [basketChainLines, chainBlockLines, chainCheckLines, queuedCheckLines, plantingCheckLines, idlePlotLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines, mixGoalCheckLines, strategyDropLines, (typeof standingCheckLines === "function" ? standingCheckLines : function(){ return []; })].forEach(function(fn){
+      [pinCheckLines, basketChainLines, chainBlockLines, chainCheckLines, queuedCheckLines, plantingCheckLines, idlePlotLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines, mixGoalCheckLines, strategyDropLines, (typeof standingCheckLines === "function" ? standingCheckLines : function(){ return []; })].forEach(function(fn){
         try { fn().forEach(function(l){ lines.push(l); }); } catch(e){ /* one check failing never silences the rest */ }
       });
       return lines;
@@ -10590,6 +10661,25 @@
     var layoutPicks = {};   /* crop name -> plot count she set (Add starts at 1 plot; the count is hers to change with the steppers on the crop's picker card itself, or on its row in "Your extra crops, added by hand" below — both write this same map) */
     var layoutAutoAdj = {}; /* crop name -> plots added to or taken off the basket's own count */
     var layoutBpAdj = {};   /* crop name -> plots added to or taken off the best plan's own count */
+    /* Her ABSOLUTE PINS (player's rule, Dec 4, 2026): crop name ->
+       the count she set on its What You're Growing panel, stored
+       as the number itself — never as a difference against a plan
+       count. Her words: "it needs to not auto change numbers and
+       let the user do it as long as they are within there maximum
+       aloud". The old encoding stored her number as per-portion
+       deltas (layoutAutoAdj / layoutBpAdj) against plan bases
+       both engines re-derive on every rebuild, so the base
+       drifting under a fixed delta moved her number — and one
+       crop's edit re-derived its zone-mates' splits with it (her
+       screen recording, Dec 4, 2026: one Quick Coconut + click
+       moved Quick Coconut +2 and her set Cocoa −2 in the same
+       pass). A pin is read at the planting layer only — through
+       growPortions, plantingEntries and combinedLayoutCounts —
+       and the two plan engines never read it, so no rebuild,
+       scaling, pass or split can move a pinned number, and
+       editing one crop cannot move any other crop's count. The
+       panel's ↺ reset takes a pin off; Start fresh clears them. */
+    var growPins = {};
     /* The no-auto-fill ledger (player's rule, Dec 4, 2026): plots
        she frees by stepping hand-planted crops (layoutPicks) down,
        per land, accumulated by findBestPlan against prevPickSums
@@ -10606,9 +10696,22 @@
        largest value that fits (see wireAdjButtons). When a change —
        above all lowering a Step 1 Farmland or Woodland count — would
        strand plantings over the new cap, the excess is trimmed here:
-       planner-calculated plantings first, then the counts she set
-       herself, largest first, and the trim is named in a note. */
+       planner-calculated plantings first, then her unpinned hand
+       counts, largest first, and the trim is named in a note. Her
+       ABSOLUTE PINS are never trimmed (Dec 4, 2026): a pin left
+       standing over its maximum by a Step 1 change is named in
+       Plan Check with the maximum instead. */
     var plotTrimNote = "";
+    /* The trimmer answers Step 1 changes and nothing else
+       (player's rule, Dec 4, 2026): it runs only when the caps
+       themselves moved — a land count or a split level. A plan
+       rebuild or one of her hand-set numbers can never trigger
+       it, so an over-max pin displaces NOTHING: the totals read
+       over, and Plan Check names the pin with its maximum. */
+    var trimCapSig = null;
+    function capsSignature(){
+      return JSON.stringify([facCount("Farmland"), facCount("Woodland"), facSplit]);
+    }
     /* The trim note is keyed to the planting state it produced
        (Dec 3, 2026): a plot change re-renders the layout more than
        once, and the old flow cleared the note in the first render,
@@ -10619,19 +10722,28 @@
     var plotTrimSig = null;
     function plantingSig(){ return JSON.stringify(plantingCountsMap()); }
     function plantingEntries(){
+      /* Built from growPortions, so the entries ARE the one
+         totals: one entry per portion for an unpinned crop, and
+         a single "pin" entry — her absolute number, nothing
+         added, nothing peeled — for a pinned one. Names are
+         canonical: a Quick Formula entry's plantings fold into
+         its base crop (one crop, one count), so no surface can
+         ever count the same plots twice under two names. */
       var entries = [];
-      var bb = basketBaseRuns();
-      Object.keys(bb).forEach(function(n){
-        var c = bb[n] + (layoutAutoAdj[n] || 0);
-        if(c > 0) entries.push({ name:n, src:"basket", count:c, base:bb[n] });
+      var bases = growBases();
+      var seen = {};
+      [bases.bk, bases.bp, layoutAutoAdj, layoutBpAdj, layoutPicks, growPins].forEach(function(src){
+        Object.keys(src).forEach(function(n){ seen[quickBaseFor(n) || n] = true; });
       });
-      var pb = bpBaseRuns();
-      Object.keys(pb).forEach(function(n){
-        var c = pb[n] + (layoutBpAdj[n] || 0);
-        if(c > 0) entries.push({ name:n, src:"bp", count:c, base:pb[n] });
-      });
-      Object.keys(layoutPicks).forEach(function(n){
-        if(layoutPicks[n] > 0) entries.push({ name:n, src:"manual", count:layoutPicks[n], base:0 });
+      Object.keys(seen).forEach(function(n){
+        var p = growPortions(n, bases);
+        if(p.pin !== null){
+          if(p.pin > 0) entries.push({ name:n, src:"pin", count:p.pin, base:p.planner });
+          return;
+        }
+        if(p.bk > 0) entries.push({ name:n, src:"basket", count:p.bk, base:p.bkBase });
+        if(p.bp > 0) entries.push({ name:n, src:"bp", count:p.bp, base:p.bpBase });
+        if(p.mn > 0) entries.push({ name:n, src:"manual", count:p.mn, base:0 });
       });
       return entries;
     }
@@ -10661,23 +10773,36 @@
        for the same crop side by side: there is ONE row per crop with
        ONE count — the portions already added together — and that
        count is the number the plan totals, the layout zones, Plan
-       Check and the copied plan text all read. The portions still
-       exist underneath (they are what the two plan engines read),
-       stacked hand picks at the bottom, the basket's share, then
-       the strategy plan's share on top; her stepper on the merged
-       row sets the total, and the change peels or fills from the
-       top — strategy share first, then the basket's, then her hand
-       picks — so the basket's guaranteed plantings move last. */
+       Check and the copied plan text all read. A crop and its Quick
+       Formula entry are one crop under this rule (Quick Rice IS
+       Rice, planted by formula — same seed, same plot): every
+       count below is keyed by the base crop, with any Quick-keyed
+       planting folded in, so the two names can never carry two
+       totals or count the same plots twice against the caps (her
+       screenshots, Dec 4, 2026: two "Quick Rice" panels, one at 0
+       and one at 3).
+       And a count she sets on the merged row is an ABSOLUTE PIN
+       (player's rule, Dec 4, 2026 — see growPins above): the
+       portions collapse and the total IS her number, exactly,
+       whatever either plan re-derives underneath. */
     function growBases(){ return { bk: basketBaseRuns(), bp: bpBaseRuns() }; }
     function growPortions(n, bases){
       bases = bases || growBases();
-      var bkBase = bases.bk[n] || 0, bpBase = bases.bp[n] || 0;
+      var qb = quickBaseFor(n);
+      if(qb) n = qb;
+      var qf = (typeof QUICK_FORM_OF !== "undefined") ? QUICK_FORM_OF[n] : null;
+      function from(map){ return (map[n] || 0) + (qf ? (map[qf] || 0) : 0); }
+      var bkBase = from(bases.bk), bpBase = from(bases.bp);
+      var pin = (typeof growPins !== "undefined" && growPins[n] !== undefined) ? growPins[n] : null;
+      if(pin !== null){
+        return { bkBase:bkBase, bpBase:bpBase, planner:bkBase + bpBase, bk:0, bp:0, mn:pin, hasBk:bkBase > 0, hasBp:bpBase > 0, pin:pin };
+      }
       return {
         bkBase: bkBase, bpBase: bpBase, planner: bkBase + bpBase,
-        bk: bkBase > 0 ? Math.max(0, bkBase + (layoutAutoAdj[n] || 0)) : 0,
-        bp: bpBase > 0 ? Math.max(0, bpBase + (layoutBpAdj[n] || 0)) : 0,
-        mn: layoutPicks[n] || 0,
-        hasBk: bkBase > 0, hasBp: bpBase > 0
+        bk: bkBase > 0 ? Math.max(0, bkBase + from(layoutAutoAdj)) : 0,
+        bp: bpBase > 0 ? Math.max(0, bpBase + from(layoutBpAdj)) : 0,
+        mn: from(layoutPicks),
+        hasBk: bkBase > 0, hasBp: bpBase > 0, pin: null
       };
     }
     function growTotal(n, bases){ var p = growPortions(n, bases); return p.bk + p.bp + p.mn; }
@@ -10685,47 +10810,61 @@
        totals, the layout and the copied text already read. */
     function growCountsMap(){
       var bases = growBases(), seen = {}, map = {};
-      [bases.bk, bases.bp, layoutAutoAdj, layoutBpAdj, layoutPicks].forEach(function(src){
-        Object.keys(src).forEach(function(n){ seen[n] = true; });
+      [bases.bk, bases.bp, layoutAutoAdj, layoutBpAdj, layoutPicks, growPins].forEach(function(src){
+        Object.keys(src).forEach(function(n){ seen[quickBaseFor(n) || n] = true; });
       });
       Object.keys(seen).forEach(function(n){ var t = growTotal(n, bases); if(t > 0) map[n] = t; });
       return map;
+    }
+    /* The counts the panels actually display — the one totals
+       above, swapped for the standing field counts while Standing
+       Orders is on. Room and steppers judge against THIS map, so
+       what she sees is what she can add to. */
+    function displayedCountsMap(){
+      var m = growCountsMap();
+      if(typeof standingCombinedCounts === "function") m = standingCombinedCounts(m);
+      return m;
     }
     /* Crops the plans plant that she has set to 0 in all: kept
        visible in the merged list's strip so they are never lost. */
     function growZeroedCrops(){
       var bases = growBases(), seen = {};
-      [bases.bk, bases.bp].forEach(function(src){ Object.keys(src).forEach(function(n){ seen[n] = true; }); });
+      [bases.bk, bases.bp].forEach(function(src){ Object.keys(src).forEach(function(n){ seen[quickBaseFor(n) || n] = true; }); });
       return Object.keys(seen).filter(function(n){
         var p = growPortions(n, bases);
         return p.planner > 0 && (p.bk + p.bp + p.mn) <= 0;
       }).sort();
     }
-    /* Room for one more plot on a crop's merged row: plan portions
-       judge by the land's caps together; a crop that is only hers
-       judges by the hand-added room, which may claim a plot the
-       strategy plan's plant-and-sell filler is sitting on. */
+    /* Room for one more plot on a crop's merged row, judged on
+       the counts the panels display (player's report, Dec 4,
+       2026: + stood greyed on panel after panel while her lands
+       stood below their caps — the room was being judged on the
+       batch portions map, a different set of numbers from the
+       standing counts her panels showed, with Quick-keyed
+       plantings counted twice against the level caps on top).
+       The planner's own counts, fills and suggestions reserve
+       nothing against her: room runs to the land's true maximum
+       (its total and the per-level caps together). A crop that
+       is only hers may still claim a plot the strategy plan's
+       plant-and-sell filler is sitting on (manualRoomLeft). */
     function growRoomLeft(n){
+      var room = cropLevelRoom(n, displayedCountsMap());
+      if(room > 0) return room;
       var p = growPortions(n);
-      return (p.hasBk || p.hasBp) ? plotRoomLeft(n) : manualRoomLeft(n);
+      if(p.hasBk || p.hasBp || p.pin !== null) return room;
+      return manualRoomLeft(n);
     }
-    /* Set the merged row's one count (see the stacking rule above). */
+    /* Set the merged row's one count — as an ABSOLUTE PIN (see
+       growPins above): the number itself goes into growPins and
+       nothing else moves. No portion is peeled or filled, no
+       delta is stored, and neither plan engine reads the pin, so
+       the rebuild her tap triggers re-derives both plans to
+       exactly what they were and every other crop's count stands
+       byte-identical — zone-mates included. */
     function setGrowCount(n, v){
+      n = quickBaseFor(n) || n;
       v = Math.max(0, Math.floor(v) || 0);
-      var p = growPortions(n);
-      var bpNew = Math.min(p.bp, v);
-      var bkNew = Math.min(p.bk, v - bpNew);
-      var mnNew = v - bpNew - bkNew;
-      if(mnNew > p.mn){
-        var extra = mnNew - p.mn;
-        if(p.hasBp) bpNew += extra;
-        else if(p.hasBk) bkNew += extra;
-        else mnNew = p.mn + extra;
-        if(p.hasBp || p.hasBk) mnNew = p.mn;
-      }
-      if(p.hasBp) layoutBpAdj[n] = bpNew - p.bpBase;
-      if(p.hasBk) layoutAutoAdj[n] = bkNew - p.bkBase;
-      if(mnNew > 0) layoutPicks[n] = mnNew; else delete layoutPicks[n];
+      growPins[n] = v;
     }
     function plotRoomLeft(name){
       var it = ITEMS[name];
@@ -10778,7 +10917,11 @@
       if(typeof bpResult !== "undefined" && bpResult && bpResult.rawPicks){
         bpResult.rawPicks.forEach(function(p){
           var pit = ITEMS[p.name];
-          if(pit && pit.facility === it.facility && counts[p.name]) counts[p.name] = Math.max(0, counts[p.name] - p.plots);
+          /* Raw picks can be keyed by a Quick Formula name; the
+             counts map is canonical (base crop), so the pick
+             comes off its base crop's count. */
+          var cn = quickBaseFor(p.name) || p.name;
+          if(pit && pit.facility === it.facility && counts[cn]) counts[cn] = Math.max(0, counts[cn] - p.plots);
         });
       }
       return cropLevelRoom(name, counts);
@@ -10787,12 +10930,22 @@
       if(cut <= 0) return;
       if(e.src === "basket") layoutAutoAdj[e.name] = (layoutAutoAdj[e.name] || 0) - cut;
       else if(e.src === "bp") layoutBpAdj[e.name] = (layoutBpAdj[e.name] || 0) - cut;
+      else if(e.src === "pin"){
+        /* Defensive only: the trim below never cuts a pin (a
+           pinned count over its maximum is named in Plan Check
+           instead — see trimPlantingsToCaps). */
+        var pv = (growPins[e.name] || 0) - cut;
+        if(pv <= 0) delete growPins[e.name]; else growPins[e.name] = pv;
+      }
       else {
         var v = (layoutPicks[e.name] || 0) - cut;
         if(v <= 0) delete layoutPicks[e.name]; else layoutPicks[e.name] = v;
       }
     }
     function trimPlantingsToCaps(){
+      var capSigNow = capsSignature();
+      if(capSigNow === trimCapSig) return;
+      trimCapSig = capSigNow;
       var trimmed = [];
       ["Farmland", "Woodland"].forEach(function(fac){
         /* Every cap the land carries, tightest first (Nov 29,
@@ -10816,6 +10969,15 @@
           entries.forEach(function(e){
             e.planner = Math.min(e.count, Math.max(0, e.base));
             e.user = e.count - e.planner;
+            /* A pin is never trimmed (player's rule, Dec 4,
+               2026): her absolute number is not the trim's to
+               rewrite, and it is never absorbed by cutting
+               another crop in its place either — planner
+               plantings and unpinned hand counts trim as before,
+               and a pin left standing over its maximum is named
+               in Plan Check (plantingCheckLines) with the
+               maximum it stands over. */
+            if(e.src === "pin"){ e.planner = 0; e.user = 0; }
           });
           var cutPhase = function(key){
             entries.slice().sort(function(a, b){ return b[key] - a[key] || (a.name < b.name ? -1 : 1); }).forEach(function(e){
@@ -11434,6 +11596,28 @@
           g.crops.forEach(function(n){ counts[n] = (counts[n] || 0) + g.counts[n]; });
         });
       });
+      /* One total per crop, Quick Formulas included (player's
+         rule, Dec 3, 2026; her screenshots, Dec 4, 2026): a
+         Quick-keyed planting folds into its base crop here, at
+         the one merge point every combined surface reads, so
+         Rice and Quick Rice can never stand as two counts — or
+         count the same plots twice against a cap — again. */
+      Object.keys(counts).forEach(function(n){
+        var qb = quickBaseFor(n);
+        if(qb && counts[n]){ counts[qb] = (counts[qb] || 0) + counts[n]; delete counts[n]; }
+      });
+      /* Her absolute pins stand over the merged groups exactly
+         as set (player's rule, Dec 4, 2026): this map is what
+         the panels, the totals, the layout zones and the copied
+         text all read, so a pinned crop shows her number here
+         whatever the groups underneath worked out — and a pin
+         at 0 takes the crop off the map entirely. */
+      if(typeof growPins !== "undefined"){
+        Object.keys(growPins).forEach(function(n){
+          if(growPins[n] > 0) counts[n] = growPins[n];
+          else delete counts[n];
+        });
+      }
       return counts;
     }
     function fmtDur(mins){
@@ -12845,24 +13029,36 @@
       wirePlotInput("data-adj-input", function(n){ return (basketBaseRuns()[n] || 0) + (layoutAutoAdj[n] || 0); }, function(n, v){ layoutAutoAdj[n] = v - (basketBaseRuns()[n] || 0); });
       wirePlotInput("data-bpadj-input", function(n){ return (bpBaseRuns()[n] || 0) + (layoutBpAdj[n] || 0); }, function(n, v){ layoutBpAdj[n] = v - (bpBaseRuns()[n] || 0); });
       /* The merged growing list's controls (one total per crop,
-         Dec 3, 2026): the stepper and the typed number set the
-         crop's one total through setGrowCount, which peels or
-         fills the strategy share, then the basket's, then her
-         hand picks — the same distribution everywhere the merged
-         stepper appears (the growing list and the picker cards). */
+         Dec 3, 2026; absolute pins, Dec 4, 2026): the stepper and
+         the typed number set the crop's one total through
+         setGrowCount, which stores the number itself as her pin.
+         The steppers step the number the panel SHOWS — read off
+         the panel's own input, which carries the displayed count
+         (the standing field count while Standing Orders is on):
+         stepping from a different map than the one on show is
+         how one click used to land as +2. */
+      function shownCount(n, btn){
+        var wrap = btn && btn.closest ? btn.closest(".adj-wrap") : null;
+        var inp = wrap ? wrap.querySelector("[data-grow-input]") : null;
+        var v = inp ? parseInt(inp.value, 10) : NaN;
+        if(!isNaN(v)) return v;
+        var m = displayedCountsMap();
+        return m[n] !== undefined ? m[n] : growTotal(n);
+      }
       scope.querySelectorAll("[data-grow-inc]").forEach(function(btn){ btn.addEventListener("click", function(){
         var n = btn.getAttribute("data-grow-inc");
         if(growRoomLeft(n) <= 0){ toast(capToastFor(n)); return; }
-        setGrowCount(n, growTotal(n) + 1);
+        setGrowCount(n, shownCount(n, btn) + 1);
         refreshAfterPlotChange();
       }); });
       scope.querySelectorAll("[data-grow-dec]").forEach(function(btn){ btn.addEventListener("click", function(){
         var n = btn.getAttribute("data-grow-dec");
-        setGrowCount(n, growTotal(n) - 1);
+        setGrowCount(n, shownCount(n, btn) - 1);
         refreshAfterPlotChange();
       }); });
       scope.querySelectorAll("[data-grow-reset]").forEach(function(btn){ btn.addEventListener("click", function(){
         var n = btn.getAttribute("data-grow-reset");
+        delete growPins[n];
         delete layoutAutoAdj[n]; delete layoutBpAdj[n]; delete layoutPicks[n];
         refreshAfterPlotChange();
       }); });
@@ -12877,11 +13073,27 @@
         if(!(want > 0)) return;
         var add = Math.min(want, Math.max(0, growRoomLeft(n)));
         if(add <= 0){ toast(capToastFor(n)); return; }
-        setGrowCount(n, growTotal(n) + add);
+        setGrowCount(n, shownCount(n, btn) + add);
         if(add < want) toast(n + " planted at " + add + " of the suggested " + want + " plots — the cap was hit: " + capToastFor(n));
         refreshAfterPlotChange();
       }); });
-      wirePlotInput("data-grow-input", function(n){ return growTotal(n); }, function(n, v){ setGrowCount(n, v); }, growRoomLeft);
+      /* The growing list's typed numbers are NOT clamped
+         (player's rule, Dec 4, 2026): a number she types is her
+         absolute pin, stored exactly as typed — wirePlotInput's
+         room clamp would silently rewrite an over-max number to
+         "the most that fits", which is the one thing a pin must
+         never suffer. The + stepper still stops at her maximum
+         allowed; a typed number past it stands as typed, and
+         Plan Check names it with the maximum instead. */
+      scope.querySelectorAll("[data-grow-input]").forEach(function(inp){
+        inp.addEventListener("change", function(){
+          var n = inp.getAttribute("data-grow-input");
+          var v = parseInt(inp.value, 10);
+          if(isNaN(v) || v < 0){ renderLayout(); return; }
+          setGrowCount(n, v);
+          refreshAfterPlotChange();
+        });
+      });
       wirePlotInput("data-manual-input", function(n){ return layoutPicks[n] || 0; }, function(n, v){
         if(v <= 0) delete layoutPicks[n]; else layoutPicks[n] = v;
         }, manualRoomLeft);
@@ -12947,20 +13159,41 @@
          only when she taps it (or steps the crop up herself). */
       var fillSugMap = {};
       if(typeof bpResult !== "undefined" && bpResult && bpResult.fillSuggestions){
-        bpResult.fillSuggestions.forEach(function(p){ if(p && p.plots > 0) fillSugMap[p.name] = (fillSugMap[p.name] || 0) + p.plots; });
+        bpResult.fillSuggestions.forEach(function(p){ if(p && p.plots > 0){ var cn = quickBaseFor(p.name) || p.name; fillSugMap[cn] = (fillSugMap[cn] || 0) + p.plots; } });
       }
       var pcmRaw = null;
+      /* Room on a panel is judged on the counts the panels
+         themselves display (`counts` — the one totals, or the
+         standing field counts while Standing Orders is on), so
+         + stays live until the land's true cap and the planner's
+         own plantings, fills and suggestions never reserve space
+         against her (player's report, Dec 4, 2026: + greyed out
+         across both lands while she stood below her maximum —
+         the room was being judged on the batch portions map,
+         which in standing mode is a different, fuller set of
+         numbers than the panels show). A crop that is only hers
+         may still displace the strategy plan's plant-and-sell
+         filler, judged on the portions map with the raw picks
+         taken back out — by their canonical (base crop) names,
+         where the old code read the picks array by index and
+         displaced nothing at all. */
       function roomLeft(n, gp){
-        if(gp.hasBk || gp.hasBp) return cropLevelRoom(n, pcm);
+        var room = cropLevelRoom(n, counts);
+        if(room > 0) return room;
+        if(gp.hasBk || gp.hasBp || gp.pin !== null) return room;
         if(!pcmRaw){
           pcmRaw = {}; Object.keys(pcm).forEach(function(k){ pcmRaw[k] = pcm[k]; });
-          if(typeof bpResult !== "undefined" && bpResult && bpResult.rawPicks) Object.keys(bpResult.rawPicks).forEach(function(k){ if(pcmRaw[k] !== undefined) pcmRaw[k] = Math.max(0, pcmRaw[k] - (bpResult.rawPicks[k] || 0)); });
+          if(typeof bpResult !== "undefined" && bpResult && bpResult.rawPicks) bpResult.rawPicks.forEach(function(p){ var cn = quickBaseFor(p.name) || p.name; if(pcmRaw[cn] !== undefined) pcmRaw[cn] = Math.max(0, pcmRaw[cn] - p.plots); });
         }
         return cropLevelRoom(n, pcmRaw);
       }
       var html = "";
       ["Farmland", "Woodland"].forEach(function(fac){
-        var crops = Object.keys(ITEMS).filter(function(n){ var it = ITEMS[n]; return it && it.kind === "grow" && it.facility === fac; }).sort();
+        /* One panel per crop: a Quick Formula entry gets no
+           panel of its own — it is its base crop, whose panel
+           (labelled with the Quick name while the formula is
+           live) carries the merged count. */
+        var crops = Object.keys(ITEMS).filter(function(n){ var it = ITEMS[n]; return it && it.kind === "grow" && it.facility === fac && !quickBaseFor(n); }).sort();
         if(!crops.length) return;
         var landTotal = 0;
         crops.forEach(function(n){ landTotal += counts[n] || 0; });
@@ -12969,7 +13202,7 @@
         crops.forEach(function(n){
           var c = counts[n] || 0;
           var gp = growPortions(n, bases);
-          var changed = (layoutAutoAdj[n] || 0) !== 0 || (layoutBpAdj[n] || 0) !== 0 || (layoutPicks[n] || 0) > 0;
+          var changed = gp.pin !== null || (layoutAutoAdj[n] || 0) !== 0 || (layoutBpAdj[n] || 0) !== 0 || (layoutPicks[n] || 0) > 0;
           var cc = cropColor(n);
           var kd = climateLabel(n);
           if(n === "Premium Wheat" && !modulesOwned.premiumWheat) kd += " · not switched on: needs RV 12 + Farmland Lv 6 in Step 1";
@@ -13293,7 +13526,7 @@
           lvlChips +
           ((plotTrimNote && plotTrimSig === plantingSig())
             ? '<span style="flex:1 1 280px;font-weight:800;color:var(--warn);font-size:.92rem">' + esc(plotTrimNote) + "</span>"
-            : '<span class="src">Running totals for the whole plan, held at the plot counts you set in Step 1: + stops at the cap and a typed number over it is set to the most that fits. Change any planting with its − and + buttons (or type its number) and these totals update on the spot.</span>') +
+            : '<span class="src">Running totals for the whole plan, held at the plot counts you set in Step 1: + stops at your maximum allowed, and a number you type stands exactly as typed — if it passes the maximum, Plan Check names it rather than changing it. Change any planting with its − and + buttons (or type its number) and these totals update on the spot.</span>') +
           "</div>";
         html += '<p class="src" style="margin-top:10px">🌱 Every planting behind this layout — from your basket, your strategy plan and your own hand-added crops — is counted and set in <a href="#growing">the growing list after Step 4</a>: change any count there and this layout rebuilds from it on the spot.</p>';
       }
@@ -13312,7 +13545,7 @@
         html += '<p class="sec-sub" style="margin:0">Your layout shows here once you pick basket recipes, pick a strategy (its plan builds on the spot), or set a count on any crop panel in What you\'re growing above. It fills in on its own. It is one layout, fitted to the plots you have. Nothing to fill out here.</p>';
       }
       growHtml += '<h3 class="layout-sec-head">🌱 Everything you\'re growing — one count per crop</h3>';
-      growHtml += '<p class="sec-sub" style="margin:8px 0 0">Every crop has a panel — Farmland crops first, then Woodland — with its <strong>one count</strong>: the plantings from your basket, from your strategy plan and from your own hand are already added together on the panel, and there is no second place anywhere with a different number for the same crop. A panel at 0 grows nothing; step it up to plant it yourself. Tap − and + on any panel to change how many plots of it you grow, or type the number between the buttons: <strong>your number is the number everything uses</strong> — the basket plan, the strategy plan, the harvest line on each planted panel (your plots × its yield), the totals above, the layout in Step 5, Plan Check and your crew all read this one count and rebuild from it on the spot. A change peels the strategy plan\'s share of a crop first, then the basket\'s share, then your hand-added plots, so your basket\'s plantings are the last to move. More for extras; fewer if some are already grown. One hard limit: Farmland plantings in all can never pass your Step 1 Farmland count, and Woodland plantings your Woodland count — + stops at the cap, and a typed number over it is set to the most that fits. The line over each land\'s panels totals that land against your Step 1 count.</p>';
+      growHtml += '<p class="sec-sub" style="margin:8px 0 0">Every crop has a panel — Farmland crops first, then Woodland — with its <strong>one count</strong>: the plantings from your basket, from your strategy plan and from your own hand are already added together on the panel, and there is no second place anywhere with a different number for the same crop. A panel at 0 grows nothing; step it up to plant it yourself. Tap − and + on any panel to change how many plots of it you grow, or type the number between the buttons: <strong>your number is the number everything uses</strong> — the basket plan, the strategy plan, the harvest line on each planted panel (your plots × its yield), the totals above, the layout in Step 5, Plan Check and your crew all read this one count and rebuild from it on the spot. The number you set is <strong>yours, exactly</strong>: it is stored as the number itself, and nothing — no plan rebuild, no split, no other crop\'s change — ever moves it; changing one crop\'s number changes that crop\'s number and no other. More for extras; fewer if some are already grown. One hard limit: Farmland plantings in all can never pass your Step 1 Farmland count, and Woodland plantings your Woodland count. + stops at that maximum allowed; a number you type past it stands exactly as typed, and Plan Check names it with the maximum instead of changing it. The line over each land\'s panels totals that land against your Step 1 count.</p>';
       if(typeof standingOn !== "undefined" && standingOn) growHtml += '<p class="sec-sub" style="margin:8px 0 0">♾️ <strong>Standing Orders is on:</strong> these counts are the standing field counts — a crop you have set yourself is planted at exactly your count, and the crops you have not set carry the standing split. Set any count here and it becomes yours, planted exactly, while the switch is on.</p>';
       growHtml += growGridHtml(combined);
       var mHtml = "";
@@ -17622,6 +17855,7 @@
         standingOn = false; standingCache = { sig:null, data:null };
         var stTgl = document.getElementById("standingToggle"); if(stTgl) stTgl.checked = false;
         layoutPicks = {}; layoutAutoAdj = {}; layoutBpAdj = {};
+        growPins = {};
         pickHoldback = { Farmland:0, Woodland:0 }; prevPickSums = null;
         facExtra = {}; mineExtra = {}; minePick = null; gatherPick = {}; extraPick = {}; facPick = {}; climRemoved = {}; facExtraSig = null;
         activeCat = "all"; hideLocked = false;
@@ -18069,6 +18303,17 @@
           if(h !== p) herSet[n] = h;
         });
       })();
+      /* Her absolute pins stand in the standing fields exactly
+         as set (player's rule, Dec 4, 2026): the derivation above
+         reads the same planting entries the panels read, so a
+         pinned crop already lands here at its pin — this overlay
+         states it outright, so a pinned crop whose pin happens
+         to equal the plans' combined count is still planted at
+         HER number, first, and the demand split below fills only
+         the plots she has not claimed. A pin at 0 claims the
+         crop at 0: nothing of it plants, and the land counts as
+         hand-set, so no fill runs on it either. */
+      if(typeof growPins !== "undefined") Object.keys(growPins).forEach(function(n){ if(ITEMS[n] && ITEMS[n].kind === "grow") herSet[n] = growPins[n]; });
       var demand = {};
       Object.keys(gross).forEach(function(n){
         var it = ITEMS[n];
