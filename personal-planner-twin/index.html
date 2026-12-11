@@ -1234,7 +1234,7 @@
     function GA(name, facility, lvl, yld, note, opts){
       opts = opts || {};
       ITEMS[name] = { name:name, kind:"gather", facility:facility, lvl:lvl, yld:yld, note:note || "",
-        detGate: opts.detGate || 0 };
+        detGate: opts.detGate || 0, workload: opts.workload || 0 };
     }
     function C(name, facility, lvl, worker, needs, opts){
       opts = opts || {};
@@ -1324,7 +1324,7 @@
     GA("Petals","Homeland leisure station",3,6,"Gathered with no ingredients at the Nimbus Bed. Needs: Iris family.");
     GA("Star","Starfall Hammock",1,2,"Gathered with no ingredients at the Starfall Hammock, which wants a Cool environment (the player's own lookup, Oct 25, 2026) — a want, not a need: without Cooling Unit coverage it runs at 80%. Needs: Celestis family. The Aniimo assigned to gather it can be any Aniimo from the Celestis family, the game's own note on the Starfall Hammock panel (from your screenshot, Oct 27, 2026). Wants Cool -1: without Cooling Unit coverage it runs at 80%.");
     GA("Gold-Speck Cap","Starfall Hammock",2,8,"Gathered with no ingredients at the Starfall Hammock. Needs: Coinwisp family (single-source). Wants Warmth +1: without Heat Furnace coverage it runs at 80%.");
-    GA("Scales","Floral Windmill",1,8,"Gathered with no ingredients at the Floral Windmill. Needs: Flutternym family. Hard gate: it needs Light, so a Sunlamp must cover the Floral Windmill or Scales will not run at all. Quick Scales (Floral Windmill Lv 1, Resource Detector 8) has the same gates: Needs: Flutternym family, and Light.");
+    GA("Scales","Floral Windmill",1,8,"Gathered with no ingredients at the Floral Windmill. Needs: Flutternym family. Hard gate: it needs Light, so a Sunlamp must cover the Floral Windmill or Scales will not run at all. Quick Scales (Floral Windmill Lv 1, Resource Detector 8) has the same gates: Needs: Flutternym family, and Light. Panel-verified from your own screenshot, Dec 11, 2026: output 8 per batch, workload 2700, unit price 210, Required Environment: Adequate (light). Pickable in the Step 2 basket, like the other gatherer-facility outputs.", { workload:2700 });
     GA("Aromathyst","Dewy House",1,4,"Gathered at the Dewy House, no ingredients. Needs: Dewy family. Quick Aromathyst (Dewy House Lv 2, Resource Detector 3) has the same gate: Needs: Dewy family.");
     /* Quick gather variants, given their own entries (recipe-catalog
        audit, Nov 21, 2026): each is its base product's Quick form at
@@ -3801,8 +3801,19 @@
       /* Every craft recipe in the data is listed, category or not
          (recipe-catalog audit, Nov 21, 2026): a recipe with no
          category shows under "All recipes" and in name search, and
-         is simply not narrowed to by a category chip. */
-      return Object.keys(ITEMS).filter(function(n){ return ITEMS[n].kind === "craft"; }).sort(function(a, b){ return a.localeCompare(b); });
+         is simply not narrowed to by a category chip.
+         Scales joins the list as the one selectable gather
+         (player's ask, Dec 11, 2026): it is a raw material from
+         the Floral Windmill (Lv 1: output 8 per batch, workload
+         2700, unit price 210, Adequate light — panel-verified from
+         her own screenshot), and picking it plans Floral Windmill
+         production of Scales exactly like the gatherer-facility
+         outputs the basket system already plans when a chain
+         needs them, Flutternym family gate and Light hard gate
+         attached. The plan engine already seeds, expands and
+         assigns gather picks generically, so no other gather is
+         listed here and nothing else changes. */
+      return Object.keys(ITEMS).filter(function(n){ return ITEMS[n].kind === "craft" || n === "Scales"; }).sort(function(a, b){ return a.localeCompare(b); });
     }
     function recipeMatches(n, q){
       var it = ITEMS[n];
@@ -3852,7 +3863,7 @@
         var lock = lockInfo(it);
         var mgLock = moduleGateLock(it);
         var chainSteps = chainLockSteps(entry.name).filter(function(s){ return s.name !== entry.name; });
-        var cropIngs = Object.keys(it.needs).filter(function(k){ return ITEMS[k] && ITEMS[k].kind === "grow"; });
+        var cropIngs = Object.keys(it.needs || {}).filter(function(k){ return ITEMS[k] && ITEMS[k].kind === "grow"; });
         html += '<div class="pslot-details">' +
           '<div class="meta">' + esc(facCanon(it.facility)) + " · recipe Lv " + it.lvl + (rv ? " · RV " + rv + "+" : "") + (it.yld > 1 ? " · makes ×" + it.yld + " per batch" : "") + (it.workload ? " · workload " + it.workload : "") + (it.noteGate && it.noteOwned ? ' · <span class="verdict v-ok">📜 Recipe Note owned</span>' : (it.special ? ' · <span class="verdict v-mix">special unlock</span>' : "")) + (it.event ? ' · ' + eventBadge(it) : "") + (it.joy ? ' · <strong>Joy Point +' + it.joy + '</strong>' : "") + "</div>" +
           (it.covers ? '<div class="ing">✨ This one recipe also covers <strong>' + esc(it.covers) + '</strong> — same ingredients, so there is no separate entry to pick and nothing is counted twice.</div>' : "") +
@@ -3873,7 +3884,7 @@
           (lock ? '<div class="lock-note">🔒 Locked: needs ' + esc(it.facility) + " Lv " + it.lvl + ". Yours is " + (lock.have === 0 ? "not built yet" : "Lv " + lock.have) + ". That facility level unlocks at RV " + rv + ", and you can still plan with the recipe." + esc(facUpgradeCostNote(it.facility, lock.have, it.lvl)) + " Facility levels are the ones listed in the Step 1 panel at the top of this page.</div>" : "") +
           (!lock && chainSteps.length ? '<div class="lock-note">🔒 Locked right now: this recipe\'s own station is open, but a step it needs is not: ' + chainSteps.map(function(s){ return esc(chainStepText(s)); }).join("; ") + ". You can still plan with the recipe. Facility levels are the ones listed in the Step 1 panel at the top of this page.</div>" : "") +
           (mgLock ? '<div class="lock-note">🔒 Locked: ' + esc(moduleGateText(it)) + '. Yours is Lv ' + mgLock.have + (mgLock.rv ? '. That module level unlocks at RV ' + mgLock.rv : '') + ', and you can still plan with the recipe. Module levels are the ones listed in the Step 1 panel at the top of this page.</div>' : "") +
-          '<div class="ing">Needs: ' + esc(needsText(it)) + "</div>" +
+          (it.kind === "gather" ? '<div class="ing">Gathered, no ingredients. ' + esc(it.note) + "</div>" : '<div class="ing">Needs: ' + esc(needsText(it)) + "</div>") +
           (cropIngs.length ? '<div class="ing">🌡️ Crops in this recipe: ' + cropIngs.map(function(k){ return esc(k) + ": Climate: " + climateLabel(k); }).join(" · ") + "</div>" : "") +
           (it.blurb ? '<div class="ing">' + esc(it.blurb) + "</div>" : "") +
           "</div>" +
@@ -3906,7 +3917,7 @@
       else if(lockedCount === 1) lockSentence = " 1 cannot be made right now — its own station, a step it needs, or its module gate is above your levels: it carries a 🔒 in the lists, explains itself once picked, and you can still pick it to plan ahead.";
       else if(lockedCount > 1) lockSentence = " " + lockedCount + " cannot be made right now — their own station, a step they need, or their module gate is above your levels: they carry a 🔒 in the lists, explain themselves once picked, and you can still pick them to plan ahead.";
       document.getElementById("pickerCount").textContent = makeableCount + " makeable recipes, alphabetical in every list." + lockSentence +
-        " Raw crops and gathered materials are not listed here: the planner adds them to your lists automatically.";
+        " Raw crops and gathered materials are not listed here: the planner adds them to your lists automatically. One exception: Scales is listed, so you can pick Floral Windmill production of it directly.";
       document.getElementById("basketCount").textContent = "(" + basket.length + " of " + BASKET_MAX + " picked)";
       var el = document.getElementById("recipeSlots");
       var html = "";
@@ -13759,15 +13770,15 @@
       "Cocoa Seed":122, "Bitter Orange Tree Seed":122, "Sorghum Seed":165
     };
     var BP_GOALS = [
-      { id:"coins", name:"Home Coins", desc:"Co-op Store sell value, from the filed shop price research" },
-      { id:"xp", name:"Aniimo XP", desc:"No verified XP per recipe figures yet, so this goal is flagged, never guessed" },
-      { id:"mega", name:"Aniipod Mega", desc:"Made at the Aniipod Maker from Shells gathered at the Mine" },
-      { id:"wood", name:"Wood Blocks", desc:"Counted exactly by Woodland level: 1 per plot at Level 1, 8 at Level 2, 21 at Level 3, 47 at Level 4, 75 at Level 5, 122 at Level 6. Wood Blocks per plot by Woodland level, from your screenshots, Oct 25, 2026" },
-      { id:"sand", name:"Mineral Sand", desc:"Rides along with Mine runs, amount varies, no verified fixed yield" },
-      { id:"joy", name:"Joy Points", desc:"❄️ Starfrost Ode (Dec 10 to Jan 20): the event recipes earn Joy Points. Facilities fill with the event recipes worth the most Joy Points each — Pine Needle Ginger Candy, Pine Needle Ginger Tea and Pine Needle Wreath at +20 first — and spare plots on each event crop's own land grow the event crops, worth +1 each raw. Values from your screenshots, Dec 10, 2026" },
+      /* Suggested goal stack (player's order, Dec 11, 2026):
+         1 Event Recipes, 2 Joy Points, 3 Max Event Crops,
+         4 Next Level, 5 Home Coins, 6 Aniipod Mega — then the
+         remaining goals in their previous order. This is the
+         suggested/default order only; she can still drag the
+         stack into any order she wants with the ↑ ↓ arrows. */
       /* Mix-and-match goals (player's ask, Dec 3, 2026): three more
          stackable goals that sit in the same ranked cascade as the
-         goals above — her basket (hand picks) claims first, then the
+         other goals — her basket (hand picks) claims first, then the
          goals in her stacked order, then the money fill, exactly the
          claim order the cascade already runs. None of them is tied
          to one event or one RV level by name: Event Recipes and Max
@@ -13776,8 +13787,14 @@
          ladder row for her next level, so all three re-aim
          themselves when the data moves on. */
       { id:"eventrecipes", name:"Event Recipes", desc:"Builds the event set like a basket: every recipe carrying the current event tag in the data that your gates allow — today the Starfrost Ode set — chains and all. Locked event recipes are named in Plan Check with the exact gate that blocks them" },
+      { id:"joy", name:"Joy Points", desc:"❄️ Starfrost Ode (Dec 10 to Jan 20): the event recipes earn Joy Points. Facilities fill with the event recipes worth the most Joy Points each — Pine Needle Ginger Candy, Pine Needle Ginger Tea and Pine Needle Wreath at +20 first — and spare plots on each event crop's own land grow the event crops, worth +1 each raw. Values from your screenshots, Dec 10, 2026" },
       { id:"maxcrops", name:"Max Event Crops", desc:"Plants the event-tagged crops at maximum: spare fields fill with them in the proportions the plan's event recipes drink (feeding those recipes first when Event Recipes is also on), the rest for stockpile value. Plan Check names the seed spend in Frostbell Fruit before you commit" },
-      { id:"nextlevel", name:"Next Level", desc:"Collects the upgrade resources for your next RV level: the full bill from the RV ladder — its component items and the coin price. The chains that make the components run as this goal's picks; a gate-blocked component is named in Plan Check with its gate, never silently skipped. The coin part is a target the money fill works toward — the planner does not know your coin balance" }
+      { id:"nextlevel", name:"Next Level", desc:"Collects the upgrade resources for your next RV level: the full bill from the RV ladder — its component items and the coin price. The chains that make the components run as this goal's picks; a gate-blocked component is named in Plan Check with its gate, never silently skipped. The coin part is a target the money fill works toward — the planner does not know your coin balance" },
+      { id:"coins", name:"Home Coins", desc:"Co-op Store sell value, from the filed shop price research" },
+      { id:"mega", name:"Aniipod Mega", desc:"Made at the Aniipod Maker from Shells gathered at the Mine" },
+      { id:"xp", name:"Aniimo XP", desc:"No verified XP per recipe figures yet, so this goal is flagged, never guessed" },
+      { id:"wood", name:"Wood Blocks", desc:"Counted exactly by Woodland level: 1 per plot at Level 1, 8 at Level 2, 21 at Level 3, 47 at Level 4, 75 at Level 5, 122 at Level 6. Wood Blocks per plot by Woodland level, from your screenshots, Oct 25, 2026" },
+      { id:"sand", name:"Mineral Sand", desc:"Rides along with Mine runs, amount varies, no verified fixed yield" }
     ];
     /* The event-tagged sets, read live from the data — never a
        hard-coded event name: whichever recipes and crops carry an
@@ -13793,7 +13810,7 @@
        screenshots, Dec 10, 2026 — the same figure the While you're
        away seed list uses). */
     var EVENT_SEED_FRUIT = 4;
-    var bpGoalOrder = ["coins", "xp", "mega", "wood", "sand", "joy", "eventrecipes", "maxcrops", "nextlevel"];
+    var bpGoalOrder = ["eventrecipes", "joy", "maxcrops", "nextlevel", "coins", "mega", "xp", "wood", "sand"];
     /* No saved goals (player's ask, Nov 15, 2026): every goal starts
        OFF and the order starts as the plain list order above — she
        turns on and ranks only the goals she wants, each time. */
