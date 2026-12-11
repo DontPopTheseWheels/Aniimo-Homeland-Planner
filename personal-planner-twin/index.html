@@ -136,8 +136,8 @@
       .event-badge{display:inline-block;border-radius:999px;padding:2px 11px;font-size:.78rem;font-weight:800;font-family:"Baloo 2",sans-serif;vertical-align:middle;border:2px solid}
       .ev-season{background:#6d3fa0;border-color:#552d82;color:#fff}
       .ev-feast{background:var(--gold-bg);border-color:var(--gold);color:#7a4d08}
-      .ev-wonder{background:#e07b24;border-color:#b25f10;color:#fff}
-      .note-event{background:#fdf0da;border:2px solid #e07b24}
+      .ev-starfrost{background:#2e6da8;border-color:#1f4e79;color:#fff}
+      .note-event{background:#e9f4fb;border:2px solid #2e6da8}
       .recipe.event-season{border-color:#8a5fc0;background:#f8f3ff}
       .recipe.event-feast{border-color:var(--gold)}
       .recipe.locked.event-season,.recipe.locked.event-feast{background:#e9e2f4;border-color:#c6b8de}
@@ -548,8 +548,8 @@
         <p class="sec-sub">Add up to <strong>twelve recipes</strong>. Chains merge into one list, sized by your Step 1 numbers. The basket starts empty every time — no recipe is saved or pre-picked for you.</p>
 
         <div class="note note-event">
-          <h4>🎃 Magical Wonder Night</h4>
-          <p>The season runs <strong>Oct 29 to Dec 10</strong>. <strong>Magic Pumpkin</strong> and <strong>Memory Lanternfruit</strong> grow on Sunlamp plots; seeds cost <strong>4 Weird Jelly Beans</strong> each. The nine 🎃 recipes earn <strong>Whimsy Points</strong> when offered to the Pumpkin God. Tap the 🎃 chip to see only event recipes.</p>
+          <h4>❄️ Starfrost Ode</h4>
+          <p>The season runs <strong>Dec 10 to Jan 20</strong>. <strong>Frostpine</strong> grows on Woodland plots (it harvests as <strong>Frostpine Needles</strong>) and <strong>Baby Ginger</strong> grows on Farmland plots; their seeds cost <strong>4 Frostbell Fruit</strong> each. The twelve ❄️ recipes earn <strong>Joy Points</strong>, and the two event crops are worth +1 each raw. Tap the ❄️ chip to see only event recipes.</p>
         </div>
 
         <div class="card">
@@ -570,7 +570,7 @@
             </div>
           </div>
           <div class="chips" id="catChips" role="group" aria-label="Recipe categories"></div>
-          <p class="src" style="margin-top:8px">Marks: ⭐ needs a rare-currency unlock. 🎃 is an event recipe. Premium recipes have their own entries, with a 🔒 until your Step 1 module level meets their gate.</p>
+          <p class="src" style="margin-top:8px">Marks: ⭐ needs a rare-currency unlock. ❄️ is an event recipe. Premium recipes have their own entries, with a 🔒 until your Step 1 module level meets their gate.</p>
           <p class="src" id="pickerCount" style="margin-top:10px"></p>
           <div class="hide-row">
             <label class="hide-toggle" for="hideLockedToggle"><input type="checkbox" id="hideLockedToggle" /> <span>Only show recipes I can make</span></label>
@@ -646,7 +646,7 @@
           </div>
           <div id="goalsPanel" hidden>
           <h3>🎯 Rank your goals</h3>
-          <p class="sec-sub" style="margin-bottom:0">Every goal starts off — nothing is saved or pre-picked. Turn on the goals you want and rank them with the ↑ ↓ arrows. Goal 1 fills first, then the next with what is left; leftovers go to Home Coins — except the plots you freed by lowering crop numbers in What you're growing: those stay empty, and what would have filled them stands as a suggestion on the crop's panel instead. All off is allowed. Every toggle or arrow rebuilds the plan on the spot.<br /><strong>Mix and match:</strong> <strong>🎃 Event Recipes</strong> builds the current event's recipe set like a basket, <strong>🌱 Max Event Crops</strong> plants the event crops at maximum, and <strong>🚐 Next Level</strong> collects the upgrade resources for your next RV level — switch any combination on and stack them in your order. Your hand picks always claim first, then your goals in your stacked order, then the money fill; no goal ever removes a hand pick. The plan's <strong>🎯 Goals in this plan</strong> readout shows what each one added, what it left out, and why.</p>
+          <p class="sec-sub" style="margin-bottom:0">Every goal starts off — nothing is saved or pre-picked. Turn on the goals you want and rank them with the ↑ ↓ arrows. Goal 1 fills first, then the next with what is left; leftovers go to Home Coins — except the plots you freed by lowering crop numbers in What you're growing: those stay empty, and what would have filled them stands as a suggestion on the crop's panel instead. All off is allowed. Every toggle or arrow rebuilds the plan on the spot.<br /><strong>Mix and match:</strong> <strong>❄️ Event Recipes</strong> builds the current event's recipe set like a basket, <strong>🌱 Max Event Crops</strong> plants the event crops at maximum, and <strong>🚐 Next Level</strong> collects the upgrade resources for your next RV level — switch any combination on and stack them in your order. Your hand picks always claim first, then your goals in your stacked order, then the money fill; no goal ever removes a hand pick. The plan's <strong>🎯 Goals in this plan</strong> readout shows what each one added, what it left out, and why.</p>
           <div class="goal-list" id="goalList"></div>
           </div>
           <div class="plan-actions">
@@ -810,7 +810,7 @@
             <div class="field">
               <label for="awayHours">Hours away</label>
               <input type="number" id="awayHours" min="0" step="any" placeholder="e.g. 8" />
-              <span class="hint">Leave it blank and no list shows, unless the layout plants 🎃 event crops: their Weird Jelly Bean cost per planting round still shows.</span>
+              <span class="hint">Leave it blank and no list shows, unless the layout plants ❄️ event crops: their Frostbell Fruit cost per planting round still shows.</span>
             </div>
           </div>
           <div id="awayOut" aria-live="polite"></div>
@@ -926,9 +926,10 @@
           <li><strong>Special recipes:</strong> Rose Shortbread and Potato Kvass unlock with Dream Sparks at the Dream Spark Exchange (Home Shop, BINI #2333). Their exact note prices are not verified yet. Plans only make sense once you own them.</li>
           <li><strong>Flowers in a Bottle — a double lock (player's own recipe card and Dream Spark Exchange screenshots, Nov 29, 2026):</strong> this Crafting Table Lv 7 recipe carries <strong>two locks</strong>: its Dream Spark Recipe Note (the first lock) and the Crafting Table Lv 7 row itself (the second). She bought the note early at the Dream Spark Exchange — the shop showed it Sold Out because it is hers — so the note lock is cleared and recorded as owned in the planner; her Crafting Table stands at Lv 6, so the game still shows the recipe Locked, and the planner now says exactly that wherever the recipe shows: note owned ✓, table level the operative gate. Card figures: unit price <strong>7,700 Home Coins</strong>, workload <strong>243</strong>. The card shows ingredient <strong>icons only, no names</strong> — 1× a dried-flower item and 1× a teal vase, the vase itself a Crafting Table Lv 6 product — so the names the chain plans with (Dried Flowers and Porcelain, the icon matches) carry the planner's <span class="verdict v-mix">Not verified yet, included because it makes sense</span> flag on the recipe, never presented as verified names. Crafting Table Lv 6 → Lv 7 costs <strong>910,000 Home Coins</strong> (her verified price data) — the one facility-upgrade price the planner's data carries, shown on that Buy Next row and in this recipe's lock notes; her balance in the screenshot was 318,559 Home Coins, so that upgrade is a save-up target, not an immediate buy. Because the note is owned, strategy plans may pick Flowers in a Bottle whenever the table gate is met — it is not left out with the unowned-note specials — and never before it.</li>
           <li><strong>Harvest Moon Festival recipes were removed when the festival ended</strong> (Oct 27, 2026): the moon crops and every dish whose Recipe Note cost Moonray Wheat are gone from the planner.</li>
-          <li><strong>Magical Wonder Night (season Oct 29 to Dec 10, 2026), from your own in-game screenshots, Oct 29, 2026:</strong> the event is named by its official name everywhere on this page. Magic Pumpkin and Memory Lanternfruit: Farmland Lv 5, 1 seed grows 8, 40 minutes, Adequate light (Required, the lighting axis, so Sunlamp plots), sell 61 Home Coins, Energy 1350, Whimsy Point +1 raw; their seeds cost 4 Weird Jelly Beans each at the Seed Shop, event currency, so no Home Coin seed cost is ever counted for them. The nine 🎃 recipes carry their facilities, levels, ingredients, sell prices and Whimsy Points exactly as your cards showed (Golden Lantern Pumpkin Soup +20 is the biggest; the two end products, Honey-Glazed Pumpkin Cup and Glowfruit Lantern Set, are +4 each and read as sell pieces). Cooked dishes are offered to the Pumpkin God for Whimsy Points; plans show Whimsy Points per hour only, and Whimsy Points is a rankable goal in Goals mode. Event prices carry the flag "From your screenshots, Oct 29, 2026" rather than a shop research flag, because your cards are the source.</li>
-          <li><strong>Cotton Thread is made at the Joy Wheel Loom</strong> (name corrected Oct 31, 2026): the thread Memory Lantern needs was first listed under a wrong name read off a screenshot, but no item of that name exists — game data sources (Aniiland RV roadmap, AniimoTools RV levels, Steam homeland guide) name it <strong>Cotton Thread</strong>, a Joy Wheel Loom Lv 1 product unlocked at RV 7, made from Cotton, sell price 410. Memory Lantern needs 1 Cotton Thread (your screenshot, Oct 29, 2026). Facility, ingredient and sell price are verified; only the exact Cotton amount per thread and its craft time are not verified yet, so the flag sits on those two figures alone, not on the whole recipe. With a verified sell price in its chain, Memory Lantern's own margin can be worked out like any other recipe's; it is still made wherever a plan needs it as an ingredient, and it counts fully for Whimsy Points.</li>
-          <li><strong>Crop environments (verified from your own game, Oct 23, 2026):</strong> two separate tags — a temperature tag (Recommended: grows best there, still grows elsewhere) and Adequate light (Required: hard requirement). Cooling Unit serves Freeze/Cool; Heat Furnace serves Warm/Scorching; Sunlamp serves Adequate light. Cool: Rose, Strawberry, Ginseng, Apple. Freeze: Cranberry, Maple Syrup. Warm: Cherry Blossom, Chestnut. Scorching: Sugarcane, Agave, Palm Bark, Natural Rubber, Coconut, Cocoa. Adequate light: Lavender, Grapes, Walnut, Orange Flower, Sorghum (plus the event crops Magic Pumpkin and Memory Lanternfruit, above). Every other crop: no special environment needed.</li>
+          <li><strong>The previous season's event set was removed when that season ended</strong> (Dec 10, 2026): its two event crops and all nine of its event recipes are gone from the planner, replaced by the Starfrost Ode set below.</li>
+          <li><strong>Starfrost Ode (season Dec 10, 2026 to Jan 20, 2027), from your own in-game screenshots, Dec 10, 2026:</strong> the event is named by its official name everywhere on this page. Frostpine: Woodland Lv 1, 1 seed grows 8, 40 minutes, harvests as Frostpine Needles, Recommended Adequate light (a recommendation, not a hard requirement), the needles sell for 82 Home Coins, Joy Point +1 raw. Baby Ginger: Farmland Lv 1, 1 seed grows 8, 40 minutes, Recommended Warm, sells for 98 Home Coins, Energy 1360, Joy Point +1 raw. Both seeds cost 4 Frostbell Fruit each, event currency, so no Home Coin seed cost is ever counted for them. The twelve ❄️ recipes are all facility Lv 1 and carry their facilities, ingredients, sell prices and Joy Points exactly as your cards showed (Pine Needle Ginger Candy, Pine Needle Ginger Tea and Pine Needle Wreath are the biggest at +20 each); their recipe notes come from the Joy Shop — Pine Needle Dye's and Gingerbread Base's notes are free, the other ten cost Frostbell Fruit. Pine Needle Dye, Ginger Dye and Gingerbread Base are chain ingredients inside other recipes, not end products. Plans show Joy Points per hour, and Joy Points is a rankable goal in Goals mode. Event prices carry the flag "From your screenshots, Dec 10, 2026" rather than a shop research flag, because your cards are the source.</li>
+          <li><strong>Cotton Thread is made at the Joy Wheel Loom</strong> (name corrected Oct 31, 2026): the thread was first listed under a wrong name read off a screenshot, but no item of that name exists — game data sources (Aniiland RV roadmap, AniimoTools RV levels, Steam homeland guide) name it <strong>Cotton Thread</strong>, a Joy Wheel Loom Lv 1 product unlocked at RV 7, made from Cotton, sell price 410. The Starfrost Ode recipe Pine Needle Coaster needs 1 Cotton Thread (your screenshot, Dec 10, 2026). Facility, ingredient and sell price are verified; only the exact Cotton amount per thread and its craft time are not verified yet, so the flag sits on those two figures alone, not on the whole recipe.</li>
+          <li><strong>Crop environments (verified from your own game, Oct 23, 2026):</strong> two separate tags — a temperature tag (Recommended: grows best there, still grows elsewhere) and Adequate light (Required: hard requirement). Cooling Unit serves Freeze/Cool; Heat Furnace serves Warm/Scorching; Sunlamp serves Adequate light. Cool: Rose, Strawberry, Ginseng, Apple. Freeze: Cranberry, Maple Syrup. Warm: Cherry Blossom, Chestnut, Baby Ginger. Scorching: Sugarcane, Agave, Palm Bark, Natural Rubber, Coconut, Cocoa. Adequate light: Lavender, Grapes, Walnut, Orange Flower, Sorghum (Required for those five; the Starfrost Ode crop Frostpine Needles carries Adequate light as a Recommendation, above). Every other crop: no special environment needed.</li>
           <li><strong>Sea Salt is the known bottleneck</strong> <span class="verdict v-mix">single community source</span>: it comes only from the Tidewhisper Sandcastle. Per your in-game panels (Oct 27, 2026): Sea Salt needs the <strong>Susuta family</strong>, Pearl needs the <strong>Shelly family</strong>, Star (Starfall Hammock) takes <strong>any Aniimo from the Celestis family</strong>.</li>
           <li><strong>Wood Blocks by Woodland level</strong> (your screenshots, Oct 25, 2026): Lv 1 = 1, Lv 2 = 8, Lv 3 = 21, Lv 4 = 47, Lv 5 = 75, Lv 6 = 122 per plot, same for every tree at that level. Mineral Sand comes from the Mine in amounts that vary, so no fake yield is shown.</li>
           <li><strong>Climate coverage:</strong> a climate building affects a 9 × 9 square centered on itself (your Edit-mode screenshot, Oct 23, 2026; the square is 9 tiles across — an earlier reading of it as an 18 × 18 coverage area was the grid's half-square cells, and every "18 × 18 zone" claim is corrected to 9 × 9). <strong>Center rule (verified in game, your screenshot, Nov 24, 2026):</strong> a plot counts as covered when <strong>its center is inside</strong> that square. It does not have to fit fully inside, so a plot whose center is inside can still hang over the zone's edge and count in full; but a plot parked at the edge with only a sliver inside is <strong>not</strong> covered in game, however much of it touches. (This replaces the touch rule checked Oct 29, 2026, which the in-game check proved wrong at the edge.) <strong>Boundary correction (your screenshots, Nov 29, 2026):</strong> a center exactly <strong>on</strong> the square's edge line does not count either — the planner used to count it as inside and squeezed a Sugarcane Farmland in beside 8 Woodland in Heat Furnace zone 1, its center on the line, claiming one furnace covered all 9 plots; in game that Farmland sat outside the furnace's coverage, and you moved it to the 2nd heat group, whose zone had room for its center to land inside. The packer now keeps every center strictly inside, so a plot that only fits on the line moves to the next zone of its building, exactly as you placed it. <strong>No overlaps (player's rule, Oct 31, 2026):</strong> climate units take up space and items can't overlap — the building itself stands in the middle of its zone on its own tiles (Cooling Unit 2 × 2, Heat Furnace 1 × 1, Sunlamp 1 × 1), which the packer keeps clear before it places a single plot. Plots pack around the building at their true sizes (Farmland 2 × 2 tiles, Woodland 3.5 × 3.5), never on it and never over each other, so one zone holds up to 16 Farmland or 8 Woodland plots on their own around a building (16 Farmland around a Cooling Unit too). Plots pack largest first, so when the two lands share a zone the Woodland plots go in first and Farmland fills around them: a shared zone holds far more than 8 plots in all (1 Woodland with 15 Farmland fits in one zone), and a mixed load is never split into one zone per land. <strong>Farmland size (measured, corrected Nov 27, 2026):</strong> Farmland's true size is <strong>2 × 2 tiles</strong> — the twice-measured firsthand record (Oct 23, 2026 climate measurements, cross-checked Nov 9, 2026), confirmed by your Nov 27, 2026 in-game screenshot of a furnace cluster, where the Farmland is visibly about half the Woodland's width (Woodland is 3.5 × 3.5). An intervening pass ran the Farmland at 3 × 3 and understated its zones at 9; at the true 2 × 2, Farmland centers fall on a 2-tile pitch, so a Heat Furnace or Sunlamp zone holds up to 16 Farmland (the 4 × 4 grid of centers that land strictly inside the square — the 5 × 5 grid's outer ring of centers sits on the boundary line, which the Nov 29, 2026 correction above rules out) and a Cooling Unit zone holds 16 too, the analogous count from its 2 × 2 footprint. Mixed Woodland + Farmland zones are packed largest first (corrected Nov 27, 2026): the earlier "8 covered plots in all" figure came from packing Farmland first, which stranded Woodland plots in a second zone — under largest-first packing the two old defect mixes read differently (4 Farmland + 5 Woodland now fits all 9 in one zone; 1 Farmland + 8 Woodland: the 8 Woodland fill one zone and the Farmland takes the building's next zone — squeezed beside the 8, its center would sit on the zone's edge line and get no coverage in game, Nov 29, 2026). Zones are kept apart, and the only blends are the plan's own shared zones, said out loud.</li>
@@ -969,7 +970,7 @@
           <li><strong>Fewest climate buildings out (player's rule, Oct 31, 2026):</strong> the layout deploys the fewest of each climate building that cover the plan's plots — having 2 of each climate facility does not mean using them all, so owning two never puts two out on its own (this replaces the Oct 29 separate-zones-first rule). A building's temperature groups pack into shared zones whenever that covers the plots with fewer buildings than each group on its own zones; a shared zone is set to the climate with more plots in it, the off climate crops keep their "grows at 80% here" falloff labels, and the zone card says the zone is shared and how many of her buildings the layout puts out instead. When sharing would take just as many buildings as separate zones, each group keeps its own zone set to its own temperature, so those crops grow at 100 percent. Farmland and Woodland plots of the same climate still pack into one zone together.</li>
           <li><strong>Minimum crew, the 80% rule (Aniiland):</strong> a shared worker gets a second pair of hands for a job only when the first worker's combined workload passes 80%. This planner counts each facility a worker covers as 20% of a full load, so a job covering five or more facilities gets a second worker, and workers split the facilities so none passes 80%. Best mode is unchanged.</li>
           <li><strong>Aniipod Maker rate:</strong> about 4 Aniipods per hour at the base maker, 1 pod per about 15 minutes <span class="verdict v-mix">single source: aniimoguide.com, read off the in-game bar</span>. Higher maker levels are not scaled up: no faster rate is verified, so the base figure is shown with its flag wherever the maker works.</li>
-          <li><strong>Seeds to have ready (While you're away):</strong> crops keep replanting on their own as long as seeds last (player-confirmed). The list is the layout's planted plots per crop times the grow rounds that fit in the hours typed, rounds rounded up, using the grow times already in this planner's data. A crop with no verified grow time is listed as not verified instead of counted. Magical Wonder Night seeds ride along in the same list at 4 Weird Jelly Beans per seed, with a combined bean total when both event crops are planted, and their one-round bean cost (plots × 4) shows even with no hours typed. Beans are display only: no Home Coin figure counts them.</li>
+          <li><strong>Seeds to have ready (While you're away):</strong> crops keep replanting on their own as long as seeds last (player-confirmed). The list is the layout's planted plots per crop times the grow rounds that fit in the hours typed, rounds rounded up, using the grow times already in this planner's data. A crop with no verified grow time is listed as not verified instead of counted. Starfrost Ode seeds ride along in the same list at 4 Frostbell Fruit per seed, with a combined Frostbell Fruit total when both event crops are planted, and their one-round Frostbell Fruit cost (plots × 4) shows even with no hours typed. Frostbell Fruit is display only: no Home Coin figure counts it.</li>
           
           <li><strong>Power headroom (caps and copies fixed Nov 7, 2026):</strong> power unlocks at <strong>RV 12</strong> (Power Module Lv 1; <a href="https://aniimotools.dev/systems/homeland/rv-levels/">AniimoTools, RV Levels</a> and <a href="https://aniiland.wintira.win/guides/rv-level-roadmap">Aniiland's RV roadmap</a> agree), and generator levels follow the module: Lv 1 at RV 12, Lv 2 at RV 14, Lv 3 at RV 16, Lv 4 at RV 18, Lv 5 at RV 20. Draw (<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3806795108">Steam Community RV/Homeland Guide</a>): a building on E-mode costs <strong>15 × its level</strong>; Mine, Well, Aniipod Maker and Dance Pad Polisher cost <strong>30 × level</strong>. Plan outputs count the buildings each plan runs, at the levels entered in Step 1; Farmland and Woodland plots draw nothing. Supply per Crackle Generator by its level: <strong>Lv 1 = 600, Lv 2 = 800, Lv 3 = 1000, Lv 4 = 1200, Lv 5 = 1500</strong> (AniimoTools' generator page and the game-data extraction agree). Generator copies: <strong>1 before RV 15, 2 from RV 15, 3 from RV 18</strong>. Fill from RV level uses the right copy count for the picked RV. Spare power raises grid speed up to <strong>120%</strong>; over the total supply, everything on the grid slows below 100%. Power zone sizes stay as measured: Crackle Generator covers 11 × 11, Power Pole covers 7 × 7 (the older 22 × 22 / 14 × 14 figures were the same zones counted in half-square cells).</li>
           <li><strong>Power &amp; E-Mode — the planner decides (player's ask, Nov 27, 2026):</strong> what the pieces do is from the game's own help texts via aniimo.guide, cross-checked with the extracted game data (the lookup the player was shown the same day): the Crackle Generator makes the grid's supply but needs <strong>one Lightning Aniimo working it</strong>, its output capped by its level; the Crackle Power Pole is a relay only — no power of its own, it stretches the grid and must overlap an already-powered area; from RV 12 a processing facility inside the grid can run in <strong>E-Mode</strong> on a timer instead of an Aniimo. The decision rules are the planner's own, stated in the Power &amp; E-Mode section and applied identically in the basket plan, the strategy plan, the Step 5 facility blocks, the Step 6 crew note, the Power panel and the Suggested Layout note: only the twelve processing facilities (Carousel Mill, Crafting Table, Woodworking Bench, Chimney Kiln, Blazing Stove, Simmering Pot, Claw Game Cooker, Jukebox Dryer, Pickling Jar, Joy Wheel Loom, Phonolfactory Table, Bouncy Brew Keg) can be switched; copies are taken cheapest-draw first under the fewest generators that hold them and never past supply; a grid is only recommended when copies switched minus generators out nets at least 2 Aniimo; Mines, Wells, Aniipod Makers and Dance Pad Polishers are never switched (30 × level — the standing player advice is never to E-Mode Mines or the Well), gather posts are never switched (their family gates need an Aniimo standing there), and climate units, fields and passive pieces are never switched. Poles follow the cluster rule: switched-on machines sit inside their generator's 11 × 11, so a call needs no poles unless the switched-on set spans more than five facility kinds, and then only ⌈(kinds − 5) / 3⌉, at most 6 — a placement heuristic of the planner's, flagged as such, never the Step 1 count. The generator count and level the call may use are the Step 1 boxes (what she has — the level entered in the Lv box beside the Generator count since Nov 28, 2026, filled to the RV ladder's cap and flagged when typed above it — and since Dec 3, 2026 the Generator carries the same ⇅ Split levels adding groups as the facilities: with a split set, each copy supplies at its own level, the call sums the copies strongest-first, and Buy Next counts only the lower-level copies as left to upgrade); generators and poles beyond the call stay in storage. Since Nov 29, 2026 the ON/OFF reading below is historical: the toggle was replaced the same day by the per-copy checklist in the next entry, and the crew now follows her checked copies through the effective call. (Player's catch, Nov 29, 2026 — the crew kept staffing switched machines like the Carousel Mill and Simmering Pot while they sat in the generator area — is what first made the crew follow the call at all:) the crew itself follows the call: every facility the call switches in full loses its Aniimo post in every crew mode and stands in the Put out list as a ⚡ E-Mode row at 0 heads, one Lightning Aniimo per generator the call puts out stands in the list instead (locked to its post, never hauling), and the crew totals, the Home &amp; Bud Tickets split and the Plan Check all read from those same picks — the Step 6 note then just states the net change and the Bud Tickets those Aniimo earn at home at the verified Step 7 rates. The old all-on power line — every building counted as if on E-Mode, warning of a slowdown nobody chose — is retired; the all-on draw survives only as the contrast figure inside each call. No exact speed percentage is computed from headroom: the game states only that spare power speeds the grid up to 120% at most, so the call names headroom bands in words and invents no formula.</li>
@@ -996,11 +997,11 @@
           <li><strong>Level variants:</strong> where the book lists an item at several levels with bigger yields, there is <strong>one entry per item at its base level and base yield</strong>, so plans never come up short. Where two different items share ingredients without the Premium pattern (Wind Chime / Advanced Wind Chime, Lemon Incense / Advanced Lemon Incense), both are listed separately and say so.</li>
           <li><strong>Flagged in the audit, never guessed:</strong> (1) Captain Spud has no climate tag — it wasn't in the verified in-game survey. (2) The book lists no prices or blurbs, so none were invented for the additions.</li>
           <li><strong>Every change counts everywhere — a full source-by-consumer audit (player's standing rule, Dec 3, 2026):</strong> her rule, stated after the day's fixes kept turning out to be one defect in different clothes: a change made anywhere in the planner must be recognised and counted by every part of the planner that depends on it, adjusting the plan on the spot, no reload. The audit walked every change source — Step 1 counts, levels, split-level groups, module levels and climate counts; the basket; goal toggles and goal order; the strategy choice; Step 5 hand picks on plan copies; hand-added facilities and copies; Always Staffed pins; hand-added and hand-changed crop counts, Quick-named plantings included; the E-Mode per-copy checklist; Mine picks; the Standing Orders switch — against every consumer: the chain-gap and chain-blocked verdicts, Plan Check, the Step 4 strategy plan, Step 5 assignments, Standing Orders, the power call and E-Mode picture, crew and team picks, the Suggested Layout, Buy Next, and the copied plan texts. Most pairs already held (the basket, goals, strategy, plot steppers, per-copy picks and Mine picks all rebuild their readers on the spot, and today's earlier fixes — chain gaps reading the resolved picks, the add-a-facility list reading the pins, Quick aliases, the Plan Check signature — were re-verified, not regressed: a Mine pinned at 1 reads “1 working · 1 Always pinned” on its Step 5 block, and the Always crew total moves the plan crew to make room). Three consumers were still reading stale or partial state, all fixed: <strong>(1) Step 4's own power line ignored the E-Mode checklist and the Step 1 power counts.</strong> The strategy plan rebuilds only when its input signature changes, and that signature covered neither her per-copy E-Mode picks nor the storage / generator / pole counts: unchecking every suggested copy left Step 4 still printing “22 of the 22 suggested copies are in E-Mode” while the Power panel beside it said no grid, and stepping the Generator count down left Step 4 calling for two generators she no longer counted. The signature now signs the checklist picks, those counts, the split-level groups, copies added or taken away by hand, climate copies taken away, and the Always pins, so Step 4 rebuilds on any of them — verified live: uncheck-all now turns both plans' power lines to “your picks — no grid”, and one fewer Generator re-calls Step 4 at 960 power against the one generator's 1,000, 16 suggested copies in place of 20. <strong>(2) Standing Orders was invisible to the rest of the planner.</strong> Its switch state and helpers were declared inside the page's init block, so every hook the planner reads them through — all typeof-guarded — saw them as undefined and never fired: the panel repainted only when its own switch flipped and then sat on that plan, Plan Check never carried the standing lines and never dropped the idle-plot lines while standing was on, Step 5's resolvers never read the standing assignments, and neither the layout nor the Suggested Layout ever drew the standing fields. The switch state now lives at the top level and the helpers are published there, so the whole planner reads them: verified live — flipping the switch on removes the idle-plot lines and brings the standing line into Plan Check, and removing the basket recipe afterwards empties the standing panel on the spot, no switch flip needed. <strong>(3) The caches behind Plan Check did not sign the switch itself:</strong> the chain-gap, chain-blocked, Plan Check and standing caches all key on one signature, and it now includes the Standing Orders switch, so no verdict computed under one mode can be served under the other. Baseline and final page-error audits for this round: zero page errors before and after.</li>
-          <li><strong>One total per crop — the growing lists merged (player's rule, Dec 3, 2026):</strong> her words: "each thing no matter what part of the planner it comes from gets one total." Her screenshots showed why: she set Magic Pumpkin 17, Cocoa 15, Cotton 3, Quick Rice 2 and Cranberry 3 in the growing lists, and "Your whole plan, in all" and the layout zones planted different numbers (Magic Pumpkin 12, Cocoa 17, Cotton 1, Quick Rice 1) with nothing saying so. Two defects, both fixed. <strong>(1) Three lists, three numbers.</strong> What You're Growing kept a basket list, a strategy-plan list and a hand-added list, each with its own count for the same crop, and the totals re-added them into a number she never set; with Standing Orders on, the totals and layout swapped in the standing field split — a fourth set of numbers — while her rows kept hers. The three lists — and the separate "Add extra crops by hand" picker, a fourth place a count could be set — are now ONE panel grid (her design call, Dec 3, 2026): every crop has a panel, Farmland crops first, then Woodland, showing its one count (the portions added together, 0 included) with one stepper set, its climate note, and its harvest line while planted; planted panels stand out in the crop's layout-board colours, zero panels stay muted, and a line over each land's panels totals it against her Step 1 cap. A count she sets on a panel is an absolute pin (see the pin rule below): the number itself, never a share peeled off a plan count. The plan totals, the summary chips, the layout zones, Plan Check and the copied plan text all derive from that same counts map — the totals no longer sum the old groups separately. <strong>(2) Standing Orders re-split her counts away.</strong> The standing field allocation now plants any crop whose combined count she changed — stepped, typed, zeroed or added by hand — FIRST, at exactly her count, and the chain-proportion split fills only the plots she has not claimed; a set count the Step 1 plot levels cannot fit is cut to what fits and named in Plan Check, never silently re-split. The cap-trim note also survives the re-render now (it is keyed to the trimmed planting state), so a trim can no longer happen with the note wiped before the final paint.</li>
+          <li><strong>One total per crop — the growing lists merged (player's rule, Dec 3, 2026):</strong> her words: "each thing no matter what part of the planner it comes from gets one total." Her screenshots showed why: she set the event crop at 17, Cocoa 15, Cotton 3, Quick Rice 2 and Cranberry 3 in the growing lists, and "Your whole plan, in all" and the layout zones planted different numbers (the event crop 12, Cocoa 17, Cotton 1, Quick Rice 1) with nothing saying so. Two defects, both fixed. <strong>(1) Three lists, three numbers.</strong> What You're Growing kept a basket list, a strategy-plan list and a hand-added list, each with its own count for the same crop, and the totals re-added them into a number she never set; with Standing Orders on, the totals and layout swapped in the standing field split — a fourth set of numbers — while her rows kept hers. The three lists — and the separate "Add extra crops by hand" picker, a fourth place a count could be set — are now ONE panel grid (her design call, Dec 3, 2026): every crop has a panel, Farmland crops first, then Woodland, showing its one count (the portions added together, 0 included) with one stepper set, its climate note, and its harvest line while planted; planted panels stand out in the crop's layout-board colours, zero panels stay muted, and a line over each land's panels totals it against her Step 1 cap. A count she sets on a panel is an absolute pin (see the pin rule below): the number itself, never a share peeled off a plan count. The plan totals, the summary chips, the layout zones, Plan Check and the copied plan text all derive from that same counts map — the totals no longer sum the old groups separately. <strong>(2) Standing Orders re-split her counts away.</strong> The standing field allocation now plants any crop whose combined count she changed — stepped, typed, zeroed or added by hand — FIRST, at exactly her count, and the chain-proportion split fills only the plots she has not claimed; a set count the Step 1 plot levels cannot fit is cut to what fits and named in Plan Check, never silently re-split. The cap-trim note also survives the re-render now (it is keyed to the trimmed planting state), so a trim can no longer happen with the note wiped before the final paint.</li>
           <li><strong>The panel grid's missing helpers — the freeze behind the screenshots above (repair, Dec 3, 2026):</strong> the merged grid called three helpers that were never defined — the planted panels' harvest line and the Quick-pair note's two tests — so the first render with any crop planted stopped dead halfway: the facility blocks (written earlier in the same pass) and the Suggested Layout (redrawn from the basket change itself) kept updating, while What You're Growing, the whole-plan totals, the layout zones and Plan Check sat frozen at the last all-zero paint, and her edits registered underneath with nothing on those surfaces moving. That is the exact shape of her report — the numbers changed in some places and not others, with nothing saying why. The helpers are defined now, beside the grid; the layout's Copy and Download buttons and the Standing Orders copy/download buttons called three more helpers that were likewise missing (the layout plan text wrapper, and the shared copy/download helpers) and those are defined too. Verified live after the repair: with a basket planted, setting a panel count by typing and by stepper repainted the panel, the land totals, the whole-plan totals, the layout and Plan Check in the same pass.</li>
-          <li><strong>No auto-fill — her numbers, her choice (player's rule, Dec 4, 2026):</strong> her words: "as I was changing numbers it would auto put them in other crops… the user should be able to pick where the extra crops go — no auto filling", and "yeah, Woodland keeps trying to force numbers". The strategy plan's spare-plot passes (the Wood Blocks trees, the Whimsy crops, Max Event Crops and the plant-and-sell money filler) budgeted their land from the basket plan WITH her reductions applied, so every plot she freed by lowering a crop — a basket tree on Woodland above all — was planted into another crop on the next rebuild; the Standing Orders field allocation refilled freed plots the same way with its event-crop and money-crop fills; and the chain check silently added plantings of its own into the growing list when a hand-set recipe's chain was missing a crop. The rule now: the passes budget against the plans WITHOUT her reductions, and the plots her edits free are held out of that budget — they stay empty for her to assign, and no other crop's count moves unless she moves it; everything she did not free plants exactly as before. What the passes would have planted on the held plots is not hidden: the same passes run once more over just those plots in suggestion mode, and the result stands on the crop's panel in What You're Growing as a 💡 suggestion — words only, never planted, never counted in any total — taking effect only if she taps Plant on the suggestion or steps the crop up herself. The chain check's plantings became suggestions the same way, and the strategy plan's notes name the held plots and what was suggested for them.</li>
+          <li><strong>No auto-fill — her numbers, her choice (player's rule, Dec 4, 2026):</strong> her words: "as I was changing numbers it would auto put them in other crops… the user should be able to pick where the extra crops go — no auto filling", and "yeah, Woodland keeps trying to force numbers". The strategy plan's spare-plot passes (the Wood Blocks trees, the Joy crops, Max Event Crops and the plant-and-sell money filler) budgeted their land from the basket plan WITH her reductions applied, so every plot she freed by lowering a crop — a basket tree on Woodland above all — was planted into another crop on the next rebuild; the Standing Orders field allocation refilled freed plots the same way with its event-crop and money-crop fills; and the chain check silently added plantings of its own into the growing list when a hand-set recipe's chain was missing a crop. The rule now: the passes budget against the plans WITHOUT her reductions, and the plots her edits free are held out of that budget — they stay empty for her to assign, and no other crop's count moves unless she moves it; everything she did not free plants exactly as before. What the passes would have planted on the held plots is not hidden: the same passes run once more over just those plots in suggestion mode, and the result stands on the crop's panel in What You're Growing as a 💡 suggestion — words only, never planted, never counted in any total — taking effect only if she taps Plant on the suggestion or steps the crop up herself. The chain check's plantings became suggestions the same way, and the strategy plan's notes name the held plots and what was suggested for them.</li>
           <li><strong>A need is not a planting — Premium Potato Soup (player's catch, Dec 4, 2026):</strong> both Blazing Stove copies stood "for the plan" on Premium Potato Soup while Potato grew 0 plots and her Farmland stood 38 of 38 with her own counts. Two leaks let an uncovered recipe onto copies. (1) The chain check judged a crop covered when the plan's gross merely NEEDED it — the expansion's requirement amounts — even when the final plantings grew none of it; coverage for a grow ingredient is now judged on the final growing counts only (her hand-set numbers included, Quick Formula plantings counting as their crop, as before), so the soup is left out and Plan Check names the exact missing link: "Premium Potato Soup left out — Potato: not grown in this plan — no Farmland planting grows it". (2) The Step 5 copy fill's last-resort fallback ended in the first available recipe, quietly resurrecting a left-out recipe when it was a facility's only plan product; the fallback now ends at Off — a copy with nothing actively covered to run stands idle, in the batch assignments, the added-copy defaults and the Standing Orders picks alike.</li>
-          <li><strong>Absolute pins — her number is the number (player's rule, Dec 4, 2026):</strong> her words: "it needs to not auto change numbers and let the user do it as long as they are within there maximum aloud". Her screen recording showed why the no-auto-fill fix was not enough: Cocoa stood at 17, she set it to 10, then 8 — and the panel's own "planner counted" note slid 17 → 14 → 12 under her edits, because her number was stored as differences against plan counts both engines re-derive on every rebuild. One click on Quick Coconut's + then moved Quick Coconut +2 AND her set Cocoa −2 in the same pass: the re-derived Scorching split shifted, and her stored differences rode the new bases to numbers she never set. The rule now: a count she sets on a panel is stored as the number itself — an absolute pin. Neither plan engine reads pins, so no rebuild, basket scaling, goal pass, zone packing or Standing Orders split can re-derive a base under her number; every surface that shows or judges a count — the panels, the land totals, the layout, Plan Check, the chain verdicts, the standing fields — reads the pin through the one totals. Editing one crop changes that crop's number and no other: freed plots stay empty, and a land may sit below its cap. The only bound on her number is her maximum allowed — the Step 1 land total and the plots at the crop's level or above: a pin over that maximum is named in Plan Check with the maximum, never trimmed, rewritten or absorbed into another crop. The ↺ reset on a pinned panel takes the pin off and the planner's count stands again. Three sibling defects fell with the same root. <strong>(1) Chain verdicts read portions, not totals:</strong> Magic Pumpkin stood at 10 on its panel while the chain check called it "set to 0" — it read the basket plan's per-portion target, the share the old peel order had left in that one plan; the verdict now judges a pinned crop at its pin, so Magic Pumpkin Cake, Honey-Glazed Pumpkin Cup and Gleam Fruit Nectar judge their chains against the counts she actually set. <strong>(2) Two panels for one crop:</strong> Rice and Quick Rice stood as separate panels with separate counts (0 and 3) — a Quick Formula entry is its base crop, so the counts are merged under the base crop everywhere and the Quick entry gets no panel of its own; the same merge ends the double count that let Quick-keyed plantings eat the level caps twice. <strong>(3) + greyed below the maximum:</strong> panel room was judged on the batch portions map — in Standing Orders mode a different, fuller set of numbers than the panels display — so + stood disabled while her lands stood below their caps; room is now judged on the very counts the panels display, and the planner's own fills and suggestions reserve nothing against her, so + stays live all the way to the true cap on both lands, in batch mode and standing mode alike.</li>
+          <li><strong>Absolute pins — her number is the number (player's rule, Dec 4, 2026):</strong> her words: "it needs to not auto change numbers and let the user do it as long as they are within there maximum aloud". Her screen recording showed why the no-auto-fill fix was not enough: Cocoa stood at 17, she set it to 10, then 8 — and the panel's own "planner counted" note slid 17 → 14 → 12 under her edits, because her number was stored as differences against plan counts both engines re-derive on every rebuild. One click on Quick Coconut's + then moved Quick Coconut +2 AND her set Cocoa −2 in the same pass: the re-derived Scorching split shifted, and her stored differences rode the new bases to numbers she never set. The rule now: a count she sets on a panel is stored as the number itself — an absolute pin. Neither plan engine reads pins, so no rebuild, basket scaling, goal pass, zone packing or Standing Orders split can re-derive a base under her number; every surface that shows or judges a count — the panels, the land totals, the layout, Plan Check, the chain verdicts, the standing fields — reads the pin through the one totals. Editing one crop changes that crop's number and no other: freed plots stay empty, and a land may sit below its cap. The only bound on her number is her maximum allowed — the Step 1 land total and the plots at the crop's level or above: a pin over that maximum is named in Plan Check with the maximum, never trimmed, rewritten or absorbed into another crop. The ↺ reset on a pinned panel takes the pin off and the planner's count stands again. Three sibling defects fell with the same root. <strong>(1) Chain verdicts read portions, not totals:</strong> The event crop stood at 10 on its panel while the chain check called it "set to 0" — it read the basket plan's per-portion target, the share the old peel order had left in that one plan; the verdict now judges a pinned crop at its pin, so the event recipes judge their chains against the counts she actually set. <strong>(2) Two panels for one crop:</strong> Rice and Quick Rice stood as separate panels with separate counts (0 and 3) — a Quick Formula entry is its base crop, so the counts are merged under the base crop everywhere and the Quick entry gets no panel of its own; the same merge ends the double count that let Quick-keyed plantings eat the level caps twice. <strong>(3) + greyed below the maximum:</strong> panel room was judged on the batch portions map — in Standing Orders mode a different, fuller set of numbers than the panels display — so + stood disabled while her lands stood below their caps; room is now judged on the very counts the panels display, and the planner's own fills and suggestions reserve nothing against her, so + stays live all the way to the true cap on both lands, in batch mode and standing mode alike.</li>
         </ul>
         <p>Companion pages: the Aniimo Master Guide and the Aniimo Quick-Reference Graphics carry the combat, traits, RV Parks and myth-busting reference that this planner builds on.</p>
       </footer>
@@ -1239,7 +1240,7 @@
       opts = opts || {};
       ITEMS[name] = { name:name, kind:"craft", facility:facility, lvl:lvl, worker:worker, needs:needs,
         yld: opts.yld || 1, cat: opts.cat || null, blurb: opts.blurb || "", special: !!opts.special,
-        alias: opts.alias || "", covers: opts.covers || "", event: opts.event || null, whimsy: opts.whimsy || 0,
+        alias: opts.alias || "", covers: opts.covers || "", event: opts.event || null, joy: opts.joy || 0,
         moduleGate: opts.moduleGate || 0, moduleGateFor: opts.moduleGateFor || "", moduleGateModule: opts.moduleGateModule || "crafting",
         noteGate: !!opts.noteGate, noteOwned: !!opts.noteOwned, workload: opts.workload || 0,
         ingNamesUnverified: !!opts.ingNamesUnverified };
@@ -1533,44 +1534,55 @@
     C("Sintered Ore Brick","Chimney Kiln",2,"Fire",{ "Coarse-Sifted Ore":8 }, { cat:"build", blurb:"Tier 2 ore for RV 11 to 14." });
     C("Refined Ore","Chimney Kiln",3,"Fire",{ "Sintered Ore Brick":8 }, { cat:"build", blurb:"Tier 3 ore for RV 15 to 18." });
     C("Microcrystalline Ore Plate","Chimney Kiln",4,"Fire",{ "Refined Ore":4 }, { cat:"build", blurb:"Top tier ore for RV 19 and 20. 4 Refined Ore each." });
-    /* Magical Wonder Night event set (the player's own in-game screenshots,
-       Oct 29, 2026; season Oct 29 to Dec 10). The two crops are identical:
-       Farmland Lv 5, 1 seed grows 8, 40 minutes, Adequate light (Required,
-       the lighting axis, so Sunlamp plots like Lavender and Grapes), sell
-       61 Home Coins, Energy 1350, Whimsy Point +1 raw. Their seeds cost
-       4 Weird Jelly Beans each at the Seed Shop, event currency, so no
-       Home Coin seed price exists for them. Every recipe below carries
-       its facility, level, ingredients, sell price and Whimsy Points
-       exactly as her cards showed; workload and energy are not figures
-       this planner's model uses, so energy is kept in the blurbs and
-       notes where her cards showed it. */
-    G("Magic Pumpkin","Farmland",5,8,"40 min","Magic Pumpkin Seed","Magical Wonder Night event crop, from your screenshots (Oct 29, 2026). Seed costs 4 Weird Jelly Beans at the Seed Shop. Sells for 61 Home Coins, Energy 1350, Whimsy Point +1 raw. Needs Adequate light, so it grows on Sunlamp plots like Lavender and Grapes.");
-    G("Memory Lanternfruit","Farmland",5,8,"40 min","Memory Lanternfruit Seed","Magical Wonder Night event crop, from your screenshots (Oct 29, 2026). Seed costs 4 Weird Jelly Beans at the Seed Shop. Sells for 61 Home Coins, Energy 1350, Whimsy Point +1 raw. Needs Adequate light, so it grows on Sunlamp plots like Lavender and Grapes.");
-    ITEMS["Magic Pumpkin"].event = "wonder";       ITEMS["Magic Pumpkin"].whimsy = 1;
-    ITEMS["Memory Lanternfruit"].event = "wonder"; ITEMS["Memory Lanternfruit"].whimsy = 1;
-    /* Cotton Thread: Memory Lantern needs 1 (her screenshot, Oct 29,
-       2026). This item was first entered under a wrong name read off
-       that screenshot; game data sources (Aniiland RV roadmap, AniimoTools
-       RV levels, Steam homeland guide, checked Oct 31, 2026) name it
-       Cotton Thread, a Joy Wheel Loom Lv 1 product unlocked at RV 7,
-       made from Cotton, sell price 410 — the verified craft entry in
-       the Joy Wheel Loom section above, which Cotton Fabric, Dream
-       Catcher and Shell Ornament already use. No separate item is
-       defined here: Memory Lantern's ingredient below points at that
-       entry, so the crew, the deployed-building counts and the power
-       count treat it like any other loom work. Only the exact Cotton
-       amount per thread and its craft time remain unverified, flagged
-       on that entry and in Sources & Flags — the facility, the
-       ingredient and the sell price are verified. */
-    C("Sea Salt Roasted Pumpkin","Claw Game Cooker",4,"Fire",{ "Magic Pumpkin":8, "Sea Salt":23 }, { cat:"food", event:"wonder", whimsy:8, blurb:"Magical Wonder Night dish, offered to the Pumpkin God. Energy 25920." });
-    C("Magic Pumpkin Lantern","Crafting Table",4,"Artisanship",{ "Magic Pumpkin":8 }, { cat:"craft", event:"wonder", whimsy:8, blurb:"Magical Wonder Night craft, offered to the Pumpkin God. Pairs with a Memory Lantern in the Glowfruit Lantern Set." });
-    C("Magic Pumpkin Cake","Blazing Stove",2,"Fire",{ "Magic Pumpkin":8, "Milled Rice":1 }, { cat:"food", event:"wonder", whimsy:10, blurb:"Magical Wonder Night dish, offered to the Pumpkin God. Energy 30190." });
-    C("Golden Lantern Pumpkin Soup","Simmering Pot",3,"Fire",{ "Magic Pumpkin":8, "Memory Lanternfruit":8, "Plain Fresh Water":8 }, { cat:"food", event:"wonder", whimsy:20, blurb:"Magical Wonder Night dish, offered to the Pumpkin God. The biggest Whimsy Point dish in the set at +20, and the one that uses both event crops together." });
-    C("Candied Lanternfruit","Pickling Jar",2,"Dark",{ "Memory Lanternfruit":8, "Rock Candy":1 }, { cat:"food", event:"wonder", whimsy:8, blurb:"Magical Wonder Night dish, offered to the Pumpkin God. Energy 86250." });
-    C("Memory Lantern","Crafting Table",4,"Artisanship",{ "Memory Lanternfruit":8, "Cotton Thread":1 }, { cat:"craft", event:"wonder", whimsy:8, blurb:"Magical Wonder Night craft, offered to the Pumpkin God. Pairs with a Magic Pumpkin Lantern in the Glowfruit Lantern Set." });
-    C("Gleam Fruit Nectar","Bouncy Brew Keg",2,"Water",{ "Memory Lanternfruit":8, "Plain Fresh Water":8 }, { cat:"drink", event:"wonder", whimsy:10, blurb:"Magical Wonder Night drink, offered to the Pumpkin God." });
-    C("Honey-Glazed Pumpkin Cup","Blazing Stove",2,"Fire",{ "Sea Salt Roasted Pumpkin":1, "Candied Lanternfruit":1 }, { cat:"food", event:"wonder", whimsy:4, blurb:"Magical Wonder Night dish: one roasted pumpkin and one candied lanternfruit glazed together. The priciest dish in the set, and a sell piece: at +4 it gives fewer Whimsy Points than its two ingredients give separately." });
-    C("Glowfruit Lantern Set","Crafting Table",5,"Artisanship",{ "Memory Lantern":1, "Magic Pumpkin Lantern":1 }, { cat:"craft", event:"wonder", whimsy:4, blurb:"Magical Wonder Night craft: one Memory Lantern plus one Magic Pumpkin Lantern, hung together." });
+    /* Starfrost Ode event set (the player's own in-game screenshots,
+       Dec 10, 2026; season Dec 10, 2026 to Jan 20, 2027). Frostpine
+       grows on Woodland Lv 1 plots and harvests as Frostpine Needles:
+       1 seed grows 8, 40 minutes, Recommended Adequate light (a
+       recommendation, not a hard requirement), the needles sell for
+       82 Home Coins, Joy Point +1 raw. Baby Ginger grows on Farmland
+       Lv 1: 1 seed grows 8, 40 minutes, Recommended Warm, sells for
+       98 Home Coins, Energy 1360, Joy Point +1 raw. Both seeds cost
+       4 Frostbell Fruit each, event currency, so no Home Coin seed
+       price exists for them. Every recipe below is facility Lv 1
+       and carries its facility, ingredients, sell price and Joy
+       Points exactly as her cards showed; the recipe notes come
+       from the Joy Shop (Pine Needle Dye's and Gingerbread Base's
+       notes are free; the other ten cost Frostbell Fruit each).
+       Pine Needle Dye, Ginger Dye and Gingerbread Base are chain
+       ingredients — steps inside other recipes — never end
+       products the planner suggests on their own. Workload is
+       kept where her cards showed it. */
+    G("Frostpine Needles","Woodland",1,8,"40 min","Frostpine Seed","Starfrost Ode event crop, from your screenshots (Dec 10, 2026): you plant Frostpine on Woodland Lv 1 plots and it harvests as Frostpine Needles. Seed costs 4 Frostbell Fruit. The needles sell for 82 Home Coins, Joy Point +1 raw. Recommended environment: Adequate light (a recommendation, not a hard requirement).");
+    G("Baby Ginger","Farmland",1,8,"40 min","Baby Ginger Seed","Starfrost Ode event crop, from your screenshots (Dec 10, 2026). Seed costs 4 Frostbell Fruit. Sells for 98 Home Coins, Energy 1360, Joy Point +1 raw. Recommended environment: Warm.");
+    ITEMS["Frostpine Needles"].event = "starfrost"; ITEMS["Frostpine Needles"].joy = 1;
+    ITEMS["Baby Ginger"].event = "starfrost";       ITEMS["Baby Ginger"].joy = 1;
+    /* Cotton Thread: Pine Needle Coaster needs 1 (her screenshot,
+       Dec 10, 2026). This item was first entered under a wrong name
+       read off a screenshot; game data sources (Aniiland RV roadmap,
+       AniimoTools RV levels, Steam homeland guide, checked Oct 31,
+       2026) name it Cotton Thread, a Joy Wheel Loom Lv 1 product
+       unlocked at RV 7, made from Cotton, sell price 410 — the
+       verified craft entry in the Joy Wheel Loom section above,
+       which Cotton Fabric, Dream Catcher and Shell Ornament already
+       use. No separate item is defined here: Pine Needle Coaster's
+       ingredient below points at that entry, so the crew, the
+       deployed-building counts and the power count treat it like
+       any other loom work. Only the exact Cotton amount per thread
+       and its craft time remain unverified, flagged on that entry
+       and in Sources & Flags — the facility, the ingredient and
+       the sell price are verified. */
+    C("Pine Needle Dye","Carousel Mill",1,"Wind",{ "Frostpine Needles":8, "Plain Fresh Water":17 }, { cat:"pantry", event:"starfrost", joy:8, workload:162, blurb:"Starfrost Ode chain ingredient, from the Joy Shop (its note is free): the green dye the loom recipes drink. Never an end product on its own." });
+    C("Ginger Dye","Carousel Mill",1,"Wind",{ "Baby Ginger":8, "Plain Fresh Water":17 }, { cat:"pantry", event:"starfrost", joy:8, workload:162, blurb:"Starfrost Ode chain ingredient, from the Joy Shop: the yellow dye the scarf and the stocking drink. Never an end product on its own." });
+    C("Pine Needle Coaster","Joy Wheel Loom",1,"Wind",{ "Pine Needle Dye":1, "Cotton Thread":1 }, { cat:"craft", event:"starfrost", joy:2, workload:203, blurb:"Starfrost Ode craft, from the Joy Shop: one pine needle dye woven with cotton thread." });
+    C("Ginger Yellow Scarf","Joy Wheel Loom",1,"Wind",{ "Ginger Dye":1, "Woolen Yarn":1 }, { cat:"craft", event:"starfrost", joy:2, workload:203, blurb:"Starfrost Ode craft, from the Joy Shop: ginger dye worked into woolen yarn." });
+    C("Gingerbread Man Stocking","Joy Wheel Loom",1,"Wind",{ "Pine Needle Dye":1, "Ginger Dye":1, "Cotton Fabric":1 }, { cat:"craft", event:"starfrost", joy:4, workload:338, blurb:"Starfrost Ode craft, from the Joy Shop: both dyes woven into cotton fabric. The priciest loom piece in the set." });
+    C("Gingerbread Base","Blazing Stove",1,"Fire",{ "Baby Ginger":8, "Wheatmeal":1 }, { cat:"pantry", event:"starfrost", joy:8, workload:162, blurb:"Starfrost Ode chain ingredient, from the Joy Shop (its note is free): the base the Gingerbread Man and the Gingerbread House are built on. Never an end product on its own." });
+    C("Pine Needle Ginger Candy","Blazing Stove",1,"Fire",{ "Frostpine Needles":8, "Baby Ginger":8, "Rock Candy":1 }, { cat:"food", event:"starfrost", joy:20, blurb:"Starfrost Ode dish, from the Joy Shop: both event crops candied together. One of the three biggest Joy Point recipes in the set at +20." });
+    C("Gingerbread Man","Claw Game Cooker",1,"Fire",{ "Gingerbread Base":1, "Rock Candy":1 }, { cat:"food", event:"starfrost", joy:2, blurb:"Starfrost Ode dish, from the Joy Shop: a gingerbread base sweetened with rock candy." });
+    C("Pine Needle Ginger Tea","Bouncy Brew Keg",1,"Water",{ "Frostpine Needles":8, "Baby Ginger":8, "Plain Fresh Water":17 }, { cat:"drink", event:"starfrost", joy:20, blurb:"Starfrost Ode drink, from the Joy Shop: both event crops brewed together. One of the three biggest Joy Point recipes in the set at +20." });
+    C("Pine Needle Wreath","Crafting Table",1,"Artisanship",{ "Frostpine Needles":8, "Baby Ginger":8, "Rose":8 }, { cat:"craft", event:"starfrost", joy:20, blurb:"Starfrost Ode craft, from the Joy Shop: both event crops woven with roses. One of the three biggest Joy Point recipes in the set at +20." });
+    C("Pine Needle Gingerbread House","Crafting Table",1,"Artisanship",{ "Gingerbread Base":1, "Frostpine Needles":8 }, { cat:"craft", event:"starfrost", joy:12, blurb:"Starfrost Ode craft, from the Joy Shop: a gingerbread base roofed with pine needles." });
+    C("Cedarwood Incense","Phonolfactory Table",1,"Perfumery",{ "Frostpine Needles":8, "Aromathyst":12 }, { cat:"craft", event:"starfrost", joy:10, blurb:"Starfrost Ode craft, from the Joy Shop: pine needles scented with aromathyst." });
 
     /* Step 1 module recipes: the ones this planner's data actually references.
        modYld is the harvest with the module recipe; the base yield stays the default. */
@@ -1696,7 +1708,7 @@
 
     var CATS = [
       { id:"all", label:"All recipes" },
-      { id:"event", label:"🎃 Magical Wonder Night" },
+      { id:"event", label:"❄️ Starfrost Ode" },
       { id:"food", label:"🍽️ Food & Sweets" },
       { id:"drink", label:"🥤 Drinks" },
       { id:"pantry", label:"🫙 Pantry & Staples" },
@@ -1718,8 +1730,10 @@
        conditions among everything visible in her game, so every other crop,
        including Wheat, Rice and Premium Wheat, has no climate requirement
        at all and renders as "No special environment needed, grows
-       anywhere". The two Magical Wonder Night event crops (the player's
-       screenshots, Oct 29, 2026) carry the Adequate light tag too. */
+       anywhere". The two Starfrost Ode event crops (the player's
+       screenshots, Dec 10, 2026) carry their tags too: Frostpine
+       Needles has Adequate light as a Recommendation, Baby Ginger
+       is Warm. */
     var CLIMATE = {
       "Rose":           { tag:"Cool", strength:"Recommended", building:"Cooling Unit" },
       "Strawberry":     { tag:"Cool", strength:"Recommended", building:"Cooling Unit" },
@@ -1746,8 +1760,8 @@
       "Quick Maple Syrup": { tag:"Freeze", strength:"Recommended", building:"Cooling Unit" },
       "Quick Coconut":     { tag:"Scorching", strength:"Recommended", building:"Heat Furnace" },
       "Quick Agave":       { tag:"Scorching", strength:"Recommended", building:"Heat Furnace" },
-      "Magic Pumpkin":       { tag:"Adequate light", strength:"Required", building:"Sunlamp" },
-      "Memory Lanternfruit": { tag:"Adequate light", strength:"Required", building:"Sunlamp" },
+      "Frostpine Needles":   { tag:"Adequate light", strength:"Recommended", building:"Sunlamp" },
+      "Baby Ginger":         { tag:"Warm", strength:"Recommended", building:"Heat Furnace" },
       "Sorghum":             { tag:"Adequate light", strength:"Required", building:"Sunlamp" }
     };
     function climateLabel(name){
@@ -2105,8 +2119,7 @@
        then counted as producing nothing the plan needed, so the
        base item was demoted to "queued" and Plan Check posted
        holds-up lines for recipes whose ingredient was in fact
-       being gathered ("Sea Salt is queued — Sea Salt Roasted
-       Pumpkin cannot start", with both Sandcastle copies standing
+       being gathered ("Sea Salt is queued — Roasted Soybeans cannot start", with both Sandcastle copies standing
        on Quick Sea Salt). The maps below are the one equivalence
        every picker and checker now reads: QUICK_GATHER_OF maps a
        base gathered item to its Quick entry, and gatherCanon maps
@@ -2953,17 +2966,17 @@
     }
     function eventBadge(it){
       if(!it || !it.event) return "";
-      return '<span class="event-badge ev-wonder">🎃 Magical Wonder Night</span>';
+      return '<span class="event-badge ev-starfrost">❄️ Starfrost Ode</span>';
     }
     function eventText(it){
       if(!it || !it.event) return "";
-      return "🎃 Magical Wonder Night event";
+      return "❄️ Starfrost Ode event";
     }
     /* Plain-text marks for <option> labels, where HTML badges cannot render. */
     function optionMarks(it){
       if(!it) return "";
       var m = "";
-      if(it.event) m += " 🎃";
+      if(it.event) m += " ❄️";
       if(it.special) m += " ⭐";
       return m;
     }
@@ -2983,14 +2996,14 @@
     }
     function needsText(it){
       var parts = [];
-      for(var k in it.needs){ parts.push(k + (ITEMS[k] && ITEMS[k].event ? " 🎃" : "") + " ×" + it.needs[k]); }
+      for(var k in it.needs){ parts.push(k + (ITEMS[k] && ITEMS[k].event ? " ❄️" : "") + " ×" + it.needs[k]); }
       return parts.join(" · ");
     }
     function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
     /* ============ Step 2 (basket) state ============ */
     var BASKET_MAX = 12;        /* Basket limit (player's ask, Dec 3, 2026):
-                                   raised from 10 to 12 so the nine event
+                                   raised from 10 to 12 so the event set's
                                    recipes leave room for other picks. Every
                                    slot render, counter and limit text reads
                                    this one number. */
@@ -3835,7 +3848,7 @@
         var chainSteps = chainLockSteps(entry.name).filter(function(s){ return s.name !== entry.name; });
         var cropIngs = Object.keys(it.needs).filter(function(k){ return ITEMS[k] && ITEMS[k].kind === "grow"; });
         html += '<div class="pslot-details">' +
-          '<div class="meta">' + esc(facCanon(it.facility)) + " · recipe Lv " + it.lvl + (rv ? " · RV " + rv + "+" : "") + (it.yld > 1 ? " · makes ×" + it.yld + " per batch" : "") + (it.workload ? " · workload " + it.workload : "") + (it.noteGate && it.noteOwned ? ' · <span class="verdict v-ok">📜 Recipe Note owned</span>' : (it.special ? ' · <span class="verdict v-mix">special unlock</span>' : "")) + (it.event ? ' · ' + eventBadge(it) : "") + (it.whimsy ? ' · <strong>Whimsy Point +' + it.whimsy + '</strong>' : "") + "</div>" +
+          '<div class="meta">' + esc(facCanon(it.facility)) + " · recipe Lv " + it.lvl + (rv ? " · RV " + rv + "+" : "") + (it.yld > 1 ? " · makes ×" + it.yld + " per batch" : "") + (it.workload ? " · workload " + it.workload : "") + (it.noteGate && it.noteOwned ? ' · <span class="verdict v-ok">📜 Recipe Note owned</span>' : (it.special ? ' · <span class="verdict v-mix">special unlock</span>' : "")) + (it.event ? ' · ' + eventBadge(it) : "") + (it.joy ? ' · <strong>Joy Point +' + it.joy + '</strong>' : "") + "</div>" +
           (it.covers ? '<div class="ing">✨ This one recipe also covers <strong>' + esc(it.covers) + '</strong> — same ingredients, so there is no separate entry to pick and nothing is counted twice.</div>' : "") +
           (it.moduleGate ? '<div class="ing">🧩 ' + esc(moduleGateText(it)) + ' · your ' + esc(moduleDisplayName(it.moduleGateModule || "crafting")) + ' is Lv ' + (moduleLevels[it.moduleGateModule || "crafting"] || 0) + (mgLock ? ', so this gate is not met yet' : ', so this gate is met') + '.</div>' : "") +
           (it.noteGate ? '<div class="ing">📜 <strong>Two locks on this recipe:</strong> ' + esc(noteGateText(it)) + (it.noteOwned ? ' — buying it early cleared only that first lock. The second lock is the ' + esc(facCanon(it.facility)) + ' Lv ' + it.lvl + ' row' + (lock ? ', which is the one still standing: yours is Lv ' + lock.have + ', so the game shows this recipe Locked even though the note is yours.' : ', which your Step 1 level meets — both locks are cleared, so this recipe can be made.') : ' — and the ' + esc(facCanon(it.facility)) + ' Lv ' + it.lvl + ' row is a second, separate lock on top of it.') + '</div>' : "") +
@@ -3914,7 +3927,7 @@
     function planText(plan){
       var lines = [];
       lines.push("Aniimo basket plan — recipes picked by you, amounts sized by the planner to your homeland (" + (userRV ? "RV " + userRV : "no RV level picked yet") + ")");
-      lines.push("Recipes: " + basket.map(function(b){ return b.name + (ITEMS[b.name] && ITEMS[b.name].event ? " 🎃" : ""); }).join(", "));
+      lines.push("Recipes: " + basket.map(function(b){ return b.name + (ITEMS[b.name] && ITEMS[b.name].event ? " ❄️" : ""); }).join(", "));
       lines.push("Sizing: production is fitted inside your facility counts, your Farmland and Woodland plot counts and your Aniimo limit" + (plan.limits.length ? ". Tightest limit: " + plan.limits.join(", ") + ", so production is scaled to fit it" : "") + ".");
       if(plan.userPlots && plan.userPlots.length){
         lines.push("Your plot counts (set with the steppers in What you're growing, after Step 4) drive this plan: " + plan.userPlots.map(function(u){ return u.name + " " + u.plots + (u.plots === 1 ? " plot" : " plots") + " ≈ " + fmt(u.harvest) + " per planting (the recipes needed " + fmt(Math.ceil(u.need - 1e-9)) + ")"; }).join("; ") + ". Recipes that use a crop you set lower are scaled to what your planting covers; a harvest past the recipes' need is surplus.");
@@ -3945,8 +3958,8 @@
         lines.push("The slowest crop takes about " + fmtRate(plan.cycleMins) + " minutes to grow (crops grow side by side), and the per-hour rates run at that pace. Per hour, your picked recipes make:");
         basket.forEach(function(b){ lines.push("- " + b.name + ": " + fmtRate((plan.gross[b.name] || 0) * plan.perHour) + " per hour"); });
         var wtot = 0;
-        basket.forEach(function(b){ var bit = ITEMS[b.name]; if(bit && bit.whimsy) wtot += (plan.gross[b.name] || 0) * plan.perHour * bit.whimsy; });
-        if(wtot > 0) lines.push("🎃 Whimsy Points (Magical Wonder Night): about " + fmtRate(wtot) + " per hour from the event dishes above, to offer the Pumpkin God.");
+        basket.forEach(function(b){ var bit = ITEMS[b.name]; if(bit && bit.joy) wtot += (plan.gross[b.name] || 0) * plan.perHour * bit.joy; });
+        if(wtot > 0) lines.push("❄️ Joy Points (Starfrost Ode): about " + fmtRate(wtot) + " per hour from the event recipes above.");
       } else {
         lines.push("This plan grows no crops, and craft and gather times are not verified, so there is no per-hour rate for it: the lists below name what to gather and make, in order, without amounts.");
       }
@@ -3968,7 +3981,7 @@
               (wf.prod > 0 ? "; this plan's trees bring in about " + fmtRate(wf.prod * plan.perHour) + " per hour (" + wf.details.map(function(d){ return d.name + " " + fmtRate(d.total * plan.perHour) + " per hour"; }).join(", ") + ")" : "; this plan grows no trees, so harvest any Woodland trees to bring them in") + ")";
           }
           else { extra = " (at " + facCanon(it.facility) + ", yield varies)"; }
-          lines.push("- " + n + (it.event ? " 🎃" : "") + (plan.perHour > 0 ? ": " + fmtRate(plan.net[n] * plan.perHour) + " per hour" : "") + extra);
+          lines.push("- " + n + (it.event ? " ❄️" : "") + (plan.perHour > 0 ? ": " + fmtRate(plan.net[n] * plan.perHour) + " per hour" : "") + extra);
         });
       }
       section("Grow:", "grow");
@@ -4023,16 +4036,17 @@
       var craftNames = Object.keys(plan.gross).filter(function(n){ return ITEMS[n].kind === "craft"; });
       var facsRunning = {};
       Object.keys(plan.gross).forEach(function(n){ if((plan.net[n] || 0) > 0) facsRunning[ITEMS[n].facility] = true; });
-      /* Whimsy Points per hour: the picked Magical Wonder Night recipes
-         only, at the plan's own per-hour pace, counted from what the
-         picks themselves produce (the same convention planText uses for
-         its per-recipe lines). Intermediate event dishes eaten by a
-         tier-2 recipe are not counted: they are never offered. */
-      var whimsyPerHour = 0;
+      /* Joy Points per hour: the picked Starfrost Ode recipes only,
+         at the plan's own per-hour pace, counted from what the
+         picks themselves produce (the same convention planText uses
+         for its per-recipe lines). Intermediate event recipes eaten
+         by an end product are not counted on their own: their Joy
+         Points ride inside the end product's. */
+      var joyPerHour = 0;
       if(plan.perHour > 0){
         basket.forEach(function(b){
           var bit = ITEMS[b.name];
-          if(bit && bit.whimsy) whimsyPerHour += (plan.gross[b.name] || 0) * plan.perHour * bit.whimsy;
+          if(bit && bit.joy) joyPerHour += (plan.gross[b.name] || 0) * plan.perHour * bit.joy;
         });
       }
 
@@ -4041,7 +4055,7 @@
         '<div class="sum-chip"><b>' + growNames.length + '</b><span>crops to grow</span></div>' +
         '<div class="sum-chip"><b>' + gatherNames.length + '</b><span>materials to gather</span></div>' +
         '<div class="sum-chip"><b>' + Object.keys(facsRunning).length + '</b><span>facilities running</span></div>' +
-        (whimsyPerHour > 0 ? '<div class="sum-chip"><b>🎃 ' + fmtRate(whimsyPerHour) + '</b><span>Whimsy Points per hour</span></div>' : '') + '</div>';
+        (joyPerHour > 0 ? '<div class="sum-chip"><b>❄️ ' + fmtRate(joyPerHour) + '</b><span>Joy Points per hour</span></div>' : '') + '</div>';
 
       /* how the amounts were sized, stated on the plan itself */
       html += '<div class="note note-info"><h4>🧮 Sized to your homeland</h4><p>Fitted inside your ' + (userRV ? 'RV ' + userRV + ' limits' : 'Step 1 counts (no RV level picked yet)') + ' (' + facCount("Farmland") + ' Farmland, ' + facCount("Woodland") + ' Woodland' + (userRV ? ', crew ' + aniimoCapText(userRV) : '') + ').' +
@@ -5236,7 +5250,7 @@
       var bp = computePlan();
       (bp.userPlots || []).forEach(function(u){ userPlots[u.name] = u; });
       /* Her absolute pins judge as the numbers she set (player's
-         catch, Dec 4, 2026): Magic Pumpkin stood at 10 on its
+         catch, Dec 4, 2026): the event crop stood at 10 on its
          panel while this judge read the basket plan's per-portion
          target for it — the share of her count the old peel order
          had left in that one plan, which was 0 — and reported
@@ -6053,7 +6067,7 @@
     }
     /* Mix-and-match goal lines for the strip (Dec 3, 2026): the
        spend and the blocks she must see BEFORE committing — the
-       Max Event Crops seed spend in Weird Jelly Beans, the Next
+       Max Event Crops seed spend in Frostbell Fruit, the Next
        Level goal's gate-blocked components and coin target, and
        any event crop the Max Event Crops goal could not plant.
        Read off bpResult.mixReport, so the strip, Step 4's readout
@@ -6066,7 +6080,7 @@
       var on = res.goalOnSnap || {};
       var lines = [], mr = res.mixReport;
       if(on.maxcrops && mr.maxcrops){
-        if(mr.maxcrops.plots > 0) lines.push("Max Event Crops seed spend: this goal plants " + mr.maxcrops.plots + (mr.maxcrops.plots === 1 ? " event plot" : " event plots") + " — " + mr.maxcrops.plots + " seeds × " + EVENT_SEED_BEANS + " Weird Jelly Beans = " + fmt(mr.maxcrops.beans) + " Weird Jelly Beans per planting round (the whole plan plants " + mr.maxcrops.totalEventPlots + " event plots, " + fmt(mr.maxcrops.totalBeans) + " beans a round). Event currency, not Home Coins — see it here before you commit.");
+        if(mr.maxcrops.plots > 0) lines.push("Max Event Crops seed spend: this goal plants " + mr.maxcrops.plots + (mr.maxcrops.plots === 1 ? " event plot" : " event plots") + " — " + mr.maxcrops.plots + " seeds × " + EVENT_SEED_FRUIT + " Frostbell Fruit = " + fmt(mr.maxcrops.fruit) + " Frostbell Fruit per planting round (the whole plan plants " + mr.maxcrops.totalEventPlots + " event plots, " + fmt(mr.maxcrops.totalFruit) + " Frostbell Fruit a round). Event currency, not Home Coins — see it here before you commit.");
         (mr.maxcrops.leftOut || []).forEach(function(l){ lines.push("Max Event Crops left out — " + l); });
       }
       if(on.nextlevel && mr.nextlevel){
@@ -10614,8 +10628,8 @@
       "Chestnut":["#6f4126","#42250f"], "Palm Bark":["#a1887f","#6d554b"],
       "Walnut":["#5d4037","#33221c"], "Coconut":["#d9c7a7","#9a7f57"],
       "Natural Rubber":["#90a4ae","#546e7a"], "Cocoa":["#3e2723","#1d100c"],
-      "Orange Flower":["#ffa62b","#cc7410"], "Magic Pumpkin":["#f76707","#bf4a02"],
-      "Memory Lanternfruit":["#ffc300","#c79400"]
+      "Orange Flower":["#ffa62b","#cc7410"], "Frostpine Needles":["#7fb069","#4c7a45"],
+      "Baby Ginger":["#e9c46a","#c79a2e"]
     };
     function cropColor(name){
       if(!name) return ["#eeeeee","#888888"];
@@ -10638,7 +10652,7 @@
     }
     /* A crop's initials for tiles too small to carry its name:
        the first letter of each word, or the first two letters of a
-       one-word name (Memory Lanternfruit → ML, Wheat → WH). */
+       one-word name (Baby Ginger → BG, Wheat → WH). */
     function cropInitials(name){
       var words = String(name).replace(/^Quick /, "").split(/\s+/).filter(function(w){ return !!w; });
       if(words.length > 1) return words.map(function(w){ return w.charAt(0); }).join("").toUpperCase();
@@ -10898,7 +10912,7 @@
        spare-land planting by construction — the plan itself lists
        them as "planted to sell, on plots the recipes did not
        need" — whichever goal's pass planted them: the Home Coins
-       filler, Whimsy Points' event crops, Max Event Crops, the
+       filler, Joy Points' event crops, Max Event Crops, the
        Wood Blocks trees. Her hand planting displaces any of them
        when she raises it, and the strategy rebuild then fills
        around her count (findBestPlan claims hand plantings before
@@ -10906,7 +10920,7 @@
        cap. Basket and strategy-recipe plantings are never
        displaceable — they live in the plan's expansion, never in
        its raw picks. (Fix, Dec 3, 2026: only the "coins" picks
-       used to count as displaceable, so with Whimsy Points or Max
+       used to count as displaceable, so with Joy Points or Max
        Event Crops on, those goals' passes planted every spare
        plot first, the coins filler got none, and a crop she added
        by hand was stuck at the count it landed with — its +
@@ -13457,7 +13471,7 @@
          AT ONCE in this field layout (plan.planted, read off the
          layout's own entries), never from the whole-need totals in
          combined: a crop needing 9 plots in all that fits 8 at once
-         costs 8 x 4 beans per round, and the whole need is named
+         costs 8 x 4 Frostbell Fruit per round, and the whole need is named
          separately where the two differ. */
       lastAwayPlanted = plan ? plan.planted : null;
       lastAwayWhole = plan ? combined : null;
@@ -13615,27 +13629,27 @@
       var inp = document.getElementById("awayHours");
       var hrs = inp ? parseFloat(inp.value) : NaN;
       var plantedMap = lastAwayPlanted || {};
-      /* Magical Wonder Night crops planted in the layout on show. Their
-         seeds are bought with Weird Jelly Beans, 4 per seed, never Home
+      /* Starfrost Ode crops planted in the layout on show. Their
+         seeds are bought with Frostbell Fruit, 4 per seed, never Home
          Coins, so their cost rides beside the seed counts here and
          touches no Home Coin figure anywhere. */
       var evPlanted = Object.keys(plantedMap).filter(function(n){ return ITEMS[n] && ITEMS[n].event && (plantedMap[n] || 0) > 0; }).sort();
       if(!hrs || hrs <= 0){
         /* No away window typed: the seed list stays hidden as before,
-           except the event crops' one-round bean cost, which shows
+           except the event crops' one-round Frostbell Fruit cost, which shows
            whenever the layout plants them. */
         if(!evPlanted.length){ out.innerHTML = ""; return; }
-        var roundLines = [], roundBeans = 0;
+        var roundLines = [], roundFruit = 0;
         evPlanted.forEach(function(n){
-          var plots = plantedMap[n], beans = plots * 4;
-          roundBeans += beans;
+          var plots = plantedMap[n], fruit = plots * 4;
+          roundFruit += fruit;
           var whole = lastAwayWhole ? (lastAwayWhole[n] || 0) : plots;
-          roundLines.push("<li><strong>" + esc(n) + " 🎃</strong>: " + fmt(plots) + (plots === 1 ? " plot" : " plots") + " planted at once × 4 beans = <strong>" + fmt(beans) + " Weird Jelly Beans</strong> per planting round" + (whole > plots ? " <span class=\"src\">(whole need is " + fmt(whole) + " plots in all: the rest are replanted into the same plots as harvests come in, so they cost their beans in later rounds, not this one)</span>" : "") + "</li>");
+          roundLines.push("<li><strong>" + esc(n) + " ❄️</strong>: " + fmt(plots) + (plots === 1 ? " plot" : " plots") + " planted at once × 4 Frostbell Fruit = <strong>" + fmt(fruit) + " Frostbell Fruit</strong> per planting round" + (whole > plots ? " <span class=\"src\">(whole need is " + fmt(whole) + " plots in all: the rest are replanted into the same plots as harvests come in, so they cost their Frostbell Fruit in later rounds, not this one)</span>" : "") + "</li>");
         });
-        out.innerHTML = '<h4 style="margin-top:14px">🎃 Event seeds, per planting round</h4>' +
+        out.innerHTML = '<h4 style="margin-top:14px">❄️ Event seeds, per planting round</h4>' +
           '<ul class="check-list">' + roundLines.join("") + "</ul>" +
-          (evPlanted.length > 1 ? '<p class="putout-total" style="margin-top:10px">In all: ' + fmt(roundBeans) + " Weird Jelly Beans per planting round</p>" : "") +
-          '<p class="src">Magic Pumpkin and Memory Lanternfruit seeds cost 4 Weird Jelly Beans each at the Seed Shop: event currency, not Home Coins, and no Home Coin figure counts them. Type the hours you will be away above and this becomes the full seed count for the whole window, beans included.</p>';
+          (evPlanted.length > 1 ? '<p class="putout-total" style="margin-top:10px">In all: ' + fmt(roundFruit) + " Frostbell Fruit per planting round</p>" : "") +
+          '<p class="src">Frostpine and Baby Ginger seeds cost 4 Frostbell Fruit each: event currency, not Home Coins, and no Home Coin figure counts them. Type the hours you will be away above and this becomes the full seed count for the whole window, Frostbell Fruit included.</p>';
         return;
       }
       var hrsText = String(Math.round(hrs * 100) / 100);
@@ -13643,7 +13657,7 @@
         out.innerHTML = '<p class="src" style="margin-top:12px">No crops are planted in the layout yet, so there are no seeds to count. Pick basket recipes or run a plan first, and the list appears here.</p>';
         return;
       }
-      var awayMins = hrs * 60, total = 0, beanTotal = 0, lines = [];
+      var awayMins = hrs * 60, total = 0, fruitTotal = 0, lines = [];
       Object.keys(lastAwayPlanted).sort().forEach(function(n){
         var plots = lastAwayPlanted[n];
         if(!plots || !ITEMS[n]) return;
@@ -13655,18 +13669,18 @@
         var rounds = Math.ceil(awayMins / gm);
         var seeds = plots * rounds;
         total += seeds;
-        var beanPart = "";
+        var fruitPart = "";
         if(ITEMS[n].event){
-          var beans = seeds * 4;
-          beanTotal += beans;
-          beanPart = " · <strong>" + fmt(beans) + " Weird Jelly Beans</strong>";
+          var fruit = seeds * 4;
+          fruitTotal += fruit;
+          fruitPart = " · <strong>" + fmt(fruit) + " Frostbell Fruit</strong>";
         }
-        lines.push("<li><strong>" + esc(plantName(n)) + (ITEMS[n].event ? " 🎃" : "") + "</strong>: " + fmt(seeds) + " seeds (" + fmt(plots) + (plots === 1 ? " plot" : " plots") + " × " + rounds + (rounds === 1 ? " round" : " rounds") + ")" + beanPart + "</li>");
+        lines.push("<li><strong>" + esc(plantName(n)) + (ITEMS[n].event ? " ❄️" : "") + "</strong>: " + fmt(seeds) + " seeds (" + fmt(plots) + (plots === 1 ? " plot" : " plots") + " × " + rounds + (rounds === 1 ? " round" : " rounds") + ")" + fruitPart + "</li>");
       });
       out.innerHTML = '<h4 style="margin-top:14px">🌰 Seeds to have ready for ' + hrsText + (hrs === 1 ? " hour" : " hours") + ' away</h4>' +
         '<ul class="check-list">' + lines.join("") + "</ul>" +
         '<p class="putout-total" style="margin-top:10px">In all: ' + fmt(total) + " seeds</p>" +
-        (beanTotal > 0 ? '<p class="putout-total" style="margin-top:6px">🎃 Of those, the event seeds cost ' + fmt(beanTotal) + " Weird Jelly Beans in all (4 per seed at the Seed Shop, event currency, not Home Coins)</p>" : "") +
+        (fruitTotal > 0 ? '<p class="putout-total" style="margin-top:6px">❄️ Of those, the event seeds cost ' + fmt(fruitTotal) + " Frostbell Fruit in all (4 per seed, event currency, not Home Coins)</p>" : "") +
         '<p class="src">Crops replant on their own as each harvest comes in, as long as seeds last. One seed per plot per round; a part round still needs its seed planted, so rounds round up.</p>';
     }
     var awayInpEl = document.getElementById("awayHours");
@@ -13706,13 +13720,13 @@
       "Wood Sculpture":90, "Bamboo Ware":190, "River-Washed Stones":300, "Pottery":630, "Bouquet":1120, "Shell Ornament":1190, "Rose Freshener":1270, "Lavender Sachet":1580, "Dream Catcher":1730, "Star Wish Lantern":2140, "Rubber Duck":1540, "Woven Toy":1580, "Porcelain":2960, "Pearl Necklace":3210, "Wind Chime":3180, "Advanced Wind Chime":3600, "Dye":4280, "Gemstone Dust":4600, "Premium Gemstone Dust":5210, "Quicksilver Springstone":6430, "Premium Quicksilver Springstone":7330, "Flowers in a Bottle":7700, "Doll":11110,
       "Bamboo Joss Stick":470, "Lemon Incense":700, "Rose Incense":790, "Cherry Incense":840, "Advanced Lemon Incense":900, "Lavender Incense":1270, "Herbal Ginseng Aroma":2360, "Orange Flower Incense":3640, "Mixed Perfume":4850, "Soap":5500, "Premium Soap":6320, "Lotion":7030,
       "Cotton Thread":410, "Cotton Fabric":610, "Woolen Yarn":760, "Palm Rope":1150, "Wool Fabric":1190, "Dyed Cotton Fabric":6920,
-      "Magic Pumpkin":61, "Memory Lanternfruit":61, "Sea Salt Roasted Pumpkin":1180, "Magic Pumpkin Lantern":650, "Magic Pumpkin Cake":1120, "Golden Lantern Pumpkin Soup":1830, "Candied Lanternfruit":2260, "Memory Lantern":1220, "Gleam Fruit Nectar":1180, "Honey-Glazed Pumpkin Cup":4430, "Glowfruit Lantern Set":2710
+      "Frostpine Needles":82, "Baby Ginger":98, "Pine Needle Dye":2090, "Ginger Dye":2210, "Pine Needle Coaster":3090, "Ginger Yellow Scarf":3550, "Gingerbread Man Stocking":5900, "Gingerbread Base":1500, "Pine Needle Ginger Candy":3920, "Gingerbread Man":3800, "Pine Needle Ginger Tea":3190, "Pine Needle Wreath":2590, "Pine Needle Gingerbread House":2990, "Cedarwood Incense":2080
     };
     var CROSS_PRICE = { "Wheatmeal":1, "Bamboo":1, "Rock":1, "Wood Sculpture":1 };
-    /* Magical Wonder Night prices come from the player's own screenshots
-       (Oct 29, 2026), so they carry their own flag instead of the
+    /* Starfrost Ode prices come from the player's own screenshots
+       (Dec 10, 2026), so they carry their own flag instead of the
        Aniiland single-source one. */
-    var EVENT_PRICE = { "Magic Pumpkin":1, "Memory Lanternfruit":1, "Sea Salt Roasted Pumpkin":1, "Magic Pumpkin Lantern":1, "Magic Pumpkin Cake":1, "Golden Lantern Pumpkin Soup":1, "Candied Lanternfruit":1, "Memory Lantern":1, "Gleam Fruit Nectar":1, "Honey-Glazed Pumpkin Cup":1, "Glowfruit Lantern Set":1 };
+    var EVENT_PRICE = { "Frostpine Needles":1, "Baby Ginger":1, "Pine Needle Dye":1, "Ginger Dye":1, "Pine Needle Coaster":1, "Ginger Yellow Scarf":1, "Gingerbread Man Stocking":1, "Gingerbread Base":1, "Pine Needle Ginger Candy":1, "Gingerbread Man":1, "Pine Needle Ginger Tea":1, "Pine Needle Wreath":1, "Pine Needle Gingerbread House":1, "Cedarwood Incense":1 };
     /* Unverified but sensible, included in Best Plans only, by the player's
        own rule: she does not want to miss gathering something just because
        it is not verified. Star needs no price here: its sell price is in SELL
@@ -13744,7 +13758,7 @@
       { id:"mega", name:"Aniipod Mega", desc:"Made at the Aniipod Maker from Shells gathered at the Mine" },
       { id:"wood", name:"Wood Blocks", desc:"Counted exactly by Woodland level: 1 per plot at Level 1, 8 at Level 2, 21 at Level 3, 47 at Level 4, 75 at Level 5, 122 at Level 6. Wood Blocks per plot by Woodland level, from your screenshots, Oct 25, 2026" },
       { id:"sand", name:"Mineral Sand", desc:"Rides along with Mine runs, amount varies, no verified fixed yield" },
-      { id:"whimsy", name:"Whimsy Points", desc:"🎃 Magical Wonder Night (Oct 29 to Dec 10): dishes offered to the Pumpkin God. Facilities fill with the event recipes worth the most Whimsy Points each, Golden Lantern Pumpkin Soup +20 first, and spare Farmland plots grow the event crops, worth +1 each raw. Values from your screenshots, Oct 29, 2026" },
+      { id:"joy", name:"Joy Points", desc:"❄️ Starfrost Ode (Dec 10 to Jan 20): the event recipes earn Joy Points. Facilities fill with the event recipes worth the most Joy Points each — Pine Needle Ginger Candy, Pine Needle Ginger Tea and Pine Needle Wreath at +20 first — and spare plots on each event crop's own land grow the event crops, worth +1 each raw. Values from your screenshots, Dec 10, 2026" },
       /* Mix-and-match goals (player's ask, Dec 3, 2026): three more
          stackable goals that sit in the same ranked cascade as the
          goals above — her basket (hand picks) claims first, then the
@@ -13752,11 +13766,11 @@
          claim order the cascade already runs. None of them is tied
          to one event or one RV level by name: Event Recipes and Max
          Event Crops read the event tags in the recipe data (today
-         the Magical Wonder Night set), and Next Level reads the RV
+         the Starfrost Ode set), and Next Level reads the RV
          ladder row for her next level, so all three re-aim
          themselves when the data moves on. */
-      { id:"eventrecipes", name:"Event Recipes", desc:"Builds the event set like a basket: every recipe carrying the current event tag in the data that your gates allow — today the Magical Wonder Night set — chains and all. Locked event recipes are named in Plan Check with the exact gate that blocks them" },
-      { id:"maxcrops", name:"Max Event Crops", desc:"Plants the event-tagged crops at maximum: spare fields fill with them in the proportions the plan's event recipes drink (feeding those recipes first when Event Recipes is also on), the rest for stockpile value. Plan Check names the seed spend in Weird Jelly Beans before you commit" },
+      { id:"eventrecipes", name:"Event Recipes", desc:"Builds the event set like a basket: every recipe carrying the current event tag in the data that your gates allow — today the Starfrost Ode set — chains and all. Locked event recipes are named in Plan Check with the exact gate that blocks them" },
+      { id:"maxcrops", name:"Max Event Crops", desc:"Plants the event-tagged crops at maximum: spare fields fill with them in the proportions the plan's event recipes drink (feeding those recipes first when Event Recipes is also on), the rest for stockpile value. Plan Check names the seed spend in Frostbell Fruit before you commit" },
       { id:"nextlevel", name:"Next Level", desc:"Collects the upgrade resources for your next RV level: the full bill from the RV ladder — its component items and the coin price. The chains that make the components run as this goal's picks; a gate-blocked component is named in Plan Check with its gate, never silently skipped. The coin part is a target the money fill works toward — the planner does not know your coin balance" }
     ];
     /* The event-tagged sets, read live from the data — never a
@@ -13768,16 +13782,16 @@
     function eventTaggedCrops(){
       return Object.keys(ITEMS).filter(function(n){ var it = ITEMS[n]; return it && it.kind === "grow" && !!it.event; });
     }
-    /* Event seeds cost Weird Jelly Beans, never Home Coins: 4 per
+    /* Event seeds cost Frostbell Fruit, never Home Coins: 4 per
        seed, 1 seed per plot (the event crops' own data, from her
-       screenshots, Oct 29, 2026 — the same figure the While you're
+       screenshots, Dec 10, 2026 — the same figure the While you're
        away seed list uses). */
-    var EVENT_SEED_BEANS = 4;
-    var bpGoalOrder = ["coins", "xp", "mega", "wood", "sand", "whimsy", "eventrecipes", "maxcrops", "nextlevel"];
+    var EVENT_SEED_FRUIT = 4;
+    var bpGoalOrder = ["coins", "xp", "mega", "wood", "sand", "joy", "eventrecipes", "maxcrops", "nextlevel"];
     /* No saved goals (player's ask, Nov 15, 2026): every goal starts
        OFF and the order starts as the plain list order above — she
        turns on and ranks only the goals she wants, each time. */
-    var bpGoalOn = { coins:false, xp:false, mega:false, wood:false, sand:false, whimsy:false, eventrecipes:false, maxcrops:false, nextlevel:false };
+    var bpGoalOn = { coins:false, xp:false, mega:false, wood:false, sand:false, joy:false, eventrecipes:false, maxcrops:false, nextlevel:false };
     var bpResult = null, bpStale = false;
     var BP_PROC = ["Carousel Mill", "Dance Pad Polisher", "Aniipod Maker", "Crafting Table", "Claw Game Cooker", "Jukebox Dryer", "Simmering Pot", "Bouncy Brew Keg", "Chimney Kiln", "Woodworking Bench", "Phonolfactory Table", "Joy Wheel Loom", "Blazing Stove", "Pickling Jar"];
     /* Facility order for the strategy tables: the Step 1 facilities.
@@ -13790,13 +13804,13 @@
     function bpGoalDef(id){ return BP_GOALS.filter(function(g){ return g.id === id; })[0]; }
     function priceFlagHtml(name){
       if(SELL[name] === undefined) return '<span class="verdict v-lock">No verified sell price</span>';
-      if(EVENT_PRICE[name]) return '<span class="verdict v-ok">From your screenshots, Oct 29, 2026</span>';
+      if(EVENT_PRICE[name]) return '<span class="verdict v-ok">From your screenshots, Dec 10, 2026</span>';
       if(CROSS_PRICE[name]) return '<span class="verdict v-ok">Cross-checked</span>';
       return '<span class="verdict v-mix">Single source, spot-check in game</span>';
     }
     function priceFlagText(name){
       if(SELL[name] === undefined) return "no verified sell price";
-      if(EVENT_PRICE[name]) return "price from your screenshots, Oct 29, 2026";
+      if(EVENT_PRICE[name]) return "price from your screenshots, Dec 10, 2026";
       if(CROSS_PRICE[name]) return "cross-checked price";
       return "single source price, spot-check in game";
     }
@@ -14059,7 +14073,7 @@
         droppedSeen[name] = true;
         dropped.push({ name:name, reason:reason, kind:kind || "", detail:detail || "" });
       }
-      var coinPool = [], whimsyPool = [];
+      var coinPool = [], joyPool = [];
       /* Products her basket plan already produces (its gross set),
          filled in by the claims block below: the shared-chain test
          and the whole-plan resolution both read it. */
@@ -14144,35 +14158,36 @@
           if(best) assign(best, "coins", free[f]);
         });
       }
-      /* Whimsy Points goal, the Magical Wonder Night mirror of coinPass:
-         final event recipes only (the tier-2 dishes are the offerable
-         end products; tier-1 dishes eaten by them are never offered),
-         ranked by Whimsy Points each, one batch apiece first, then each
+      /* Joy Points goal, the Starfrost Ode mirror of coinPass:
+         final event recipes only (the end products; the chain
+         ingredients eaten by them — Pine Needle Dye, Ginger Dye and
+         Gingerbread Base — are never suggested on their own),
+         ranked by Joy Points each, one batch apiece first, then each
          facility's leftover slots filled with its best event recipe. */
-      function whimsyCandidates(){
+      function joyCandidates(){
         /* Same judging as the coin pool: a gated event dish is
            named as dropped with its gate, never silently filtered
            (noteDrop dedupes against the coin pool's records). */
         var out = [];
         Object.keys(ITEMS).forEach(function(n){
           var it = ITEMS[n];
-          if(!(it.kind === "craft" && it.event && it.whimsy > 0 &&
+          if(!(it.kind === "craft" && it.event && it.joy > 0 &&
             BP_PROC.indexOf(it.facility) > -1 && bpIsFinal(n))) return;
           if(!bpChainOk(n)){ var gr = bpGateReason(n); noteDrop(n, "it can't be made at your setup yet — " + gr, "gate", gr); return; }
           out.push(n);
         });
-        out.sort(function(a, b){ var d = (ITEMS[b].whimsy || 0) - (ITEMS[a].whimsy || 0); return d !== 0 ? d : a.localeCompare(b); });
-        whimsyPool = out;
+        out.sort(function(a, b){ var d = (ITEMS[b].joy || 0) - (ITEMS[a].joy || 0); return d !== 0 ? d : a.localeCompare(b); });
+        joyPool = out;
         return out;
       }
-      function whimsyPass(){
-        var cands = whimsyCandidates();
-        cands.forEach(function(n){ if(!chosen[n]) assign(n, "whimsy", 1); });
+      function joyPass(){
+        var cands = joyCandidates();
+        cands.forEach(function(n){ if(!chosen[n]) assign(n, "joy", 1); });
         BP_PROC.forEach(function(f){
           if(!(free[f] > 0)) return;
           var best = null;
-          cands.forEach(function(n){ if(ITEMS[n].facility === f && (!best || (ITEMS[n].whimsy || 0) > (ITEMS[best].whimsy || 0))) best = n; });
-          if(best) assign(best, "whimsy", free[f]);
+          cands.forEach(function(n){ if(ITEMS[n].facility === f && (!best || (ITEMS[n].joy || 0) > (ITEMS[best].joy || 0))) best = n; });
+          if(best) assign(best, "joy", free[f]);
         });
       }
       /* ============ Mix-and-match goals (Dec 3, 2026) ============
@@ -14186,10 +14201,10 @@
       var nlBill = null;
       /* Event Recipes: build the basket from the event-tagged
          recipes that pass her gates — every one of them, tier-1
-         dishes included, the way her hand-built event basket ran
-         all nine — one batch apiece first, then each facility's
+         recipes included, the way her hand-built event basket ran
+         all twelve — one batch apiece first, then each facility's
          leftover copies filled with its best event recipe (most
-         Whimsy Points first, the set's own ranking). A locked
+         Joy Points first, the set's own ranking). A locked
          event recipe is noteDrop'd with its exact gate, so Plan
          Check names it; it is never silently skipped. */
       function eventRecipesPass(){
@@ -14210,7 +14225,7 @@
           goalNotes.push("Event Recipes is on, but no event-tagged recipe can be made at your setup yet: each locked event recipe is named in Plan Check with the exact gate that blocks it.");
           return;
         }
-        cands.sort(function(a, b){ var d = (ITEMS[b].whimsy || 0) - (ITEMS[a].whimsy || 0); return d !== 0 ? d : a.localeCompare(b); });
+        cands.sort(function(a, b){ var d = (ITEMS[b].joy || 0) - (ITEMS[a].joy || 0); return d !== 0 ? d : a.localeCompare(b); });
         cands.forEach(function(n){
           if(chosen[n]){ rep.notes.push(n + " was already in this plan from your basket's chains or a goal ranked above this one — Event Recipes leaves it exactly as it stands."); return; }
           if(assign(n, "eventrecipes", 1) > 0) rep.added.push(n);
@@ -14218,7 +14233,7 @@
         BP_PROC.forEach(function(f){
           if(!(free[f] > 0)) return;
           var best = null;
-          cands.forEach(function(n){ if(ITEMS[n].facility === f && (!best || (ITEMS[n].whimsy || 0) > (ITEMS[best].whimsy || 0))) best = n; });
+          cands.forEach(function(n){ if(ITEMS[n].facility === f && (!best || (ITEMS[n].joy || 0) > (ITEMS[best].joy || 0))) best = n; });
           if(best && assign(best, "eventrecipes", free[f]) > 0 && rep.added.indexOf(best) === -1) rep.added.push(best);
         });
         if(rep.added.length) goalNotes.push("Event Recipes is on: the plan builds the event set — " + rep.added.join(", ") + " — from the event tags in the data, chains and all, the way a basket pick would.");
@@ -14354,9 +14369,9 @@
         else if(gid === "sand"){
           goalNotes.push("Mineral Sand is switched on: the Mine runs in this plan also bring Mineral Sand, but the amount per run varies and no fixed yield is verified, so no sand amount and no sand rate is counted.");
         }
-        else if(gid === "whimsy"){
-          if(whimsyCandidates().length) whimsyPass();
-          else goalNotes.push("Whimsy Points is switched on, but no Magical Wonder Night recipe can be made at your setup yet: the dishes need the event crops at Farmland Lv 5, then Claw Game Cooker Lv 4, Crafting Table Lv 4 or 5, Blazing Stove Lv 2, Simmering Pot Lv 3, Pickling Jar Lv 2 or Bouncy Brew Keg Lv 2. Check your Step 1 levels.");
+        else if(gid === "joy"){
+          if(joyCandidates().length) joyPass();
+          else goalNotes.push("Joy Points is switched on, but no Starfrost Ode recipe can be made at your setup yet: every event recipe is facility Lv 1, but each one needs the event crops planted (Frostpine Needles at Woodland Lv 1, Baby Ginger at Farmland Lv 1) and its Lv 1 station — Carousel Mill, Joy Wheel Loom, Blazing Stove, Claw Game Cooker, Bouncy Brew Keg, Crafting Table or Phonolfactory Table. Check your Step 1 levels.");
         }
         else if(gid === "eventrecipes"){ eventRecipesPass(); }
         else if(gid === "nextlevel"){ nextLevelPass(); }
@@ -14494,7 +14509,7 @@
          reached it — is named too: no silent drops. Candidates
          dropped for a more specific reason above keep that
          reason (noteDrop dedupes). */
-      coinPool.concat(whimsyPool).forEach(function(n){
+      coinPool.concat(joyPool).forEach(function(n){
         if(chosen[n] || droppedSeen[n]) return;
         noteDrop(n, "every " + facCanon(ITEMS[n].facility) + " copy is taken by your basket or a higher-ranked strategy pick", "sweep", facCanon(ITEMS[n].facility));
       });
@@ -14547,7 +14562,7 @@
          extra crops go — no auto filling", and Woodland was
          where she kept seeing it force numbers: she would lower
          a basket tree and the spare-plot passes below (the Wood
-         Blocks trees, the Whimsy crops, Max Event Crops and the
+         Blocks trees, the Joy crops, Max Event Crops and the
          plant-and-sell money filler) planted the freed plots
          with another crop on the next rebuild. The passes'
          budget is therefore computed against the plans WITHOUT
@@ -14723,11 +14738,24 @@
             if(take > 0){ addRawPick(t, take, "wood"); woodLeft -= take; }
           });
         }
-        if(gid === "whimsy" && farmLeft > 0){
-          ["Magic Pumpkin", "Memory Lanternfruit"].forEach(function(wpick){
-            if(farmLeft <= 0 || !ITEMS[wpick] || lockInfo(ITEMS[wpick])) return;
-            var take = Math.min(cropLevelRoom(wpick, rawUsedCounts), farmLeft);
-            if(take > 0){ addRawPick(wpick, take, "whimsy"); farmLeft -= take; }
+        if(gid === "joy"){
+          /* The Joy Points goal's raw planting: each event crop on
+             its own land — Frostpine Needles on spare Woodland,
+             Baby Ginger on spare Farmland — worth Joy Point +1
+             each raw. The crop set is read from the event tags,
+             never a hard-coded list. */
+          eventTaggedCrops().forEach(function(wpick){
+            var wit = ITEMS[wpick];
+            if(!wit || lockInfo(wit)) return;
+            if(wit.facility === "Woodland"){
+              if(woodLeft <= 0) return;
+              var jTakeW = Math.min(cropLevelRoom(wpick, rawUsedCounts), woodLeft);
+              if(jTakeW > 0){ addRawPick(wpick, jTakeW, "joy"); woodLeft -= jTakeW; }
+            } else if(wit.facility === "Farmland"){
+              if(farmLeft <= 0) return;
+              var jTakeF = Math.min(cropLevelRoom(wpick, rawUsedCounts), farmLeft);
+              if(jTakeF > 0){ addRawPick(wpick, jTakeF, "joy"); farmLeft -= jTakeF; }
+            }
           });
         }
         /* Max Event Crops: every spare plot on each event crop's
@@ -14976,7 +15004,7 @@
          (after her plot-count adjustments above): the Event Recipes
          report is reconciled against what actually stayed in the
          plan, and the Max Event Crops seed spend is counted in
-         Weird Jelly Beans — plots this goal added, and the plan's
+         Frostbell Fruit — plots this goal added, and the plan's
          whole event planting — so Plan Check can name the spend
          before she commits. */
       if(mixReport.eventrecipes){
@@ -14994,11 +15022,11 @@
         var evPlotsTotal = 0;
         Object.keys(seedRows).forEach(function(n){ if(ITEMS[n] && ITEMS[n].event) evPlotsTotal += seedRows[n] || 0; });
         mcRep.plots = mcPlots;
-        mcRep.beans = mcPlots * EVENT_SEED_BEANS;
+        mcRep.fruit = mcPlots * EVENT_SEED_FRUIT;
         mcRep.totalEventPlots = evPlotsTotal;
-        mcRep.totalBeans = evPlotsTotal * EVENT_SEED_BEANS;
-        if(mcPlots > 0) mcRep.notes.push("Seed spend for the plots this goal adds: " + mcPlots + (mcPlots === 1 ? " plot" : " plots") + " × 1 seed × " + EVENT_SEED_BEANS + " Weird Jelly Beans = " + fmt(mcRep.beans) + " Weird Jelly Beans per planting round. The whole plan plants " + evPlotsTotal + " event " + (evPlotsTotal === 1 ? "plot" : "plots") + " in all (" + fmt(mcRep.totalBeans) + " Weird Jelly Beans a round). Event currency — no Home Coin figure counts it, and the spend is named here and in Plan Check before you commit.");
-        else if(!mcRep.notes.length) mcRep.notes.push("This goal added no plots, so its seed spend is 0 Weird Jelly Beans.");
+        mcRep.totalFruit = evPlotsTotal * EVENT_SEED_FRUIT;
+        if(mcPlots > 0) mcRep.notes.push("Seed spend for the plots this goal adds: " + mcPlots + (mcPlots === 1 ? " plot" : " plots") + " × 1 seed × " + EVENT_SEED_FRUIT + " Frostbell Fruit = " + fmt(mcRep.fruit) + " Frostbell Fruit per planting round. The whole plan plants " + evPlotsTotal + " event " + (evPlotsTotal === 1 ? "plot" : "plots") + " in all (" + fmt(mcRep.totalFruit) + " Frostbell Fruit a round). Event currency — no Home Coin figure counts it, and the spend is named here and in Plan Check before you commit.");
+        else if(!mcRep.notes.length) mcRep.notes.push("This goal added no plots, so its seed spend is 0 Frostbell Fruit.");
       }
       var seedCost = 0, seedUnknown = [], eventSeedNames = [];
       Object.keys(seedRows).forEach(function(n){
@@ -15024,14 +15052,14 @@
       Object.keys(chosen).forEach(function(n){
         if(usesStar(n) && SELL[n] !== undefined){ starSell += SELL[n] * chosen[n]; starRecipes.push(n); }
       });
-      /* Whimsy Points per cycle: the event dishes this plan ends up
+      /* Joy Points per cycle: the event recipes this plan ends up
          holding (its chosen final recipes), plus any event crops the
-         Whimsy plot pass planted raw at +1 each. Tier-1 dishes eaten by
-         a tier-2 recipe are inside the expansion, not in chosen, so
-         they are never counted: they are never offered. */
-      var whimsyCycle = 0;
-      Object.keys(chosen).forEach(function(n){ var wit = ITEMS[n]; if(wit && wit.whimsy) whimsyCycle += wit.whimsy * chosen[n]; });
-      rawPicks.forEach(function(p){ var pit = ITEMS[p.name]; if(pit && pit.whimsy) whimsyCycle += pit.whimsy * effYld(pit) * p.plots; });
+         Joy plot pass planted raw at +1 each. Chain ingredients eaten
+         by an end product are inside the expansion, not in chosen, so
+         they are never counted on their own. */
+      var joyCycle = 0;
+      Object.keys(chosen).forEach(function(n){ var wit = ITEMS[n]; if(wit && wit.joy) joyCycle += wit.joy * chosen[n]; });
+      rawPicks.forEach(function(p){ var pit = ITEMS[p.name]; if(pit && pit.joy) joyCycle += pit.joy * effYld(pit) * p.plots; });
       var megaCycle = chosen["Aniipod Mega"] || 0;
 
       var rates = [];
@@ -15042,17 +15070,17 @@
         if(gid === "mega") return { rank:0, name:g.name, min:"about 4 Aniipod Mega per hour at the base Aniipod Maker (1 pod per about 15 minutes; higher maker levels keep this base figure, no faster rate verified) — " + ANIIPOD_MAKER_FLAG };
         if(gid === "wood") return { rank:0, name:g.name, min:cycleMins > 0 ? fmtRate(woodCycle / cycleMins * 60) + " Wood Blocks counted per hour" : "No per-hour rate — this plan grows no crops, and craft and gather times are not verified" };
         if(gid === "sand") return { rank:0, name:g.name, min:"Not verified yet" };
-        if(gid === "whimsy") return { rank:0, name:g.name, min:cycleMins > 0 ? fmtRate(whimsyCycle / cycleMins * 60) + " Whimsy Points per hour" : "No per-hour rate — this plan grows no crops, and craft and gather times are not verified" };
+        if(gid === "joy") return { rank:0, name:g.name, min:cycleMins > 0 ? fmtRate(joyCycle / cycleMins * 60) + " Joy Points per hour" : "No per-hour rate — this plan grows no crops, and craft and gather times are not verified" };
         if(gid === "eventrecipes"){
           var erCount = Object.keys(chosen).filter(function(n){ return ITEMS[n] && ITEMS[n].event; }).length;
           return { rank:0, name:g.name, min: erCount > 0
-            ? erCount + (erCount === 1 ? " event recipe" : " event recipes") + " built in this plan" + (cycleMins > 0 && whimsyCycle > 0 ? " — " + fmtRate(whimsyCycle / cycleMins * 60) + " Whimsy Points per hour from the event dishes among them" : "")
+            ? erCount + (erCount === 1 ? " event recipe" : " event recipes") + " built in this plan" + (cycleMins > 0 && joyCycle > 0 ? " — " + fmtRate(joyCycle / cycleMins * 60) + " Joy Points per hour from the event dishes among them" : "")
             : "No event recipe could be built at your setup — each locked one is named in Plan Check with its gate" };
         }
         if(gid === "maxcrops"){
           var mcR = mixReport.maxcrops;
           return { rank:0, name:g.name, min: mcR && mcR.plots > 0
-            ? mcR.plots + (mcR.plots === 1 ? " event plot" : " event plots") + " planted at maximum by this goal — seed spend " + fmt(mcR.beans) + " Weird Jelly Beans per planting round (named in Plan Check)"
+            ? mcR.plots + (mcR.plots === 1 ? " event plot" : " event plots") + " planted at maximum by this goal — seed spend " + fmt(mcR.fruit) + " Frostbell Fruit per planting round (named in Plan Check)"
             : "No plots for this goal in this plan — no spare plots were left, or the event crops are gated (named in the Goals readout below)" };
         }
         if(gid === "nextlevel"){
@@ -15081,9 +15109,9 @@
       flags.push("Special unlock recipes are left out of best plans: Rose Shortbread and Potato Kvass take a rare currency unlock, and the planner does not know whether you own them. Flowers in a Bottle is NOT left out on that ground — you own its Dream Spark Recipe Note (bought early at the Dream Spark Exchange), so it is held back only by its Crafting Table Lv 7 gate, exactly like a facility lock, and competes normally once your table reaches Lv 7.");
       if(exp.gross["Star"] > 0) flags.push("Star: " + UNVERIFIED_FLAG + ". Aniimax uses Star too and flags it unverified there, and it is the Starfall Hammock product the Advanced Wind Chime chain needs, so this plan gathers Star at the Starfall Hammock instead of leaving those recipes out." + (starRecipes.length ? " Recipes in this plan that use Star: " + starRecipes.join(", ") + ". " + (cycleMins > 0 ? "They account for " + fmtRate(starSell / cycleMins * 60) + " Home Coins per hour of the counted rate, so that much of the counted rate rests on Star." : "Part of the counted earnings rests on them.") : ""));
       if(seedUnknown.length) flags.push("No seed buy price could be verified for: " + seedUnknown.join(", ") + ". Their seed cost is left out of the Home Coin total rather than guessed.");
-      if(eventSeedNames.length) flags.push("Magical Wonder Night seeds cost Weird Jelly Beans, not Home Coins: " + eventSeedNames.join(", ") + " seeds cost 4 Weird Jelly Beans each at the Seed Shop, so no Home Coin seed cost is counted for them.");
+      if(eventSeedNames.length) flags.push("Starfrost Ode seeds cost Frostbell Fruit, not Home Coins: " + eventSeedNames.join(", ") + " seeds cost 4 Frostbell Fruit each at the Seed Shop, so no Home Coin seed cost is counted for them.");
       var eventChosen = Object.keys(chosen).filter(function(n){ return ITEMS[n].event; });
-      if(eventChosen.length) flags.push("🎃 Magical Wonder Night recipes in this plan (" + eventChosen.join(", ") + "): their sell prices and Whimsy Points come from your own screenshots, Oct 29, 2026.");
+      if(eventChosen.length) flags.push("❄️ Starfrost Ode recipes in this plan (" + eventChosen.join(", ") + "): their sell prices and Joy Points come from your own screenshots, Dec 10, 2026.");
       var singleCount = 0;
       Object.keys(chosen).forEach(function(n){ if(SELL[n] !== undefined && !CROSS_PRICE[n] && !EVENT_PRICE[n]) singleCount++; });
       if(singleCount > 0) flags.push(singleCount + (singleCount === 1 ? " recipe price" : " recipe prices") + " in this plan rest on a single source (Aniiland) and are flagged in the recipe table. Spot-check one in game before a big spend.");
@@ -15137,7 +15165,7 @@
       bpResult = { mine:bpMine, chosen:chosen, assignedGoal:assignedGoal, assignedOrder:assignedOrder, exp:exp, rawPicks:rawPicks,
         fillSuggestions:fillSuggestions, heldPlots:{ Farmland:heldFarm, Woodland:heldWood },
         dropped:dropped, basketProds:bpBasketProds,
-        seedRows:seedRows, seedRowsBase:seedRowsBase, seedCost:seedCost, coinsCycle:coinsCycle, cycleMins:cycleMins, woodCycle:woodCycle, whimsyCycle:whimsyCycle,
+        seedRows:seedRows, seedRowsBase:seedRowsBase, seedCost:seedCost, coinsCycle:coinsCycle, cycleMins:cycleMins, woodCycle:woodCycle, joyCycle:joyCycle,
         starSell:starSell, starRecipes:starRecipes,
         megaCycle:megaCycle, rates:rates, flags:flags, farmUsed:farmUsed, woodUsed:woodUsed,
         farmCount:facCount("Farmland"), woodCount:facCount("Woodland"),
@@ -15170,9 +15198,9 @@
       if(res.chosen[name]){
         if(res.assignedGoal[name] === "leveling") return "Made for your Level Up target, the RV " + (res.leveling ? res.leveling.next : "") + " bill, after your basket";
         if(res.assignedGoal[name] === "nextlevel") return "Made for your Next Level goal — part of the RV " + (res.mixNextLevel ? res.mixNextLevel.next : "") + " bill this goal targets, after your basket and the goals ranked above it";
-        if(res.assignedGoal[name] === "eventrecipes") return "Made for your Event Recipes goal — an event-tagged recipe, built with its whole chain like a basket pick" + (ITEMS[name].whimsy ? ", worth " + ITEMS[name].whimsy + " Whimsy Points each" : "");
+        if(res.assignedGoal[name] === "eventrecipes") return "Made for your Event Recipes goal — an event-tagged recipe, built with its whole chain like a basket pick" + (ITEMS[name].joy ? ", worth " + ITEMS[name].joy + " Joy Points each" : "");
         if(res.assignedGoal[name] === "mega") return "Made for your Aniipod Mega goal — pods from Shells gathered at the Mine";
-        if(res.assignedGoal[name] === "whimsy") return "Made for your Whimsy Points goal — worth " + (ITEMS[name].whimsy || 0) + " Whimsy Points each";
+        if(res.assignedGoal[name] === "joy") return "Made for your Joy Points goal — worth " + (ITEMS[name].joy || 0) + " Joy Points each";
         /* Every money pick shows its work (critical-thinking
            rule 5): what it earns per batch AFTER its ingredients
            — never the headline sell price alone — and what its
@@ -15262,7 +15290,7 @@
       });
       res.rawPicks.forEach(function(p){
         var it = ITEMS[p.name];
-        add(it.facility, p.name, p.plots, p.plots === 1 ? "plot" : "plots", p.goal === "wood" ? "Planted for your Wood Blocks goal, and the harvest sells directly" : p.goal === "whimsy" ? "Planted for your Whimsy Points goal: the raw crop is worth Whimsy Point +1 each, and the harvest sells directly" : p.goal === "maxcrops" ? "Planted for your Max Event Crops goal: maximum event planting — feeds the plan's event recipes first, the rest stockpiles, and the harvest sells directly" : "Sells directly");
+        add(it.facility, p.name, p.plots, p.plots === 1 ? "plot" : "plots", p.goal === "wood" ? "Planted for your Wood Blocks goal, and the harvest sells directly" : p.goal === "joy" ? "Planted for your Joy Points goal: the raw crop is worth Joy Point +1 each, and the harvest sells directly" : p.goal === "maxcrops" ? "Planted for your Max Event Crops goal: maximum event planting — feeds the plan's event recipes first, the rest stockpiles, and the harvest sells directly" : "Sells directly");
       });
       var list = Object.keys(rows).map(function(k){ return rows[k]; });
       var busyFacs = {};
@@ -15420,7 +15448,7 @@
       res.rates.forEach(function(r){ lines.push("- " + r.name + ": " + r.min); });
       if(bpPerH > 0){
         lines.push("- Counted Home Coins per hour, after seed costs: " + fmtRate(res.coinsCycle * bpPerH) + ".");
-        if(res.whimsyCycle > 0) lines.push("- 🎃 Whimsy Points: " + fmtRate(res.whimsyCycle * bpPerH) + " per hour from the Magical Wonder Night dishes in this plan, to offer the Pumpkin God.");
+        if(res.joyCycle > 0) lines.push("- ❄️ Joy Points: " + fmtRate(res.joyCycle * bpPerH) + " per hour from the Starfrost Ode recipes in this plan.");
         if(res.starSell > 0) lines.push("- Of that counted rate, " + fmtRate(res.starSell * bpPerH) + " Home Coins per hour rests on recipes that use Star (" + res.starRecipes.join(", ") + "). Star: " + UNVERIFIED_FLAG + ", Aniimax uses it too, flagged unverified there.");
       } else {
         lines.push("- No per-hour rate for this plan: it grows no crops, and craft and gather times are not verified, so earnings are not shown as totals here.");
@@ -15440,7 +15468,7 @@
       lines.push(bpPerH > 0 ? "Recipes to make (per hour):" : "Recipes to make:");
       Object.keys(res.exp.batches).filter(function(n){ return (res.exp.batches[n] || 0) > 0; }).sort().forEach(function(n){
         var it = ITEMS[n];
-        lines.push("- " + n + (it.event ? " 🎃" : "") + ": " + (bpPerH > 0 ? fmtRate(res.exp.batches[n] * it.yld * bpPerH) + " per hour" : "no per-hour rate for this plan") + " at " + it.facility + ". " + bpWhy(n, res) + ". Sell price: " + (SELL[n] !== undefined ? fmt(SELL[n]) + " Home Coins each (" + priceFlagText(n) + ")" : "none verified") + "." + (it.whimsy ? " Whimsy Point +" + it.whimsy + " each." : "") + unverifiedFlagText(n));
+        lines.push("- " + n + (it.event ? " ❄️" : "") + ": " + (bpPerH > 0 ? fmtRate(res.exp.batches[n] * it.yld * bpPerH) + " per hour" : "no per-hour rate for this plan") + " at " + it.facility + ". " + bpWhy(n, res) + ". Sell price: " + (SELL[n] !== undefined ? fmt(SELL[n]) + " Home Coins each (" + priceFlagText(n) + ")" : "none verified") + "." + (it.joy ? " Joy Point +" + it.joy + " each." : "") + unverifiedFlagText(n));
       });
       res.rawPicks.forEach(function(p){
         lines.push("- Plant and sell: " + p.name + ", " + p.plots + (p.plots === 1 ? " plot" : " plots") + " at " + ITEMS[p.name].facility + ", sells at " + fmt(SELL[p.name]) + " Home Coins each (" + priceFlagText(p.name) + ").");
@@ -15487,7 +15515,7 @@
         '<div class="sum-chip"><b>' + (res.assignedOrder.length + res.rawPicks.length) + '</b><span>recipes and plantings picked for you</span></div>' +
         '<div class="sum-chip"><b>' + Object.keys(busyCount).length + '</b><span>facilities running</span></div>' +
         (bpPerHH > 0
-          ? '<div class="sum-chip"><b>' + fmtRate(res.coinsCycle * bpPerHH) + '</b><span>counted Home Coins per hour, after seed costs</span></div>' + (res.whimsyCycle > 0 ? '<div class="sum-chip"><b>🎃 ' + fmtRate(res.whimsyCycle * bpPerHH) + '</b><span>Whimsy Points per hour</span></div>' : '') + '</div>'
+          ? '<div class="sum-chip"><b>' + fmtRate(res.coinsCycle * bpPerHH) + '</b><span>counted Home Coins per hour, after seed costs</span></div>' + (res.joyCycle > 0 ? '<div class="sum-chip"><b>❄️ ' + fmtRate(res.joyCycle * bpPerHH) + '</b><span>Joy Points per hour</span></div>' : '') + '</div>'
           : '<div class="sum-chip"><b>—</b><span>no per-hour rate for this plan — it grows no crops, and craft and gather times are not verified</span></div></div>');
       var snapOrderR = res.goalOrderSnap || bpGoalOrder, snapOnR = res.goalOnSnap || bpGoalOn;
       html += '<p class="src" style="margin-top:10px">Setup used: ' + (userRV ? "RV " + userRV : "no RV level picked") + ", Ecological Lv " + moduleLevels.ecological + ", Kitchen Lv " + moduleLevels.kitchen + ", Resource Detector Lv " + moduleLevels.resource + ", Crafting Lv " + moduleLevels.crafting + ", and your Step 1 facility counts and levels. " +
@@ -15580,7 +15608,7 @@
         ? 'Counted: <strong>' + fmtRate(res.coinsCycle * bpPerHH) + ' Home Coins per hour</strong> after seed costs.' +
           (res.starSell > 0 ? ' Of that counted rate, <strong>' + fmtRate(res.starSell * bpPerHH) + ' Home Coins per hour</strong> rests on recipes that use Star (' + res.starRecipes.map(function(n){ return esc(n); }).join(", ") + '). <span class="verdict v-mix">' + UNVERIFIED_FLAG + ": Aniimax uses Star too, flagged unverified there</span>." : "") +
           (res.woodCycle > 0 ? ' Wood Blocks: <strong>' + fmtRate(res.woodCycle * bpPerHH) + ' counted per hour</strong>, a tree byproduct that rides along with this plan\'s tree harvests, never planted. ' + WOOD_SOURCE + '.' : "") +
-          (res.whimsyCycle > 0 ? ' 🎃 Whimsy Points: <strong>' + fmtRate(res.whimsyCycle * bpPerHH) + ' per hour</strong> from the Magical Wonder Night dishes in this plan, to offer the Pumpkin God.' : "")
+          (res.joyCycle > 0 ? ' ❄️ Joy Points: <strong>' + fmtRate(res.joyCycle * bpPerHH) + ' per hour</strong> from the Starfrost Ode recipes in this plan.' : "")
         : 'This plan grows no crops, and craft and gather times are not verified, so it has <strong>no per-hour rate</strong>: earnings are not shown as totals here.' +
           (res.starSell > 0 ? ' Part of what it would earn rests on recipes that use Star (' + res.starRecipes.map(function(n){ return esc(n); }).join(", ") + '). <span class="verdict v-mix">' + UNVERIFIED_FLAG + ": Aniimax uses Star too, flagged unverified there</span>." : "")) +
         "</p></div>";
@@ -15591,14 +15619,14 @@
         '<div class="tbl-wrap"><table><thead><tr><th>Recipe</th><th>Facility</th><th class="num">Makes per hour</th><th class="num">Sell price each</th><th>Price check</th><th>Why</th></tr></thead><tbody>' +
           craftNames.map(function(n){
             var it = ITEMS[n];
-            return "<tr><td><strong>" + esc(n) + "</strong>" + (it.whimsy ? '<br /><span class="src">🎃 Magical Wonder Night · Whimsy Point +' + it.whimsy + ' each</span>' : "") + unverifiedFlagHtml(n) + "</td><td>" + esc(it.facility) + '</td><td class="num">' + (bpPerHH > 0 ? fmtRate(res.exp.batches[n] * it.yld * bpPerHH) : "—") + '</td><td class="num">' + (SELL[n] !== undefined ? fmt(SELL[n]) : "None") + "</td><td>" + priceFlagHtml(n) + "</td><td>" + esc(bpWhy(n, res)) + "</td></tr>";
+            return "<tr><td><strong>" + esc(n) + "</strong>" + (it.joy ? '<br /><span class="src">❄️ Starfrost Ode · Joy Point +' + it.joy + ' each</span>' : "") + unverifiedFlagHtml(n) + "</td><td>" + esc(it.facility) + '</td><td class="num">' + (bpPerHH > 0 ? fmtRate(res.exp.batches[n] * it.yld * bpPerHH) : "—") + '</td><td class="num">' + (SELL[n] !== undefined ? fmt(SELL[n]) : "None") + "</td><td>" + priceFlagHtml(n) + "</td><td>" + esc(bpWhy(n, res)) + "</td></tr>";
           }).join("") + "</tbody></table></div>";
       } else {
         html += '<div class="empty-plan">No crafted recipe fits your setup and goals in this plan. The plantings below still earn, and a higher RV level opens more recipes.</div>';
       }
       if(res.rawPicks.length){
         html += '<p class="sec-sub" style="margin:12px 0 0">Planted to sell, on plots the recipes did not need: ' + res.rawPicks.map(function(p){
-          return "<strong>" + esc(p.name) + (ITEMS[p.name].event ? " 🎃" : "") + "</strong> ×" + p.plots + " plots at " + esc(ITEMS[p.name].facility) + " (" + fmt(SELL[p.name]) + " Home Coins each, " + priceFlagText(p.name) + (p.goal === "whimsy" ? "; planted for your Whimsy Points goal, worth Whimsy Point +1 each raw" : "") + ")";
+          return "<strong>" + esc(p.name) + (ITEMS[p.name].event ? " ❄️" : "") + "</strong> ×" + p.plots + " plots at " + esc(ITEMS[p.name].facility) + " (" + fmt(SELL[p.name]) + " Home Coins each, " + priceFlagText(p.name) + (p.goal === "joy" ? "; planted for your Joy Points goal, worth Joy Point +1 each raw" : "") + ")";
         }).join(", ") + ".</p>";
       }
 
@@ -15629,10 +15657,10 @@
         html += '<div class="tbl-wrap"><table><thead><tr><th>Crop</th><th>Facility</th><th class="num">Plots</th><th class="num">Seeds</th><th>Seed cost</th></tr></thead><tbody>' +
           seedNames.map(function(n){
             var it = ITEMS[n], plots = res.seedRows[n], cost;
-            if(it.event) cost = "4 Weird Jelly Beans each at the Seed Shop (event currency, not Home Coins)";
+            if(it.event) cost = "4 Frostbell Fruit each at the Seed Shop (event currency, not Home Coins)";
             else if(SEED_PRICE[it.seed] === undefined) cost = "No verified seed price in the filed research";
             else cost = fmt(SEED_PRICE[it.seed]) + " each, " + fmt(SEED_PRICE[it.seed] * plots) + ' total <span class="verdict v-ok">Seed table, filed research</span>';
-            return "<tr><td><strong>" + esc(plantName(n)) + (it.event ? " 🎃" : "") + "</strong><br /><span class='src'>" + climateHtml(n) + '</span></td><td>' + esc(it.facility) + '</td><td class="num">' + fmt(plots) + '</td><td class="num">' + fmt(plots) + "</td><td>" + cost + "</td></tr>";
+            return "<tr><td><strong>" + esc(plantName(n)) + (it.event ? " ❄️" : "") + "</strong><br /><span class='src'>" + climateHtml(n) + '</span></td><td>' + esc(it.facility) + '</td><td class="num">' + fmt(plots) + '</td><td class="num">' + fmt(plots) + "</td><td>" + cost + "</td></tr>";
           }).join("") + "</tbody></table></div>" +
           '<p class="src" style="margin-top:8px">One seed per plot per planting. Seed cost counted in the Home Coin rate: ' + (bpPerHH > 0 ? fmtRate(res.seedCost * bpPerHH) + " Home Coins per hour." : "left out — this plan has no per-hour rate.</p>") + (bpPerHH > 0 ? "</p>" : "");
       } else {
@@ -18424,7 +18452,7 @@
       }
       if(typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap && bpResult.goalOnSnap.maxcrops){
         L.push("");
-        L.push("Max Event Crops goal: the fields above plant the event crops at maximum, in chain proportions. Seed spend is named in Plan Check (Weird Jelly Beans, event currency).");
+        L.push("Max Event Crops goal: the fields above plant the event crops at maximum, in chain proportions. Seed spend is named in Plan Check (Frostbell Fruit, event currency).");
       }
       return L.join("\n");
     }
@@ -18515,7 +18543,7 @@
       var mixStanding = "";
       if(typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap){
         var soOn = bpResult.goalOnSnap, soParts = [];
-        if(soOn.eventrecipes) soParts.push('<p style="margin-top:6px"><strong>🎃 Event Recipes:</strong> the event recipes in this plan run as standing chain jobs above, chains and all, until you stop them.</p>');
+        if(soOn.eventrecipes) soParts.push('<p style="margin-top:6px"><strong>❄️ Event Recipes:</strong> the event recipes in this plan run as standing chain jobs above, chains and all, until you stop them.</p>');
         if(soOn.maxcrops) soParts.push('<p style="margin-top:6px"><strong>🌱 Max Event Crops:</strong> the standing fields above plant the event crops at maximum, in chain proportions — the seed spend for that planting is named in Plan Check.</p>');
         if(soOn.nextlevel && bpResult.mixNextLevel){
           var snl = bpResult.mixNextLevel;
