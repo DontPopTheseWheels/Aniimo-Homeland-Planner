@@ -965,6 +965,7 @@
           <li><strong>Step 5 picks are tested against the final growing counts (player's report, Dec 4, 2026):</strong> her screenshots showed both Blazing Stove copies set "for the plan" to Premium Potato Soup while Potato stood at 0 plots — Captain Spud too — and Farmland stood full at 38 of 38 with her hand-set counts. The active-chain resolution (her Dec 2, 2026 rule: never suggest or assign a recipe whose full ingredient chain is not actively being made) was judging a crop by the plans' internal gross, which goes on growing a crop her hand-set counts — or a cap trim those counts forced — have taken to 0, so the soup's chain read as covered and both copies kept it. A crop's coverage is now judged on the final growing counts only — the one merged total per crop from What You're Growing, her set counts and the trims included — in the resolution and in the chain-gap check alike, Wood Blocks included (they ride on the final Woodland plantings, not the gross). An uncovered suggested pick is left out of the Step 5 assignments, batch and Standing Orders alike (standing copies fall through to the facility's remaining chain products, then money fill), and Plan Check names it with the exact missing link — "Premium Potato Soup left out — its Potato — not growing in the final counts...". Her basket picks and recipes she set on a copy herself were never the resolution's to remove and still are not: theirs are flagged by the chain lines, exactly as before.</li>
           <li><strong>An over-cap pin is named even when a Step 1 change leaves its cap at zero (follow-up check, fixed Dec 4, 2026):</strong> the absolute-pin rule (a count she set stands exactly as set; when it stands over a cap, Plan Check names it first instead of changing it) held when the overage came from her crop counts, but not when a Step 1 change was what put the pin over: lower the Woodland count to 0, empty the split group that carried the higher plot level, or step a plot level down, and no plot stands at the pin's level any more — its cap there is 0. The pin-naming check skipped every level whose cap was 0 (the trim's own skip, borrowed: the trim skips a zero cap so a crop planned ahead is never planted to nothing), so her Cocoa and Quick Coconut stood over the cap untrimmed, exactly as the rule wants, yet Plan Check never named them — the strip opened with the plan's chain left-out lines instead. A cap of zero now binds in the naming check like any other cap: the pin is named first in the strip, with the level whose plots are gone and the same advice — step the crop down on its panel, or raise the land count or a plot's level in Step 1. The trim still skips zero caps when it plants the planner's own crops; only the naming changed.</li>
           <li><strong>Quick gather variants are the same ingredient, faster (player's reports, fixed Dec 3, 2026):</strong> a Quick gather entry — Quick Sea Salt, Quick Aromathyst, Quick Fresh Water, Quick Wool, Quick Pearl, Quick Scales and the Quick Well waters — is its base item gathered at a higher rate, not a different ingredient. The planner now treats it that way everywhere: a copy set to the Quick form counts as gathering the base item in every chain, queue and Plan Check reading (her Sandcastles on Quick Sea Salt cover Sea Salt, so Roasted Soybeans is no longer told the salt is merely queued; her Dewy House on Quick Aromathyst covers the incenses' Aromathyst), and when the planner itself defaults a gather copy — the batch plan's copy lines, the Step 5 gather defaults, Standing Orders — it picks the Quick form whenever the Resource Detector gate is met, the Quick-preference rule extended from crops to gathers. Her own per-copy picks are never rewritten: a copy she set by hand stays exactly as she set it, base form or Quick.</li>
+          <li><strong>Scales is pickable in the basket (player's ask, Dec 11, 2026):</strong> Scales — the Floral Windmill's gather — is a selectable entry in the Step 2 basket, listed under "All recipes" and in name search like a recipe with no category. Her own Scales card, read the same day, verifies the entry: Floral Windmill Lv 1 facility, output <strong>8</strong> per batch, <strong>Workload 2700</strong>, <strong>Unit Price 210</strong>, <strong>Required Environment: Adequate</strong> (light) — the price was already the planner's sell figure, and the workload now rides on the entry. Picking it plans Floral Windmill production of Scales sized like any other basket pick, it counts toward chain coverage wherever Scales is an ingredient (Dye, Gemstone Dust, Premium Gemstone Dust), and its Flutternym family gate and Light hard gate stay attached. Her Floral Windmill is Lv 1, so the Lv 1 gate passes for her. No Starfrost Ode recipe uses Scales — the pick is for the windmill's own production and the chains that eat Scales, not the event.</li>
           <li><strong>Family gates are hard requirements (deep-dive audit, Nov 7, 2026):</strong> Sea Salt and Quick Sea Salt need the Susuta family; Pearl and Quick Pearl need Shelly; Aromathyst and Quick Aromathyst need Dewy; Wool and Quick Wool need Nimbi; Petals needs Iris; Star needs Celestis; Scales and Quick Scales need Flutternym. Sweet Cone needs Sugar and Gold-Speck Cap needs Coinwisp, each labelled <span class="verdict v-mix">single-source</span> wherever shown. The recipe picker shows each gated recipe's family need, the Team Helper's crew slot for a gated recipe reads as a family-only requirement (for example "Leisure worker, Susuta family ONLY"), and copied plan text lists the family requirement lines. Jello, Premium Jello, Dye and Dried Flowers eat Petals, which only the Iris family makes; Woolen Yarn eats Wool, which only the Nimbi family makes: when a plan includes one of these and the input is not also being made in the plan, the plan warns that it depends on that family's production. No unlock RV is stated for Quick Pearl: that figure is unresolved.</li>
           <li><strong>Climate and light gates on recipes (audit, Nov 7, 2026):</strong> Scales and Quick Scales are hard-gated on Light: the plan must include a Sunlamp covering the Floral Windmill in Step 5 · Add & Adjust, and the plan warns if it is missing. Pearl and Quick Pearl want Warmth +1: without Heat Furnace coverage of the Sandcastle they run at 80%, and the adjusted per-hour figure is shown, labelled. Star wants Cool -1: 80% without Cooling Unit coverage. Sweet Cone wants Cold -2: 50% without. Gold-Speck Cap wants Warmth +1: 80% without.</li>
           <li><strong>Storage Units take no worker (audit, Nov 7, 2026):</strong> Storage Units are passive. They have no crew slot, no crew count and no worker-based power math, and they never appear in the crew.</li>
@@ -1200,7 +1201,7 @@
     function GA(name, facility, lvl, yld, note, opts){
       opts = opts || {};
       ITEMS[name] = { name:name, kind:"gather", facility:facility, lvl:lvl, yld:yld, note:note || "",
-        detGate: opts.detGate || 0 };
+        detGate: opts.detGate || 0, workload: opts.workload || 0 };
     }
     function C(name, facility, lvl, worker, needs, opts){
       opts = opts || {};
@@ -1291,7 +1292,7 @@
     GA("Petals","Homeland leisure station",3,6,"Gathered with no ingredients at the Nimbus Bed. Needs: Iris family.");
     GA("Star","Starfall Hammock",1,2,"Gathered with no ingredients at the Starfall Hammock, which wants a Cool environment (the player's own lookup, Oct 25, 2026) — a want, not a need: without Cooling Unit coverage it runs at 80%. Needs: Celestis family. The Aniimo assigned to gather it can be any Aniimo from the Celestis family, the game's own note on the Starfall Hammock panel (from your screenshot, Oct 27, 2026). Wants Cool -1: without Cooling Unit coverage it runs at 80%.");
     GA("Gold-Speck Cap","Starfall Hammock",2,8,"Gathered with no ingredients at the Starfall Hammock. Needs: Coinwisp family (single-source). Wants Warmth +1: without Heat Furnace coverage it runs at 80%.");
-    GA("Scales","Floral Windmill",1,8,"Gathered with no ingredients at the Floral Windmill. Needs: Flutternym family. Hard gate: it needs Light, so a Sunlamp must cover the Floral Windmill or Scales will not run at all. Quick Scales (Floral Windmill Lv 1, Resource Detector 8) has the same gates: Needs: Flutternym family, and Light.");
+    GA("Scales","Floral Windmill",1,8,"Gathered with no ingredients at the Floral Windmill. Needs: Flutternym family. Hard gate: it needs Light, so a Sunlamp must cover the Floral Windmill or Scales will not run at all. Quick Scales (Floral Windmill Lv 1, Resource Detector 8) has the same gates: Needs: Flutternym family, and Light. Your own Scales card (Dec 11, 2026): 8 per batch, workload 2700, unit price 210 Home Coins, Required Environment: Adequate (light). Pickable in the Step 2 basket since Dec 11, 2026, at your ask — picking it plans Floral Windmill gatherings of Scales, like any other basket pick.", { workload:2700 });
     GA("Aromathyst","Dewy House",1,4,"Gathered at the Dewy House, no ingredients. Needs: Dewy family. Quick Aromathyst (Dewy House Lv 2, Resource Detector 3) has the same gate: Needs: Dewy family.");
     /* Quick gather variants, given their own entries (recipe-catalog
        audit, Nov 21, 2026): each is its base product's Quick form at
@@ -3702,12 +3703,27 @@
       });
     }
 
+    /* Gathered materials pickable in the basket like a recipe
+       (player's ask, Dec 11, 2026): Scales, the Floral Windmill's
+       gather — panel-verified from her own card the same day
+       (Floral Windmill Lv 1, 8 per batch, workload 2700, unit price
+       210, Required Environment: Adequate light). A Scales pick
+       plans exactly like the gather it is: Floral Windmill runs,
+       sized by the plan like any other pick, with its Flutternym
+       family gate and its Light hard gate riding along, and it
+       counts toward chain coverage wherever Scales is an ingredient
+       (Dye, Gemstone Dust, Premium Gemstone Dust). Every other
+       gathered material stays unlisted: the planner adds those to
+       your lists automatically, as the picker note below still says. */
+    var BASKET_GATHERS = ["Scales"];
     function sortedRecipeNames(){
       /* Every craft recipe in the data is listed, category or not
          (recipe-catalog audit, Nov 21, 2026): a recipe with no
          category shows under "All recipes" and in name search, and
-         is simply not narrowed to by a category chip. */
-      return Object.keys(ITEMS).filter(function(n){ return ITEMS[n].kind === "craft"; }).sort(function(a, b){ return a.localeCompare(b); });
+         is simply not narrowed to by a category chip. The basket
+         gathers above are listed the same way: no category, so they
+         show under "All recipes" and in name search. */
+      return Object.keys(ITEMS).filter(function(n){ return ITEMS[n].kind === "craft" || BASKET_GATHERS.indexOf(n) > -1; }).sort(function(a, b){ return a.localeCompare(b); });
     }
     function recipeMatches(n, q){
       var it = ITEMS[n];
@@ -3757,7 +3773,7 @@
         var lock = lockInfo(it);
         var mgLock = moduleGateLock(it);
         var chainSteps = chainLockSteps(entry.name).filter(function(s){ return s.name !== entry.name; });
-        var cropIngs = Object.keys(it.needs).filter(function(k){ return ITEMS[k] && ITEMS[k].kind === "grow"; });
+        var cropIngs = Object.keys(it.needs || {}).filter(function(k){ return ITEMS[k] && ITEMS[k].kind === "grow"; });
         html += '<div class="pslot-details">' +
           '<div class="meta">' + esc(facCanon(it.facility)) + " · recipe Lv " + it.lvl + (rv ? " · RV " + rv + "+" : "") + (it.yld > 1 ? " · makes ×" + it.yld + " per batch" : "") + (it.workload ? " · workload " + it.workload : "") + (it.noteGate && it.noteOwned ? ' · <span class="verdict v-ok">📜 Recipe Note owned</span>' : (it.special ? ' · <span class="verdict v-mix">special unlock</span>' : "")) + (it.event ? ' · ' + eventBadge(it) : "") + (it.joy ? ' · <strong>Joy Point +' + it.joy + '</strong>' : "") + (joyNoteText(it) ? ' · <strong>Joy Shop note: ' + esc(joyNoteText(it)) + '</strong> (Limit 1)' : "") + "</div>" +
           (it.covers ? '<div class="ing">✨ This one recipe also covers <strong>' + esc(it.covers) + '</strong> — same ingredients, so there is no separate entry to pick and nothing is counted twice.</div>' : "") +
@@ -3778,9 +3794,10 @@
           (lock ? '<div class="lock-note">🔒 Locked: needs ' + esc(it.facility) + " Lv " + it.lvl + ". Yours is " + (lock.have === 0 ? "not built yet" : "Lv " + lock.have) + ". That facility level unlocks at RV " + rv + ", and you can still plan with the recipe." + esc(facUpgradeCostNote(it.facility, lock.have, it.lvl)) + " Facility levels are the ones listed in the Step 1 panel at the top of this page.</div>" : "") +
           (!lock && chainSteps.length ? '<div class="lock-note">🔒 Locked right now: this recipe\'s own station is open, but a step it needs is not: ' + chainSteps.map(function(s){ return esc(chainStepText(s)); }).join("; ") + ". You can still plan with the recipe. Facility levels are the ones listed in the Step 1 panel at the top of this page.</div>" : "") +
           (mgLock ? '<div class="lock-note">🔒 Locked: ' + esc(moduleGateText(it)) + '. Yours is Lv ' + mgLock.have + (mgLock.rv ? '. That module level unlocks at RV ' + mgLock.rv : '') + ', and you can still plan with the recipe. Module levels are the ones listed in the Step 1 panel at the top of this page.</div>' : "") +
-          '<div class="ing">Needs: ' + esc(needsText(it)) + "</div>" +
+          '<div class="ing">Needs: ' + esc(needsText(it) || "nothing — gathered with no ingredients") + "</div>" +
           (cropIngs.length ? '<div class="ing">🌡️ Crops in this recipe: ' + cropIngs.map(function(k){ return esc(k) + ": Climate: " + climateLabel(k); }).join(" · ") + "</div>" : "") +
           (it.blurb ? '<div class="ing">' + esc(it.blurb) + "</div>" : "") +
+          (it.note ? '<div class="ing">' + esc(it.note) + "</div>" : "") +
           "</div>" +
           '<div class="pslot-actions"><button type="button" class="btn btn-small" data-remove="' + i + '">Remove</button></div>';
       }
@@ -3811,7 +3828,7 @@
       else if(lockedCount === 1) lockSentence = " 1 cannot be made right now — its own station, a step it needs, or its module gate is above your levels: it carries a 🔒 in the lists, explains itself once picked, and you can still pick it to plan ahead.";
       else if(lockedCount > 1) lockSentence = " " + lockedCount + " cannot be made right now — their own station, a step they need, or their module gate is above your levels: they carry a 🔒 in the lists, explain themselves once picked, and you can still pick them to plan ahead.";
       document.getElementById("pickerCount").textContent = makeableCount + " makeable recipes, alphabetical in every list." + lockSentence +
-        " Raw crops and gathered materials are not listed here: the planner adds them to your lists automatically.";
+        " Raw crops and gathered materials are not listed here: the planner adds them to your lists automatically. Scales is the one exception (your ask, Dec 11, 2026): it is listed, and picking it plans Floral Windmill gatherings of it.";
       document.getElementById("basketCount").textContent = "(" + basket.length + " of " + BASKET_MAX + " picked)";
       var el = document.getElementById("recipeSlots");
       var html = "";
@@ -12775,10 +12792,12 @@ var lk = lockInfo(it);
       { id:"sand", name:"Mineral Sand", desc:"Rides along with Mine runs, amount varies, no verified fixed yield" },
       { id:"joy", name:"Joy Points", desc:"❄️ Starfrost Ode (Dec 10 to Jan 20): Facilities fill with the event recipes worth the most Joy Points each, Pine Needle Ginger Candy, Pine Needle Ginger Tea and Pine Needle Wreath +20 first, and spare plots grow the event crops — Baby Ginger on Farmland, Frostpine Needles on Woodland — worth +1 each raw. Values from your screenshots, Dec 10, 2026" }
     ];
-    var bpGoalOrder = ["coins", "xp", "mega", "wood", "sand", "joy"];
+    var bpGoalOrder = ["joy", "coins", "mega", "xp", "wood", "sand"];
     /* No saved goals (player's ask, Nov 15, 2026): every goal starts
-       OFF and the order starts as the plain list order above — she
-       turns on and ranks only the goals she wants, each time. */
+       OFF and the order starts as the suggested stack in
+       goalOrderAll below (this list is its ranked-goals
+       projection) — she turns on and ranks only the goals she
+       wants, each time. */
     var bpGoalOn = { coins:false, xp:false, mega:false, wood:false, sand:false, joy:false };
     var bpResult = null, bpStale = false;
     var BP_PROC = ["Carousel Mill", "Dance Pad Polisher", "Aniipod Maker", "Crafting Table", "Claw Game Cooker", "Jukebox Dryer", "Simmering Pot", "Bouncy Brew Keg", "Chimney Kiln", "Woodworking Bench", "Phonolfactory Table", "Joy Wheel Loom", "Blazing Stove", "Pickling Jar"];
@@ -14654,7 +14673,14 @@ var lk = lockInfo(it);
        claims between them. Claim order overall is unchanged in
        shape: her hand-picked basket first, then the goals in the
        one stacked order, then money fill. */
-    var goalOrderAll = ["coins", "xp", "mega", "wood", "sand", "joy", "eventRecipes", "maxEventCrops", "nextLevel"];
+    /* Suggested stack (player's settled order, Dec 11, 2026):
+       1 Event Recipes · 2 Joy Points · 3 Max Event Crops ·
+       4 Next Level · 5 Home Coins · 6 Aniipod Mega — Next Level
+       moved above Home Coins at her ask. The three goals outside
+       her settled six (Aniimo XP, Wood Blocks, Mineral Sand)
+       follow in their existing relative order. This is only the
+       order the stack opens in; her ↑ ↓ reordering is untouched. */
+    var goalOrderAll = ["eventRecipes", "joy", "maxEventCrops", "nextLevel", "coins", "mega", "xp", "wood", "sand"];
     function isPlanGoal(id){ return PLAN_GOALS.some(function(g){ return g.id === id; }); }
     function anyGoalDef(id){ return bpGoalDef(id) || planGoalDef(id); }
     function anyGoalOn(id){ return isPlanGoal(id) ? !!planGoalOn[id] : !!bpGoalOn[id]; }
@@ -17998,8 +18024,8 @@ var lk = lockInfo(it);
       });
       /* Start fresh (player's ask, Nov 15, 2026 — no saved stuff):
          one tap wipes every pick both planners hold — the basket, the
-         strategy and its found plan, the goals (all off, plain list
-         order), the Always Staffed pins, and every Mine, layout and
+         strategy and its found plan, the goals (all off, back in
+         the suggested stack order), the Always Staffed pins, and every Mine, layout and
          facility pick — back to the blank state the page opens in.
          That blank state includes Step 1: no RV level picked (the
          picker back on "Pick your RV level…") and every facility,
@@ -18011,11 +18037,11 @@ var lk = lockInfo(it);
         basket = [];
         strategy = null; levelingOn = false;
         bpResult = null; bpStale = false;
-        bpGoalOrder = BP_GOALS.map(function(g){ return g.id; });
         BP_GOALS.forEach(function(g){ bpGoalOn[g.id] = false; });
-        planGoalOrder = PLAN_GOALS.map(function(g){ return g.id; });
         PLAN_GOALS.forEach(function(g){ planGoalOn[g.id] = false; });
-        goalOrderAll = BP_GOALS.map(function(g){ return g.id; }).concat(PLAN_GOALS.map(function(g){ return g.id; }));
+        goalOrderAll = ["eventRecipes", "joy", "maxEventCrops", "nextLevel", "coins", "mega", "xp", "wood", "sand"];
+        bpGoalOrder = goalOrderAll.filter(function(id){ return !isPlanGoal(id); });
+        planGoalOrder = goalOrderAll.filter(function(id){ return isPlanGoal(id); });
         alwaysPins = {}; alwaysList = [];
         emodeOff = {};
         layoutPicks = {}; growSet = {}; growSetTrimmed = {};
