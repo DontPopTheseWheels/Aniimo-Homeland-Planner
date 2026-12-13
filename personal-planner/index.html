@@ -652,6 +652,10 @@
           <div id="goalsInactive">
             <div class="empty-plan">🎯 Your goals show here when <strong>Goals</strong> is picked. <a href="#strategy">Pick a strategy above</a>. In Level Up mode, goals play no part. The plan aims at the next RV bill instead.</div>
           </div>
+          <div class="hide-row" style="margin:0 0 14px">
+            <label class="hide-toggle" for="noEventSeedsToggle"><input type="checkbox" id="noEventSeedsToggle" /> ❄️ I can't buy event seeds right now</label>
+            <span class="hide-hint">On: the planner plants no event crops (Frostpine / Baby Ginger) and suggests no event recipes anywhere — not from your goals, not from the money fill, not in Standing Orders — and the Seeds to have ready list leaves event seeds out. Recipes you put in your own basket still plan ahead, and Plan Check names the event crops they would need. Never saved: every visit starts with it off.</span>
+          </div>
           <div id="goalsPanel" hidden>
           <h3>🎯 Rank your goals</h3>
           <p class="sec-sub" style="margin-bottom:0">Every goal starts off — nothing is saved or pre-picked. Turn on the goals you want and rank them with the ↑ ↓ arrows. Goal 1 fills first, then the next with what is left; leftovers go to Home Coins — except the plots you freed by lowering crop numbers in What you're growing: those stay empty, and what would have filled them stands as a suggestion on the crop's panel instead. All off is allowed. Every toggle or arrow rebuilds the plan on the spot.<br /><strong>Mix and match:</strong> <strong>❄️ Event Recipes</strong> builds the current event's recipe set like a basket, <strong>🌱 Max Event Crops</strong> plants the event crops at maximum, and <strong>🚐 Next Level</strong> collects the upgrade resources for your next RV level — switch any combination on and stack them in your order. Your hand picks always claim first, then your goals in your stacked order, then the money fill; no goal ever removes a hand pick. The plan's <strong>🎯 Goals in this plan</strong> readout shows what each one added, what it left out, and why.</p>
@@ -2229,6 +2233,23 @@
        crop: the piece keeps its own crop fill, and this border
        (with the ❄ in its label) carries the event mark. */
     var EV_CROP_ICY = "#2f9fd8";
+    /* "I can't buy event seeds right now" (player's ask, Dec 12,
+       2026): a session-only pause, never saved — every page load
+       starts with it OFF, exactly like the Standing Orders switch.
+       While it is ON, no planner pass plants an event crop and no
+       planner pick suggests an event recipe: the strategy goal
+       passes (Event Recipes, Joy Points, Max Event Crops), the
+       money fill (batch and standing), the Step 5 suggestion
+       passes and the standing field fills all read this one flag,
+       and it is signed into both plan signatures below, so every
+       dependent surface — Step 5 picks, the goals readout, Plan
+       Check, the E-Mode checklist and picture, the Suggested
+       Layout and Standing Orders — rebuilds around it on the
+       spot, like any other planner change. Her own basket picks
+       are hers and still plan ahead; Plan Check names the event
+       crops they would need while the pause is on. */
+    var noEventSeeds = false;
+    function noEventSeedsOn(){ return !!noEventSeeds; }
     /* The base crop a Quick entry is the formula planting of, or
        null when the name is not a Quick entry with a live base. */
     function quickBaseFor(name){
@@ -5345,7 +5366,7 @@
        the other mode. */
     function planCheckSig(){
       try {
-        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {}), (typeof facExtra !== "undefined" ? facExtra : {}), (typeof mineExtra !== "undefined" ? mineExtra : {}), (typeof climRemoved !== "undefined" ? climRemoved : {}), (typeof standingOn !== "undefined" ? !!standingOn : false)]) + "|pins:" + JSON.stringify(typeof growPins !== "undefined" ? growPins : {});
+        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {}), (typeof facExtra !== "undefined" ? facExtra : {}), (typeof mineExtra !== "undefined" ? mineExtra : {}), (typeof climRemoved !== "undefined" ? climRemoved : {}), (typeof standingOn !== "undefined" ? !!standingOn : false), (typeof noEventSeeds !== "undefined" ? !!noEventSeeds : false)]) + "|pins:" + JSON.stringify(typeof growPins !== "undefined" ? growPins : {});
         /* Her pins are signed HERE, not in bpInputSignature: the
            strategy plan must NOT rebuild when she sets a number
            (its re-derivation is what used to move her numbers),
@@ -6138,7 +6159,8 @@
     }
     function planCheckHasPlan(){
       return basket.length > 0 || !!(typeof bpResult !== "undefined" && bpResult) ||
-        plantingEntries().length > 0 || alwaysCrewTotal() > 0 || Object.keys(facExtra).length > 0;
+        plantingEntries().length > 0 || alwaysCrewTotal() > 0 || Object.keys(facExtra).length > 0 ||
+        (typeof noEventSeeds !== "undefined" && !!noEventSeeds);
     }
     /* Strip line group 6: a planting standing in the plan behind
        a module or detector gate she has not met (player's catch,
@@ -6284,9 +6306,36 @@
       }
       return lines;
     }
+    /* Seed pause line (player's ask, Dec 12, 2026): while "I can't
+       buy event seeds right now" is on, Plan Check carries ONE
+       clear line saying event crops and event recipes are paused
+       because seed buying is off. Event recipes she put in her
+       own Step 2 basket herself still plan ahead, as her picks
+       always do — the same line names them and the event crops
+       their chains would need, which cannot be planted while the
+       pause is on. */
+    function noEventSeedsCheckLines(){
+      if(!(typeof noEventSeeds !== "undefined" && noEventSeeds)) return [];
+      var line = "❄️ Event crops and event recipes are paused — seed buying is off: you told the planner you can't buy event seeds right now, so no event crop (Frostpine / Baby Ginger) is planted and no event recipe is suggested while this is on — not by your goals, not by the money fill, not in Standing Orders — and the Seeds to have ready list leaves event seeds out.";
+      var evBasket = basket.filter(function(b){ return ITEMS[b.name] && ITEMS[b.name].event; }).map(function(b){ return b.name; });
+      if(evBasket.length){
+        var crops = [], visited = {};
+        function walk(n){
+          if(visited[n]) return;
+          visited[n] = true;
+          var it = ITEMS[n];
+          if(!it) return;
+          if(it.kind === "grow" && it.event){ crops.push(n); return; }
+          Object.keys(it.needs || {}).forEach(walk);
+        }
+        evBasket.forEach(walk);
+        line += " Your own basket picks still plan ahead, as your picks always do — " + evBasket.join(", ") + " — but their event crops (" + (crops.length ? crops.join(", ") : "Frostpine Needles, Baby Ginger") + ") can't be planted while seed buying is off, so those chains can't grow their event ingredients until the pause is turned off.";
+      }
+      return [line];
+    }
     function planCheckIssues(){
       var lines = [];
-      [pinCheckLines, basketChainLines, chainBlockLines, chainCheckLines, queuedCheckLines, plantingCheckLines, planFitCheckLines, idlePlotLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines, mixGoalCheckLines, strategyDropLines, (typeof standingCheckLines === "function" ? standingCheckLines : function(){ return []; })].forEach(function(fn){
+      [noEventSeedsCheckLines, pinCheckLines, basketChainLines, chainBlockLines, chainCheckLines, queuedCheckLines, plantingCheckLines, planFitCheckLines, idlePlotLines, unstaffedLines, splitMismatchLines, gatedPlantingLines, noteGateCheckLines, mixGoalCheckLines, strategyDropLines, (typeof standingCheckLines === "function" ? standingCheckLines : function(){ return []; })].forEach(function(fn){
         try { fn().forEach(function(l){ lines.push(l); }); } catch(e){ /* one check failing never silences the rest */ }
       });
       return lines;
@@ -13850,7 +13899,10 @@
          seeds are bought with Frostbell Fruit, 4 per seed, never Home
          Coins, so their cost rides beside the seed counts here and
          touches no Home Coin figure anywhere. */
-      var evPlanted = Object.keys(plantedMap).filter(function(n){ return ITEMS[n] && ITEMS[n].event && (plantedMap[n] || 0) > 0; }).sort();
+      /* Seed pause (Dec 12, 2026): while she can't buy event seeds,
+         the event crops drop out of this list entirely — no seed
+         counts and no per-round Frostbell Fruit block for them. */
+      var evPlanted = Object.keys(plantedMap).filter(function(n){ return ITEMS[n] && ITEMS[n].event && (plantedMap[n] || 0) > 0 && !noEventSeedsOn(); }).sort();
       if(!hrs || hrs <= 0){
         /* No away window typed: the seed list stays hidden as before,
            except the event crops' one-round Frostbell Fruit cost, which shows
@@ -13878,6 +13930,7 @@
       Object.keys(lastAwayPlanted).sort().forEach(function(n){
         var plots = lastAwayPlanted[n];
         if(!plots || !ITEMS[n]) return;
+        if(noEventSeedsOn() && ITEMS[n].event) return; /* seed pause: no event seeds in this list */
         var gm = parseTimeMin(effTime(ITEMS[n]));
         if(!gm){
           lines.push("<li><strong>" + esc(plantName(n)) + evCropMark(n) + "</strong>: grow time not verified, so no seed count is shown for it</li>");
@@ -14071,6 +14124,7 @@
           b: basket.map(function(x){ return x.name; }),
           s: strategy || "", lv: !!levelingOn,
           go: bpGoalOrder.join(","), on: bpGoalOrder.map(function(g){ return bpGoalOn[g] ? 1 : 0; }).join(""),
+          nes: (typeof noEventSeeds !== "undefined" && noEventSeeds) ? 1 : 0,
           rv: userRV || 0,
           fc: Object.keys(FAC_RV).map(function(f){ return [f, facCount(f), facLevel(f)]; }),
           cc: Object.keys(CLIM_COUNT).map(function(b){ return [b, facCount(b)]; }),
@@ -14348,6 +14402,12 @@
           var it = ITEMS[n];
           if(!(it.kind === "craft" && it.cat && it.cat !== "build" && it.cat !== "growth" && (!it.special || it.noteOwned) &&
             BP_PROC.indexOf(it.facility) > -1 && bpIsFinal(n))) return;
+          /* Seed pause (Dec 12, 2026): while she can't buy event
+             seeds, an event recipe is never a money-fill pick. It
+             is not noteDrop'd either — Plan Check's one paused
+             line covers the whole event set, so the strip does
+             not fill with twelve near-identical drops. */
+          if(noEventSeedsOn() && it.event) return;
           if(!bpChainOk(n)){ var gr = bpGateReason(n); noteDrop(n, "it can't be made at your setup yet — " + gr, "gate", gr); return; }
           var m = bpMargin(n);
           if(m === null){ noteDrop(n, "no verified sell price for it or for one of its ingredients, so what it would earn can't be judged", "price"); return; }
@@ -14389,6 +14449,12 @@
          ranked by Joy Points each, one batch apiece first, then each
          facility's leftover slots filled with its best event recipe. */
       function joyCandidates(){
+        /* Seed pause (Dec 12, 2026): the Joy Points goal IS the
+           event recipes, so while she can't buy event seeds it
+           contributes no picks at all — and names none as dropped:
+           the cascade's own goal note and Plan Check's paused
+           line say why, once. */
+        if(noEventSeedsOn()){ joyPool = []; return []; }
         /* Same judging as the coin pool: a gated event dish is
            named as dropped with its gate, never silently filtered
            (noteDrop dedupes against the coin pool's records). */
@@ -14433,6 +14499,16 @@
          Check names it; it is never silently skipped. */
       function eventRecipesPass(){
         var rep = mixReport.eventrecipes = { added:[], leftOut:[], notes:[], candidates:[] };
+        /* Seed pause (Dec 12, 2026): while she can't buy event
+           seeds this goal builds nothing — no event recipe is
+           suggested and no event crop is planted for it. The
+           report says so plainly, so the Goals readout and Plan
+           Check tell the same story. */
+        if(noEventSeedsOn()){
+          rep.notes.push("Paused — you told the planner you can't buy event seeds right now, so this goal builds no event recipes and plants no event crops while the seed pause is on.");
+          goalNotes.push("Event Recipes is on, but event recipes are paused while you can't buy event seeds — the goal adds nothing until the seed pause is turned off.");
+          return;
+        }
         var cands = [];
         eventTaggedRecipes().forEach(function(n){
           if(!bpChainOk(n)){
@@ -14594,7 +14670,8 @@
           goalNotes.push("Mineral Sand is switched on: the Mine runs in this plan also bring Mineral Sand, but the amount per run varies and no fixed yield is verified, so no sand amount and no sand rate is counted.");
         }
         else if(gid === "joy"){
-          if(joyCandidates().length) joyPass();
+          if(noEventSeedsOn()) goalNotes.push("Joy Points is on, but event recipes are paused while you can't buy event seeds — this goal adds no picks until the seed pause is turned off.");
+          else if(joyCandidates().length) joyPass();
           else goalNotes.push("Joy Points is switched on, but no Starfrost Ode recipe can be made at your setup yet: every event recipe is facility Lv 1, but each one needs the event crops planted (Frostpine Needles at Woodland Lv 1, Baby Ginger at Farmland Lv 1) and its Lv 1 station — Carousel Mill, Joy Wheel Loom, Blazing Stove, Claw Game Cooker, Bouncy Brew Keg, Crafting Table or Phonolfactory Table. Check your Step 1 levels.");
         }
         else if(gid === "eventrecipes"){ eventRecipesPass(); }
@@ -15028,6 +15105,12 @@
           var it = ITEMS[n];
           if(it.kind !== "grow" || it.facility !== fac) return;
           if(lockInfo(it) || SELL[n] === undefined || SEED_PRICE[it.seed] === undefined) return;
+          /* Seed pause (Dec 12, 2026): the money fill never plants
+             an event crop while she can't buy event seeds. (Event
+             seeds are Frostbell-priced, so the SEED_PRICE check
+             above already keeps them out; this states the rule so
+             it holds even if an event seed ever gains a price.) */
+          if(noEventSeedsOn() && it.event) return;
           /* With a used map (the fill pass below), a crop whose
              level cap is already full is not a candidate at all:
              the planting it would stand as — its Quick Formula
@@ -15105,7 +15188,7 @@
             if(take > 0){ addRawPick(t, take, "wood"); woodLeft -= take; }
           });
         }
-        if(gid === "joy"){
+        if(gid === "joy" && !noEventSeedsOn()){
           /* The Joy Points goal's raw planting: each event crop on
              its own land — Frostpine Needles on spare Woodland,
              Baby Ginger on spare Farmland — worth Joy Point +1
@@ -15137,7 +15220,12 @@
         if(gid === "maxcrops"){
           var mrep = mixReport.maxcrops = { added:[], leftOut:[], notes:[] };
           var mcrops = eventTaggedCrops();
-          if(!mcrops.length){
+          if(noEventSeedsOn()){
+            /* Seed pause (Dec 12, 2026): this goal plants nothing
+               and claims nothing while she can't buy event seeds —
+               no plots, no Frostbell Fruit spend. */
+            mrep.notes.push("Paused — you told the planner you can't buy event seeds right now, so this goal plants nothing and claims no plots while the seed pause is on, and spends no Frostbell Fruit.");
+          } else if(!mcrops.length){
             mrep.notes.push("No event-tagged crops are in the planner's data right now, so there is nothing for this goal to plant.");
           } else {
             ["Farmland", "Woodland"].forEach(function(fac){
@@ -15586,14 +15674,16 @@
         if(gid === "mega") return { rank:0, name:g.name, min:"about 4 Aniipod Mega per hour at the base Aniipod Maker (1 pod per about 15 minutes; higher maker levels keep this base figure, no faster rate verified) — " + ANIIPOD_MAKER_FLAG };
         if(gid === "wood") return { rank:0, name:g.name, min:cycleMins > 0 ? fmtRate(woodCycle / cycleMins * 60) + " Wood Blocks counted per hour" : "No per-hour rate — this plan grows no crops, and craft and gather times are not verified" };
         if(gid === "sand") return { rank:0, name:g.name, min:"Not verified yet" };
-        if(gid === "joy") return { rank:0, name:g.name, min:cycleMins > 0 ? fmtRate(joyCycle / cycleMins * 60) + " Joy Points per hour" : "No per-hour rate — this plan grows no crops, and craft and gather times are not verified" };
+        if(gid === "joy") return { rank:0, name:g.name, min: noEventSeedsOn() ? "Paused — event recipes are off while you can't buy event seeds, so no Joy Points are counted" : (cycleMins > 0 ? fmtRate(joyCycle / cycleMins * 60) + " Joy Points per hour" : "No per-hour rate — this plan grows no crops, and craft and gather times are not verified") };
         if(gid === "eventrecipes"){
+          if(noEventSeedsOn()) return { rank:0, name:g.name, min:"Paused — you can't buy event seeds right now, so this goal builds nothing while the seed pause is on" };
           var erCount = Object.keys(chosen).filter(function(n){ return ITEMS[n] && ITEMS[n].event; }).length;
           return { rank:0, name:g.name, min: erCount > 0
             ? erCount + (erCount === 1 ? " event recipe" : " event recipes") + " built in this plan" + (cycleMins > 0 && joyCycle > 0 ? " — " + fmtRate(joyCycle / cycleMins * 60) + " Joy Points per hour from the event dishes among them" : "")
             : "No event recipe could be built at your setup — each locked one is named in Plan Check with its gate" };
         }
         if(gid === "maxcrops"){
+          if(noEventSeedsOn()) return { rank:0, name:g.name, min:"Paused — you can't buy event seeds right now, so this goal plants nothing and spends no Frostbell Fruit while the seed pause is on" };
           var mcR = mixReport.maxcrops;
           return { rank:0, name:g.name, min: mcR && mcR.plots > 0
             ? mcR.plots + (mcR.plots === 1 ? " event plot" : " event plots") + " planted at maximum by this goal — seed spend " + fmt(mcR.fruit) + " Frostbell Fruit per planting round (named in Plan Check)"
@@ -18417,6 +18507,8 @@
         emodeOff = {};
         standingOn = false; standingCache = { sig:null, data:null };
         var stTgl = document.getElementById("standingToggle"); if(stTgl) stTgl.checked = false;
+        noEventSeeds = false;
+        var nesTgl = document.getElementById("noEventSeedsToggle"); if(nesTgl) nesTgl.checked = false;
         layoutPicks = {}; layoutAutoAdj = {}; layoutBpAdj = {};
         growPins = {};
         pickHoldback = { Farmland:0, Woodland:0 }; prevPickSums = null;
@@ -18652,6 +18744,10 @@
           if(!it || it.kind !== "craft" || facCanon(it.facility) !== facCanon(f)) return;
           if(assignedNames.indexOf(n) > -1) return;
           if(it.special && !it.noteOwned) return;
+          /* Seed pause (Dec 12, 2026): a standing money filler is
+             a planner suggestion, so it is never an event recipe
+             while she can't buy event seeds. */
+          if(noEventSeedsOn() && it.event) return;
           if(gateHeld(n)) return;
           if(!bpChainOk(n)) return;
           var m = bpMargin(n);
@@ -18732,6 +18828,7 @@
         Object.keys(ITEMS).forEach(function(n){
           var it = ITEMS[n];
           if(!it || it.kind !== "grow" || it.facility !== fac) return;
+          if(noEventSeedsOn() && it.event) return; /* seed pause: the standing money fill never plants an event crop */
           if(skipSet && skipSet[n] !== undefined) return;
           if(lockInfo(it) || moduleGateLock(it)) return;
           if(it.detGate && (moduleLevels.resource || 0) < it.detGate) return;
@@ -18810,7 +18907,7 @@
            proportions (this land's demand for each event crop),
            the rest for stockpile — so the standing planting IS
            the goal's planting, the way the batch plan's is. */
-        if(left > 0 && !handHere && typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap && bpResult.goalOnSnap.maxcrops){
+        if(left > 0 && !handHere && !noEventSeedsOn() && typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap && bpResult.goalOnSnap.maxcrops){
           var evCrops = eventTaggedCrops().filter(function(c){ return ITEMS[c].facility === fac && pinnedHere[c] === undefined && !lockInfo(ITEMS[c]) && !moduleGateLock(ITEMS[c]); });
           if(evCrops.length){
             var evTot = evCrops.reduce(function(a, c){ return a + (demandMap[c] || 0); }, 0);
@@ -19057,9 +19154,13 @@
         L.push("");
         L.push("Next Level goal: the Bench and Kiln chains above run as standing orders until the stockpile target is met — " + Object.keys(tnl.needs).map(function(n){ return n + " x" + fmt(tnl.needs[n]); }).join(", ") + " for RV " + tnl.next + " — then those copies fall through to the next goal in the stack, or to money fill. Coin target: " + fmt(tnl.coin) + " Home Coins (a target, not a balance — the planner does not know your coins).");
       }
-      if(typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap && bpResult.goalOnSnap.maxcrops){
+      if(typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap && bpResult.goalOnSnap.maxcrops && !noEventSeedsOn()){
         L.push("");
         L.push("Max Event Crops goal: the fields above plant the event crops at maximum, in chain proportions. Seed spend is named in Plan Check (Frostbell Fruit, event currency).");
+      }
+      if(noEventSeedsOn()){
+        L.push("");
+        L.push("Seed pause is on — you can't buy event seeds right now: no event crop is planted in the fields above and no event recipe runs as a standing job.");
       }
       return L.join("\n");
     }
@@ -19124,7 +19225,7 @@
           var it = ITEMS[r.name];
           var role = r.role === "support" ? ('support — feeds ' + esc(r.feeds.join(", "))) : r.role === "money" ? "money filler — best seller for the spare plots" : (r.feeds.length ? ("main crop — for " + esc(r.feeds.join(", "))) : "main crop");
           if(r.setByUser) role += " · planted at the count you set in What you're growing";
-          if(it && it.event && typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap && bpResult.goalOnSnap.maxcrops) role = "Max Event Crops goal — maximum event planting: feeds the plan's event recipes first, the rest stockpiles";
+          if(it && it.event && !noEventSeedsOn() && typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap && bpResult.goalOnSnap.maxcrops) role = "Max Event Crops goal — maximum event planting: feeds the plan's event recipes first, the rest stockpiles";
           if(r.demand && r.plots > r.demand) role += " · " + (r.plots - r.demand) + " past the chain's need, planted to sell";
           if(r.demand && r.plots < r.demand && !r.climCut) role += " · the chain wants " + r.demand + " plots' worth — level caps or plot count hold it to " + r.plots;
           if(r.climCut) role += " · trimmed so the standing fields fit the " + (layoutGroupOf(r.name).building || "climate") + " count you own in Step 1 — named in Plan Check";
@@ -19152,8 +19253,9 @@
       var mixStanding = "";
       if(typeof bpResult !== "undefined" && bpResult && bpResult.goalOnSnap){
         var soOn = bpResult.goalOnSnap, soParts = [];
-        if(soOn.eventrecipes) soParts.push('<p style="margin-top:6px"><strong>❄️ Event Recipes:</strong> the event recipes in this plan run as standing chain jobs above, chains and all, until you stop them.</p>');
-        if(soOn.maxcrops) soParts.push('<p style="margin-top:6px"><strong>🌱 Max Event Crops:</strong> the standing fields above plant the event crops at maximum, in chain proportions — the seed spend for that planting is named in Plan Check.</p>');
+        if(soOn.eventrecipes && !noEventSeedsOn()) soParts.push('<p style="margin-top:6px"><strong>❄️ Event Recipes:</strong> the event recipes in this plan run as standing chain jobs above, chains and all, until you stop them.</p>');
+        if(soOn.maxcrops && !noEventSeedsOn()) soParts.push('<p style="margin-top:6px"><strong>🌱 Max Event Crops:</strong> the standing fields above plant the event crops at maximum, in chain proportions — the seed spend for that planting is named in Plan Check.</p>');
+        if((soOn.eventrecipes || soOn.maxcrops) && noEventSeedsOn()) soParts.push('<p style="margin-top:6px"><strong>❄️ Seed pause is on:</strong> you can\'t buy event seeds right now, so no event recipe runs as a standing job and the standing fields plant no event crops — the event goals add nothing until the pause is turned off.</p>');
         if(soOn.nextlevel && bpResult.mixNextLevel){
           var snl = bpResult.mixNextLevel;
           soParts.push('<p style="margin-top:6px"><strong>🚐 Next Level — a standing order with a finish line:</strong> the Bench and Kiln chains for <strong>' + Object.keys(snl.needs).map(function(n){ return esc(n) + " ×" + fmt(snl.needs[n]); }).join(" + ") + '</strong> run as standing orders <strong>until the stockpile target is met</strong>; once you have them, those copies fall through to the next goal in your stack, or to money fill — re-run the plan (flip this switch off and on, or change anything) and the assignments rebuild without them. The <strong>' + fmt(snl.coin) + ' Home Coin</strong> part stays a target the money fillers work toward; the planner does not know your coin balance.</p>');
@@ -19212,6 +19314,22 @@
       planCheckCache = { sig:null, issues:null, has:false };
       refreshStandingSurfaces();
       toast(standingOn ? "♾️ Standing Orders on — every copy has one job, running until you stop it." : "Standing Orders off — batch counts, exactly as before.");
+    });
+    /* The seed-pause toggle (Dec 12, 2026): session-only, starts
+       OFF on every load and is never saved. Flipping it is a
+       planner change like any other — it is signed into both plan
+       signatures, so the strategy plan, Plan Check, Step 5, the
+       power call, the layouts and Standing Orders all rebuild
+       around it on the spot; the away seed list is repainted here
+       too because it reads the layout, not a plan signature. */
+    var noEventSeedsToggleEl = document.getElementById("noEventSeedsToggle");
+    if(noEventSeedsToggleEl) noEventSeedsToggleEl.addEventListener("change", function(){
+      noEventSeeds = !!noEventSeedsToggleEl.checked;
+      standingCache = { sig:null, data:null };
+      planCheckCache = { sig:null, issues:null, has:false };
+      refreshStandingSurfaces();
+      if(typeof renderAway === "function"){ try { renderAway(); } catch(e){} }
+      toast(noEventSeeds ? "❄️ Seed pause on — no event crops planted, no event recipes suggested, and event seeds leave the seed list." : "Seed pause off — event crops and event recipes are back in the plan, exactly as before.");
     });
 
       renderGoals();
