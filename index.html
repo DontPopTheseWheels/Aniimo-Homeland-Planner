@@ -246,7 +246,10 @@
          event set reads at a glance in What You're Growing. The
          crop's own colour stays on its board tiles and legend
          swatch; here the ❄ by the name (plantName) plus this icy
-         panel carry the mark. */
+         panel carry the mark. The panel treatment itself is worn
+         only while the crop stands planted (Dec 14, 2026): at 0
+         plots the panel is plain like any other unplanted crop's
+         and the ❄ alone marks it. */
       .grow-panel.event-panel{border-color:#4aa3cf;background:#eef7fd;box-shadow:inset 0 0 0 2px #bfe3f5,var(--shadow)}
       .crop-lg.event-lg{border-color:#4aa3cf;background:#eef7fd}
       .pick-toggle{width:100%;text-align:left;font:inherit;color:var(--ink)}
@@ -761,7 +764,7 @@
       <!-- ================= WHAT YOU'RE GROWING ================= -->
       <section id="growing">
         <div class="sec-head"><span class="sec-num">After Step 4</span><h2>🌱 What You're Growing</h2></div>
-        <p class="sec-sub">Every crop you can grow has a panel here, in <strong>one grid in one place</strong>: the crops your basket needs, the crops your strategy plan adds, and any crops you add yourself all land on the same panel — <strong>each crop once, with one count</strong>, and one set of totals for all of them together, held against your Step 1 Farmland and Woodland counts. There are no separate basket, strategy and hand-added counts for the same crop to disagree: the one number on a crop's panel is the number the plan totals, the layout in Step 5, Plan Check and your crew all read. Set how many plots of each you grow with its − and + buttons (or type the number between them): <strong>your number wins</strong> over the planner's count, and everything rebuilds from your count on the spot. <strong>The caps are hard:</strong> plantings can never pass your Step 1 counts — and each crop is also capped by the plots at its own level: a crop only grows on a plot at its level or above, so with Woodland split 8 at Lv 6 + 10 at Lv 5, a Lv 6 crop like Cocoa caps at 8 plots even though you have 18 Woodland in all. + stops at the cap, a typed number over it is set to the most that fits, and lowering a Step 1 land count (or a plot level in a split) below what's planted trims the planner's own plantings over the new cap (largest first) and names every cut in a note beside the totals — a count you set yourself is never trimmed: it stands exactly as you set it, and if your counts together pass a cap, Plan Check names the crop standing over it instead of changing your number. Your counts live only while this page is open. <strong>❄ Event crops</strong> — the ones the event data flags, today Frostpine Needles and Baby Ginger — wear an icy blue-white panel here and carry a ❄ right by their name everywhere it appears, so they never blend in with the regular crops.</p>
+        <p class="sec-sub">Every crop you can grow has a panel here, in <strong>one grid in one place</strong>: the crops your basket needs, the crops your strategy plan adds, and any crops you add yourself all land on the same panel — <strong>each crop once, with one count</strong>, and one set of totals for all of them together, held against your Step 1 Farmland and Woodland counts. There are no separate basket, strategy and hand-added counts for the same crop to disagree: the one number on a crop's panel is the number the plan totals, the layout in Step 5, Plan Check and your crew all read. Set how many plots of each you grow with its − and + buttons (or type the number between them): <strong>your number wins</strong> over the planner's count, and everything rebuilds from your count on the spot. <strong>The caps are hard:</strong> plantings can never pass your Step 1 counts — and each crop is also capped by the plots at its own level: a crop only grows on a plot at its level or above, so with Woodland split 8 at Lv 6 + 10 at Lv 5, a Lv 6 crop like Cocoa caps at 8 plots even though you have 18 Woodland in all. + stops at the cap, a typed number over it is set to the most that fits, and lowering a Step 1 land count (or a plot level in a split) below what's planted trims the planner's own plantings over the new cap (largest first) and names every cut in a note beside the totals — a count you set yourself is never trimmed: it stands exactly as you set it, and if your counts together pass a cap, Plan Check names the crop standing over it instead of changing your number. Your counts live only while this page is open. <strong>❄ Event crops</strong> — the ones the event data flags, today Frostpine Needles and Baby Ginger — wear an icy blue-white panel here while they stand planted, and carry a ❄ right by their name everywhere it appears, so they never blend in with the regular crops. At 0 plots their panels sit plain like any other unplanted crop's — the ❄ by the name is the mark then.</p>
         <div id="growingOut"></div>
 
         <div id="layoutManualOut"></div>
@@ -975,6 +978,8 @@
           <li><strong>Pinned facilities are out everywhere (player's report, fixed Dec 3, 2026):</strong> a Mine pinned at 9 copies in Always Staffed still appeared in the layout's "Add a facility this plan isn't using" list reading "Not out in this plan · 0 copies working", because that list's out-test never counted the pin — pinned Mines least of all, since pinned Mine copies ride the Mine pick list's tail and never enter the added-Mine count. The list now floors its test at the pin like every other surface in the layout, so a facility she has put out — pinned in Always Staffed or added by hand — reads as out in the put-out list, the crew totals and the layout alike, never "not out / 0 working" while pinned.</li>
           <li><strong>A Quick crop and its base crop share ONE count (player's report, fixed Dec 3, 2026):</strong> she set Quick Rice to 2 on its panel and the whole-plan totals and layout still planted 1. The planner was keeping two counts for one crop: recipe chains grow the base name (Rice, counted on the base panel) while the strategy's plant-to-sell filler plants the Quick entry itself (Quick Rice, counted on the Quick panel) — so the crop stood in the growing grid as two panels with two numbers, and the totals and the layout listed it twice, once at each number, the set count sitting on one panel while the totals read the other. A Quick Formula entry and its base crop are the same crop in game — same seed, same plot — so now there is one panel and one total per crop, keyed by the base name and shown under the planting's name (the Quick name while the formula's gates are met): the basket's, the strategy's and her own shares of the pair are added together once, her set count is read across the pair, and the totals, the layout zones, Plan Check, Standing Orders and the copied text all read that one number.</li>
           <li><strong>No auto-filling once you set crop numbers by hand (player's rule, Dec 4, 2026):</strong> "as I was changing numbers it would auto put them in other crops... they should be able to pick where the extra crops go — no auto filling", and "yeah woodland keeps trying to force numbers". She was right on both lands: lowering a basket crop freed plots the strategy plan's fill passes (the Wood Blocks tree pass and the plant-and-sell money fill, Farmland and Woodland alike) instantly replanted into other crops, the Max Event Crops fill poured leftover Farmland into event crops, and the Standing Orders split spread every leftover plot over the plan's other crops and topped the land back up to full. Now, the moment any crop's count stands set by her in What You're Growing, every one of those fills stops: plots her numbers leave spare stay empty for her to assign, on Farmland and Woodland alike, and no other crop's number moves unless she moves it. What the planner would have planted is still worked out and written on that crop's panel as a 💡 suggestion — text only, beside the count, never planted, counted or sold anywhere — and it takes effect only if she taps the suggestion itself (which sets exactly those plots as her own count) or sets the number with her stepper or typing. Idle plots say why everywhere they are named: the plan's notes, the standing split's unplanted lines and the note at the head of the growing grid. Reset every count she has set and the planner's own fills run again.</li>
+          <li><strong>The fill now takes the low plots too (fix, Dec 14, 2026):</strong> her screenshots showed Farmland planted 8 of 38 while Woodland filled 19 of 19, and Plan Check's only word on it was that no crop the fill can grow fitted the plots left. One part of that was wrong: the plant-and-sell fill judged every crop <strong>only as its Quick Formula</strong> — Wheat, the Farmland Lv 1 crop, was tested only as Quick Wheat, a Lv 2 planting — so when the plots standing at the formula rows were already fully planted by her basket and strategy chains, and every spare plot stood below those rows, the fill found no candidate at all and stopped, however many plots stood empty (Captain Spud, the other Lv 1 crop, has no verified sell price, so it is never a money planting). Woodland filled because her Woodland plots all stand at one level, where the formula judgement happens to fit. The standing fields plant from the same fill's picks, so they stopped the same way. The fill now judges <strong>each planting form at its own row</strong> — the regular crop at its row, the formula at the formula's row — so a regular planting takes the plots below its formula's row, and the land fills as far as any plantable crop reaches. The Quick-preference rule stands wherever the formula fits: on an exact tie the formula still wins, as before. Hand-set counts are untouched — the Dec 4 no-auto-fill rule still keeps the plots she frees empty, with the would-be fill standing as a 💡 suggestion. Any plots still left after this fill genuinely fit no plantable crop under the per-level caps, and the fill's note in Step 4 and Plan Check's idle-plot line say so.</li>
+          <li><strong>Event crops at zero read as unplanted (player's catch, Dec 14, 2026):</strong> Baby Ginger's panel in What You're Growing wore the icy event colouring at 0 plots — Frostpine Needles on the Woodland side too — while Agave and Cotton at 0 sat plain, and in that grid coloured means planted. At 0 an event crop's panel is now plain like every other unplanted crop's; the ❄ stays by its name, and a planted event crop keeps the icy treatment.</li>
           <li><strong>Step 5 picks are tested against the final growing counts (player's report, Dec 4, 2026):</strong> her screenshots showed both Blazing Stove copies set "for the plan" to Premium Potato Soup while Potato stood at 0 plots — Captain Spud too — and Farmland stood full at 38 of 38 with her hand-set counts. The active-chain resolution (her Dec 2, 2026 rule: never suggest or assign a recipe whose full ingredient chain is not actively being made) was judging a crop by the plans' internal gross, which goes on growing a crop her hand-set counts — or a cap trim those counts forced — have taken to 0, so the soup's chain read as covered and both copies kept it. A crop's coverage is now judged on the final growing counts only — the one merged total per crop from What You're Growing, her set counts and the trims included — in the resolution and in the chain-gap check alike, Wood Blocks included (they ride on the final Woodland plantings, not the gross). An uncovered suggested pick is left out of the Step 5 assignments, batch and Standing Orders alike (standing copies fall through to the facility's remaining chain products, then money fill), and Plan Check names it with the exact missing link — "Premium Potato Soup left out — its Potato — not growing in the final counts...". Her basket picks and recipes she set on a copy herself were never the resolution's to remove and still are not: theirs are flagged by the chain lines, exactly as before.</li>
           <li><strong>An over-cap pin is named even when a Step 1 change leaves its cap at zero (follow-up check, fixed Dec 4, 2026):</strong> the absolute-pin rule (a count she set stands exactly as set; when it stands over a cap, Plan Check names it first instead of changing it) held when the overage came from her crop counts, but not when a Step 1 change was what put the pin over: lower the Woodland count to 0, empty the split group that carried the higher plot level, or step a plot level down, and no plot stands at the pin's level any more — its cap there is 0. The pin-naming check skipped every level whose cap was 0 (the trim's own skip, borrowed: the trim skips a zero cap so a crop planned ahead is never planted to nothing), so her Cocoa and Quick Coconut stood over the cap untrimmed, exactly as the rule wants, yet Plan Check never named them — the strip opened with the plan's chain left-out lines instead. A cap of zero now binds in the naming check like any other cap: the pin is named first in the strip, with the level whose plots are gone and the same advice — step the crop down on its panel, or raise the land count or a plot's level in Step 1. The trim still skips zero caps when it plants the planner's own crops; only the naming changed.</li>
           <li><strong>Quick gather variants are the same ingredient, faster (player's reports, fixed Dec 3, 2026):</strong> a Quick gather entry — Quick Sea Salt, Quick Aromathyst, Quick Fresh Water, Quick Wool, Quick Pearl, Quick Scales and the Quick Well waters — is its base item gathered at a higher rate, not a different ingredient. The planner now treats it that way everywhere: a copy set to the Quick form counts as gathering the base item in every chain, queue and Plan Check reading (her Sandcastles on Quick Sea Salt cover Sea Salt, so Roasted Soybeans is no longer told the salt is merely queued; her Dewy House on Quick Aromathyst covers the incenses' Aromathyst), and when the planner itself defaults a gather copy — the batch plan's copy lines, the Step 5 gather defaults, Standing Orders — it picks the Quick form whenever the Resource Detector gate is met, the Quick-preference rule extended from crops to gathers. Her own per-copy picks are never rewritten: a copy she set by hand stays exactly as she set it, base form or Quick.</li>
@@ -12608,8 +12613,14 @@ var lk = lockInfo(it);
       var cc = cropColor(n);
       /* Event crops get the icy panel treatment instead of their
          crop-colour wash (the .event-panel class): their own colour
-         still names them on the boards and in the legend swatch. */
-      var evP = isEventItem(n);
+         still names them on the boards and in the legend swatch.
+         The icy treatment marks a PLANTED event crop (player's
+         catch, Dec 14, 2026): at 0 plots Baby Ginger and Frostpine
+         Needles wore it too, reading as planted when nothing stood
+         there — at 0 the panel is plain like any other unplanted
+         crop's, and only the ❄ by the name (plantName) still marks
+         the event set. */
+      var evP = isEventItem(n) && on;
       var style = on && !evP ? ' style="border-color:' + cc[1] + (cc[0].charAt(0) === "#" ? ";background:" + cc[0] + "2b" : "") + '"' : "";
       return '<div class="grow-panel' + (on ? " on" : "") + (evP ? " event-panel" : "") + '"' + style + '>' +
         '<div class="gp-top"><span class="nm">' + esc(dispName) + "</span>" + lockHtml + mgHtml + yours + "</div>" +
@@ -13907,13 +13918,29 @@ var lk = lockInfo(it);
              above already keeps them out; this states the rule so
              it holds even if an event seed ever gains a price.) */
           if(noEventSeedsOn() && it.event) return;
-          /* With a used map (the fill pass below), a crop whose
-             level cap is already full is not a candidate at all:
-             the planting it would stand as — its Quick Formula
-             where one applies, at that formula's row level — must
-             still have a plot at its level or above (Nov 29,
-             2026). */
-          if(usedMap && cropLevelRoom(quickFormFor(n) || n, usedMap) <= 0) return;
+          /* With a used map (the fill pass below), a planting
+             whose level cap is already full is not a candidate
+             at all: it must still have a plot at its level or
+             above (Nov 29, 2026). The planting is judged as the
+             form it would stand as — THIS item, at its own row:
+             a Quick Formula entry at its formula row, a regular
+             crop at its own row. Judging a regular crop only as
+             its Quick Formula was the Farmland fill bug
+             (player's catch, Dec 14, 2026): her Farmland stood
+             at 8 of 38 with every low-row plot empty, because
+             Wheat — the Lv 1 crop — was only ever tested as
+             Quick Wheat (Lv 2), the Lv 2+ plots were already
+             fully planted by her basket and strategy chains,
+             and no other crop is plantable at Lv 1 for money
+             (Captain Spud has no verified sell price), so the
+             fill found no candidate at all and stopped, while
+             her Woodland — every plot at one level — filled to
+             19 of 19. The regular planting is a real candidate
+             now, at its own row; the formula still wins
+             wherever it fits (see the tie rule below). The
+             standing fields plant from this same fill's picks,
+             so the fix reaches Standing Orders with it. */
+          if(usedMap && cropLevelRoom(n, usedMap) <= 0) return;
           /* Never recommend a planting behind a gate she has not
              met (player's catch, Nov 28, 2026): Quick Agave needs
              Ecological Module Lv 9 — RV 21 — so at Ecological Lv 8
@@ -13924,17 +13951,22 @@ var lk = lockInfo(it);
           if(it.detGate && (moduleLevels.resource || 0) < it.detGate) return;
           if(n === "Premium Wheat" && !modulesOwned.premiumWheat) return;
           var profit = effYld(it) * SELL[n] - SEED_PRICE[it.seed];
-          if(profit > bestProfit){ bestProfit = profit; best = n; }
+          /* The Quick Formula wins a tie against its own regular
+             planting (player's rule, Nov 28, 2026): the formula
+             ties the regular planting on coins — same seed, same
+             price, the harvest the module switch already counts
+             — and beats it on Wood Blocks at its higher row, so
+             the regular planting never wins a tie just for being
+             listed first. This is why Quick Lemon was never
+             picked: it tied Lemon exactly and lost on order. */
+          if(profit > bestProfit || (best !== null && profit === bestProfit && quickBaseFor(n) === best)){ bestProfit = profit; best = n; }
         });
-        /* The winner is planted as its Quick Formula whenever one
-           exists and she meets its gates (player's rule, Nov 28,
-           2026): the formula ties the regular planting on coins —
-           same seed, same price, the harvest the module switch
-           already counts — and beats it on Wood Blocks at its
-           higher row, so the regular planting never wins a tie
-           just for being listed first. This is why Quick Lemon was
-           never picked: it tied Lemon exactly and lost on order. */
-        return best ? (quickFormFor(best) || best) : null;
+        /* The winner stands as the form that won it (Dec 14,
+           2026): the Quick Formula where the formula fits, the
+           regular planting on the plots below the formula's
+           row — never the formula forced onto plots that stand
+           under its row. */
+        return best;
       }
       /* The most profitable planting on a land that a module or
          detector gate shuts out, when it would have beaten the
@@ -13998,6 +14030,11 @@ var lk = lockInfo(it);
           }
         }
         if(gid === "coins"){
+          /* The take is the room at the picked form's own row —
+             the same judgement bestRaw made (Dec 14, 2026): a
+             regular planting picked for the plots below its
+             formula's row takes those plots, not the formula
+             row's (empty) room. */
           while(farmLeft > 0){
             var bf = bestRaw("Farmland", rawUsedCounts);
             if(!bf) break;

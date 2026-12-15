@@ -141,7 +141,13 @@
          growing panel and legend chip get the icy blue-white
          treatment regular crops never get, so the event set reads
          as a set at a glance; a planted event panel keeps a wash
-         of its own crop colour under the ice. */
+         of its own crop colour under the ice. The panel treatment
+         is planted-only (player's catch, Dec 14, 2026): the
+         event-crop class is only added to a panel with plots on
+         it, so at 0 an event crop's panel is plain like every
+         other unplanted crop's — the ❄ by its name carries the
+         event mark there. (The first rule below now matches only
+         alongside .planted; it stays for the cascade.) */
       .grow-card.event-crop{border-color:#6db9e8;background:#eef8ff}
       .grow-card.event-crop.planted{border-color:#2f8fc9;background:color-mix(in srgb,var(--gc0,#bfe3f7) 22%,#eef8ff)}
       .crop-chip.event-crop{border-color:#6db9e8;background:#eef8ff}
@@ -1008,6 +1014,7 @@
           <li><strong>Coverage you arrange by hand counts (fix, Dec 3, 2026):</strong> the chain check behind Plan Check used to judge a gathered or crafted ingredient only by what the plan's own engines produced — its amounts and its working copies — so coverage she arranged herself never registered: she set Premium Soap on a Phonolfactory Table copy, put out a Nimbus Bed of her own with both copies on Petals, a Carousel Mill on Coconut Oil and a Well on Quick Deep Rock Spring Water, and the strip still called all three ingredients missing. The check now reads the same resolved per-copy assignments the Step 5 blocks show: a recipe or gather she set on any copy (a plan copy, a copy she added by hand, an Always pin), a crop she planted or raised by hand in What you're growing — under its Quick Formula's name too, since Quick Coconut is Coconut growing — and the Mine picks all count as actively covering what they stand on, and the verdict recomputes on the spot with every change, adding a facility included. A link nobody is actually making still flags exactly as before.</li>
           <li><strong>Pinned means out, everywhere (fix, Dec 3, 2026):</strong> the “Add a facility this plan isn't using” list decided what was out from the plan's copies plus hand-added copies alone, and never read the Always Staffed pins — and pinned Mines never enter the Mine extra-count state at all (they ride in the tail of the one Mine pick list, past the accounted copies), so a Mine pinned at 9 with no plan claim deployed 0 there and was listed “Not out in this plan · 0 copies working” while its Facilities out block, the Always crew total and the layout all counted 9 working. The list now reads the pin the same way the blocks do — a facility counts as out at the larger of its deployed and pinned counts, for every facility — so anything she has put out, by pin or by the list's own stepper, is never listed as not out, and the put-out list, the crew totals and the layout agree. Mine material picks still live only in Set your Mines.</li>
           <li><strong>Idle plots say why (fix, Dec 3, 2026):</strong> every count she sets by hand stands in the whole-plan totals at her full number — a basket or strategy count she raised, and every crop she added herself — but plots past everything the plan calls for used to sit idle with nothing naming them: her plan planted 33 of her 38 Farmland and 13 of her 19 Woodland and no line anywhere said why the rest stood empty. Plan Check now names each land's idle plots with their reason: the Step 1 level caps (every crop planted is already at the room its level allows — the plots at the level those crops need are all planted, and they cannot grow on the lower plots standing idle), climate cover fully used (every zone of the building the planted crops need is already spoken for), or nothing assigned to fill them (the plan plants only what the basket, the strategy and her hand-added crops call for). While Standing Orders is on, the standing fields fill spare plots by design, so the standing panel names any plots it leaves instead.</li>
+          <li><strong>The fill now takes the low plots too (fix, Dec 14, 2026):</strong> her screenshots showed Farmland planted 8 of 38 while Woodland filled 19 of 19, and Plan Check's only word on it was that no crop the fill can grow fitted the plots left. One part of that was wrong: the plant-and-sell fill (and the Standing Orders money fill, same flaw) judged every crop <strong>only as its Quick Formula</strong> — Wheat, the Farmland Lv 1 crop, was tested only as Quick Wheat, a Lv 2 planting — so when the plots standing at the formula rows were already fully planted by her basket and strategy chains, and every spare plot stood below those rows, the fill found no candidate at all and stopped, however many plots stood empty (Captain Spud, the other Lv 1 crop, has no verified sell price, so it is never a money planting). Woodland filled because her Woodland plots all stand at one level, where the formula judgement happens to fit. The fill pickers now judge <strong>each planting form at its own row</strong> — the regular crop at its row, the formula at the formula's row — so a regular planting takes the plots below its formula's row, and the land fills as far as any plantable crop reaches. The Quick-preference rule stands wherever the formula fits: the formula's profit is the higher one, and on an exact tie the formula still wins, as before. Hand-set counts are untouched — the Dec 4 no-auto-fill holdback still keeps the plots she frees empty, with the would-be fill standing as a 💡 suggestion. Any plots still left after this fill genuinely fit no plantable crop under the per-level caps, and the fill's note in Step 4 and Plan Check's idle-plot line say so.</li>
           <li><strong>Level variants:</strong> where the book lists an item at several levels with bigger yields, there is <strong>one entry per item at its base level and base yield</strong>, so plans never come up short. Where two different items share ingredients without the Premium pattern (Wind Chime / Advanced Wind Chime, Lemon Incense / Advanced Lemon Incense), both are listed separately and say so.</li>
           <li><strong>Flagged in the audit, never guessed:</strong> (1) Captain Spud has no climate tag — it wasn't in the verified in-game survey. (2) The book lists no prices or blurbs, so none were invented for the additions.</li>
           <li><strong>Every change counts everywhere — a full source-by-consumer audit (player's standing rule, Dec 3, 2026):</strong> her rule, stated after the day's fixes kept turning out to be one defect in different clothes: a change made anywhere in the planner must be recognised and counted by every part of the planner that depends on it, adjusting the plan on the spot, no reload. The audit walked every change source — Step 1 counts, levels, split-level groups, module levels and climate counts; the basket; goal toggles and goal order; the strategy choice; Step 5 hand picks on plan copies; hand-added facilities and copies; Always Staffed pins; hand-added and hand-changed crop counts, Quick-named plantings included; the E-Mode per-copy checklist; Mine picks; the Standing Orders switch — against every consumer: the chain-gap and chain-blocked verdicts, Plan Check, the Step 4 strategy plan, Step 5 assignments, Standing Orders, the power call and E-Mode picture, crew and team picks, the Suggested Layout, Buy Next, and the copied plan texts. Most pairs already held (the basket, goals, strategy, plot steppers, per-copy picks and Mine picks all rebuild their readers on the spot, and today's earlier fixes — chain gaps reading the resolved picks, the add-a-facility list reading the pins, Quick aliases, the Plan Check signature — were re-verified, not regressed: a Mine pinned at 1 reads “1 working · 1 Always pinned” on its Step 5 block, and the Always crew total moves the plan crew to make room). Three consumers were still reading stale or partial state, all fixed: <strong>(1) Step 4's own power line ignored the E-Mode checklist and the Step 1 power counts.</strong> The strategy plan rebuilds only when its input signature changes, and that signature covered neither her per-copy E-Mode picks nor the storage / generator / pole counts: unchecking every suggested copy left Step 4 still printing “22 of the 22 suggested copies are in E-Mode” while the Power panel beside it said no grid, and stepping the Generator count down left Step 4 calling for two generators she no longer counted. The signature now signs the checklist picks, those counts, the split-level groups, copies added or taken away by hand, climate copies taken away, and the Always pins, so Step 4 rebuilds on any of them — verified live: uncheck-all now turns both plans' power lines to “your picks — no grid”, and one fewer Generator re-calls Step 4 at 960 power against the one generator's 1,000, 16 suggested copies in place of 20. <strong>(2) Standing Orders was invisible to the rest of the planner.</strong> Its switch state and helpers were declared inside the page's init block, so every hook the planner reads them through — all typeof-guarded — saw them as undefined and never fired: the panel repainted only when its own switch flipped and then sat on that plan, Plan Check never carried the standing lines and never dropped the idle-plot lines while standing was on, Step 5's resolvers never read the standing assignments, and neither the layout nor the Suggested Layout ever drew the standing fields. The switch state now lives at the top level and the helpers are published there, so the whole planner reads them: verified live — flipping the switch on removes the idle-plot lines and brings the standing line into Plan Check, and removing the basket recipe afterwards empties the standing panel on the spot, no switch flip needed. <strong>(3) The caches behind Plan Check did not sign the switch itself:</strong> the chain-gap, chain-blocked, Plan Check and standing caches all key on one signature, and it now includes the Standing Orders switch, so no verdict computed under one mode can be served under the other. Baseline and final page-error audits for this round: zero page errors before and after.</li>
@@ -3465,7 +3472,7 @@
        at L or above. Returns { room, lvl, cap, used } for the
        tightest L — the L=1 test is the land's total cap, so this
        one result carries the total and the level caps together. */
-    function cropLevelBinding(name, counts){
+    function cropLevelBinding(name, counts, ownRow){
       var it = ITEMS[name];
       if(!it || it.kind !== "grow") return null;
       var fac = it.facility;
@@ -3477,7 +3484,19 @@
          Farmland Lv 6 plot, not a Lv 3 one) — the same judgement
          the fill passes make with quickFormFor. Judging the
          merged count at the base row instead would understate
-         the high-row usage and overstate the room left. */
+         the high-row usage and overstate the room left.
+         ownRow (the fill pickers only, Dec 14, 2026) judges the
+         CANDIDATE at its own row instead: a regular planting of
+         a crop whose formula is live is a real planting that
+         fits the plots below the formula's row, and the fill
+         passes must be able to see that room — judged only as
+         its formula, a crop could never take those plots, and
+         land whose spare plots all stood below the winners'
+         formula rows was left empty (her Farmland at 8 of 38:
+         Wheat, the Lv 1 crop, was only ever tested as Quick
+         Wheat, Lv 2, whose plots were already full). The used
+         side keeps the formula-row judgement above: plantings
+         already standing were planted as their formulas. */
       function lvlOf(n){
         var ci = ITEMS[n];
         if(!ci) return 0;
@@ -3485,7 +3504,7 @@
         return q && ITEMS[q] ? ITEMS[q].lvl : ci.lvl;
       }
       var best = null;
-      for(var L = 1; L <= Math.max(1, lvlOf(name)); L++){
+      for(var L = 1; L <= Math.max(1, ownRow ? it.lvl : lvlOf(name)); L++){
         var used = 0;
         Object.keys(counts || {}).forEach(function(n){
           var ci = ITEMS[n];
@@ -3498,9 +3517,11 @@
       return best;
     }
     /* Plots of `name` that can still be planted on top of the
-       counts map, under the total and per-level caps together. */
-    function cropLevelRoom(name, counts){
-      var b = cropLevelBinding(name, counts);
+       counts map, under the total and per-level caps together.
+       ownRow is passed through to cropLevelBinding (see there):
+       the fill pickers judge each planting form at its own row. */
+    function cropLevelRoom(name, counts, ownRow){
+      var b = cropLevelBinding(name, counts, ownRow);
       return b ? b.room : 0;
     }
     /* The adding line under a split's boxes, in her format:
@@ -13505,7 +13526,16 @@
             var cs = chainSuggestions[n];
             sug += '<span class="grow-suggest">💡 <strong>Planner suggestion:</strong> plant ' + cs.plots + (cs.plots === 1 ? " plot" : " plots") + ' so ' + esc(cs.recipes.join(", ")) + ' can start. Words only: not planted, not counted. <button type="button" class="suggest-btn" data-grow-suggest="' + escA(n) + '" data-suggest-plots="' + cs.plots + '" aria-label="Plant the suggested ' + cs.plots + ' plots of ' + escA(plantName(n)) + '">Plant ' + cs.plots + '</button></span>';
           }
-          html += '<div class="stock-item grow-card' + (c > 0 ? " planted" : "") + (isEventCrop(n) ? " event-crop" : "") + '"' + (c > 0 ? ' style="--gc0:' + cc[0] + ';--gc1:' + cc[1] + '"' : "") + '>' +
+          /* The icy event treatment is a PLANTED panel's look
+             (player's catch, Dec 14, 2026): at 0 plots an event
+             crop's panel stays plain like every other unplanted
+             crop — a coloured panel reads as "planted" in this
+             grid, and Baby Ginger at 0 (seed pause on) wore the
+             icy colours while Agave, Cotton and Captain Spud at
+             0 sat plain. The ❄ by the name below still marks it
+             as an event crop; only the panel colour waits for a
+             plot. Planted event crops keep the icy treatment. */
+          html += '<div class="stock-item grow-card' + (c > 0 ? " planted" : "") + (c > 0 && isEventCrop(n) ? " event-crop" : "") + '"' + (c > 0 ? ' style="--gc0:' + cc[0] + ';--gc1:' + cc[1] + '"' : "") + '>' +
             '<span class="pick-main"><span class="nm">' + esc(plantName(n)) + evCropMark(n) + '</span><span class="kd">' + esc(kd) + '</span></span>' +
             '<span class="adj-wrap"><button type="button" class="adj-btn" data-grow-dec="' + escA(n) + '" aria-label="One fewer ' + escA(plantName(n)) + ' plot">−</button>' +
             '<input type="number" class="plot-input" data-grow-input="' + escA(n) + '" value="' + c + '" min="0" step="1" inputmode="numeric" aria-label="Plots of ' + escA(plantName(n)) + ' — type how many to grow" />' +
@@ -15111,13 +15141,28 @@
              above already keeps them out; this states the rule so
              it holds even if an event seed ever gains a price.) */
           if(noEventSeedsOn() && it.event) return;
-          /* With a used map (the fill pass below), a crop whose
-             level cap is already full is not a candidate at all:
-             the planting it would stand as — its Quick Formula
-             where one applies, at that formula's row level — must
-             still have a plot at its level or above (Nov 29,
-             2026). */
-          if(usedMap && cropLevelRoom(quickFormFor(n) || n, usedMap) <= 0) return;
+          /* With a used map (the fill pass below), a planting
+             whose level cap is already full is not a candidate
+             at all: it must still have a plot at its level or
+             above (Nov 29, 2026). The planting is judged as the
+             form it would stand as — THIS item, at its own row
+             (cropLevelRoom's ownRow): a Quick Formula entry at
+             its formula row, a regular crop at its own row.
+             Judging a regular crop only as its Quick Formula
+             was the Farmland fill bug (player's catch, Dec 14,
+             2026): her Farmland stood at 8 of 38 with every
+             low-row plot empty, because Wheat — the Lv 1 crop —
+             was only ever tested as Quick Wheat (Lv 2), the
+             Lv 2+ plots were already fully planted by her
+             chains, and no other crop is plantable at Lv 1
+             for money (Captain Spud has no verified sell
+             price), so the fill found no candidate at all and
+             stopped, while her Woodland — every plot at one
+             level — filled to 19 of 19. The regular planting
+             is a real candidate now, at its own row; the
+             formula still wins wherever it fits (see the tie
+             rule below). */
+          if(usedMap && cropLevelRoom(n, usedMap, true) <= 0) return;
           /* Never recommend a planting behind a gate she has not
              met (player's catch, Nov 28, 2026): Quick Agave needs
              Ecological Module Lv 9 — RV 21 — so at Ecological Lv 8
@@ -15128,17 +15173,17 @@
           if(it.detGate && (moduleLevels.resource || 0) < it.detGate) return;
           if(n === "Premium Wheat" && !modulesOwned.premiumWheat) return;
           var profit = effYld(it) * SELL[n] - SEED_PRICE[it.seed];
-          if(profit > bestProfit){ bestProfit = profit; best = n; }
+          /* The Quick Formula wins a tie against its own regular
+             planting (player's rule, Nov 28, 2026): the formula
+             ties the regular planting on coins — same seed, same
+             price, the harvest the module switch already counts
+             — and beats it on Wood Blocks at its higher row, so
+             the regular planting never wins a tie just for being
+             listed first. This is why Quick Lemon was never
+             picked: it tied Lemon exactly and lost on order. */
+          if(profit > bestProfit || (best !== null && profit === bestProfit && quickBaseFor(n) === best)){ bestProfit = profit; best = n; }
         });
-        /* The winner is planted as its Quick Formula whenever one
-           exists and she meets its gates (player's rule, Nov 28,
-           2026): the formula ties the regular planting on coins —
-           same seed, same price, the harvest the module switch
-           already counts — and beats it on Wood Blocks at its
-           higher row, so the regular planting never wins a tie
-           just for being listed first. This is why Quick Lemon was
-           never picked: it tied Lemon exactly and lost on order. */
-        return best ? (quickFormFor(best) || best) : null;
+        return best;
       }
       /* The most profitable planting on a land that a module or
          detector gate shuts out, when it would have beaten the
@@ -15283,17 +15328,22 @@
           }
         }
         if(gid === "coins"){
+          /* The take is the room at the picked form's own row —
+             the same judgement bestRaw made (ownRow, Dec 14,
+             2026): a regular planting picked for the plots below
+             its formula's row takes those plots, not the
+             formula row's (empty) room. */
           while(farmLeft > 0){
             var bf = bestRaw("Farmland", rawUsedCounts);
             if(!bf) break;
-            var takeF = Math.min(cropLevelRoom(bf, rawUsedCounts), farmLeft);
+            var takeF = Math.min(cropLevelRoom(bf, rawUsedCounts, true), farmLeft);
             if(!(takeF > 0)) break;
             addRawPick(bf, takeF, "coins"); farmLeft -= takeF;
           }
           while(woodLeft > 0){
             var bw = bestRaw("Woodland", rawUsedCounts);
             if(!bw) break;
-            var takeW = Math.min(cropLevelRoom(bw, rawUsedCounts), woodLeft);
+            var takeW = Math.min(cropLevelRoom(bw, rawUsedCounts, true), woodLeft);
             if(!(takeW > 0)) break;
             addRawPick(bw, takeW, "coins"); woodLeft -= takeW;
           }
@@ -18834,20 +18884,27 @@
           if(it.detGate && (moduleLevels.resource || 0) < it.detGate) return;
           if(n === "Premium Wheat" && !modulesOwned.premiumWheat) return;
           if(SELL[n] === undefined || SEED_PRICE[it.seed] === undefined) return;
-          var cand = quickFormFor(n) || n;
-          if(cropLevelRoom(cand, usedMap) <= 0) return;
+          /* The candidate is the planting form itself, judged at
+             its own row (ownRow) — the same Farmland fill fix as
+             the batch plan's bestRaw (Dec 14, 2026): judging a
+             regular crop only as its Quick Formula left every
+             plot below the formula's row unfillable here too.
+             The formula entry is its own candidate and wins a
+             tie against its regular planting, as in bestRaw. */
+          var cand = n;
+          if(cropLevelRoom(cand, usedMap, true) <= 0) return;
           var cit = ITEMS[cand];
           var profit = effYld(cit) * SELL[cand] - SEED_PRICE[cit.seed];
-          if(profit > bestProfit){ bestProfit = profit; best = cand; }
+          if(profit > bestProfit || (best !== null && profit === bestProfit && quickBaseFor(cand) === best)){ bestProfit = profit; best = cand; }
         });
         return best;
       }
       function allocLand(fac, demandMap){
         var total = facCount(fac);
         var counts = {}, used = {}, left = total;
-        function give(name, want){
+        function give(name, want, ownRow){
           if(left <= 0 || want <= 0) return 0;
-          var room = cropLevelRoom(name, used);
+          var room = cropLevelRoom(name, used, ownRow);
           var take = Math.min(want, left, Math.max(0, room));
           if(take > 0){ counts[name] = (counts[name] || 0) + take; used[name] = (used[name] || 0) + take; left -= take; }
           return take;
@@ -18930,8 +18987,22 @@
           }
         }
         if(left > 0 && !handHere){
-          var mc = moneyCropFor(fac, used, pinnedHere);
-          if(mc) give(mc, left);
+          /* The money fill runs until the land is full or no
+             money crop fits what is left (Dec 14, 2026): it used
+             to plant its single best crop once, so when that
+             crop's row ran out of plots the rest of the land
+             stood empty even though another crop fitted it —
+             the batch plan's fill loops the same way until the
+             land is full, and the standing fields now match it.
+             Each planting is given at its own row (ownRow), so
+             a regular planting can take the plots below its
+             Quick Formula's row. */
+          var mGuard = 0;
+          while(left > 0 && mGuard++ < 100){
+            var mc = moneyCropFor(fac, used, pinnedHere);
+            if(!mc) break;
+            if(!(give(mc, left, true) > 0)) break;
+          }
         }
         var rows = Object.keys(counts).sort().map(function(n){
           var role = cropRole(n);
