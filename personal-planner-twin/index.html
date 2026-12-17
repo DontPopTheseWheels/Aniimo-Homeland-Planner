@@ -1015,6 +1015,7 @@
           <li><strong>Pinned means out, everywhere (fix, Dec 3, 2026):</strong> the “Add a facility this plan isn't using” list decided what was out from the plan's copies plus hand-added copies alone, and never read the Always Staffed pins — and pinned Mines never enter the Mine extra-count state at all (they ride in the tail of the one Mine pick list, past the accounted copies), so a Mine pinned at 9 with no plan claim deployed 0 there and was listed “Not out in this plan · 0 copies working” while its Facilities out block, the Always crew total and the layout all counted 9 working. The list now reads the pin the same way the blocks do — a facility counts as out at the larger of its deployed and pinned counts, for every facility — so anything she has put out, by pin or by the list's own stepper, is never listed as not out, and the put-out list, the crew totals and the layout agree. Mine material picks still live only in Set your Mines.</li>
           <li><strong>Idle plots say why (fix, Dec 3, 2026):</strong> every count she sets by hand stands in the whole-plan totals at her full number — a basket or strategy count she raised, and every crop she added herself — but plots past everything the plan calls for used to sit idle with nothing naming them: her plan planted 33 of her 38 Farmland and 13 of her 19 Woodland and no line anywhere said why the rest stood empty. Plan Check now names each land's idle plots with their reason: the Step 1 level caps (every crop planted is already at the room its level allows — the plots at the level those crops need are all planted, and they cannot grow on the lower plots standing idle), climate cover fully used (every zone of the building the planted crops need is already spoken for), or nothing assigned to fill them (the plan plants only what the basket, the strategy and her hand-added crops call for). While Standing Orders is on, the standing fields fill spare plots by design, so the standing panel names any plots it leaves instead.</li>
           <li><strong>The fill now takes the low plots too (fix, Dec 14, 2026):</strong> her screenshots showed Farmland planted 8 of 38 while Woodland filled 19 of 19, and Plan Check's only word on it was that no crop the fill can grow fitted the plots left. One part of that was wrong: the plant-and-sell fill (and the Standing Orders money fill, same flaw) judged every crop <strong>only as its Quick Formula</strong> — Wheat, the Farmland Lv 1 crop, was tested only as Quick Wheat, a Lv 2 planting — so when the plots standing at the formula rows were already fully planted by her basket and strategy chains, and every spare plot stood below those rows, the fill found no candidate at all and stopped, however many plots stood empty (Captain Spud, the other Lv 1 crop, has no verified sell price, so it is never a money planting). Woodland filled because her Woodland plots all stand at one level, where the formula judgement happens to fit. The fill pickers now judge <strong>each planting form at its own row</strong> — the regular crop at its row, the formula at the formula's row — so a regular planting takes the plots below its formula's row, and the land fills as far as any plantable crop reaches. The Quick-preference rule stands wherever the formula fits: the formula's profit is the higher one, and on an exact tie the formula still wins, as before. Hand-set counts are untouched — the Dec 4 no-auto-fill holdback still keeps the plots she frees empty, with the would-be fill standing as a 💡 suggestion. Any plots still left after this fill genuinely fit no plantable crop under the per-level caps, and the fill's note in Step 4 and Plan Check's idle-plot line say so.</li>
+          <li><strong>Plots the climate fit frees go back to the fill (fix, Dec 16, 2026):</strong> her plan planted 13 of her 38 Farmland and stood the other 25 idle, though she had freed none of them herself — the plant-and-sell fill HAD planted them, with the best money crops for the land, but those crops stand under a climate building, and the climate fit (which runs after the fill, Dec 11 rule) cut the fill back out to fit the climate counts in her Step 1 boxes — every plot of it where a building's zones could not cover it — and nothing replanted the freed plots, so the land stood at whatever her chains planted and no more. Woodland's chain crops stood under a building her counts cover, so that land behaved. The fit's rule stands — the planner's own plantings never need more zones than she owns — but the plots it frees now go straight back to the fill: the same best-seller judgement, with one added test, that a planting keeps its climate building's zones inside the count she owns. Crops needing no building, or one with zones to spare, take the freed plots, and Step 4's notes name what was replanted. Plots she frees herself by changing a crop number are never touched by this — those still stay empty with their 💡 suggestion, exactly as the Dec 4 rule says.</li>
           <li><strong>Level variants:</strong> where the book lists an item at several levels with bigger yields, there is <strong>one entry per item at its base level and base yield</strong>, so plans never come up short. Where two different items share ingredients without the Premium pattern (Wind Chime / Advanced Wind Chime, Lemon Incense / Advanced Lemon Incense), both are listed separately and say so.</li>
           <li><strong>Flagged in the audit, never guessed:</strong> (1) Captain Spud has no climate tag — it wasn't in the verified in-game survey. (2) The book lists no prices or blurbs, so none were invented for the additions.</li>
           <li><strong>Every change counts everywhere — a full source-by-consumer audit (player's standing rule, Dec 3, 2026):</strong> her rule, stated after the day's fixes kept turning out to be one defect in different clothes: a change made anywhere in the planner must be recognised and counted by every part of the planner that depends on it, adjusting the plan on the spot, no reload. The audit walked every change source — Step 1 counts, levels, split-level groups, module levels and climate counts; the basket; goal toggles and goal order; the strategy choice; Step 5 hand picks on plan copies; hand-added facilities and copies; Always Staffed pins; hand-added and hand-changed crop counts, Quick-named plantings included; the E-Mode per-copy checklist; Mine picks; the Standing Orders switch — against every consumer: the chain-gap and chain-blocked verdicts, Plan Check, the Step 4 strategy plan, Step 5 assignments, Standing Orders, the power call and E-Mode picture, crew and team picks, the Suggested Layout, Buy Next, and the copied plan texts. Most pairs already held (the basket, goals, strategy, plot steppers, per-copy picks and Mine picks all rebuild their readers on the spot, and today's earlier fixes — chain gaps reading the resolved picks, the add-a-facility list reading the pins, Quick aliases, the Plan Check signature — were re-verified, not regressed: a Mine pinned at 1 reads “1 working · 1 Always pinned” on its Step 5 block, and the Always crew total moves the plan crew to make room). Three consumers were still reading stale or partial state, all fixed: <strong>(1) Step 4's own power line ignored the E-Mode checklist and the Step 1 power counts.</strong> The strategy plan rebuilds only when its input signature changes, and that signature covered neither her per-copy E-Mode picks nor the storage / generator / pole counts: unchecking every suggested copy left Step 4 still printing “22 of the 22 suggested copies are in E-Mode” while the Power panel beside it said no grid, and stepping the Generator count down left Step 4 calling for two generators she no longer counted. The signature now signs the checklist picks, those counts, the split-level groups, copies added or taken away by hand, climate copies taken away, and the Always pins, so Step 4 rebuilds on any of them — verified live: uncheck-all now turns both plans' power lines to “your picks — no grid”, and one fewer Generator re-calls Step 4 at 960 power against the one generator's 1,000, 16 suggested copies in place of 20. <strong>(2) Standing Orders was invisible to the rest of the planner.</strong> Its switch state and helpers were declared inside the page's init block, so every hook the planner reads them through — all typeof-guarded — saw them as undefined and never fired: the panel repainted only when its own switch flipped and then sat on that plan, Plan Check never carried the standing lines and never dropped the idle-plot lines while standing was on, Step 5's resolvers never read the standing assignments, and neither the layout nor the Suggested Layout ever drew the standing fields. The switch state now lives at the top level and the helpers are published there, so the whole planner reads them: verified live — flipping the switch on removes the idle-plot lines and brings the standing line into Plan Check, and removing the basket recipe afterwards empties the standing panel on the spot, no switch flip needed. <strong>(3) The caches behind Plan Check did not sign the switch itself:</strong> the chain-gap, chain-blocked, Plan Check and standing caches all key on one signature, and it now includes the Standing Orders switch, so no verdict computed under one mode can be served under the other. Baseline and final page-error audits for this round: zero page errors before and after.</li>
@@ -15419,6 +15420,22 @@
          remaining need is hers. Every adjustment is recorded in
          climateTrims and named in Plan Check and in Step 4. */
       var climateTrims = [];
+      /* How much of each land the planner's own plantings (the
+         chosen chains plus every raw pick) stand on BEFORE the
+         climate fit runs — the top-up fill after the fit measures
+         what the fit freed against this, so the plots it hands
+         back are exactly the plots the fit took, never the plots
+         she freed herself (those were held out of farmLeft /
+         woodLeft before any pass ran and stay hers). */
+      var plantedBeforeClimate = { Farmland:0, Woodland:0 };
+      Object.keys(exp.runs || {}).forEach(function(n){
+        var it = ITEMS[n];
+        if(it && it.kind === "grow" && (exp.runs[n] || 0) > 0) plantedBeforeClimate[it.facility] = (plantedBeforeClimate[it.facility] || 0) + exp.runs[n];
+      });
+      rawPicks.forEach(function(p){
+        var it = ITEMS[p.name];
+        if(it) plantedBeforeClimate[it.facility] = (plantedBeforeClimate[it.facility] || 0) + p.plots;
+      });
       (function fitChosenToClimate(){
         function addTo(map, n, c){ if(n && (c || 0) > 0) map[n] = (map[n] || 0) + c; }
         function herCounts(){
@@ -15547,6 +15564,133 @@
             climateTrims.push("Climate fit — " + B + ": the plan's plantings first needed " + o.needed + " " + B + (o.needed === 1 ? " zone" : " zones") + " and you own " + o.owned + ". Every planting the planner itself chose that needs a " + B + " was trimmed out (" + parts.join(", ") + ") — the " + now + " " + (now === 1 ? "zone" : "zones") + " still needed " + (now === 1 ? "comes" : "come") + " from your own basket and hand-set plantings, which stay exactly as you set them.");
           }
         });
+      })();
+
+      /* ============ Top-up fill: plots the climate fit freed go
+         back to the fill (player's catch, Dec 16, 2026) ============
+         "Do the planners know to always fill up the farmlands and
+         woodlands unless the user changes it?" — they did, until
+         the climate fit ran AFTER the fill: when her climate
+         counts in Step 1 could not cover the fill the passes had
+         just planted (the money fill's best Farmland crops stand
+         under a Heat Furnace), the fit cut the fill back out —
+         every plot of it, when she owns none of that building —
+         and nothing ever replanted the freed plots, so her
+         Farmland stood at the chains' 13 of 38 with 25 plots idle
+         that she had never freed herself, while the Woodland's
+         chain crops (under a building she does own) stood fine.
+         The fit's rule stands — the planner's own plantings never
+         need more zones than she owns — but the plots it frees go
+         back to the plant-and-sell fill at once: the same bestRaw
+         judgement, with one added test — a candidate stands only
+         if planting it keeps its climate building's zones inside
+         the count she owns, counted the fit's own way
+         (sharedBuildingNeed over the whole planting). Crops that
+         need no building, or a building with zones to spare, take
+         the freed plots, so a land the fit had to empty refills
+         with what her cover allows instead of standing idle. The
+         budget is exactly what the fit freed (plantedBeforeClimate
+         against the post-fit plantings): plots she freed herself
+         were never in the passes' budget and are never planted
+         here, and her basket and hand plantings are untouched. */
+      (function topUpAfterClimateFit(){
+        var plantedAfter = { Farmland:0, Woodland:0 };
+        Object.keys(exp.runs || {}).forEach(function(n){
+          var it = ITEMS[n];
+          if(it && it.kind === "grow" && (exp.runs[n] || 0) > 0) plantedAfter[it.facility] = (plantedAfter[it.facility] || 0) + exp.runs[n];
+        });
+        rawPicks.forEach(function(p){
+          var it = ITEMS[p.name];
+          if(it) plantedAfter[it.facility] = (plantedAfter[it.facility] || 0) + p.plots;
+        });
+        var freed = {
+          Farmland: Math.max(0, (plantedBeforeClimate.Farmland || 0) - (plantedAfter.Farmland || 0)),
+          Woodland: Math.max(0, (plantedBeforeClimate.Woodland || 0) - (plantedAfter.Woodland || 0))
+        };
+        if(!(freed.Farmland > 0) && !(freed.Woodland > 0)) return;
+        /* The used map and the whole-planting map are rebuilt from
+           the post-fit state: the fit changed both, and the stale
+           rawUsedCounts from the passes would misjudge the room. */
+        Object.keys(rawUsedCounts).forEach(function(k){ delete rawUsedCounts[k]; });
+        var whole = {};
+        function addWhole(n, c){ if(n && (c || 0) > 0) whole[n] = (whole[n] || 0) + c; }
+        Object.keys(basketBaseRuns()).forEach(function(n){ rawUsedCounts[n] = (rawUsedCounts[n] || 0) + (basketBaseRuns()[n] || 0); addWhole(n, basketBaseRuns()[n]); });
+        Object.keys(exp.runs || {}).forEach(function(n){
+          var it = ITEMS[n];
+          if(it && it.kind === "grow" && (exp.runs[n] || 0) > 0){ rawUsedCounts[n] = (rawUsedCounts[n] || 0) + exp.runs[n]; addWhole(n, exp.runs[n]); }
+        });
+        if(typeof layoutPicks !== "undefined"){
+          Object.keys(layoutPicks).forEach(function(n){ if(layoutPicks[n] > 0){ rawUsedCounts[n] = (rawUsedCounts[n] || 0) + layoutPicks[n]; addWhole(n, layoutPicks[n]); } });
+        }
+        rawPicks.forEach(function(p){ addWhole(p.name, p.plots); });
+        function zonesWith(name, extra){
+          var m = {};
+          Object.keys(whole).forEach(function(k){ m[k] = whole[k]; });
+          m[name] = (m[name] || 0) + extra;
+          try { return sharedBuildingNeed(m).zones || {}; } catch(e){ return {}; }
+        }
+        /* The largest planting of `name`, up to maxK, whose climate
+           building's zones stay inside her Step 1 count: zones free
+           in whole steps as plots come off, so the take halves
+           toward the fitting count, exactly as the fits above do. */
+        function climateTake(name, maxK){
+          var B = layoutGroupOf(name).building;
+          if(!B) return maxK;
+          var owned = facCount(B);
+          var take = maxK;
+          while(take > 0){
+            var z = zonesWith(name, take);
+            if((z[B] || 0) <= owned) return take;
+            take = Math.floor(take / 2);
+          }
+          return 0;
+        }
+        /* bestRaw's own judgement, with an exclusion set: the
+           single best crop may be exactly the one the climate fit
+           just cut (its building is the full one), and the fill
+           must be able to move past it to the next crop that fits
+           her cover instead of stopping at it. Every other test is
+           bestRaw's, unchanged — locks, prices, the seed pause,
+           module gates and the Quick Formula tie rule included. */
+        function topUpBest(fac, excl){
+          var best = null, bestProfit = 0;
+          Object.keys(ITEMS).forEach(function(n){
+            if(excl[n]) return;
+            var it = ITEMS[n];
+            if(it.kind !== "grow" || it.facility !== fac) return;
+            if(lockInfo(it) || SELL[n] === undefined || SEED_PRICE[it.seed] === undefined) return;
+            if(noEventSeedsOn() && it.event) return;
+            if(cropLevelRoom(n, rawUsedCounts, true) <= 0) return;
+            if(moduleGateLock(it)) return;
+            if(it.detGate && (moduleLevels.resource || 0) < it.detGate) return;
+            if(n === "Premium Wheat" && !modulesOwned.premiumWheat) return;
+            var profit = effYld(it) * SELL[n] - SEED_PRICE[it.seed];
+            if(profit > bestProfit || (best !== null && profit === bestProfit && quickBaseFor(n) === best)){ bestProfit = profit; best = n; }
+          });
+          return best;
+        }
+        var topped = [];
+        ["Farmland", "Woodland"].forEach(function(fac){
+          var left = freed[fac];
+          var excl = {};
+          var guardT = 0;
+          while(left > 0 && guardT++ < 200){
+            var bf = topUpBest(fac, excl);
+            if(!bf) break;
+            var take = Math.min(cropLevelRoom(bf, rawUsedCounts, true), left);
+            if(take > 0) take = climateTake(bf, take);
+            if(!(take > 0)){ excl[bf] = true; continue; }
+            addRawPick(bf, take, "coins");
+            addWhole(bf, take);
+            left -= take;
+            var exT = null;
+            topped.forEach(function(p){ if(p.name === bf) exT = p; });
+            if(exT) exT.plots += take; else topped.push({ name:bf, plots:take });
+          }
+        });
+        if(topped.length){
+          goalNotes.push("The climate fit above freed " + (freed.Farmland + freed.Woodland) + ((freed.Farmland + freed.Woodland) === 1 ? " plot" : " plots") + " the fill had planted, so the plant-and-sell fill replanted them with crops that fit the climate cover in your Step 1 counts: " + topped.map(function(p){ return p.name + " ×" + p.plots; }).join(", ") + ". Your lands stay filled — only a number you change yourself leaves a plot empty.");
+        }
       })();
 
       var finalSell = 0;
