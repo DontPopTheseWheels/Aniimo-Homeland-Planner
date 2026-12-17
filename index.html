@@ -396,6 +396,15 @@
       .sugg-lines p{margin:0;font-weight:600}
       .sugg-plot-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
       .sugg-plot-list li{background:var(--bg-soft);border:2px solid var(--card-line);border-radius:10px;padding:8px 11px;font-weight:700}
+      /* Standing Orders ON banner — hard to miss, at the top of
+         What You're Growing and Plan Check while the mode is on */
+      .standing-banner{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:#fdf0d3;border:3px solid #e9a13b;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
+      .standing-banner[hidden]{display:none}
+      .standing-banner-text{flex:1 1 300px;min-width:0}
+      .standing-banner-title{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.35rem;line-height:1.2;display:block}
+      .standing-banner-text p{margin:6px 0 0;font-weight:700;font-size:1rem;line-height:1.45}
+      .standing-banner-off{flex:none;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:12px 20px;font-weight:800;font-size:1rem;min-height:48px}
+      .standing-banner-off:hover{background:#c2436a;border-color:#c2436a;color:#fff}
       /* Standing Orders (run until stopped) */
       .standing-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
       .standing-list li{background:#fff;border:2px solid var(--card-line);border-radius:10px;padding:8px 11px;font-weight:700}
@@ -451,6 +460,13 @@
       <!-- ================= PLAN CHECK ================= -->
       <section id="plancheck" style="margin-top:22px">
         <div class="sec-head"><span class="sec-num">✅</span><h2>✅ Plan Check — Pre-Flight</h2></div>
+        <div class="standing-banner" data-standing-banner hidden role="alert" style="margin-top:14px">
+          <div class="standing-banner-text">
+            <strong class="standing-banner-title">🔁 Standing Orders is ON</strong>
+            <p>The standing split is driving the field counts — the Step 4 strategy plan is <strong>NOT</strong> setting the fields while Standing Orders is on.</p>
+          </div>
+          <button type="button" class="standing-banner-off">Turn Standing Orders off</button>
+        </div>
         <p class="sec-sub">Runs on <strong>every plan, on every change</strong> — one line per issue. Every suggested recipe's ingredient chain is walked in full: anything the plan can't grow, gather or produce is flagged here and on its facility block in Step 5, never silently suggested.</p>
         <div id="planCheckOut" aria-live="polite"></div>
       </section>
@@ -764,6 +780,13 @@
       <!-- ================= WHAT YOU'RE GROWING ================= -->
       <section id="growing">
         <div class="sec-head"><span class="sec-num">After Step 4</span><h2>🌱 What You're Growing</h2></div>
+        <div class="standing-banner" data-standing-banner hidden role="alert" style="margin-top:14px">
+          <div class="standing-banner-text">
+            <strong class="standing-banner-title">🔁 Standing Orders is ON</strong>
+            <p>The standing split is driving the field counts — the Step 4 strategy plan is <strong>NOT</strong> setting the fields while Standing Orders is on.</p>
+          </div>
+          <button type="button" class="standing-banner-off">Turn Standing Orders off</button>
+        </div>
         <p class="sec-sub">Every crop you can grow has a panel here, in <strong>one grid in one place</strong>: the crops your basket needs, the crops your strategy plan adds, and any crops you add yourself all land on the same panel — <strong>each crop once, with one count</strong>, and one set of totals for all of them together, held against your Step 1 Farmland and Woodland counts. There are no separate basket, strategy and hand-added counts for the same crop to disagree: the one number on a crop's panel is the number the plan totals, the layout in Step 5, Plan Check and your crew all read. Set how many plots of each you grow with its − and + buttons (or type the number between them): <strong>your number wins</strong> over the planner's count, and everything rebuilds from your count on the spot. <strong>The caps are hard:</strong> plantings can never pass your Step 1 counts — and each crop is also capped by the plots at its own level: a crop only grows on a plot at its level or above, so with Woodland split 8 at Lv 6 + 10 at Lv 5, a Lv 6 crop like Cocoa caps at 8 plots even though you have 18 Woodland in all. + stops at the cap, a typed number over it is set to the most that fits, and lowering a Step 1 land count (or a plot level in a split) below what's planted trims the planner's own plantings over the new cap (largest first) and names every cut in a note beside the totals — a count you set yourself is never trimmed: it stands exactly as you set it, and if your counts together pass a cap, Plan Check names the crop standing over it instead of changing your number. Your counts live only while this page is open. <strong>❄ Event crops</strong> — the ones the event data flags, today Frostpine Needles and Baby Ginger — wear an icy blue-white panel here while they stand planted, and carry a ❄ right by their name everywhere it appears, so they never blend in with the regular crops. At 0 plots their panels sit plain like any other unplanted crop's — the ❄ by the name is the mark then.</p>
         <div id="growingOut"></div>
 
@@ -16396,7 +16419,12 @@ var lk = lockInfo(it);
       }
       return lines.join("\n");
     }
+    function syncStandingBanners(){
+      var on = !!standingOn;
+      document.querySelectorAll("[data-standing-banner]").forEach(function(el){ el.hidden = !on; });
+    }
     function renderStanding(){
+      syncStandingBanners();
       var out = document.getElementById("standingOut");
       if(!out) return;
       document.querySelectorAll(".standing-toggle-input").forEach(function(inp){ inp.checked = !!standingOn; });
@@ -16532,6 +16560,7 @@ var lk = lockInfo(it);
     function setStanding(on){
       standingOn = !!on;
       standingCache = { sig:null, res:null };
+      syncStandingBanners();
       document.querySelectorAll(".standing-toggle-input").forEach(function(inp){ inp.checked = standingOn; });
       try { renderAll(); } catch(e){}
       try { refreshStrategyPlan(); } catch(e){}
@@ -16544,6 +16573,11 @@ var lk = lockInfo(it);
     document.addEventListener("change", function(e){
       var t = e.target;
       if(t && t.classList && t.classList.contains("standing-toggle-input")) setStanding(!!t.checked);
+    });
+    document.addEventListener("click", function(e){
+      var t = e.target;
+      var btn = t && t.closest ? t.closest(".standing-banner-off") : null;
+      if(btn) setStanding(false);
     });
 
     /* "I can't buy event seeds right now" (player's ask, Dec 12,
