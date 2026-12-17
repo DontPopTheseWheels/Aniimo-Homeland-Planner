@@ -418,6 +418,16 @@
       .sugg-plot-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
       .sugg-plot-list li{background:var(--bg-soft);border:2px solid var(--card-line);border-radius:10px;padding:8px 11px;font-weight:700}
       /* Standing Orders (Dec 3, 2026) */
+      .standing-banner{background:#fdf0d3;border:3px solid #c2432f;border-radius:var(--radius);box-shadow:0 4px 0 rgba(194,67,47,.25),0 12px 28px rgba(194,67,47,.18);padding:18px 18px 16px;margin:16px 0 6px}
+      .standing-banner[hidden]{display:none}
+      .standing-banner-head{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(1.35rem,4.5vw,1.7rem);line-height:1.1;color:#8a1f14;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .standing-banner-head .standing-banner-pill{background:#c2432f;color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;letter-spacing:.02em;white-space:nowrap}
+      .standing-banner-text{margin:10px 0 0;font-weight:700;font-size:1.02rem;line-height:1.55;color:var(--ink)}
+      .standing-banner-text strong{color:#8a1f14}
+      .standing-banner-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+      .standing-banner-btn{background:#c2432f;border-color:#c2432f;color:#fff;font-size:1rem;padding:12px 20px;min-height:52px}
+      .standing-banner-btn:hover{background:#a93222;border-color:#a93222;color:#fff}
+      .standing-banner-note{font-size:.88rem;font-weight:700;color:var(--ink-soft)}
       .stand-badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:800;font-family:"Baloo 2",sans-serif;vertical-align:middle;white-space:nowrap}
       .stand-chain{background:var(--good-bg);color:var(--good)}
       .stand-fill{background:var(--gold-bg);color:var(--warn)}
@@ -476,6 +486,11 @@
       <!-- ================= PLAN CHECK ================= -->
       <section id="plancheck" style="margin-top:22px">
         <div class="sec-head"><span class="sec-num">✅</span><h2>✅ Plan Check — Pre-Flight</h2></div>
+        <div class="standing-banner" id="standingBannerPlanCheck" hidden role="alert">
+          <div class="standing-banner-head"><span>♾️ Standing Orders is ON</span><span class="standing-banner-pill">Standing split is in charge</span></div>
+          <p class="standing-banner-text"><strong>The standing split is driving your field counts right now.</strong> Your <strong>Step 4 strategy plan is NOT setting the fields</strong> while Standing Orders is on — the fields follow the standing split instead. Turn Standing Orders off to let your Step 4 strategy plan set the fields again.</p>
+          <div class="standing-banner-actions"><button type="button" class="btn standing-banner-btn" data-standing-off>Turn Standing Orders OFF</button><span class="standing-banner-note">This only turns the mode off — your basket, Step 1 setup and strategy picks stay exactly as they are.</span></div>
+        </div>
         <p class="sec-sub">Runs on <strong>every plan, on every change</strong> — one line per issue. Every suggested recipe's ingredient chain is walked in full: anything the plan can't grow, gather or produce is flagged here and on its facility block in Step 5, never silently suggested. And a recipe the plan cannot <strong>actively</strong> staff — every ingredient recipe on a copy, every crop planted, every gathered item sourced — is <strong>left out</strong> of the plan's own suggestions and copy assignments, and named here with its missing link. Your basket picks come first: their chains get first claim on copies, and if one still can't be covered, it is named here too — never dropped, never quietly queued.</p>
         <div id="planCheckOut" aria-live="polite"></div>
       </section>
@@ -783,6 +798,11 @@
       <!-- ================= WHAT YOU'RE GROWING ================= -->
       <section id="growing">
         <div class="sec-head"><span class="sec-num">After Step 4</span><h2>🌱 What You're Growing</h2></div>
+        <div class="standing-banner" id="standingBannerGrowing" hidden role="alert">
+          <div class="standing-banner-head"><span>♾️ Standing Orders is ON</span><span class="standing-banner-pill">Standing split is in charge</span></div>
+          <p class="standing-banner-text"><strong>The standing split is driving your field counts right now.</strong> Your <strong>Step 4 strategy plan is NOT setting the fields</strong> while Standing Orders is on — the counts below follow the standing split instead. Turn Standing Orders off to let your Step 4 strategy plan set the fields again.</p>
+          <div class="standing-banner-actions"><button type="button" class="btn standing-banner-btn" data-standing-off>Turn Standing Orders OFF</button><span class="standing-banner-note">This only turns the mode off — your basket, Step 1 setup and strategy picks stay exactly as they are.</span></div>
+        </div>
         <p class="sec-sub">Every crop on <strong>one panel, with one count</strong>: the crops your basket needs, the crops your strategy plan adds, and any crops you plant by hand are already added together on the crop's panel — never two lists with two different numbers for the same crop — with <strong>one set of totals</strong> for all of them together, held against your Step 1 Farmland and Woodland counts. Every crop has a panel, planted or not: a panel at 0 grows nothing, and stepping it up plants that crop yourself. Set how many plots of each you grow with its panel's − and + buttons (or type the number between them): <strong>your number wins</strong> over the planner's count — that one count drives the basket plan, the strategy plan, the layout in Step 5, Plan Check and your crew, and they all rebuild from your counts on the spot. <strong>The caps are hard:</strong> plantings can never pass your Step 1 counts — and each crop is also capped by the plots at its own level: a crop only grows on a plot at its level or above, so with Woodland split 8 at Lv 6 + 10 at Lv 5, a Lv 6 crop like Cocoa caps at 8 plots even though you have 18 Woodland in all. + stops at your maximum allowed. A number you type stands exactly as typed: if it passes your maximum allowed, Plan Check names it with the maximum — your number is never rewritten, trimmed or moved into another crop to make it fit. Lowering a Step 1 land count (or a plot level in a split) below what's planted still trims the plantings over the new cap — the planner's own plantings only, first and largest first, every cut named in a note beside the totals; a number you set by hand is never the one trimmed. <strong>No auto-fill:</strong> when you lower a crop count, the plots you free stay <strong>empty</strong> for you to assign — the planner never moves them into other crops, and no other crop's number changes unless you change it. What it would have planted on the freed plots is written on the crop's panel as a 💡 <strong>suggestion</strong> instead — words only, never planted, never counted — and it takes effect only if you tap <strong>Plant</strong> on the suggestion or step the crop up yourself. Your counts live only while this page is open.</p>
         <div id="growingOut"></div>
 
@@ -5371,6 +5391,30 @@
        init (see the note there), so the switch is a change source
        like any other: every consumer recognises it on the spot. */
     var standingOn = false;
+    /* Standing Orders banner (display only): shows/hides the two
+       prominent banners at the top of Plan Check and What You're
+       Growing. It reads standingOn and touches nothing else —
+       no planning, fill or standing-orders behaviour changes. */
+    function syncStandingBanners(){
+      var on = !!standingOn;
+      var a = document.getElementById("standingBannerPlanCheck");
+      var b = document.getElementById("standingBannerGrowing");
+      if(a) a.hidden = !on;
+      if(b) b.hidden = !on;
+    }
+    /* The banner's own OFF control: clicking it clicks the real
+       Standing Orders toggle, so the existing change handler does
+       all the work (state, caches, refresh, toast) exactly as if
+       she flipped the switch in the Standing Orders section. */
+    document.addEventListener("click", function(e){
+      var btn = e.target && e.target.closest ? e.target.closest("[data-standing-off]") : null;
+      if(!btn) return;
+      var tgl = document.getElementById("standingToggle");
+      if(!tgl) return;
+      if(tgl.checked){ tgl.click(); }
+      else if(standingOn){ tgl.checked = false; tgl.dispatchEvent(new Event("change", { bubbles:true })); }
+      syncStandingBanners();
+    });
     var chainSuggestions = {};   /* crop -> { plots, recipes } the chain check SUGGESTS planting (player's rule, Dec 4, 2026: never planted by the planner — words on the crop's panel until she taps Plant or steps it up herself) */
     var chainGapCache = { sig:null, gaps:[] };
     var planCheckCache = { sig:null, issues:null, has:false };
@@ -6376,6 +6420,7 @@
     function renderPlanCheck(){
       var el = document.getElementById("planCheckOut");
       if(!el) return;
+      try { syncStandingBanners(); } catch(e){}
       runChainCompletion();
       /* The Standing Orders panel refreshes on the same pass as
          every plan rebuild, so it can never sit on an older plan. */
@@ -13676,6 +13721,7 @@
     }
 
     function renderLayout(){
+      try { syncStandingBanners(); } catch(e){}
       syncFacExtras();
       /* Chain completion runs before anything reads the plan, so
          its planting suggestions are ready for the panels in this
@@ -18701,6 +18747,7 @@
         emodeOff = {};
         standingOn = false; standingCache = { sig:null, data:null };
         var stTgl = document.getElementById("standingToggle"); if(stTgl) stTgl.checked = false;
+        try { syncStandingBanners(); } catch(e){}
         noEventSeeds = false;
         var nesTgl = document.getElementById("noEventSeedsToggle"); if(nesTgl) nesTgl.checked = false;
         layoutPicks = {}; layoutAutoAdj = {}; layoutBpAdj = {};
@@ -19528,6 +19575,7 @@
       standingCache = { sig:null, data:null };
       planCheckCache = { sig:null, issues:null, has:false };
       refreshStandingSurfaces();
+      try { syncStandingBanners(); } catch(e){}
       toast(standingOn ? "♾️ Standing Orders on — every copy has one job, running until you stop it." : "Standing Orders off — batch counts, exactly as before.");
     });
     /* The seed-pause toggle (Dec 12, 2026): session-only, starts
