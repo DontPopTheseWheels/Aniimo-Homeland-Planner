@@ -403,6 +403,31 @@
       .emode-copy-label{display:flex;align-items:flex-start;gap:10px;font-weight:700;cursor:pointer}
       .emode-copy-label input{width:24px;height:24px;min-height:24px;accent-color:var(--teal);cursor:pointer;flex:none;margin:2px 0 0}
       .emode-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+      /* Speed check — Common vs E-Mode, one card per facility:
+         the two modes side by side on wide screens, stacked on
+         phones (never a sideways-scrolling table), verdict bar
+         underneath naming the faster mode and the better deal. */
+      .speed-grid{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+      .speed-card{background:var(--card);border:2px solid var(--card-line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px}
+      .speed-head{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+      .speed-head h4{font-size:1.12rem}
+      .speed-head .speed-meta{font-size:.86rem;color:var(--ink-soft);font-weight:700}
+      .speed-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+      @media (max-width:640px){.speed-cols{grid-template-columns:1fr}}
+      .speed-col{border:2px solid var(--card-line);border-radius:12px;padding:10px 12px;background:#fff}
+      .speed-col.common{border-color:#b9a5d9}
+      .speed-col.emode{border-color:var(--teal);background:var(--teal-bg)}
+      .speed-col.off{border-style:dashed;background:var(--bg-soft)}
+      .speed-col h5{font-family:"Baloo 2",sans-serif;font-size:1rem;margin:0 0 3px}
+      .speed-col .speed-big{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.28rem;line-height:1.2}
+      .speed-col p{margin:4px 0 0;font-size:.9rem;font-weight:600;color:var(--ink-soft)}
+      .speed-col p strong{color:var(--ink)}
+      .speed-verdict{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+      .speed-pill{display:inline-block;border-radius:999px;padding:5px 13px;font-weight:800;font-size:.9rem;font-family:"Baloo 2",sans-serif;border:2px solid var(--card-line);background:var(--bg-soft);color:var(--ink)}
+      .speed-pill.win-e{background:var(--teal);border-color:var(--teal);color:#fff}
+      .speed-pill.win-c{background:#6d3fa0;border-color:#6d3fa0;color:#fff}
+      .speed-why{margin:8px 0 0;font-size:.93rem;font-weight:600}
+      .speed-why strong{color:var(--ink)}
       .sugg-zoom{position:fixed;inset:0;z-index:80;background:rgba(38,26,48,.92);display:flex;flex-direction:column}
       .sugg-zoom[hidden]{display:none}
       .sugg-zoom-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:12px 16px;color:#fff;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.1rem}
@@ -454,7 +479,7 @@
           <div class="step"><span class="n">Step 1</span><br /><b>🏭 Set up first</b><p>Pick your RV level — picking fills the boxes; change any number with − and +. Your facilities &amp; modules are remembered here until you change them.</p></div>
           <div class="step"><span class="n">Step 2</span><br /><b>🧺 Recipe basket</b><p>Pick recipes, no amounts. The planner sizes the whole chain for you.</p></div>
           <div class="step"><span class="n">Step 3</span><br /><b>🎯 One strategy at a time</b><p>One job beyond your basket: <strong>Level Up</strong> pays your next RV bill, <strong>Goals</strong> works down your ranked list. Never both.</p></div>
-          <div class="step"><span class="n">Step 4</span><br /><b>⭐ Strategy plan</b><p>Rank goals if you picked Goals. Picking a strategy builds its plan on the spot — and every change after that rebuilds it right away. Right after it, <strong>⚡ Power &amp; E-Mode</strong> lists every facility copy the planner suggests for E-Mode — uncheck any copy to keep it in common mode — and sizes the generators and poles to the copies you leave checked.</p></div>
+          <div class="step"><span class="n">Step 4</span><br /><b>⭐ Strategy plan</b><p>Rank goals if you picked Goals. Picking a strategy builds its plan on the spot — and every change after that rebuilds it right away. Right after it, <strong>⚡ Power &amp; E-Mode</strong> lists every facility copy the planner suggests for E-Mode — uncheck any copy to keep it in common mode — and sizes the generators and poles to the copies you leave checked. Right under the call, the <strong>🏁 Speed check</strong> races the two modes facility by facility, using <strong>your own best Aniimo</strong> for each job: which mode is faster, and which is the better deal once the freed Aniimo, the hauling and the power draw are counted.</p></div>
           <div class="step"><span class="n">New</span><br /><b>♾️ Standing orders</b><p>Flip <strong>Run until stopped</strong> in the Standing Orders section and the same plan stops counting batches: every facility copy gets <strong>one job to run until you stop it</strong> — chain links share copies in proportion to what they eat, spare copies take the best money job, fields plant in chain proportions, and Plan Check, E-Mode, the layout and the Suggested Layout all follow the standing assignments. Flip it off and everything is exactly as before.</p></div>
           <div class="step"><span class="n">Steps 5–7</span><br /><b>🛠️ Add &amp; Adjust, crew &amp; home</b><p>Add &amp; Adjust places it — Mines included, picked on their block in Facilities out — Team staffs it, leftover crew slots earn Bud Tickets at home.</p></div>
           <div class="step"><span class="n">New</span><br /><b>🗺️ Suggested homeland</b><p>One full grid suggestion for your whole homeland, drawn from your RV level and your Step 1 facilities. It redraws itself whenever anything changes, and facilities your plan is not using stay placed, marked OFF. Follow it or ignore it.</p></div>
@@ -720,7 +745,7 @@
       <!-- ================= POWER & E-MODE ================= -->
       <section id="power">
         <div class="sec-head"><span class="sec-num">⚡</span><h2>⚡ Power &amp; E-Mode — Generators, Poles &amp; the Planner's Call</h2></div>
-        <p class="sec-sub">The planner <strong>suggests</strong> a grid per plan — and <strong>you trim it, copy by copy</strong>. When a grid earns its place, the call below lists <strong>every facility copy it suggests for E-Mode, one line per copy</strong>: two Bouncy Brew Kegs suggested means the Keg is listed twice. Everything starts checked. <strong>Uncheck any copy</strong> and that copy drops back to <strong>common mode</strong> — Aniimo-staffed, exactly as if it was never switched — while the copies you leave checked stay in E-Mode. There is no all-or-nothing E-Mode switch any more: your checked copies <em>are</em> the E-Mode set, and <strong>the whole planner follows them</strong> — power draw, supply and speed, the crew (checked copies need no Aniimo, unchecked copies keep theirs), the layouts and the E-Mode picture all rebuild around your picks on the spot. Once it can see how many copies you are actually putting in E-Mode, the planner then <strong>suggests how many Crackle Generators and Power Poles those picks take</strong> — uncheck copies and the suggestion shrinks, check them back and it grows.</p>
+        <p class="sec-sub">The planner <strong>suggests</strong> a grid per plan — and <strong>you trim it, copy by copy</strong>. When a grid earns its place, the call below lists <strong>every facility copy it suggests for E-Mode, one line per copy</strong>: two Bouncy Brew Kegs suggested means the Keg is listed twice. Everything starts checked. <strong>Uncheck any copy</strong> and that copy drops back to <strong>common mode</strong> — Aniimo-staffed, exactly as if it was never switched — while the copies you leave checked stay in E-Mode. There is no all-or-nothing E-Mode switch any more: your checked copies <em>are</em> the E-Mode set, and <strong>the whole planner follows them</strong> — power draw, supply and speed, the crew (checked copies need no Aniimo, unchecked copies keep theirs), the layouts and the E-Mode picture all rebuild around your picks on the spot. Once it can see how many copies you are actually putting in E-Mode, the planner then <strong>suggests how many Crackle Generators and Power Poles those picks take</strong> — uncheck copies and the suggestion shrinks, check them back and it grows. Under the call sits the <strong>🏁 Speed check — Common vs E-Mode, facility by facility</strong>: for every processing facility this plan runs, it puts the two modes side by side — common mode staffed by <strong>the best Aniimo you actually own for that job</strong> (highest ability level first, then the personality match, exactly the way Step 6 picks) against E-Mode on your grid as it stands — and names <strong>which one is faster</strong> and <strong>which one is the better deal</strong> for that facility. The two answers are not always the same, and the check says so when they split.</p>
 
         <div class="card">
           <h3>🔌 What the pieces actually do</h3>
@@ -740,10 +765,12 @@
             <li><strong>Your picks come after the suggestion.</strong> The suggestion is only the starting list: every suggested copy is listed once per copy in the checklist under the call, starting checked. Unchecking a copy removes just that copy from the grid — its power draw leaves the demand, its Aniimo post comes back in the crew, and it is laid out Aniimo-run — and the generator and pole suggestion below the checklist is re-sized to the copies still checked.</li>
             <li><strong>Generators and poles are sized to your checked copies.</strong> Generators: the fewest whose supply covers the checked copies' demand (plus a note when one more would hold the full 120% speed). Poles: none while the checked machines sit in one cluster, a few only when they spread past it. Leave every suggested copy checked and the sizing is the planner's original call; uncheck everything and the suggestion is no grid at all — no generators, no poles.</li>
             <li><strong>Headroom is the point.</strong> A grid loaded near its cap runs at plain speed; a grid with supply to spare runs faster, up to 120%. The call keeps the spare power on purpose instead of switching everything on and slowing the lot.</li>
+            <li><strong>Then the speed check races the modes.</strong> Under the call, every processing facility in this plan gets a card: common mode runs at <strong>100%</strong>, or <strong>120%</strong> when the best Aniimo you own for its job carries that facility's personality match (the verified +20% work efficiency) — and a worker whose species is verified to also hold Hauling carries its own output to storage. E-Mode runs at the <strong>grid's speed</strong> — up to 120% while the grid has spare power, plain 100% when it is loaded near its cap — needs no Aniimo at all, but hauls nothing and draws its power a copy. A job level is shown because it decides <em>who</em> gets picked and how much work one Aniimo covers before sharing slows things down; no per-level percentage is invented, because the checked data carries none. Where no Aniimo you own holds a facility's job at all, common mode has nobody to run it and the timer is the only way it runs — the card says exactly that.</li>
           </ul>
         </div>
 
         <div id="powerPanel" aria-live="polite" style="margin-top:16px"></div>
+        <div id="speedPanel" aria-live="polite" style="margin-top:16px"></div>
         <p class="src" style="margin-top:16px">Call read? <a href="#growing">Next: What you're growing, below ↓</a> The same call is printed inside your basket plan and your strategy plan, on each facility's block in Step 5, and in your crew in Step 6 — where the copies you left checked carry no Aniimo and the generator Aniimo stand in the list, while every copy you unchecked keeps its Aniimo — your picks, everywhere they matter.</p>
       </section>
 
@@ -1053,6 +1080,7 @@
           
           <li><strong>Power headroom (caps and copies fixed Nov 7, 2026):</strong> power unlocks at <strong>RV 12</strong> (Power Module Lv 1; <a href="https://aniimotools.dev/systems/homeland/rv-levels/">AniimoTools, RV Levels</a> and <a href="https://aniiland.wintira.win/guides/rv-level-roadmap">Aniiland's RV roadmap</a> agree), and generator levels follow the module: Lv 1 at RV 12, Lv 2 at RV 14, Lv 3 at RV 16, Lv 4 at RV 18, Lv 5 at RV 20. Draw (<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3806795108">Steam Community RV/Homeland Guide</a>): a building on E-mode costs <strong>15 × its level</strong>; Mine, Well, Aniipod Maker and Dance Pad Polisher cost <strong>30 × level</strong>. Plan outputs count the buildings each plan runs, at the levels entered in Step 1; Farmland and Woodland plots draw nothing. Supply per Crackle Generator by its level: <strong>Lv 1 = 600, Lv 2 = 800, Lv 3 = 1000, Lv 4 = 1200, Lv 5 = 1500</strong> (AniimoTools' generator page and the game-data extraction agree). Generator copies: <strong>1 before RV 15, 2 from RV 15, 3 from RV 18</strong>. Fill from RV level uses the right copy count for the picked RV. Spare power raises grid speed up to <strong>120%</strong>; over the total supply, everything on the grid slows below 100%. Power zone sizes stay as measured: Crackle Generator covers 11 × 11, Power Pole covers 7 × 7 (the older 22 × 22 / 14 × 14 figures were the same zones counted in half-square cells).</li>
           <li><strong>Power &amp; E-Mode — the planner decides (player's ask, Nov 27, 2026):</strong> what the pieces do is from the game's own help texts via aniimo.guide, cross-checked with the extracted game data (the lookup the player was shown the same day): the Crackle Generator makes the grid's supply but needs <strong>one Lightning Aniimo working it</strong>, its output capped by its level; the Crackle Power Pole is a relay only — no power of its own, it stretches the grid and must overlap an already-powered area; from RV 12 a processing facility inside the grid can run in <strong>E-Mode</strong> on a timer instead of an Aniimo. The decision rules are the planner's own, stated in the Power &amp; E-Mode section and applied identically in the basket plan, the strategy plan, the Step 5 facility blocks, the Step 6 crew note, the Power panel and the Suggested Layout note: only the twelve processing facilities (Carousel Mill, Crafting Table, Woodworking Bench, Chimney Kiln, Blazing Stove, Simmering Pot, Claw Game Cooker, Jukebox Dryer, Pickling Jar, Joy Wheel Loom, Phonolfactory Table, Bouncy Brew Keg) can be switched; copies are taken cheapest-draw first under the fewest generators that hold them and never past supply; a grid is only recommended when copies switched minus generators out nets at least 2 Aniimo; Mines, Wells, Aniipod Makers and Dance Pad Polishers are never switched (30 × level — the standing player advice is never to E-Mode Mines or the Well), gather posts are never switched (their family gates need an Aniimo standing there), and climate units, fields and passive pieces are never switched. Poles follow the cluster rule: switched-on machines sit inside their generator's 11 × 11, so a call needs no poles unless the switched-on set spans more than five facility kinds, and then only ⌈(kinds − 5) / 3⌉, at most 6 — a placement heuristic of the planner's, flagged as such, never the Step 1 count. The generator count and level the call may use are the Step 1 boxes (what she has — the level entered in the Lv box beside the Generator count since Nov 28, 2026, filled to the RV ladder's cap and flagged when typed above it — and since Dec 3, 2026 the Generator carries the same ⇅ Split levels adding groups as the facilities: with a split set, each copy supplies at its own level, the call sums the copies strongest-first, and Buy Next counts only the lower-level copies as left to upgrade); generators and poles beyond the call stay in storage. Since Nov 29, 2026 the ON/OFF reading below is historical: the toggle was replaced the same day by the per-copy checklist in the next entry, and the crew now follows her checked copies through the effective call. (Player's catch, Nov 29, 2026 — the crew kept staffing switched machines like the Carousel Mill and Simmering Pot while they sat in the generator area — is what first made the crew follow the call at all:) the crew itself follows the call: every facility the call switches in full loses its Aniimo post in every crew mode and stands in the Put out list as a ⚡ E-Mode row at 0 heads, one Lightning Aniimo per generator the call puts out stands in the list instead (locked to its post, never hauling), and the crew totals, the Home &amp; Bud Tickets split and the Plan Check all read from those same picks — the Step 6 note then just states the net change and the Bud Tickets those Aniimo earn at home at the verified Step 7 rates. The old all-on power line — every building counted as if on E-Mode, warning of a slowdown nobody chose — is retired; the all-on draw survives only as the contrast figure inside each call. No exact speed percentage is computed from headroom: the game states only that spare power speeds the grid up to 120% at most, so the call names headroom bands in words and invents no formula.</li>
+          <li><strong>Speed check — Common vs E-Mode, facility by facility (player's ask, Dec 25, 2026):</strong> under the Power &amp; E-Mode call, every processing facility the current plan runs gets a card racing the two modes on the only speed figures the checked data carries. Common mode: <strong>100%</strong>, or <strong>120%</strong> when the Aniimo staffing it holds the facility's verified personality match (+20% work efficiency, Master Guide table above) — the Aniimo named on each card is the player's own best for that facility's job from her roster snapshot, ranked exactly as Step 6 ranks (ability level first, personality match second, homeland-based third, CP last), named per facility on its own; if two facilities would name the same Aniimo, Step 6 settles who actually gets them, and the card says so. E-Mode: the grid's own speed, in the same headroom bands the call already uses — up to 120% with spare power, plain speed near the cap — never an invented formula, and the same for every facility on that grid, because the grid speeds up or slows down as one. No per-level speed percentage is counted for ability levels: the checked data gives levels a picking order and a workload role (a shared Minimum-crew Aniimo takes turns, so shared posts run slower — stated in words, never numbered), not a rate, so none is shown. Effectiveness is kept separate from speed on purpose: E-Mode frees the Aniimo and needs nobody, but its output is not hauled by that post and its copies draw power and share the generators' Lightning Aniimo; a common-mode worker whose species is verified to also hold Hauling (the HAULING_CONFIRMED table) carries its own output to storage, and a generator Aniimo never hauls. A facility whose job no pickable Aniimo in her roster holds at any level reads unstaffable in common mode on its card — the timer is the only way it runs — rather than being given a borrowed worker. Facilities that can never switch (Mines, Wells, Aniipod Makers, Dance Pad Polishers, gather posts, climate units) get no card: there is no race to run for them, and the call above already says why they keep their Aniimo.</li>
           <li><strong>E-Mode per-copy checklist — the toggle is gone (player's ask, Nov 29, 2026):</strong> when the planner's call suggests E-Mode, every suggested facility copy is listed once per copy in Power &amp; E-Mode (2 suggested Bouncy Brew Kegs = 2 lines), starting checked; unchecking a copy puts just that copy back in common mode — Aniimo-staffed, its draw off the grid — and the whole planner (power line in both plans, crew, Step 5 blocks and layout, Suggested Layout clustering and its power line, the drawn E-Mode picture) follows the checked set through one effective call. The Crackle Generator and Power Pole numbers are then suggested from the checked copies alone: fewest generators whose supply covers the checked demand (with the count that would hold the full 120% speed named when it is higher), and poles only when the checked set spreads past one cluster. Unchecking every copy suggests no generators and no poles at all.</li>
           <li><strong>Family gates are hard requirements (deep-dive audit, Nov 7, 2026):</strong> Sea Salt and Quick Sea Salt need the Susuta family; Pearl and Quick Pearl need Shelly; Aromathyst and Quick Aromathyst need Dewy; Wool and Quick Wool need Nimbi; Petals needs Iris; Star needs Celestis; Scales and Quick Scales need Flutternym. Sweet Cone needs Sugar and Gold-Speck Cap needs Coinwisp, each labelled <span class="verdict v-mix">single-source</span> wherever shown. The recipe picker shows each gated recipe's family need, the Team Helper's crew slot for a gated recipe reads as a family-only requirement (for example "Leisure worker, Susuta family ONLY"), and copied plan text lists the family requirement lines. Jello, Premium Jello, Dye and Dried Flowers eat Petals, which only the Iris family makes; Woolen Yarn eats Wool, which only the Nimbi family makes: when a plan includes one of these and the input is not also being made in the plan, the plan warns that it depends on that family's production. No unlock RV is stated for Quick Pearl: that figure is unresolved.</li>
           <li><strong>Climate and light gates on recipes (audit, Nov 7, 2026):</strong> Scales and Quick Scales are hard-gated on Light: the plan must include a Sunlamp covering the Floral Windmill in Step 5 · Add & Adjust, and the plan warns if it is missing. Pearl and Quick Pearl want Warmth +1: without Heat Furnace coverage of the Sandcastle they run at 80%, and the adjusted per-hour figure is shown, labelled. Star wants Cool -1: 80% without Cooling Unit coverage. Sweet Cone wants Cold -2: 50% without. Gold-Speck Cap wants Warmth +1: 80% without.</li>
@@ -3079,9 +3107,231 @@
       out += '</svg>';
       return { svg:out, unplaced:unplaced, polesSkipped:polesSkipped };
     }
+    /* ============ Speed check: Common vs E-Mode, facility by facility (player's ask, Dec 25, 2026) ============
+       The call above decides Aniimo counts; it never raced the modes
+       on speed. This panel does, per facility, on the only speed
+       figures the checked data carries — no formula is invented:
+       - Common mode runs at 100%, or 120% when the Aniimo staffing
+         the facility holds its verified personality match (+20% work
+         efficiency, the Master Guide table in FAC_TRAIT). The Aniimo
+         named is HER best for that facility's job from her own
+         roster, ranked exactly as Step 6 ranks (ability level first,
+         personality match second, homeland-based third, CP last),
+         named per facility on its own — contention between
+         facilities is Step 6's to settle, and the panel says so.
+         Ability level carries no percentage of its own in the
+         checked data: it decides who is picked and how much work
+         one Aniimo covers before a shared (Minimum) post takes
+         turns and slows — stated in words, never numbered.
+       - E-Mode runs at the grid's speed, in the same headroom
+         bands powerHeadroomBand already uses: up to 120% with
+         spare power, plain 100% near the cap — one speed for the
+         whole grid, because the grid speeds up or slows as one.
+       Speed and effectiveness are answered separately, because
+       they split: E-Mode also frees the Aniimo and needs nobody,
+       but its post hauls nothing and its copies draw power and
+       share the generators' Lightning Aniimo; a common-mode
+       worker whose species is verified to also hold Hauling
+       carries its own output to storage, and a generator Aniimo
+       never hauls. A facility whose job no pickable Aniimo she
+       owns holds at any level is unstaffable in common mode —
+       the timer is the only way it runs — and its card says so
+       instead of borrowing a worker. Never-switchable facilities
+       (Mines, Wells, Aniipod Makers, Dance Pad Polishers, gather
+       posts, climate units) get no card: there is no race for
+       them. The panel reads the EFFECTIVE call, like every other
+       surface, so her per-copy ticks move its verdicts too. */
+    function speedBestAniimo(f){
+      try {
+        if(typeof FAC_JOB === "undefined" || typeof ROSTER === "undefined" || !ROSTER) return null;
+        var cf = facCanon(f);
+        var job = FAC_JOB[cf];
+        if(!job) return null;
+        var trait = (typeof FAC_TRAIT !== "undefined" && FAC_TRAIT) ? (FAC_TRAIT[cf] || null) : null;
+        var traits = trait ? [trait] : [];
+        var best = null;
+        ROSTER.forEach(function(a){
+          if(!rosterEligible(a)) return;
+          if(!(animalAbility(a, job) > 0)) return;
+          if(!best || rankCompareT(a, best, job, traits) < 0) best = a;
+        });
+        if(!best) return { job:job, trait:trait, animal:null, matched:false, hauls:false };
+        return { job:job, trait:trait, animal:best,
+          matched: trait ? traitMatch(best, trait) : false,
+          hauls: (typeof speciesAlsoHauls === "function") ? speciesAlsoHauls(best.species) : false };
+      } catch(e){ return null; }
+    }
+    /* The grid's speed as a band, the planner's own headroom words:
+       cat 2 = a spare-power bonus (up to / towards 120%), cat 1 =
+       full speed with no bonus left. No exact percentage is ever
+       computed from headroom — the game states none. */
+    function speedGridBand(loadPct){
+      if(loadPct <= 60) return { cat:2, big:"Up to 120%", note:"deep in spare power — the switched-on machines run at their fastest" };
+      if(loadPct <= 85) return { cat:2, big:"Speeding up — towards 120%", note:"comfortably under supply — spare power still speeds the grid up, towards 120% at most" };
+      return { cat:1, big:"100% — full speed, no bonus", note:"just under supply — full speed, but no spare-power bonus left over" };
+    }
+    function renderSpeedPanel(){
+      var el = document.getElementById("speedPanel");
+      if(!el) return;
+      if(!userRV){ el.innerHTML = ""; return; }
+      var fw, ppBase, pp;
+      try { fw = currentPlanWorking(); ppBase = powerPlan(fw); pp = effectivePowerPlan(fw, ppBase); }
+      catch(e){ el.innerHTML = ""; return; }
+      if(!pp.cand.length){ el.innerHTML = ""; return; }
+      var gridLive = !!pp.use;
+      var allOff = (pp.reason === "alloff");
+      /* The suggested grid's own load, for when every copy was
+         unchecked: the race can still be shown against the grid
+         that WOULD stand if she checked them back. */
+      var suggLoad = (pp.suggestedSupply > 0) ? Math.round(100 * (pp.suggestedDemand || 0) / pp.suggestedSupply) : 0;
+      /* The planner's best attempt when it says no grid on Aniimo
+         count (reason "net"): its load still prices the race. */
+      var hyp = null;
+      if(!gridLive && !allOff && ppBase.reason === "net" && ppBase.supply > 0 && ppBase.demand > 0){
+        hyp = { loadPct:Math.round(100 * ppBase.demand / ppBase.supply), gens:ppBase.gens, freed:ppBase.freed, net:ppBase.net };
+      }
+      var noGridWhy = "";
+      if(!gridLive && !allOff && !hyp){
+        if(pp.rvGenLvl === 0) noGridWhy = "Power itself unlocks at <strong>RV 12</strong>, so at RV " + userRV + " there is no E-Mode yet — common mode is the only mode these machines have.";
+        else if(pp.genLvl === 0) noGridWhy = "No <strong>Generator level</strong> is entered in Step 1 yet, so no grid can be sized — set the Lv box beside the Generator count and the E-Mode side of every card fills in.";
+        else if(pp.reason === "nogens") noGridWhy = "Your Step 1 <strong>Crackle Generator count is 0</strong>, so no grid stands for this plan — raise it and the E-Mode side of every card fills in.";
+        else noGridWhy = "The call above is <strong>no grid</strong> for this plan, so nothing here is running in E-Mode to race.";
+      }
+      function checkedOf(f){
+        var ch = pp.chosen.filter(function(x){ return x.f === f; })[0];
+        return ch ? ch.copies : 0;
+      }
+      function suggestedOf(f){
+        var ch = (pp.suggestedChosen || []).filter(function(x){ return x.f === f; })[0];
+        return ch ? ch.copies : 0;
+      }
+      var tally = { e:0, c:0, tie:0 };
+      var cards = pp.cand.slice().sort(function(a, b){ return a.f.localeCompare(b.f); }).map(function(c){
+        var info = speedBestAniimo(c.f);
+        var job = info ? info.job : (typeof FAC_JOB !== "undefined" ? FAC_JOB[facCanon(c.f)] : null);
+        var checked = checkedOf(c.f), suggested = suggestedOf(c.f);
+        var onGrid = gridLive && checked > 0;
+        /* ---- Common column ---- */
+        var commonHtml, cCat = 1, cBig = "100%";
+        if(!info || !info.animal){
+          cBig = "Nobody to run it";
+          commonHtml = '<div class="speed-col common off"><h5>👥 Common mode — Aniimo-staffed</h5><div class="speed-big">' + cBig + '</div>' +
+            '<p>No Aniimo you own holds the <strong>' + esc(job || "needed") + '</strong> job at any level, so in common mode this post stands <strong>unfilled</strong> — the machine has nobody to run it. The timer is the only way it runs.</p></div>';
+        } else {
+          var a = info.animal;
+          cCat = info.matched ? 2 : 1;
+          cBig = info.matched ? "120%" : "100%";
+          commonHtml = '<div class="speed-col common"><h5>👥 Common mode — Aniimo-staffed</h5><div class="speed-big">' + cBig + '</div>' +
+            '<p>Your best for this job: <strong>' + esc(animalLabel(a, job)) + '</strong> · ' + esc(a.personality) + (info.trait
+              ? (info.matched
+                  ? ' — <strong>' + esc(info.trait.name) + ' (' + esc(info.trait.letter) + ') match ✓</strong>: the verified +20% work efficiency is what lifts it to 120%.'
+                  : ' — the ' + esc(c.f) + ' match is <strong>' + esc(info.trait.name) + ' (' + esc(info.trait.letter) + ')</strong>, which this Aniimo does not carry, so no +20% here.')
+              : ' — <strong>no verified personality match</strong> in the guide data for ' + esc(c.f) + ', so it runs at plain speed.') + '</p>' +
+            '<p>' + (info.hauls
+              ? '<strong>Hauling covered:</strong> ' + esc(a.species) + ' is verified to also hold Hauling, so this worker carries its own output to storage.'
+              : 'This worker is <strong>not</strong> verified to also hold Hauling, so its output waits for the plan\'s hauling cover like every other post\'s.') + '</p></div>';
+        }
+        /* ---- E-Mode column: which grid speed applies to this facility ---- */
+        var eBand = null, eState = "", emodeHtml = "";
+        if(onGrid){
+          eBand = speedGridBand(pp.loadPct); eState = "live";
+        } else if(gridLive){
+          eBand = speedGridBand(pp.loadPct); eState = "offgrid";
+        } else if(allOff && pp.suggestedSupply > 0){
+          eBand = speedGridBand(suggLoad); eState = "suggested";
+        } else if(hyp){
+          eBand = speedGridBand(hyp.loadPct); eState = "hyp";
+        }
+        if(eState === "live"){
+          emodeHtml = '<div class="speed-col emode"><h5>⚡ E-Mode — on your grid</h5><div class="speed-big">' + eBand.big + '</div>' +
+            '<p><strong>' + checked + ' of ' + c.copies + (c.copies === 1 ? ' copy is' : ' copies are') + ' in E-Mode</strong> on your ticks. The grid stands at <strong>' + pp.loadPct + '% loaded</strong> (' + fmt(pp.demand) + ' of ' + fmt(pp.supply) + ') — ' + eBand.note + '. Every facility on the grid shares this one speed.</p>' +
+            '<p>Draws <strong>' + c.per + ' power a copy</strong> · runs on the timer — <strong>no Aniimo</strong>, and nobody hauls this post\'s output.</p></div>';
+        } else if(eState === "offgrid"){
+          emodeHtml = '<div class="speed-col emode off"><h5>⚡ E-Mode — not on your grid</h5><div class="speed-big">' + eBand.big + ' — if switched in</div>' +
+            '<p>' + (suggested > 0
+              ? 'The planner suggested ' + suggested + (suggested === 1 ? ' copy' : ' copies') + ' here, but <strong>you unchecked ' + (checked === 0 ? (suggested === 1 ? 'it' : 'them all') : 'the rest') + '</strong>, so ' + (c.copies === 1 ? 'it runs' : 'they run') + ' in common mode on ' + (c.copies === 1 ? 'its' : 'their') + ' Aniimo.'
+              : 'The planner <strong>left this one off the grid</strong>: at ' + c.per + ' power a copy it would eat the headroom that keeps the grid fast.') +
+            ' Checked in, it would run at the grid\'s speed — the grid stands at <strong>' + pp.loadPct + '% loaded</strong> — and each copy switched in adds its ' + c.per + ' draw to that load before any re-sizing.</p></div>';
+        } else if(eState === "suggested"){
+          emodeHtml = '<div class="speed-col emode off"><h5>⚡ E-Mode — the suggested grid</h5><div class="speed-big">' + eBand.big + ' — if checked back</div>' +
+            '<p>You unchecked <strong>every</strong> suggested copy, so no grid stands. The planner\'s suggested grid (' + fmt(pp.suggestedDemand) + ' power on ' + pp.suggestedGens + (pp.suggestedGens === 1 ? ' generator' : ' generators') + ', ' + suggLoad + '% loaded) would run at this speed — ' + eBand.note + '. Check copies back in <a href="#power">the call above</a> and this side goes live.</p></div>';
+        } else if(eState === "hyp"){
+          emodeHtml = '<div class="speed-col emode off"><h5>⚡ E-Mode — if a grid stood anyway</h5><div class="speed-big">' + eBand.big + '</div>' +
+            '<p>The planner\'s best grid for this plan — ' + hyp.freed + (hyp.freed === 1 ? ' machine' : ' machines') + ' on ' + hyp.gens + (hyp.gens === 1 ? ' generator' : ' generators') + ', ' + hyp.loadPct + '% loaded — would run at this speed (' + eBand.note + '). It still does not stand: it nets <strong>' + hyp.net + ' Aniimo</strong>, under the 2 a grid has to earn.</p></div>';
+        } else {
+          emodeHtml = '<div class="speed-col emode off"><h5>⚡ E-Mode — not available for this plan</h5><div class="speed-big">No grid</div><p>' + noGridWhy + '</p></div>';
+        }
+        /* ---- Verdicts: faster, then the better deal — kept separate on purpose ---- */
+        var fasterTxt, fasterCls = "", dealTxt, dealCls = "", why = "";
+        if(!eBand){
+          fasterTxt = (!info || !info.animal) ? "🏁 Faster: neither — it can't run yet" : "🏁 Faster: Common — the only mode running";
+          dealTxt = (!info || !info.animal) ? "⭐ Better deal: neither yet" : "⭐ Better deal: Common";
+          why = (!info || !info.animal)
+            ? 'With nobody holding its job and no grid to run it, this facility <strong>cannot run in this plan at all</strong> until one of those changes — an Aniimo who holds ' + esc(job || "its job") + ', or a grid to put it on.'
+            : 'There is no E-Mode speed to beat common mode here while no grid stands — the race starts the moment a grid does.';
+        } else if(info && !info.animal){
+          fasterTxt = "🏁 Faster: E-Mode — common mode can't staff it"; fasterCls = " win-e";
+          dealTxt = "⭐ Better deal: E-Mode"; dealCls = " win-e";
+          why = 'Common mode has <strong>nobody</strong> for this post, so the timer is not just faster — it is the only way this facility runs in this plan at all.';
+          tally.e++;
+        } else {
+          var eCat = eBand.cat;
+          if(eCat > cCat){ fasterTxt = "🏁 Faster: E-Mode"; fasterCls = " win-e"; tally.e++; }
+          else if(eCat < cCat){ fasterTxt = "🏁 Faster: Common mode"; fasterCls = " win-c"; tally.c++; }
+          else { fasterTxt = "🏁 Faster: tied"; tally.tie++; }
+          if(onGrid){
+            dealTxt = "⭐ Better deal: E-Mode"; dealCls = " win-e";
+            why = 'Your ticks already run ' + (checked === 1 ? 'this copy' : 'these copies') + ' on the grid: ' + (fasterCls === " win-c"
+              ? 'common mode would be <strong>faster</strong> with your matched Aniimo, but E-Mode still frees ' + (checked === 1 ? 'that Aniimo' : 'those Aniimo') + ' — speed and the better deal split here, so the call is yours.'
+              : 'it runs at grid speed with <strong>no Aniimo on the post</strong> — the freed ' + (checked === 1 ? 'Aniimo earns' : 'Aniimo earn') + ' their keep elsewhere or at home.');
+          } else if(gridLive && suggested > 0){
+            dealTxt = "⭐ Better deal: Common — your call stands"; dealCls = " win-c";
+            why = 'You already weighed this one and unchecked it — the planner leaves your tick alone. The race above is there if you ever want to revisit it.';
+          } else if(gridLive){
+            dealTxt = "⭐ Better deal: Common"; dealCls = " win-c";
+            why = 'The planner left it off the grid to protect the headroom: switching it in would slow the whole grid towards plain speed for every facility on it, not just this one.';
+          } else if(eState === "suggested"){
+            dealTxt = "⭐ Better deal: Common — your call stands"; dealCls = " win-c";
+            why = 'You unchecked the whole grid, so common mode is the deal you picked. The suggested grid\'s speed is shown above for the day you want to race it again.';
+          } else if(eState === "hyp"){
+            dealTxt = "⭐ Better deal: Common"; dealCls = " win-c";
+            why = 'Even where the grid would be faster, it frees too few Aniimo to pay for its generator Aniimo — net ' + hyp.net + ', under the 2 a grid must earn. Common mode keeps its Aniimo <em>and</em> ' + (info && info.hauls ? 'this one hauls its own output besides.' : 'the plan\'s hauling cover besides.');
+          } else {
+            dealTxt = "⭐ Better deal: Common"; dealCls = " win-c";
+            why = 'Common mode is how this facility runs in this plan.';
+          }
+          if(fasterCls === "" && eBand && info && info.animal){
+            why = (cCat === 2
+              ? 'Both modes top out at the same place here — your Aniimo\'s personality match is a full +20%, and the grid\'s bonus is <em>up to</em> 120%, never past it — so speed alone cannot split them. '
+              : 'Both run at plain 100% here — no personality match on your best Aniimo, and no spare-power bonus left on the grid — so speed alone cannot split them. ') + why;
+          }
+        }
+        return '<div class="speed-card"><div class="speed-head"><h4>' + esc(c.f) + '</h4><span class="speed-meta">' + c.copies + (c.copies === 1 ? ' copy' : ' copies') + ' in this plan · facility Lv ' + c.lvl + ' · needs ' + esc(job || "—") + ' · ' + c.per + ' power a copy in E-Mode</span></div>' +
+          '<div class="speed-cols">' + commonHtml + emodeHtml + '</div>' +
+          '<div class="speed-verdict"><span class="speed-pill' + fasterCls + '">' + fasterTxt + '</span><span class="speed-pill' + dealCls + '">' + dealTxt + '</span></div>' +
+          '<p class="speed-why">' + why + '</p></div>';
+      }).join("");
+      var gridLine = gridLive
+        ? 'Your grid as it stands on your ticks: <strong>' + fmt(pp.demand) + ' drawn of ' + fmt(pp.supply) + ' supplied (' + pp.loadPct + '% loaded)</strong> — ' + powerHeadroomBand(pp.loadPct) + '. Every facility on it shares that one speed.'
+        : (allOff
+          ? 'No grid stands on your ticks — you unchecked every suggested copy — so every card races common mode against <strong>the suggested grid\'s</strong> speed instead.'
+          : (hyp
+            ? 'No grid stands for this plan — the planner\'s best attempt nets ' + hyp.net + ' Aniimo — so every card races common mode against <strong>that grid\'s</strong> speed, shown as “if a grid stood anyway”.'
+            : noGridWhy));
+      var tallyLine = (tally.e + tally.c + tally.tie) > 0
+        ? '<p style="margin-top:8px"><strong>Across this plan\'s facilities:</strong> E-Mode is faster on <strong>' + tally.e + '</strong> · common mode is faster on <strong>' + tally.c + '</strong> · tied on <strong>' + tally.tie + '</strong>. Faster and better deal are counted separately — a facility can win one and lose the other, and its card says which.</p>'
+        : '';
+      el.innerHTML = '<div class="card"><h3>🏁 Speed check — Common vs E-Mode, facility by facility</h3>' +
+        '<p style="margin-top:8px;font-weight:600">Every processing facility this plan runs, raced both ways with <strong>your own Aniimo</strong>: common mode is staffed by the best Aniimo you own for each facility\'s job, E-Mode runs on your grid. It rebuilds with your E-Mode ticks, your Step 1 setup and your plan, exactly like the call above.</p>' +
+        '<p style="margin-top:8px">' + gridLine + '</p>' + tallyLine +
+        '<div class="speed-grid">' + cards + '</div>' +
+        '<p class="src" style="margin-top:12px">How to read a card: the Aniimo named is your best for that job <strong>per facility, on its own</strong> — two facilities can name the same Aniimo, and <a href="#team">Step 6</a> settles who actually gets them in this plan\'s crew. Job levels are shown because they pick the worker and set how much work one Aniimo covers: in a 🪶 Minimum crew one Aniimo covers several facilities by taking turns, so shared posts run slower than a dedicated ⭐ Best post — in words, because the checked data gives sharing no number. The only percentages counted anywhere here are the verified ones: the personality match\'s +20% in common mode, and the grid\'s spare-power bonus up to 120% in E-Mode. Mines, Wells, Aniipod Makers, Dance Pad Polishers, gather posts and climate units never switch, so they get no card — the call above says why each keeps its Aniimo.</p></div>';
+    }
     /* The full panel in the Power & E-Mode section, plus the swap note
        inside the Team Helper: both read the one decision above. */
     function renderPowerPanel(){
+      try { renderSpeedPanel(); } catch(e){}
+      var panel = document.getElementById("powerPanel");
       var panel = document.getElementById("powerPanel");
       var teamNote = document.getElementById("teamPowerNote");
       if(!panel && !teamNote) return;
