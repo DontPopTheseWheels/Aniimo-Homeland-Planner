@@ -705,6 +705,10 @@
             <label class="hide-toggle" for="noEventSeedsToggle"><input type="checkbox" id="noEventSeedsToggle" /> ❄️ I can't buy event seeds right now</label>
             <span class="hide-hint">On: the planner plants no event crops (Frostpine / Baby Ginger) and suggests no event recipes anywhere — not from your goals, not from the money fill, not in Standing Orders — and the Seeds to have ready list leaves event seeds out. Recipes you put in your own basket still plan ahead, and Plan Check names the event crops they would need. Never saved: every visit starts with it off.</span>
           </div>
+          <div class="hide-row" style="margin:0 0 14px">
+            <label class="hide-toggle" for="evOnlyAllCropsToggle"><input type="checkbox" id="evOnlyAllCropsToggle" /> ❄️ Only recipes that use all event crops</label>
+            <span class="hide-hint">On: the Event Recipes goal builds only the event recipes whose whole chain — dyes, bases and all — uses every event crop at once (today: both Frostpine and Baby Ginger). Single-crop event recipes are left out and named in the Goals readout. Everything else is untouched: non-event recipes plan as normal, and recipes you put in your own basket or pinned are never filtered out. Never saved: every visit starts with it off.</span>
+          </div>
           <div id="goalsPanel" hidden>
           <h3>🎯 Rank your goals</h3>
           <p class="sec-sub" style="margin-bottom:0">Every goal starts off — nothing is saved or pre-picked. Turn on the goals you want and rank them with the ↑ ↓ arrows. Goal 1 fills first, then the next with what is left; leftovers go to Home Coins — except the plots you freed by lowering crop numbers in What you're growing: those stay empty, and what would have filled them stands as a suggestion on the crop's panel instead. All off is allowed. Every toggle or arrow rebuilds the plan on the spot.<br /><strong>Mix and match:</strong> <strong>❄️ Event Recipes</strong> builds the current event's recipe set like a basket, <strong>🌱 Max Event Crops</strong> plants the event crops at maximum, and <strong>🚐 Next Level</strong> collects the upgrade resources for your next RV level — switch any combination on and stack them in your order. Your hand picks always claim first, then your goals in your stacked order, then the money fill; no goal ever removes a hand pick. The plan's <strong>🎯 Goals in this plan</strong> readout shows what each one added, what it left out, and why.</p>
@@ -1087,6 +1091,7 @@
           <li><strong>Speed guidance lines — on the 🏁 Speed check (Dec 27, 2026):</strong> every Speed check card now also carries one plain 🏎️ guidance line — Common Mode when it is faster (naming the card's best Aniimo to staff there), E-Mode when it is faster, a tie line, or the no-nobody-to-run-it line when no eligible Aniimo holds the job. The guidance <strong>reuses the panel's existing verified speed model exactly</strong>: Common Mode 100%, or 120% with the verified personality match; E-Mode at the grid's speed bands (up to 120% with spare power, towards 120%, plain 100% near the cap) from the same power decision the ⚡ Power boxes use. <strong>No per-ability-level speed percentages are invented</strong> — the planner's checked data deliberately carries no per-level rate, and the 15 × facility level figure in the power code is E-Mode power draw per copy, never speed. A leveling note stands in the panel with the numbers: E-Mode runs on a timer, no Aniimo works the post, so nobody gains anything toward leveling from it — where leveling is a goal, Common Mode is the pick even where E-Mode wins on speed, and every E-Mode-faster card's guidance line carries a short trains-nobody clause saying so.</li>
           <li><strong>Hauling shortfall from locking (Dec 27, 2026, player's ask):</strong> the crew's hauling row now also recomputes the cover from only the Aniimo <strong>not</strong> marked to Secure — off the same lock map the conflict lines read, so the two can never disagree. When the unlocked cover falls short of the plan's hauling need, the row says so in bold: the cover it falls to, how many more haulers to add, and the best Aniimo to add — eligible, holding Hauling, not already on a post in the plan and not marked to Secure, ranked exactly as dedicated haulers are picked, best first, one per line, enough of them to close the gap when that many are free (and when none are free, or the free ones still leave some uncovered, the row says that instead). When the unlocked cover still meets the need, nothing is added. Like the conflict lines, the notice is surfaced only: no picking, ranking, cover total or count changes.</li>
           <li><strong>Event Recipes: both-crop recipes first (Dec 27, 2026, player's ask):</strong> her words: she prefers the event recipes that use both crops at the same time, so they deplete at the same speed. The Event Recipes goal now ranks a recipe whose whole chain — dyes, bases and all — drinks <strong>both</strong> event crops ahead of every single-crop recipe (today: Pine Needle Ginger Candy, Pine Needle Ginger Tea and Pine Needle Wreath drink Frostpine Needles and Baby Ginger directly; the Gingerbread Man Stocking drinks both through the two dyes; the Pine Needle Gingerbread House through the Gingerbread Base and the needles), read off the planner's own chain expansion one batch at a time — never a hand-kept list, so the ranking re-aims itself when the event set changes. Inside each group the set's Joy Points order stands. The goal's leftover-copy fill no longer piles every spare copy onto the facility's highest-Joy recipe: it keeps a running tally of the plan's whole event-crop draw — her basket's chains and the goals ranked above included — and hands each spare copy, one at a time, to the recipe whose next batch leaves the two crops closest to level, both-crop recipes and Joy Points breaking ties. Only the goal's own picks move: her basket, her pins and her hand-set numbers are untouched, and Max Event Crops still plants spare fields in the proportions the plan's event recipes drink, so the balanced draw carries into the planting on its own. The Goals readout carries the line: "Event recipes: both-crop recipes first, so Frostpine and Baby Ginger run down together."</li>
+          <li><strong>Event Recipes: only recipes that use all event crops — an opt-in switch (Dec 27, 2026, player's ask):</strong> she asked whether she could tell the planner to make <em>only</em> the event recipes that use both event crops, while it still suggests and adds whatever non-event recipes it wants — and left the design to the planner: an opt-in switch, default off, beside the seed pause above the goal list, rather than a change to the preference itself, because she can always change what a facility is set to make. The switch is session-only and never saved, like the seed pause: every visit starts with it off. While it is on, the Event Recipes goal's own picks narrow to the recipes whose whole chain — read off the same <strong>evBatchDraw</strong> chain expansion the both-crop preference uses — drinks <strong>every</strong> event-tagged crop (today the five: Pine Needle Ginger Candy, Pine Needle Ginger Tea, Pine Needle Wreath, Pine Needle Gingerbread House, Gingerbread Man Stocking); the balanced leftover-copy fill then runs among those qualifying recipes alone. A single-crop event recipe the switch leaves out is named in the goal's left-out list with the switch as its reason — never silently skipped. The filter reaches only the goal's own picks: her basket picks, her absolute pins, her saved data and her hand-set numbers are never filtered out, even when a basket pick is itself a single-crop event recipe, and non-event recipes and the other goals are untouched. With the switch off, behaviour is exactly the both-crop preference build: both-crop recipes first, the balanced fill, and the settled-stack picks unchanged.</li>
           <li><strong>E-Mode per-copy checklist — the toggle is gone (player's ask, Nov 29, 2026):</strong> when the planner's call suggests E-Mode, every suggested facility copy is listed once per copy in Power &amp; E-Mode (2 suggested Bouncy Brew Kegs = 2 lines), starting checked; unchecking a copy puts just that copy back in common mode — Aniimo-staffed, its draw off the grid — and the whole planner (power line in both plans, crew, Step 5 blocks and layout, Suggested Layout clustering and its power line, the drawn E-Mode picture) follows the checked set through one effective call. The Crackle Generator and Power Pole numbers are then suggested from the checked copies alone: fewest generators whose supply covers the checked demand (with the count that would hold the full 120% speed named when it is higher), and poles only when the checked set spreads past one cluster. Unchecking every copy suggests no generators and no poles at all.</li>
           <li><strong>Family gates are hard requirements (deep-dive audit, Nov 7, 2026):</strong> Sea Salt and Quick Sea Salt need the Susuta family; Pearl and Quick Pearl need Shelly; Aromathyst and Quick Aromathyst need Dewy; Wool and Quick Wool need Nimbi; Petals needs Iris; Star needs Celestis; Scales and Quick Scales need Flutternym. Sweet Cone needs Sugar and Gold-Speck Cap needs Coinwisp, each labelled <span class="verdict v-mix">single-source</span> wherever shown. The recipe picker shows each gated recipe's family need, the Team Helper's crew slot for a gated recipe reads as a family-only requirement (for example "Leisure worker, Susuta family ONLY"), and copied plan text lists the family requirement lines. Jello, Premium Jello, Dye and Dried Flowers eat Petals, which only the Iris family makes; Woolen Yarn eats Wool, which only the Nimbi family makes: when a plan includes one of these and the input is not also being made in the plan, the plan warns that it depends on that family's production. No unlock RV is stated for Quick Pearl: that figure is unresolved.</li>
           <li><strong>Climate and light gates on recipes (audit, Nov 7, 2026):</strong> Scales and Quick Scales are hard-gated on Light: the plan must include a Sunlamp covering the Floral Windmill in Step 5 · Add & Adjust, and the plan warns if it is missing. Pearl and Quick Pearl want Warmth +1: without Heat Furnace coverage of the Sandcastle they run at 80%, and the adjusted per-hour figure is shown, labelled. Star wants Cool -1: 80% without Cooling Unit coverage. Sweet Cone wants Cold -2: 50% without. Gold-Speck Cap wants Warmth +1: 80% without.</li>
@@ -2351,6 +2356,17 @@
        crops they would need while the pause is on. */
     var noEventSeeds = false;
     function noEventSeedsOn(){ return !!noEventSeeds; }
+    /* The Event Recipes "only recipes that use all event crops"
+       switch (player's ask, Dec 27, 2026): session-only like the
+       seed pause beside it — starts OFF on every load, is never
+       saved, and is signed into both plan signatures, so flipping
+       it rebuilds every dependent surface on the spot. While it
+       is on, the Event Recipes goal's own picks narrow to the
+       recipes whose whole chain drinks every event crop; her
+       basket picks, her pins and her hand-set numbers are never
+       filtered by it. */
+    var evOnlyAllCrops = false;
+    function evOnlyAllCropsOn(){ return !!evOnlyAllCrops; }
     /* The base crop a Quick entry is the formula planting of, or
        null when the name is not a Quick entry with a live base. */
     function quickBaseFor(name){
@@ -5914,7 +5930,7 @@
        the other mode. */
     function planCheckSig(){
       try {
-        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {}), (typeof facExtra !== "undefined" ? facExtra : {}), (typeof mineExtra !== "undefined" ? mineExtra : {}), (typeof climRemoved !== "undefined" ? climRemoved : {}), (typeof standingOn !== "undefined" ? !!standingOn : false), (typeof noEventSeeds !== "undefined" ? !!noEventSeeds : false)]) + "|pins:" + JSON.stringify(typeof growPins !== "undefined" ? growPins : {});
+        return bpInputSignature() + "|" + JSON.stringify([facPick, gatherPick, extraPick, minePick, facSplit, alwaysPins, crewGate, teamMode, (typeof emodeOff !== "undefined" ? emodeOff : {}), (typeof facExtra !== "undefined" ? facExtra : {}), (typeof mineExtra !== "undefined" ? mineExtra : {}), (typeof climRemoved !== "undefined" ? climRemoved : {}), (typeof standingOn !== "undefined" ? !!standingOn : false), (typeof noEventSeeds !== "undefined" ? !!noEventSeeds : false), (typeof evOnlyAllCrops !== "undefined" ? !!evOnlyAllCrops : false)]) + "|pins:" + JSON.stringify(typeof growPins !== "undefined" ? growPins : {});
         /* Her pins are signed HERE, not in bpInputSignature: the
            strategy plan must NOT rebuild when she sets a number
            (its re-derivation is what used to move her numbers),
@@ -14728,7 +14744,7 @@
          the Starfrost Ode set), and Next Level reads the RV
          ladder row for her next level, so all three re-aim
          themselves when the data moves on. */
-      { id:"eventrecipes", name:"Event Recipes", desc:"Builds the event set like a basket: every recipe carrying the current event tag in the data that your gates allow — today the Starfrost Ode set — chains and all. Both-crop recipes come first, so Frostpine and Baby Ginger run down together. Locked event recipes are named in Plan Check with the exact gate that blocks them" },
+      { id:"eventrecipes", name:"Event Recipes", desc:"Builds the event set like a basket: every recipe carrying the current event tag in the data that your gates allow — today the Starfrost Ode set — chains and all. Both-crop recipes come first, so Frostpine and Baby Ginger run down together. Locked event recipes are named in Plan Check with the exact gate that blocks them. The 'Only recipes that use all event crops' switch above this list can narrow the goal to just the all-crop recipes" },
       { id:"joy", name:"Joy Points", desc:"❄️ Starfrost Ode (Dec 10 to Jan 20): the event recipes earn Joy Points. Facilities fill with the event recipes worth the most Joy Points each — Pine Needle Ginger Candy, Pine Needle Ginger Tea and Pine Needle Wreath at +20 first — and spare plots on each event crop's own land grow the event crops, worth +1 each raw. Values from your screenshots, Dec 10, 2026" },
       { id:"maxcrops", name:"Max Event Crops", desc:"Plants the event-tagged crops at maximum: spare fields fill with them in the proportions the plan's event recipes drink (feeding those recipes first when Event Recipes is also on), the rest for stockpile value. Plan Check names the seed spend in Frostbell Fruit before you commit" },
       { id:"nextlevel", name:"Next Level", desc:"Collects the upgrade resources for your next RV level: the full bill from the RV ladder — its component items and the coin price. The chains that make the components run as this goal's picks; a gate-blocked component is named in Plan Check with its gate, never silently skipped. The coin part is a target the money fill works toward — the planner does not know your coin balance" },
@@ -14813,6 +14829,7 @@
           s: strategy || "", lv: !!levelingOn,
           go: bpGoalOrder.join(","), on: bpGoalOrder.map(function(g){ return bpGoalOn[g] ? 1 : 0; }).join(""),
           nes: (typeof noEventSeeds !== "undefined" && noEventSeeds) ? 1 : 0,
+          eoc: (typeof evOnlyAllCrops !== "undefined" && evOnlyAllCrops) ? 1 : 0,
           rv: userRV || 0,
           fc: Object.keys(FAC_RV).map(function(f){ return [f, facCount(f), facLevel(f)]; }),
           cc: Object.keys(CLIM_COUNT).map(function(b){ return [b, facCount(b)]; }),
@@ -15242,19 +15259,48 @@
           }
           cands.push(n);
         });
-        rep.candidates = cands.slice();
         if(!cands.length){
+          rep.candidates = [];
           rep.notes.push("No event-tagged recipe can be made at your setup yet — every locked one is named in Plan Check with the gate that blocks it.");
           goalNotes.push("Event Recipes is on, but no event-tagged recipe can be made at your setup yet: each locked event recipe is named in Plan Check with the exact gate that blocks it.");
           return;
         }
+        var draws = {};
+        cands.forEach(function(n){ draws[n] = evBatchDraw(n); });
+        /* The "only recipes that use all event crops" switch
+           (player's ask, Dec 27, 2026): while it is on, this
+           goal's own picks narrow to the recipes whose whole
+           chain — dyes, bases and all, the same evBatchDraw the
+           both-crop preference reads — drinks EVERY event crop.
+           A recipe it leaves out is named in leftOut with the
+           switch as its reason, never silently skipped, exactly
+           like a gate-locked recipe above. Only this goal's
+           picks are filtered: a single-crop event recipe that
+           stands in the plan from her basket's chains or a goal
+           ranked above stays exactly as it stands, and her pins
+           and hand-set numbers are never touched. */
+        if(evOnlyAllCropsOn()){
+          var evCropCount = eventTaggedCrops().length;
+          var keptCands = [];
+          cands.forEach(function(n){
+            if(evCropCount > 0 && Object.keys(draws[n]).length >= evCropCount) keptCands.push(n);
+            else rep.leftOut.push(n + " — left out by your 'only recipes that use all event crops' switch: its chain does not use every event crop, so the Event Recipes goal skips it while the switch is on");
+          });
+          if(keptCands.length && keptCands.length < cands.length) rep.notes.push("Your 'only recipes that use all event crops' switch is on: this goal builds only the recipes whose whole chain uses every event crop — " + keptCands.join(", ") + " — and leaves the single-crop event recipes out, each one named below. Your own basket picks and pins are never filtered by the switch.");
+          cands = keptCands;
+          if(!cands.length){
+            rep.candidates = [];
+            rep.notes.push("Your 'only recipes that use all event crops' switch is on, and no event recipe that can be made at your setup uses every event crop — so this goal adds nothing while the switch is on. The recipes it leaves out are named below.");
+            goalNotes.push("Event Recipes is on with your 'only recipes that use all event crops' switch on, but no makeable event recipe uses every event crop, so the goal adds nothing; the recipes it leaves out are named in the Goals readout.");
+            return;
+          }
+        }
+        rep.candidates = cands.slice();
         /* Both-crop recipes first (the preference above): a
            recipe whose chain drinks both event crops outranks
            every single-crop recipe, whatever its Joy Points;
            inside each group the set's own order stands — most
            Joy Points first, then the name. */
-        var draws = {};
-        cands.forEach(function(n){ draws[n] = evBatchDraw(n); });
         var bothRank = function(n){ return Object.keys(draws[n]).length >= 2 ? 0 : 1; };
         cands.sort(function(a, b){
           var d = bothRank(a) - bothRank(b);
@@ -19457,6 +19503,8 @@
         try { syncStandingBanners(); } catch(e){}
         noEventSeeds = false;
         var nesTgl = document.getElementById("noEventSeedsToggle"); if(nesTgl) nesTgl.checked = false;
+        evOnlyAllCrops = false;
+        var eocTgl = document.getElementById("evOnlyAllCropsToggle"); if(eocTgl) eocTgl.checked = false;
         layoutPicks = {}; layoutAutoAdj = {}; layoutBpAdj = {};
         growPins = {};
         pickHoldback = { Farmland:0, Woodland:0 }; prevPickSums = null;
@@ -20300,6 +20348,20 @@
       refreshStandingSurfaces();
       if(typeof renderAway === "function"){ try { renderAway(); } catch(e){} }
       toast(noEventSeeds ? "❄️ Seed pause on — no event crops planted, no event recipes suggested, and event seeds leave the seed list." : "Seed pause off — event crops and event recipes are back in the plan, exactly as before.");
+    });
+    /* The "only recipes that use all event crops" toggle
+       (Dec 27, 2026): session-only, starts OFF on every load and
+       is never saved, exactly like the seed pause above. It is
+       signed into both plan signatures, so flipping it rebuilds
+       the strategy plan, Plan Check, Step 5, the layouts and
+       Standing Orders on the spot. */
+    var evOnlyAllCropsToggleEl = document.getElementById("evOnlyAllCropsToggle");
+    if(evOnlyAllCropsToggleEl) evOnlyAllCropsToggleEl.addEventListener("change", function(){
+      evOnlyAllCrops = !!evOnlyAllCropsToggleEl.checked;
+      standingCache = { sig:null, data:null };
+      planCheckCache = { sig:null, issues:null, has:false };
+      refreshStandingSurfaces();
+      toast(evOnlyAllCrops ? "❄️ Only all-crop recipes on — the Event Recipes goal builds just the recipes that use every event crop; your basket and pins are never filtered." : "All-crop switch off — the Event Recipes goal builds the whole event set again, exactly as before.");
     });
 
       renderGoals();
