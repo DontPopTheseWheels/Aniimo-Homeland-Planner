@@ -65,6 +65,7 @@
       .v-mix{background:var(--warn-bg);color:var(--warn)}
       .v-lock{background:var(--bad-bg);color:var(--bad)}
       .always-badge{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:800;font-family:"Baloo 2",sans-serif;vertical-align:middle;white-space:nowrap}
+      .secure-conflict{font-weight:700;font-size:.92rem;margin-top:6px}
       /* controls */
       .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
       .field{display:flex;flex-direction:column;gap:5px}
@@ -497,6 +498,7 @@
           <div class="fac-grid" id="facGrid"></div>
           <p class="src" style="margin-top:8px">⛏️ The Mine count and level here are just how many Mines you own and how deep they go — what each Mine digs is <strong>not</strong> picked here. That comes later, on the Mine block in Facilities out in Step 5 · Add &amp; Adjust, after your strategy, because your strategy can claim Mines of its own.</p>
           <p class="src" id="powerFillLine" style="margin-top:8px" aria-live="polite"></p>
+          <p class="src" style="margin-top:8px"><strong>🔒 Secure — how a recommended worker stays put:</strong> since Season 2 you can lock an Aniimo to a facility in game: open the facility's Aniimo list, pick the Aniimo, and press <strong>Secure</strong> (bottom right; Square on PlayStation) — press it again to unlock. One catch, from the player's own game (Dec 27, 2026): you can only Secure while the facility is actively making something — if it has no supplies and nothing is running, the lock will not set, so start a craft first. Without it, the game can pull a strong worker off to another job, so this planner marks the picks to Secure with <strong>🔒 Secure in game</strong>. Changing a facility's recipe drops its lock, so re-Secure after every recipe change. A locked Aniimo does that facility's job only: hauling is a separate job, so a locked Aniimo doesn't haul — not even its own facility's output. <strong>Crackle Power Pole</strong> and <strong>Hatchinator</strong> can't be locked, and their rows say so instead.</p>
           <p class="src" style="margin-top:8px">🗄️ <strong>Storage Units take no worker.</strong> They are passive: no crew slot, no crew count, and no worker-based power. They never appear in your crew. Size 2 × 2.</p>
           <h4 style="margin-top:20px">🌡️ Your climate buildings</h4>
           <p class="src" style="margin-top:4px">Counts fill from your RV too, or type your own. Source: Aniiland roadmap ladder (RV 7 unlock also backed by GameWith); the steps rest on Aniiland alone, so each count carries the single-source flag.<br />The layout puts out only the buildings the plan needs — never more than these counts.</p>
@@ -993,6 +995,8 @@
           <li><strong>Power headroom (caps and copies fixed Nov 7, 2026):</strong> power unlocks at <strong>RV 12</strong> (Power Module Lv 1; <a href="https://aniimotools.dev/systems/homeland/rv-levels/">AniimoTools, RV Levels</a> and <a href="https://aniiland.wintira.win/guides/rv-level-roadmap">Aniiland's RV roadmap</a> agree), and generator levels follow the module: Lv 1 at RV 12, Lv 2 at RV 14, Lv 3 at RV 16, Lv 4 at RV 18, Lv 5 at RV 20. Draw (<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3806795108">Steam Community RV/Homeland Guide</a>): a building on E-mode costs <strong>15 × its level</strong>; Mine, Well, Aniipod Maker and Dance Pad Polisher cost <strong>30 × level</strong>. Plan outputs count the buildings each plan runs, at the levels entered in Step 1; Farmland and Woodland plots draw nothing. Supply per Crackle Generator by its level: <strong>Lv 1 = 600, Lv 2 = 800, Lv 3 = 1000, Lv 4 = 1200, Lv 5 = 1500</strong> (AniimoTools' generator page and the game-data extraction agree). Generator copies: <strong>1 before RV 15, 2 from RV 15, 3 from RV 18</strong>. Fill from RV level uses the right copy count for the picked RV. Spare power raises grid speed up to <strong>120%</strong>; over the total supply, everything on the grid slows below 100%. Power zone sizes stay as measured: Crackle Generator covers 11 × 11, Power Pole covers 7 × 7 (the older 22 × 22 / 14 × 14 figures were the same zones counted in half-square cells).</li>
           <li><strong>Power &amp; E-Mode — the planner decides (player's ask, Nov 27, 2026):</strong> what the pieces do is from the game's own help texts via aniimo.guide, cross-checked with the extracted game data (the lookup the player was shown the same day): the Crackle Generator makes the grid's supply but needs <strong>one Lightning Aniimo working it</strong>, its output capped by its level; the Crackle Power Pole is a relay only — no power of its own, it stretches the grid and must overlap an already-powered area; from RV 12 a processing facility inside the grid can run in <strong>E-Mode</strong> on a timer instead of an Aniimo. The decision rules are the planner's own, stated in the Power &amp; E-Mode section and applied identically in the basket plan, the strategy plan, the Step 5 facility blocks, the Step 6 crew note, the Power panel and the Suggested Layout note: only the twelve processing facilities (Carousel Mill, Crafting Table, Woodworking Bench, Chimney Kiln, Blazing Stove, Simmering Pot, Claw Game Cooker, Jukebox Dryer, Pickling Jar, Joy Wheel Loom, Phonolfactory Table, Bouncy Brew Keg) can be switched; copies are taken cheapest-draw first under the fewest generators that hold them and never past supply; a grid is only recommended when copies switched minus generators out nets at least 2 Aniimo; Mines, Wells, Aniipod Makers and Dance Pad Polishers are never switched (30 × level — the standing player advice is never to E-Mode Mines or the Well), gather posts are never switched (their family gates need an Aniimo standing there), and climate units, fields and passive pieces are never switched. Poles follow the cluster rule: switched-on machines sit inside their generator's 11 × 11, so a call needs no poles unless the switched-on set spans more than five facility kinds, and then only ⌈(kinds − 5) / 3⌉, at most 6 — a placement heuristic of the planner's, flagged as such, never the Step 1 count. The generator count and level the call may use are the Step 1 boxes (what she has — the level entered in the Lv box beside the Generator count since Nov 28, 2026, filled to the RV ladder's cap and flagged when typed above it); generators and poles beyond the call stay in storage. Since Nov 29, 2026 the ON/OFF reading below is historical: the toggle was replaced the same day by the per-copy checklist in the next entry, and the crew now follows her checked copies through the effective call. (Player's catch, Nov 29, 2026 — the crew kept staffing switched machines like the Carousel Mill and Simmering Pot while they sat in the generator area — is what first made the crew follow the call at all:) the crew itself follows the call: every facility the call switches in full loses its Aniimo post in every crew mode and stands in the Put out list as a ⚡ E-Mode row at 0 heads, one Lightning Aniimo per generator the call puts out stands in the list instead (locked to its post, never hauling), and the crew totals, the Home &amp; Bud Tickets split and the Plan Check all read from those same picks — the Step 6 note then just states the net change and the Bud Tickets those Aniimo earn at home at the verified Step 7 rates. The old all-on power line — every building counted as if on E-Mode, warning of a slowdown nobody chose — is retired; the all-on draw survives only as the contrast figure inside each call. No exact speed percentage is computed from headroom: the game states only that spare power speeds the grid up to 120% at most, so the call names headroom bands in words and invents no formula.</li>
           <li><strong>E-Mode per-copy checklist — the toggle is gone (player's ask, Nov 29, 2026):</strong> when the planner's call suggests E-Mode, every suggested facility copy is listed once per copy in Power &amp; E-Mode (2 suggested Bouncy Brew Kegs = 2 lines), starting checked; unchecking a copy puts just that copy back in common mode — Aniimo-staffed, its draw off the grid — and the whole planner (power line in both plans, crew, Step 5 blocks and layout, Suggested Layout clustering and its power line, the drawn E-Mode picture) follows the checked set through one effective call. The Crackle Generator and Power Pole numbers are then suggested from the checked copies alone: fewest generators whose supply covers the checked demand (with the count that would hold the full 120% speed named when it is higher), and poles only when the checked set spreads past one cluster. Unchecking every copy suggests no generators and no poles at all.</li>
+            <li><strong>Facility lock (Secure) markers (Dec 27, 2026):</strong> game facts from aniimoguide.com's homeland workers page, updated Dec 20, 2026 — since Season 2 a player can lock an Aniimo to a facility in game with the Secure button (Square on PlayStation); every facility can be locked EXCEPT Crackle Power Pole and Hatchinator; changing a facility's recipe drops its lock, so re-Secure after every recipe change; a locked Aniimo does that facility's job only, and hauling is a separate job, so a locked Aniimo does not haul at all. The planner only marks and warns: staffed picks carry a "🔒 Secure in game" badge (or "Can't be locked" on the two exceptions) in the Put out list, the Step 5 facility blocks, the field layout's zone cards, the Always pins and the strategy plan's facility lines and table; facility blocks and plan lines that assign a recipe or product carry the re-Secure warning; and a note in Step 1 explains the mechanic. Nothing is picked, ranked or counted differently because of a marker.</li>
+            <li><strong>Hauling shortfall from locking (Dec 27, 2026, player's ask):</strong> the Put out list's hauling cover counts production Aniimo who haul between batches at their own posts — but an Aniimo Secured to a facility does not haul, so when the plan's covering Aniimo are the ones being locked, the cover can fall short of the need and the list would silently be short of haulers. haulingSplit now also reports how much of the cover comes from Aniimo at lockable facility posts (the planting post's cover is not a facility post and survives locking). When the cover from the Aniimo not at facility posts plus the plan's dedicated haulers no longer meets the need, a bold note under the Put out list says what the cover falls to and how many more dedicated haulers to add. It only reports: no pick, cover total, dedicated count or team size anywhere changes.</li>
           <li><strong>Active chains, basket first (player's rule, Dec 2, 2026):</strong> the plan is worked out as a whole, not section by section. Her basket's chains claim copies first — every ingredient recipe on a facility copy, every crop planted, every gathered item sourced — and only the copies and capacity left over feed the strategy plan's own suggestions. A recipe the planner itself suggests is assigned to a copy only when its FULL ingredient chain is actively being made in the same plan: an ingredient that is merely queued (no copy free to make it) does not count as being made, so the end recipe is left out of the assignments instead of sitting on a copy it cannot start from, and Plan Check names it with the exact missing link ("Caramel Nut Chips left out — no Jukebox Dryer copy free to make its Nuts"), with the same line on its facility's block in Step 5. Her basket picks and any recipe she sets by hand on a copy are never removed or overridden by this rule: they stay exactly as she put them, and when one of their chains genuinely cannot be covered — a facility she does not own, a gate she has not met, a cap reached — Plan Check names the item and the missing link rather than dropping it quietly.</li>
           <li><strong>Crackle Generator split levels (player's ask, Dec 3, 2026):</strong> her generators stand at two levels (1 × Lv 4 and 1 × Lv 3), so the Generator card in Step 1 carries the same ⇅ Split levels adding groups as the facility cards: Group 1 at the Lv box's level, Group 2 at its own, the two counts adding to the total. Every supply figure is then a sum over copies at their own levels — total supply if all were out, the power call's sizing (fewest generators whose combined supply covers the demand, strongest copies out first), the E-Mode picture's per-generator caps, and Buy Next, which lists only the lower-level group as left to upgrade. With no split set, every copy stands at the Lv box's level and the math is the single-level math it always was. Fill, Manual fill and Start fresh clear the split with the rest of Step 1.</li>
           <li><strong>Hand-added crops under Standing Orders (player's report, fixed Dec 3, 2026):</strong> with Standing Orders on, adding a crop by hand in What You're Growing used to break the layout counts — the standing split's counts reader walked the hand-added crop groups one level too deep, threw, and the whole refresh died on the spot, so the crop never got its row and its plot count could never be changed. The reader now walks the groups the way the batch counts do: a hand-added crop counts on its own panel in What You're Growing with its own − and + steppers (and a typeable count), exactly as it does with Standing Orders off, and rides along on top of the standing split in the layout.</li>
@@ -3019,6 +3023,74 @@
     }
     /* The full panel in the Power & E-Mode section, plus the swap note
        inside the Team Helper: both read the one decision above. */
+    /* ============ Facility lock (Secure) awareness (Dec 27, 2026) ============
+       Verified game facts (aniimoguide.com homeland workers page,
+       updated Dec 20, 2026): since Season 2 a player can lock an
+       Aniimo to a facility in game — open the facility's Aniimo list,
+       pick the Aniimo, press Secure (bottom right; Square on
+       PlayStation); press again to unlock. The game otherwise
+       auto-pulls strong workers to other jobs, so locking is how a
+       recommended worker stays put. Every facility can take a lock
+       EXCEPT Crackle Power Pole and Hatchinator. Changing a facility's
+       recipe drops its lock — re-Secure after every recipe change.
+       A locked Aniimo does that facility's job only: hauling is a
+       separate job, so a locked Aniimo does not haul, not even the
+       output of the facility it is locked to. These helpers only
+       MARK and WARN: no picking, ranking, cover total or count
+       anywhere reads them. */
+    var NO_LOCK = new Set(["Crackle Power Pole", "Hatchinator"]);
+    function isNoLockFacility(f){ return !!(f && NO_LOCK.has(facCanon(f))); }
+    /* The marker for one staffed facility pick, in the planner's
+       existing verdict badge style: Secure everywhere, and the
+       can't-be-locked note on the NO_LOCK pair instead — never a
+       Secure marker there. */
+    function secureBadgeHtml(f){
+      if(!f) return "";
+      if(isNoLockFacility(f)) return ' <span class="verdict v-mix">Can\'t be locked</span>';
+      return ' <span class="verdict v-ok">🔒 Secure in game</span>';
+    }
+    function secureText(f){
+      if(!f) return "";
+      return isNoLockFacility(f) ? " · Can't be locked" : " · 🔒 Secure in game";
+    }
+    /* The recipe-change warning, for facility blocks and plan lines
+       that show a recipe/product assignment. */
+    var RECIPE_LOCK_WARN = "⚠ Changing this recipe drops its lock — re-Secure after.";
+    function recipeLockWarnRowHtml(){
+      return '<div class="zb-row"><span class="zb-k">Lock</span><span>' + RECIPE_LOCK_WARN + "</span></div>";
+    }
+    function recipeLockWarnSrcHtml(){
+      return '<p class="src" style="margin-top:6px">' + RECIPE_LOCK_WARN + "</p>";
+    }
+    /* Hauling shortfall once the Secure marks are followed
+       (player's ask, Dec 27, 2026): the hauling line's cover counts
+       production Aniimo who haul between batches at their own posts,
+       but an Aniimo Secured to a facility does not haul — so
+       recompute the cover from only the Aniimo NOT at a lockable
+       facility post. haulingSplit reports that split as postPower:
+       every covering credit except the planting post's, which is
+       not a facility post (the planting Aniimo is staffed by Tuckin
+       or Leafy, and planting is not a building to lock it to), so
+       that credit survives locking. When the unlocked cover plus
+       the crew's own dedicated haulers no longer meets the need,
+       the gap is returned with how many more dedicated haulers
+       locking would take; when it still meets the need, null — no
+       notice. Surfaced only: no pick, total or count anywhere
+       changes. */
+    function secureHaulingShortfall(hs){
+      if(!hs || !(hs.need > 0) || !(hs.postPower > 0)) return null;
+      var coverIfLocked = Math.min(hs.need, Math.max(0, (hs.power || 0) - hs.postPower));
+      var dedicatedIfLocked = Math.max(0, Math.ceil(hs.need - coverIfLocked));
+      var more = dedicatedIfLocked - (hs.dedicated || 0);
+      if(!(more > 0)) return null;
+      return { coverIfLocked:coverIfLocked, dedicatedIfLocked:dedicatedIfLocked, moreHaulers:more };
+    }
+    function secureShortfallHtml(hs){
+      var sf = secureHaulingShortfall(hs);
+      if(!sf) return "";
+      return '<p class="secure-conflict">⚠ With the covering Aniimo above locked to their facilities, hauling cover falls to ' + fmtPower(sf.coverIfLocked) + ' of the ' + fmtPower(hs.need) + ' this plan needs — add ' + sf.moreHaulers + ' more hauler' + (sf.moreHaulers === 1 ? "" : "s") + ': the plan would put out ' + sf.dedicatedIfLocked + ' dedicated haulers instead of ' + (hs.dedicated || 0) + '.</p>';
+    }
+
     function renderPowerPanel(){
       var panel = document.getElementById("powerPanel");
       var teamNote = document.getElementById("teamPowerNote");
@@ -4107,7 +4179,7 @@
       section("Craft (deepest ingredients first in the app):", "craft");
       Object.keys(plan.facAssign || {}).sort().forEach(function(f){
         var a = plan.facAssign[f];
-        lines.push("- " + f + ", one type of thing at a time: " + a.perCopy.map(function(n, i){ return "Copy " + (i + 1) + ": " + n; }).join("; ") + (a.queued.length ? ". Takes turns on those copies: " + a.queued.join(", ") + " (their per-hour rates above are the shared, taking-turns rates)" : ""));
+        lines.push("- " + f + ", one type of thing at a time: " + a.perCopy.map(function(n, i){ return "Copy " + (i + 1) + ": " + n; }).join("; ") + (a.queued.length ? ". Takes turns on those copies: " + a.queued.join(", ") + " (their per-hour rates above are the shared, taking-turns rates)" : "") + secureText(f) + ". " + RECIPE_LOCK_WARN);
       });
       lines.push("");
       /* Mines wait for the strategy (player's workflow fix, Oct 29,
@@ -4917,6 +4989,13 @@
     function haulingSplit(byFac, placed, uncountedCount, planting, land, need, mode){
       var inds = productionIndividuals(byFac, placed, uncountedCount, planting, land, mode);
       var confirmed = 0, names = [], power = 0;
+      /* postPower: the part of power that comes from Aniimo at
+         lockable facility posts (Dec 27, 2026) — the cover that
+         disappears if those Aniimo are Secured to their facilities,
+         since a locked Aniimo does not haul. The planting post's
+         credit is NOT post power: planting is not a facility post,
+         so it survives locking. Read by secureHaulingShortfall. */
+      var postPower = 0;
       var singleJob = 0, singleNames = [], noHauling = 0, noHaulingNames = [], unconfirmed = 0;
       var atPost = 0, atPostNames = [];
       function addName(list, label){ if(list.indexOf(label) === -1) list.push(label); }
@@ -4940,6 +5019,7 @@
         if(speciesAlsoHauls(sp)){
           confirmed++;
           power += haulingWeight(sp);
+          postPower += haulingWeight(sp);
           addName(names, sp);
         } else if(ind.role === "planting"){
           /* The planting Aniimo adds a head of its own, so the plan
@@ -4957,6 +5037,7 @@
              cover is credited to Fenmane by name, never to Blazen. */
           confirmed++;
           power += 1.5;
+          postPower += 1.5;
           addName(names, "Fenmane (Lightning post — Lightning Lv 3 + Hauling Lv 3; Blazen, the strongest Lightning name, does not haul)");
         } else if(sp && SINGLE_JOB[sp]){
           singleJob++;
@@ -4970,7 +5051,7 @@
       });
       var covered = Math.min(need, power);
       var dedicated = Math.max(0, Math.ceil(need - covered));
-      return { covered:covered, dedicated:dedicated, confirmed:confirmed, power:power, coveringHeads:confirmed,
+      return { covered:covered, dedicated:dedicated, confirmed:confirmed, power:power, postPower:postPower, coveringHeads:confirmed,
         unconfirmed:unconfirmed, singleJob:singleJob, singleNames:singleNames,
         noHauling:noHauling, noHaulingNames:noHaulingNames,
         atPost:atPost, atPostNames:atPostNames,
@@ -4984,7 +5065,7 @@
       var h = team.hauling;
       var s = h.byMode ? h.byMode[mode === "minimum" ? "minimum" : "best"] : h;
       return { need:h.need, facilities:h.facilities, copiesOut:h.facilities, covered:s.covered, dedicated:s.dedicated,
-        confirmed:s.confirmed, coveringHeads:(s.coveringHeads !== undefined ? s.coveringHeads : s.confirmed), power:(s.power !== undefined ? s.power : s.covered),
+        confirmed:s.confirmed, coveringHeads:(s.coveringHeads !== undefined ? s.coveringHeads : s.confirmed), power:(s.power !== undefined ? s.power : s.covered), postPower:(s.postPower || 0),
         unconfirmed:s.unconfirmed, crewCounted:s.crewCounted, names:s.names || [],
         singleJob:s.singleJob || 0, singleNames:s.singleNames || [],
         noHauling:s.noHauling || 0, noHaulingNames:s.noHaulingNames || [],
@@ -6539,7 +6620,7 @@
         var c = alwaysCount(f);
         var job = alwaysJob(f);
         return '<div class="fac-item"><span><span class="nm">' + esc(f) + '</span><span class="kd">' +
-          (job ? esc(job) + " Aniimo" : "job not checked yet") + (isClimateMachine(f) ? " · any level" : "") + " · you own " + owned + (owned === 1 ? " copy" : " copies") + " (Step 1)" + facSizeNote(f) +
+          (job ? esc(job) + " Aniimo" : "job not checked yet") + (isClimateMachine(f) ? " · any level" : "") + " · you own " + owned + (owned === 1 ? " copy" : " copies") + " (Step 1)" + facSizeNote(f) + secureText(f) +
           '</span></span>' +
           '<span class="fac-ctl"><span class="src">Pinned</span> <span class="count-step">' +
           '<button type="button" class="cnt-btn" data-always-dec="' + escA(f) + '" aria-label="One fewer pinned ' + escA(f) + '"' + (c <= 0 ? " disabled" : "") + '>−</button>' +
@@ -7068,11 +7149,11 @@
       var lines = [];
       var order = ["Farmland", "Woodland"];
       order.forEach(function(f){
-        if(uncounted[f]) lines.push("<tr><td><strong>1 Aniimo</strong></td><td>" + PUTOUT_JOB_NOT_CHECKED + "</td><td>" + putOutPlainPill(f) + "</td></tr>");
+        if(uncounted[f]) lines.push("<tr><td><strong>1 Aniimo</strong></td><td>" + PUTOUT_JOB_NOT_CHECKED + "</td><td>" + putOutPlainPill(f) + secureBadgeHtml(f) + "</td></tr>");
       });
       if(includeAll){
         Object.keys(uncounted).sort().forEach(function(f){
-          if(order.indexOf(f) === -1) lines.push("<tr><td><strong>1 Aniimo</strong></td><td>" + PUTOUT_JOB_NOT_CHECKED + "</td><td>" + putOutPlainPill(f) + "</td></tr>");
+          if(order.indexOf(f) === -1) lines.push("<tr><td><strong>1 Aniimo</strong></td><td>" + PUTOUT_JOB_NOT_CHECKED + "</td><td>" + putOutPlainPill(f) + secureBadgeHtml(f) + "</td></tr>");
         });
       }
       return lines;
@@ -7102,11 +7183,11 @@
         if(p.count > 1) label += " ×" + p.count;
         if(fa.job && isClimateMachine(fa.facility)){
           var cTip = fa.job + " · any level · " + fa.facility + " · 1 Aniimo per building this plan uses (" + p.count + " needed for this plan) · the level of the Aniimo running a climate machine does not matter — any " + fa.job + " Aniimo runs it";
-          lines.push('<tr data-heads="' + p.count + '" tabindex="0" data-tip="' + escA(cTip) + '"><td>' + anyLevelMarker(fa.job, null) + "<strong>" + label + "</strong></td><td>" + PUT_ANYLEVEL_TRAIT + "</td><td>" + assignHtml({ facility:fa.facility, items:facilityPlanItems(fa.facility) }, fa.job, null) + " · any level</td></tr>");
+          lines.push('<tr data-heads="' + p.count + '" tabindex="0" data-tip="' + escA(cTip) + '"><td>' + anyLevelMarker(fa.job, null) + "<strong>" + label + "</strong></td><td>" + PUT_ANYLEVEL_TRAIT + "</td><td>" + assignHtml({ facility:fa.facility, items:facilityPlanItems(fa.facility) }, fa.job, null) + secureBadgeHtml(fa.facility) + " · any level</td></tr>");
           return;
         }
         if(!bw){
-          lines.push('<tr data-heads="' + p.count + '"><td><strong>' + label + "</strong></td><td>" + PUT_NOJOB_TRAIT + "</td><td>" + putPlainPill(fa.facility) + "</td></tr>");
+          lines.push('<tr data-heads="' + p.count + '"><td><strong>' + label + "</strong></td><td>" + PUT_NOJOB_TRAIT + "</td><td>" + putPlainPill(fa.facility) + secureBadgeHtml(fa.facility) + "</td></tr>");
           return;
         }
         var t = FAC_TRAIT[fa.facility];
@@ -7120,7 +7201,7 @@
         var famSuffix = famItems.length ? " · " + famItems.map(function(n){ return esc(n) + ": " + esc(familyOnlyText(n)); }).join(" · ") : "";
         if(famSuffix) tip += " · Family-only slots at this facility: " + famItems.map(function(n){ return n + ": " + familyOnlyText(n); }).join("; ");
         var pillBf = fa.facility === "Mine" ? { facility:"Mine", items:(function(){ var mp = currentMinePicks(); return mp.blockAssignments || mp.assignments; })() } : { facility:fa.facility, items:facilityPlanItems(fa.facility) };
-        lines.push('<tr data-heads="' + p.count + '" tabindex="0" data-tip="' + escA(tip) + '"><td>' + abilityMarker(fa.job, !!t) + "<strong>" + label + "</strong>" + putStrongest(bw) + "</td><td>" + putTraitCell(fa.facility) + "</td><td>" + assignHtml(pillBf, fa.job, bw.lvl) + "</td></tr>");
+        lines.push('<tr data-heads="' + p.count + '" tabindex="0" data-tip="' + escA(tip) + '"><td>' + abilityMarker(fa.job, !!t) + "<strong>" + label + "</strong>" + putStrongest(bw) + "</td><td>" + putTraitCell(fa.facility) + "</td><td>" + assignHtml(pillBf, fa.job, bw.lvl) + secureBadgeHtml(fa.facility) + "</td></tr>");
       });
       return lines;
     }
@@ -7181,11 +7262,11 @@
         var famSuffix = famItems.length ? " · " + famItems.map(function(n){ return esc(n) + ": " + esc(familyOnlyText(n)); }).join(" · ") : "";
         if(job && isClimateMachine(f)){
           var cTip = job + " · any level · " + f + " · Always staffed first: " + a.count + (a.count === 1 ? " pinned copy" : " pinned copies") + ", staffed whether or not a recipe uses them · the level of the Aniimo running a climate machine does not matter, any " + job + " Aniimo runs it";
-          lines.push('<tr data-heads="' + a.count + '" tabindex="0" data-tip="' + escA(cTip) + '"><td>' + anyLevelMarker(job, null) + "<strong>" + esc(job) + " Aniimo" + (a.count > 1 ? " ×" + a.count : "") + "</strong></td><td>" + PUT_ANYLEVEL_TRAIT + "</td><td>" + assignHtml({ facility:f, items:facilityPlanItems(f) }, job, null) + badge + " · any level</td></tr>");
+          lines.push('<tr data-heads="' + a.count + '" tabindex="0" data-tip="' + escA(cTip) + '"><td>' + anyLevelMarker(job, null) + "<strong>" + esc(job) + " Aniimo" + (a.count > 1 ? " ×" + a.count : "") + "</strong></td><td>" + PUT_ANYLEVEL_TRAIT + "</td><td>" + assignHtml({ facility:f, items:facilityPlanItems(f) }, job, null) + secureBadgeHtml(f) + badge + " · any level</td></tr>");
           return;
         }
         if(!job){
-          lines.push('<tr data-heads="' + a.count + '"><td><strong>Aniimo' + (a.count > 1 ? " ×" + a.count : "") + "</strong></td><td>" + PUT_NOJOB_TRAIT + "</td><td>" + putPlainPill(f) + badge + "</td></tr>");
+          lines.push('<tr data-heads="' + a.count + '"><td><strong>Aniimo' + (a.count > 1 ? " ×" + a.count : "") + "</strong></td><td>" + PUT_NOJOB_TRAIT + "</td><td>" + putPlainPill(f) + secureBadgeHtml(f) + badge + "</td></tr>");
           return;
         }
         var bw = BEST_WORKERS[job];
@@ -7196,7 +7277,7 @@
            like the placed Mine line does — plan, added and pinned
            picks alike — never just the plan's own items. */
         var pillA = f === "Mine" ? { facility:"Mine", items:(function(){ var mp = currentMinePicks(); return mp.blockAssignments || mp.assignments; })() } : { facility:f, items:facilityPlanItems(f) };
-        lines.push('<tr data-heads="' + a.count + '" tabindex="0" data-tip="' + escA(tip) + '"><td>' + abilityMarker(job, !!FAC_TRAIT[f]) + "<strong>" + esc(job) + " Aniimo" + (a.count > 1 ? " ×" + a.count : "") + "</strong>" + putStrongest(bw) + "</td><td>" + putTraitCell(f) + "</td><td>" + assignHtml(pillA, job, bw.lvl) + badge + "</td></tr>");
+        lines.push('<tr data-heads="' + a.count + '" tabindex="0" data-tip="' + escA(tip) + '"><td>' + abilityMarker(job, !!FAC_TRAIT[f]) + "<strong>" + esc(job) + " Aniimo" + (a.count > 1 ? " ×" + a.count : "") + "</strong>" + putStrongest(bw) + "</td><td>" + putTraitCell(f) + "</td><td>" + assignHtml(pillA, job, bw.lvl) + secureBadgeHtml(f) + badge + "</td></tr>");
       });
       return lines;
     }
@@ -7255,7 +7336,7 @@
             (covers ? " · This Aniimo also does the planting: Grass Lv." + BEST_WORKERS.Grass.lvl : "") +
             (famItemsBf.length ? " · Family-only slots: " + famItemsBf.map(function(n){ return n + ": " + familyOnlyText(n); }).join("; ") : "");
           var marks = (covers ? abilityMarker("Grass", false) : "") + abilityMarker(bf.job, !!FAC_TRAIT[bf.facility]);
-          return '<tr tabindex="0" data-tip="' + escA(tip) + '"><td>' + marks + "<strong>" + (covers ? "Grass + " + esc(bf.job) : esc(bf.job)) + " Aniimo</strong>" + putStrongest(bw) + "</td><td>" + putTraitCell(bf.facility) + "</td><td>" + assignHtml(bf, bf.job, bw.lvl) +
+          return '<tr tabindex="0" data-tip="' + escA(tip) + '"><td>' + marks + "<strong>" + (covers ? "Grass + " + esc(bf.job) : esc(bf.job)) + " Aniimo</strong>" + putStrongest(bw) + "</td><td>" + putTraitCell(bf.facility) + "</td><td>" + assignHtml(bf, bf.job, bw.lvl) + secureBadgeHtml(bf.facility) +
             (covers ? " · also does the planting" : "") + "</td></tr>";
         }
         /* Individuals, not job slots: facilities whose jobs one
@@ -7281,7 +7362,7 @@
               var pairTip = "Strongest known: " + sp + " · " + present.map(function(bf){ return tipText(bf.job, BEST_WORKERS[bf.job].lvl, bf.facility, bf.items); }).join(" · ");
               var pairMarks = present.map(function(bf){ return abilityMarker(bf.job, !!FAC_TRAIT[bf.facility]); }).join("");
               lines.push('<tr tabindex="0" data-tip="' + escA(pairTip) + '"><td>' + pairMarks + "<strong>" + esc(present.map(function(f){ return f.job; }).join(" + ")) + " Aniimo</strong>" + '<br /><span class="src">strongest known: ' + esc(sp) + "</span></td><td>" + PUT_SHARED_TRAIT + "</td><td>" +
-                present.map(function(bf){ return assignHtml(bf, bf.job, BEST_WORKERS[bf.job].lvl); }).join("") +
+                present.map(function(bf){ return assignHtml(bf, bf.job, BEST_WORKERS[bf.job].lvl) + secureBadgeHtml(bf.facility); }).join("") +
                 " · One Aniimo covers both jobs, counted once</td></tr>");
             } else {
               lines.push(dedicatedLine(present[0]));
@@ -7342,7 +7423,7 @@
             var label = (covers ? "Grass + " : "") + gJobs.join(" + ") + " Aniimo";
             var gTrait = g.length > 1 ? PUT_SHARED_TRAIT : putTraitCell(g[0].facility);
             lines.push('<tr tabindex="0" data-tip="' + escA(tip) + '"><td>' + marks + "<strong>" + esc(label) + "</strong>" + '<br /><span class="src">strongest known: ' + esc(r.worker) + "</span></td><td>" + gTrait + "</td><td>" +
-              g.map(function(bf){ return assignHtml(bf, bf.job, BEST_WORKERS[bf.job].lvl); }).join("") +
+              g.map(function(bf){ return assignHtml(bf, bf.job, BEST_WORKERS[bf.job].lvl) + secureBadgeHtml(bf.facility); }).join("") +
               (g.length > 1 ? (gJobs.length > 1 ? " · One Aniimo covers both jobs, counted once" : " · shared across " + g.length + " facilities") : "") +
               (covers ? " · also does the planting" : "") + "</td></tr>");
           });
@@ -7360,7 +7441,7 @@
             ? "strongest known: " + esc(r.worker) + " (" + r.jobs.map(function(j){ return j + " Lv." + BEST_WORKERS[j].lvl; }).join(", ") + ") · shared across " + facsSorted.length + (facsSorted.length === 1 ? " facility" : " facilities")
             : "strongest known: " + esc(r.worker) + " Lv." + BEST_WORKERS[r.jobs[0]].lvl + " · shared across " + facsSorted.length + (facsSorted.length === 1 ? " facility" : " facilities"));
           lines.push('<tr tabindex="0" data-tip="' + escA(tip) + '"><td>' + minMarks + "<strong>" + esc(r.jobs.join(" + ")) + " Aniimo</strong>" + (r.count > 1 ? " ×" + r.count : "") + '<br /><span class="src">' + minSub + "</span></td><td>" + (r.stay ? putTraitCell(facsSorted[0].facility) : PUT_SHARED_TRAIT) + "</td><td>" +
-            facsSorted.map(function(bf){ return assignHtml(bf, bf.job, null); }).join("") +
+            facsSorted.map(function(bf){ return assignHtml(bf, bf.job, null) + secureBadgeHtml(bf.facility); }).join("") +
             (r.stay ? " · stay-there post: this Aniimo covers this post only" : "") +
             (r.planting ? " · also does the planting" : "") + "</td></tr>");
         });
@@ -7414,6 +7495,7 @@
         var genTip = "Lightning Lv." + genW.lvl + " · strongest known: " + genW.name + " Lv." + genW.lvl + " · Crackle Generator · 1 Lightning Aniimo per generator the power call puts out (" + team.generators + " for this plan), sized to the copies you left checked in ⚡ Power & E-Mode · a generator Aniimo stays at its post and never hauls — use a strong Lightning Aniimo so each generator runs at its full cap";
         lines.push('<tr data-heads="' + team.generators + '" tabindex="0" data-tip="' + escA(genTip) + '"><td>' + abilityMarker("Lightning", false) + "<strong>Lightning Aniimo" + (team.generators > 1 ? " ×" + team.generators : "") + "</strong>" + putStrongest(genW) + '</td><td>' + PUT_NOMATCH_TRAIT + '</td><td>' + putPlainPill("Crackle Generator") + " · " + team.generators + (team.generators === 1 ? " generator" : " generators") + " on the grid — 1 Lightning Aniimo each, from ⚡ Power & E-Mode</td></tr>");
       }
+      var haulingLockHtml = "";
       if(team.hauling && team.hauling.need > 0){
         var hw = BEST_WORKERS.Hauling;
         var hs2 = haulingFor(team, mode);
@@ -7424,6 +7506,10 @@
         var hRest = haulingRestText(hs2);
         var hTip = "Hauling Lv." + hw.lvl + " · strongest known: " + hw.name + " Lv." + hw.lvl + " · Hauling · needs " + hs2.need + " hauling power for " + hs2.facilities + " buildings out (2 + 1 per 10 copies out, cap 8 — your stand-in rule, not game-verified data). Coverage is weighted by Hauling level: Lv 4 counts 2, Lv 3 counts 1.5, Lv 1–2 count 1. Workers who finish making something can carry it to storage if they have Hauling too: covers " + fmtPower(hs2.covered) + " of it — this crew (confirmed Hauling too, counted once, weighted by Hauling level" + (hs2.names.length ? ": " + hs2.names.join(", ") : "") + "), " + hs2.dedicated + " dedicated hauler" + (hs2.dedicated === 1 ? "" : "s") + " added to the total — each dedicated hauler adds 1 power, so every fraction rounds up in your favour. Utility posts and stay-there posts never count as Hauling cover — Generator, Cooling Unit, Heat Furnace and Sunlamp Aniimo stay at their posts, and so do Aniimo placed at Mines, Wells and the gather posts." + (hRest ? " The rest of this crew: " + hRest : "");
         lines.push('<tr data-heads="' + hs2.dedicated + '" tabindex="0" data-tip="' + escA(hTip) + '"><td>' + abilityMarker("Hauling", false) + "<strong>Hauling Aniimo ×" + (coveringHeads + hs2.dedicated) + "</strong>" + putStrongest(hw) + "</td><td>" + PUT_NOMATCH_TRAIT + "</td><td>Hauling · carries finished things to storage · needs " + hs2.need + " hauling power for " + hs2.facilities + " buildings out · " + hCoverTxt + " · " + hs2.dedicated + " extra to put out</td></tr>");
+        /* The lock shortfall rides under the table (Dec 27, 2026):
+           what locking the covering Aniimo to their facilities
+           would do to this line's cover, in the same numbers. */
+        haulingLockHtml = secureShortfallHtml(hs2);
       }
       if(!lines.length) return "";
       /* The total counts individuals, not entries: an aggregated
@@ -7442,7 +7528,7 @@
         (capLine ? '<p class="putout-cap">' + capLine + "</p>" : "") +
         '<p class="putout-cap">Always crew: ' + alwaysHeadsOut + " · Plan crew: " + Math.max(0, totalHeads - alwaysHeadsOut) + " · Total: " + totalHeads + (capNow !== null ? " of " + capNow : "") + "</p>" +
         '<p class="src" style="margin:0 0 10px">Every Aniimo for this plan is in this one list, counted once. Nothing else on this page adds more.</p>' +
-        teamTable(lines.join("")) + "</div>";
+        teamTable(lines.join("")) + haulingLockHtml + "</div>";
     }
 
     function tipText(job, lvl, facility, items){
@@ -11708,7 +11794,7 @@
             ["Facility", esc(z.building) + " · footprint " + buildingLabel(z.building)],
             ["Count", z.plots + (z.plots === 1 ? " plot" : " plots") + " in this zone (" + farmIn + " Farmland · " + woodIn + " Woodland) · zone " + zoneNums[z.building] + " of " + zTotal + " for this building"],
             ["Producing", prodLine(z.crops, z)],
-            ["Aniimo", (function(){ var zj = FAC_JOB[z.building]; if(!zj) return "1 " + esc(z.building) + ' Aniimo · type <span class="verdict v-mix">not verified yet</span>'; var zTip = zj + " · any level · " + z.building + " needs " + zj + " Aniimo · the level of the Aniimo running a climate machine does not matter"; return anyLevelMarker(zj, zTip) + "1 " + zj + " Aniimo · any level" + (z.building === "Cooling Unit" ? " (cooling units need Ice Aniimo)" : ""); })()]
+            ["Aniimo", (function(){ var zj = FAC_JOB[z.building]; if(!zj) return "1 " + esc(z.building) + ' Aniimo · type <span class="verdict v-mix">not verified yet</span>' + secureBadgeHtml(z.building); var zTip = zj + " · any level · " + z.building + " needs " + zj + " Aniimo · the level of the Aniimo running a climate machine does not matter"; return anyLevelMarker(zj, zTip) + "1 " + zj + " Aniimo · any level" + (z.building === "Cooling Unit" ? " (cooling units need Ice Aniimo)" : "") + secureBadgeHtml(z.building); })()]
           ].concat(growRow, [["Why", esc(why)]])) + "</div></div>");
       });
       f.entries.forEach(function(e){
@@ -11961,7 +12047,8 @@
           (facSizeText(fa.facility) ? '<div class="zb-row"><span class="zb-k">Size</span><span>' + facSizeText(fa.facility) + ' tiles each</span></div>' : "") +
           '<div class="zb-row"><span class="zb-k">Deploy</span><span>' + facStepperHtml(fa.facility, working, floorC, ownedC) + '</span></div>' +
           '<div class="zb-row"><span class="zb-k">Producing</span><span>' + esc(namedProd) + '</span></div>' +
-          '<div class="zb-row"><span class="zb-k">Aniimo</span><span' + (fa.job ? ' tabindex="0" data-tip="' + escA(isClimateMachine(fa.facility) ? (fa.job + " · any level · 1 Aniimo per building this plan uses (" + working + " working for this plan) · the level of the Aniimo running a climate machine does not matter — any " + fa.job + " Aniimo runs it") : (fa.job + " Lv." + BEST_WORKERS[fa.job].lvl + " · strongest known: " + BEST_WORKERS[fa.job].name + " Lv." + BEST_WORKERS[fa.job].lvl + " · 1 Aniimo per building this plan uses (" + working + " working for this plan)")) + '"' : "") + '>' + (fa.job ? (isClimateMachine(fa.facility) ? anyLevelMarker(fa.job, null) + "1 " + fa.job + " Aniimo each, " + working + " in all · any level" : abilityMarker(fa.job, !!FAC_TRAIT[fa.facility]) + "1 " + fa.job + " Aniimo each, " + working + " in all") : "1 Aniimo each, " + working + ' in all · type <span class="verdict v-mix">not verified yet</span>') + '</span></div>' +
+          (namedProd ? recipeLockWarnRowHtml() : "") +
+          '<div class="zb-row"><span class="zb-k">Aniimo</span><span' + (fa.job ? ' tabindex="0" data-tip="' + escA(isClimateMachine(fa.facility) ? (fa.job + " · any level · 1 Aniimo per building this plan uses (" + working + " working for this plan) · the level of the Aniimo running a climate machine does not matter — any " + fa.job + " Aniimo runs it") : (fa.job + " Lv." + BEST_WORKERS[fa.job].lvl + " · strongest known: " + BEST_WORKERS[fa.job].name + " Lv." + BEST_WORKERS[fa.job].lvl + " · 1 Aniimo per building this plan uses (" + working + " working for this plan)")) + '"' : "") + '>' + (fa.job ? (isClimateMachine(fa.facility) ? anyLevelMarker(fa.job, null) + "1 " + fa.job + " Aniimo each, " + working + " in all · any level" : abilityMarker(fa.job, !!FAC_TRAIT[fa.facility]) + "1 " + fa.job + " Aniimo each, " + working + " in all") : "1 Aniimo each, " + working + ' in all · type <span class="verdict v-mix">not verified yet</span>') + secureBadgeHtml(fa.facility) + '</span></div>' +
           eModeRowHtml(fa.facility) +
           '<div class="zb-row"><span class="zb-k">Why</span><span>' + esc(pinC > 0 && planC <= 0 ? "Pinned in Always staffed in Step 1: it stays out and staffed even when no recipe uses it" : planC > 0 ? (why[fa.facility] || "This plan uses it, so it is out: only as many copies as the plan needs, plus any you add") : "You put this out yourself from the add-a-facility list below; the plan does not need it") + '</span></div>' +
           queueRowsHtml(fa.facility, isGatherPickFac(fa.facility)) +
@@ -12035,7 +12122,8 @@
           (facSizeText(f) ? '<div class="zb-row"><span class="zb-k">Size</span><span>' + facSizeText(f) + ' tiles each</span></div>' : "") +
           '<div class="zb-row"><span class="zb-k">Deploy</span><span>' + facStepperHtml(f, working, floorC, ownedC) + '</span></div>' +
           '<div class="zb-row"><span class="zb-k">Producing</span><span>' + esc(prodTxt) + '</span></div>' +
-          '<div class="zb-row"><span class="zb-k">Aniimo</span><span>' + (emodeFullBlock ? "⚡ <strong>None — every copy out is in E-Mode on your picks:</strong> it runs on the timer inside the generator area, so there is no Aniimo post for it in your crew below — it stands there as a ⚡ E-Mode row at 0 heads" : (worker ? (planC > 0 ? "1 " + esc(worker) + " Aniimo post for this facility in your crew below" + (extra > 0 ? "; added copies with a job pick share that post and count in your crew and power" : "") : "Its job pick below puts a " + esc(worker) + " Aniimo post for this facility in your crew, and the copy counts in your power and totals") : 'Worker <span class="verdict v-mix">not verified yet</span>')) + '</span></div>' +
+          ((!emodeFullBlock && (facList.some(function(m){ return m !== "__off__"; }) || itemsHere.length)) ? recipeLockWarnRowHtml() : "") +
+          '<div class="zb-row"><span class="zb-k">Aniimo</span><span>' + (emodeFullBlock ? "⚡ <strong>None — every copy out is in E-Mode on your picks:</strong> it runs on the timer inside the generator area, so there is no Aniimo post for it in your crew below — it stands there as a ⚡ E-Mode row at 0 heads" : (worker ? (planC > 0 ? "1 " + esc(worker) + " Aniimo post for this facility in your crew below" + (extra > 0 ? "; added copies with a job pick share that post and count in your crew and power" : "") : "Its job pick below puts a " + esc(worker) + " Aniimo post for this facility in your crew, and the copy counts in your power and totals") : 'Worker <span class="verdict v-mix">not verified yet</span>')) + (emodeFullBlock ? "" : secureBadgeHtml(f)) + '</span></div>' +
           eModeRowHtml(f) +
           '<div class="zb-row"><span class="zb-k">Why</span><span>' + (pinC > 0 && planC <= 0 ? "Pinned in Always staffed in Step 1: it stays out and staffed even when no recipe uses it" : planC > 0 ? "This plan uses it, so it is out: only as many copies as the plan needs, plus any you add" : "You put this out yourself from the add-a-facility list below; the plan does not need it") + '</span></div>' +
           queueRowsHtml(f, false) +
@@ -14966,7 +15054,7 @@ var lk = lockInfo(it);
       if(!facGroupsTxt.length) lines.push("- None: this plan works no facility.");
       facGroupsTxt.forEach(function(g){
         lines.push("- " + g.facility + ": " + fmt(g.working) + " working" + (g.out > 0 ? " of your " + g.out + (g.isField ? " plots" : " out") + " (Step 1)" : "") + " — making " + g.items.join(", ") + "." +
-          (!g.isField && g.items.length > 1 ? " One type at a time per copy: " + assignText(g.items, g.working) + "." : ""));
+          (!g.isField && g.items.length > 1 ? " One type at a time per copy: " + assignText(g.items, g.working) + "." : "") + (g.isField ? "" : secureText(g.facility) + ". " + RECIPE_LOCK_WARN));
       });
       lines.push("");
       lines.push("Seeds to plant:");
@@ -15109,12 +15197,13 @@ var lk = lockInfo(it);
       if(facGroups.length){
         html += '<div class="tbl-wrap"><table><thead><tr><th>Facility</th><th class="num">Working</th><th>Making</th></tr></thead><tbody>' +
           facGroups.map(function(g){
-            return "<tr><td><strong>" + esc(g.facility) + "</strong>" +
+            return "<tr><td><strong>" + esc(g.facility) + "</strong>" + (g.isField ? "" : secureBadgeHtml(g.facility)) +
               (facSizeText(g.facility) ? '<br /><span class="src">Size ' + facSizeText(g.facility) + "</span>" : "") +
               (g.out > 0 ? '<br /><span class="src">' + (g.isField ? fmt(g.out) + " plots in Step 1" : fmt(g.out) + " out in Step 1") + "</span>" : "") +
               '</td><td class="num">' + fmt(g.working) + "</td><td>" +
               g.items.map(function(n){ return esc(n) + (n === "Star" ? unverifiedFlagHtml("Star") : ""); }).join(", ") +
               (!g.isField && g.items.length > 1 ? '<br /><span class="src">One type at a time per copy: ' + esc(assignText(g.items, g.working)) + "</span>" : "") +
+              (!g.isField ? '<br /><span class="src">' + RECIPE_LOCK_WARN + "</span>" : "") +
               "</td></tr>";
           }).join("") + "</tbody></table></div>";
       } else {

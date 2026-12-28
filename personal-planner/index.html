@@ -427,6 +427,7 @@
       .speed-pill.win-e{background:var(--teal);border-color:var(--teal);color:#fff}
       .speed-pill.win-c{background:#6d3fa0;border-color:#6d3fa0;color:#fff}
       .speed-why{margin:8px 0 0;font-size:.93rem;font-weight:600}
+      .secure-conflict{font-weight:700;font-size:.92rem;margin-top:6px}
       .speed-why strong{color:var(--ink)}
       .sugg-zoom{position:fixed;inset:0;z-index:80;background:rgba(38,26,48,.92);display:flex;flex-direction:column}
       .sugg-zoom[hidden]{display:none}
@@ -548,6 +549,7 @@
           <div class="fac-grid" id="facGrid"></div>
           <p class="src" style="margin-top:8px">⛏️ The Mine count and level here are just how many Mines you own and how deep they go — what each Mine digs is <strong>not</strong> picked here. That comes later, on the Mine block in Facilities out in Step 5 · Add &amp; Adjust, after your strategy, because your strategy can claim Mines of its own.</p>
           <p class="src" id="powerFillLine" style="margin-top:8px" aria-live="polite"></p>
+          <p class="src" style="margin-top:8px"><strong>🔒 Secure — how a recommended worker stays put:</strong> since Season 2 you can lock an Aniimo to a facility in game: open the facility's Aniimo list, pick the Aniimo, and press <strong>Secure</strong> (bottom right; Square on PlayStation) — press it again to unlock. Without it, the game can pull a strong worker off to another job, so this planner marks the picks to Secure with <strong>🔒 Secure in game</strong>. Changing a facility's recipe drops its lock, so re-Secure after every recipe change. A locked Aniimo does that facility's job only: hauling is a separate job, so a locked Aniimo doesn't haul — not even its own facility's output. <strong>Crackle Power Pole</strong> and <strong>Hatchinator</strong> can't be locked, and their rows say so instead.</p>
           <p class="src" style="margin-top:8px">🗄️ <strong>Storage Units take no worker.</strong> They are passive: no crew slot, no crew count, and no worker-based power. They never appear in your crew. Size 2 × 2.</p>
           <h4 style="margin-top:20px">🌡️ Your climate buildings</h4>
           <p class="src" style="margin-top:4px">Counts fill from your RV too, or type your own. Source: Aniiland roadmap ladder (RV 7 unlock also backed by GameWith); the steps rest on Aniiland alone, so each count carries the single-source flag.<br />The layout puts out only the buildings the plan needs — never more than these counts.</p>
@@ -1081,6 +1083,10 @@
           <li><strong>Power headroom (caps and copies fixed Nov 7, 2026):</strong> power unlocks at <strong>RV 12</strong> (Power Module Lv 1; <a href="https://aniimotools.dev/systems/homeland/rv-levels/">AniimoTools, RV Levels</a> and <a href="https://aniiland.wintira.win/guides/rv-level-roadmap">Aniiland's RV roadmap</a> agree), and generator levels follow the module: Lv 1 at RV 12, Lv 2 at RV 14, Lv 3 at RV 16, Lv 4 at RV 18, Lv 5 at RV 20. Draw (<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3806795108">Steam Community RV/Homeland Guide</a>): a building on E-mode costs <strong>15 × its level</strong>; Mine, Well, Aniipod Maker and Dance Pad Polisher cost <strong>30 × level</strong>. Plan outputs count the buildings each plan runs, at the levels entered in Step 1; Farmland and Woodland plots draw nothing. Supply per Crackle Generator by its level: <strong>Lv 1 = 600, Lv 2 = 800, Lv 3 = 1000, Lv 4 = 1200, Lv 5 = 1500</strong> (AniimoTools' generator page and the game-data extraction agree). Generator copies: <strong>1 before RV 15, 2 from RV 15, 3 from RV 18</strong>. Fill from RV level uses the right copy count for the picked RV. Spare power raises grid speed up to <strong>120%</strong>; over the total supply, everything on the grid slows below 100%. Power zone sizes stay as measured: Crackle Generator covers 11 × 11, Power Pole covers 7 × 7 (the older 22 × 22 / 14 × 14 figures were the same zones counted in half-square cells).</li>
           <li><strong>Power &amp; E-Mode — the planner decides (player's ask, Nov 27, 2026):</strong> what the pieces do is from the game's own help texts via aniimo.guide, cross-checked with the extracted game data (the lookup the player was shown the same day): the Crackle Generator makes the grid's supply but needs <strong>one Lightning Aniimo working it</strong>, its output capped by its level; the Crackle Power Pole is a relay only — no power of its own, it stretches the grid and must overlap an already-powered area; from RV 12 a processing facility inside the grid can run in <strong>E-Mode</strong> on a timer instead of an Aniimo. The decision rules are the planner's own, stated in the Power &amp; E-Mode section and applied identically in the basket plan, the strategy plan, the Step 5 facility blocks, the Step 6 crew note, the Power panel and the Suggested Layout note: only the twelve processing facilities (Carousel Mill, Crafting Table, Woodworking Bench, Chimney Kiln, Blazing Stove, Simmering Pot, Claw Game Cooker, Jukebox Dryer, Pickling Jar, Joy Wheel Loom, Phonolfactory Table, Bouncy Brew Keg) can be switched; copies are taken cheapest-draw first under the fewest generators that hold them and never past supply; a grid is only recommended when copies switched minus generators out nets at least 2 Aniimo; Mines, Wells, Aniipod Makers and Dance Pad Polishers are never switched (30 × level — the standing player advice is never to E-Mode Mines or the Well), gather posts are never switched (their family gates need an Aniimo standing there), and climate units, fields and passive pieces are never switched. Poles follow the cluster rule: switched-on machines sit inside their generator's 11 × 11, so a call needs no poles unless the switched-on set spans more than five facility kinds, and then only ⌈(kinds − 5) / 3⌉, at most 6 — a placement heuristic of the planner's, flagged as such, never the Step 1 count. The generator count and level the call may use are the Step 1 boxes (what she has — the level entered in the Lv box beside the Generator count since Nov 28, 2026, filled to the RV ladder's cap and flagged when typed above it — and since Dec 3, 2026 the Generator carries the same ⇅ Split levels adding groups as the facilities: with a split set, each copy supplies at its own level, the call sums the copies strongest-first, and Buy Next counts only the lower-level copies as left to upgrade); generators and poles beyond the call stay in storage. Since Nov 29, 2026 the ON/OFF reading below is historical: the toggle was replaced the same day by the per-copy checklist in the next entry, and the crew now follows her checked copies through the effective call. (Player's catch, Nov 29, 2026 — the crew kept staffing switched machines like the Carousel Mill and Simmering Pot while they sat in the generator area — is what first made the crew follow the call at all:) the crew itself follows the call: every facility the call switches in full loses its Aniimo post in every crew mode and stands in the Put out list as a ⚡ E-Mode row at 0 heads, one Lightning Aniimo per generator the call puts out stands in the list instead (locked to its post, never hauling), and the crew totals, the Home &amp; Bud Tickets split and the Plan Check all read from those same picks — the Step 6 note then just states the net change and the Bud Tickets those Aniimo earn at home at the verified Step 7 rates. The old all-on power line — every building counted as if on E-Mode, warning of a slowdown nobody chose — is retired; the all-on draw survives only as the contrast figure inside each call. No exact speed percentage is computed from headroom: the game states only that spare power speeds the grid up to 120% at most, so the call names headroom bands in words and invents no formula.</li>
           <li><strong>Speed check — Common vs E-Mode, facility by facility (player's ask, Dec 25, 2026):</strong> under the Power &amp; E-Mode call, every processing facility the current plan runs gets a card racing the two modes on the only speed figures the checked data carries. Common mode: <strong>100%</strong>, or <strong>120%</strong> when the Aniimo staffing it holds the facility's verified personality match (+20% work efficiency, Master Guide table above) — the Aniimo named on each card is the player's own best for that facility's job from her roster snapshot, ranked exactly as Step 6 ranks (ability level first, personality match second, homeland-based third, CP last), named per facility on its own; if two facilities would name the same Aniimo, Step 6 settles who actually gets them, and the card says so. E-Mode: the grid's own speed, in the same headroom bands the call already uses — up to 120% with spare power, plain speed near the cap — never an invented formula, and the same for every facility on that grid, because the grid speeds up or slows down as one. No per-level speed percentage is counted for ability levels: the checked data gives levels a picking order and a workload role (a shared Minimum-crew Aniimo takes turns, so shared posts run slower — stated in words, never numbered), not a rate, so none is shown. Effectiveness is kept separate from speed on purpose: E-Mode frees the Aniimo and needs nobody, but its output is not hauled by that post and its copies draw power and share the generators' Lightning Aniimo; a common-mode worker whose species is verified to also hold Hauling (the HAULING_CONFIRMED table) carries its own output to storage, and a generator Aniimo never hauls. A facility whose job no pickable Aniimo in her roster holds at any level reads unstaffable in common mode on its card — the timer is the only way it runs — rather than being given a borrowed worker. Facilities that can never switch (Mines, Wells, Aniipod Makers, Dance Pad Polishers, gather posts, climate units) get no card: there is no race to run for them, and the call above already says why they keep their Aniimo.</li>
+          <li><strong>Facility lock — Secure (Dec 27, 2026; game facts from aniimoguide.com's homeland workers page, updated Dec 20, 2026):</strong> since Season 2 an Aniimo can be locked to a facility in game — open the facility's Aniimo list, pick the Aniimo, press <strong>Secure</strong> (bottom right; Square on PlayStation), press again to unlock — so the game stops auto-pulling a strong worker to other jobs. Everywhere this planner names a staffed pick for a facility (Step 6 crew rows and the Put out list, Step 5 facility blocks, the strategy plan's facility lines and table, Always pins, the field layout's zone cards) the pick now carries a <strong>🔒 Secure in game</strong> marker. <strong>Crackle Power Pole</strong> and <strong>Hatchinator</strong> can never take a lock (the planner's NO_LOCK set), so any row for them shows a <strong>Can't be locked</strong> note instead — never a Secure marker. Wherever a facility block or plan line shows a recipe/product assignment, one warning line rides with it: <strong>changing the recipe drops its lock — re-Secure after</strong>. A locked Aniimo does its facility's job only — hauling is a separate job, so it does not haul, not even its own facility's output — so when an Aniimo a plan counts toward hauling cover (its own Hauling covers part of the need, or it is a dedicated hauler) is also a pick marked to Secure at a facility in the same plan, the crew's hauling lines print a plain conflict line naming the Aniimo and the facility. The conflict is surfaced only: no picking, ranking, cover total or count changes.</li>
+          <li><strong>Speed guidance lines — on the 🏁 Speed check (Dec 27, 2026):</strong> every Speed check card now also carries one plain 🏎️ guidance line — Common Mode when it is faster (naming the card's best Aniimo to staff there), E-Mode when it is faster, a tie line, or the no-nobody-to-run-it line when no eligible Aniimo holds the job. The guidance <strong>reuses the panel's existing verified speed model exactly</strong>: Common Mode 100%, or 120% with the verified personality match; E-Mode at the grid's speed bands (up to 120% with spare power, towards 120%, plain 100% near the cap) from the same power decision the ⚡ Power boxes use. <strong>No per-ability-level speed percentages are invented</strong> — the planner's checked data deliberately carries no per-level rate, and the 15 × facility level figure in the power code is E-Mode power draw per copy, never speed. A leveling note stands in the panel with the numbers: E-Mode runs on a timer, no Aniimo works the post, so nobody gains anything toward leveling from it — where leveling is a goal, Common Mode is the pick even where E-Mode wins on speed, and every E-Mode-faster card's guidance line carries a short trains-nobody clause saying so.</li>
+          <li><strong>Hauling shortfall from locking (Dec 27, 2026, player's ask):</strong> the crew's hauling row now also recomputes the cover from only the Aniimo <strong>not</strong> marked to Secure — off the same lock map the conflict lines read, so the two can never disagree. When the unlocked cover falls short of the plan's hauling need, the row says so in bold: the cover it falls to, how many more haulers to add, and the best Aniimo to add — eligible, holding Hauling, not already on a post in the plan and not marked to Secure, ranked exactly as dedicated haulers are picked, best first, one per line, enough of them to close the gap when that many are free (and when none are free, or the free ones still leave some uncovered, the row says that instead). When the unlocked cover still meets the need, nothing is added. Like the conflict lines, the notice is surfaced only: no picking, ranking, cover total or count changes.</li>
+          <li><strong>Event Recipes: both-crop recipes first (Dec 27, 2026, player's ask):</strong> her words: she prefers the event recipes that use both crops at the same time, so they deplete at the same speed. The Event Recipes goal now ranks a recipe whose whole chain — dyes, bases and all — drinks <strong>both</strong> event crops ahead of every single-crop recipe (today: Pine Needle Ginger Candy, Pine Needle Ginger Tea and Pine Needle Wreath drink Frostpine Needles and Baby Ginger directly; the Gingerbread Man Stocking drinks both through the two dyes; the Pine Needle Gingerbread House through the Gingerbread Base and the needles), read off the planner's own chain expansion one batch at a time — never a hand-kept list, so the ranking re-aims itself when the event set changes. Inside each group the set's Joy Points order stands. The goal's leftover-copy fill no longer piles every spare copy onto the facility's highest-Joy recipe: it keeps a running tally of the plan's whole event-crop draw — her basket's chains and the goals ranked above included — and hands each spare copy, one at a time, to the recipe whose next batch leaves the two crops closest to level, both-crop recipes and Joy Points breaking ties. Only the goal's own picks move: her basket, her pins and her hand-set numbers are untouched, and Max Event Crops still plants spare fields in the proportions the plan's event recipes drink, so the balanced draw carries into the planting on its own. The Goals readout carries the line: "Event recipes: both-crop recipes first, so Frostpine and Baby Ginger run down together."</li>
           <li><strong>E-Mode per-copy checklist — the toggle is gone (player's ask, Nov 29, 2026):</strong> when the planner's call suggests E-Mode, every suggested facility copy is listed once per copy in Power &amp; E-Mode (2 suggested Bouncy Brew Kegs = 2 lines), starting checked; unchecking a copy puts just that copy back in common mode — Aniimo-staffed, its draw off the grid — and the whole planner (power line in both plans, crew, Step 5 blocks and layout, Suggested Layout clustering and its power line, the drawn E-Mode picture) follows the checked set through one effective call. The Crackle Generator and Power Pole numbers are then suggested from the checked copies alone: fewest generators whose supply covers the checked demand (with the count that would hold the full 120% speed named when it is higher), and poles only when the checked set spreads past one cluster. Unchecking every copy suggests no generators and no poles at all.</li>
           <li><strong>Family gates are hard requirements (deep-dive audit, Nov 7, 2026):</strong> Sea Salt and Quick Sea Salt need the Susuta family; Pearl and Quick Pearl need Shelly; Aromathyst and Quick Aromathyst need Dewy; Wool and Quick Wool need Nimbi; Petals needs Iris; Star needs Celestis; Scales and Quick Scales need Flutternym. Sweet Cone needs Sugar and Gold-Speck Cap needs Coinwisp, each labelled <span class="verdict v-mix">single-source</span> wherever shown. The recipe picker shows each gated recipe's family need, the Team Helper's crew slot for a gated recipe reads as a family-only requirement (for example "Leisure worker, Susuta family ONLY"), and copied plan text lists the family requirement lines. Jello, Premium Jello, Dye and Dried Flowers eat Petals, which only the Iris family makes; Woolen Yarn eats Wool, which only the Nimbi family makes: when a plan includes one of these and the input is not also being made in the plan, the plan warns that it depends on that family's production. No unlock RV is stated for Quick Pearl: that figure is unresolved.</li>
           <li><strong>Climate and light gates on recipes (audit, Nov 7, 2026):</strong> Scales and Quick Scales are hard-gated on Light: the plan must include a Sunlamp covering the Floral Windmill in Step 5 · Add & Adjust, and the plan warns if it is missing. Pearl and Quick Pearl want Warmth +1: without Heat Furnace coverage of the Sandcastle they run at 80%, and the adjusted per-hour figure is shown, labelled. Star wants Cool -1: 80% without Cooling Unit coverage. Sweet Cone wants Cold -2: 50% without. Gold-Speck Cap wants Warmth +1: 80% without.</li>
@@ -3107,6 +3113,176 @@
       out += '</svg>';
       return { svg:out, unplaced:unplaced, polesSkipped:polesSkipped };
     }
+    /* ============ Facility lock (Secure) awareness (Dec 27, 2026) ============
+       Verified game facts (aniimoguide.com homeland workers page,
+       updated Dec 20, 2026): since Season 2 a player can lock an
+       Aniimo to a facility in game — open the facility's Aniimo list,
+       pick the Aniimo, press Secure (bottom right; Square on
+       PlayStation); press again to unlock. The game otherwise
+       auto-pulls strong workers to other jobs, so locking is how a
+       recommended worker stays put. Every facility can take a lock
+       EXCEPT Crackle Power Pole and Hatchinator. Changing a facility's
+       recipe drops its lock — re-Secure after every recipe change.
+       A locked Aniimo does that facility's job only: hauling is a
+       separate job, so a locked Aniimo does not haul, not even the
+       output of the facility it is locked to. These helpers only
+       MARK and WARN: no picking, ranking, cover total or count
+       anywhere reads them. */
+    var NO_LOCK = new Set(["Crackle Power Pole", "Hatchinator"]);
+    function isNoLockFacility(f){ return !!(f && NO_LOCK.has(facCanon(f))); }
+    /* The marker for one staffed facility pick, in the planner's
+       existing verdict badge style: Secure everywhere, and the
+       can't-be-locked note on the NO_LOCK pair instead — never a
+       Secure marker there. */
+    function secureBadgeHtml(f){
+      if(!f) return "";
+      if(isNoLockFacility(f)) return ' <span class="verdict v-mix">Can\'t be locked</span>';
+      return ' <span class="verdict v-ok">🔒 Secure in game</span>';
+    }
+    function secureText(f){
+      if(!f) return "";
+      return isNoLockFacility(f) ? " · Can't be locked" : " · 🔒 Secure in game";
+    }
+    /* The recipe-change warning, for facility blocks and plan lines
+       that show a recipe/product assignment. */
+    var RECIPE_LOCK_WARN = "⚠ Changing this recipe drops its lock — re-Secure after.";
+    function recipeLockWarnRowHtml(){
+      return '<div class="zb-row"><span class="zb-k">Lock</span><span>' + RECIPE_LOCK_WARN + "</span></div>";
+    }
+    function recipeLockWarnSrcHtml(){
+      return '<p class="src" style="margin-top:6px">' + RECIPE_LOCK_WARN + "</p>";
+    }
+    /* The lock map for one crew's picks: idx -> the lockable
+       facilities where that Aniimo holds a staffed post in this
+       plan — the posts that carry a 🔒 Secure in game marker. The
+       ONE source of truth for "who is marked to Secure here": the
+       hauling conflict lines and the hauling shortfall notice both
+       read it, so they can never disagree. */
+    function secureLockedFacsByIdx(picks){
+      var facsByIdx = {};
+      if(!picks) return facsByIdx;
+      function noteFac(idx, f){
+        if(idx === undefined || idx < 0 || !f) return;
+        var cf = facCanon(f);
+        if(isNoLockFacility(cf)) return;
+        (facsByIdx[idx] = facsByIdx[idx] || []);
+        if(facsByIdx[idx].indexOf(cf) === -1) facsByIdx[idx].push(cf);
+      }
+      (picks.posts || []).forEach(function(p){
+        if(p.animal === undefined || p.animal < 0) return;
+        if(p.kind === "fac" || p.kind === "placed" || p.kind === "always") noteFac(p.animal, p.facility);
+        else if(p.kind === "slot") (p.assigns || []).forEach(function(bf){ noteFac(p.animal, bf.facility); });
+      });
+      return facsByIdx;
+    }
+    /* Hauling conflicts in one crew's picks (Dec 27, 2026): an Aniimo
+       the plan counts toward hauling cover — one of the picked crew
+       whose own Hauling covers part of the need (the coverDetails
+       finalizeHauling in pickCrew counts), or a dedicated hauler —
+       that ALSO holds a staffed facility post in the same plan would
+       stop hauling the moment it is Secured there. Returns one
+       {name, facility} per conflicting post. Surface only: the cover
+       totals and counts are never changed. */
+    function secureHaulingConflicts(picks){
+      if(!picks || !picks.hauling) return [];
+      var facsByIdx = secureLockedFacsByIdx(picks);
+      var out = [], seen = {};
+      function consider(idx){
+        var a = (idx !== undefined && idx >= 0) ? ROSTER[idx] : null;
+        if(!a || !facsByIdx[idx]) return;
+        facsByIdx[idx].forEach(function(f){
+          var key = a.species + "|" + f;
+          if(seen[key]) return;
+          seen[key] = true;
+          out.push({ name:a.species, facility:f });
+        });
+      }
+      (picks.hauling.coverDetails || []).forEach(function(d){ consider(d.idx); });
+      (picks.hauling.dedicatedPosts || []).forEach(function(p){ consider(p.animal); });
+      return out;
+    }
+    function secureConflictLine(c){
+      return "⚠ " + c.name + " is marked to Secure at " + c.facility + " — a locked Aniimo doesn't haul, but this plan counts them toward hauling cover. Leave them unlocked, or cover the hauling another way.";
+    }
+    function secureConflictHtml(picks){
+      var cs = secureHaulingConflicts(picks);
+      if(!cs.length) return "";
+      return cs.map(function(c){ return '<p class="secure-conflict">' + esc(secureConflictLine(c)) + "</p>"; }).join("");
+    }
+    /* Hauling shortfall once the Secure marks are followed
+       (player's ask, Dec 27, 2026): the cover the hauling row
+       counts includes every picked Aniimo's own Hauling, but an
+       Aniimo Secured to a facility does not haul — so recompute
+       the cover from only the Aniimo NOT marked to Secure, off
+       the same lock map the conflict lines read. When the
+       unlocked cover no longer meets the need, the gap the locks
+       cause is returned with the best Aniimo to add; when the
+       unlocked cover still meets the need, null — no notice.
+       Surfaced only: no pick, total or count anywhere changes. */
+    function secureHaulingShortfall(picks){
+      if(!picks || !picks.hauling) return null;
+      var hs = picks.hauling;
+      if(!(hs.need > 0)) return null;
+      var locked = secureLockedFacsByIdx(picks);
+      var lockedPower = 0, lockedCount = 0;
+      (hs.coverDetails || []).forEach(function(d){
+        if(!locked[d.idx]) return;
+        lockedPower += d.weight;
+        lockedCount++;
+      });
+      var dedFilled = 0, dedLocked = 0;
+      (hs.dedicatedPosts || []).forEach(function(p){
+        if(p.animal < 0) return;
+        dedFilled++;
+        if(locked[p.animal]){ dedLocked++; lockedCount++; }
+      });
+      if(!lockedCount) return null;
+      /* What the plan delivers as it stands, and what it would
+         deliver with those Aniimo locked: the difference is the
+         shortfall the locks cause — never more than the need. */
+      var coverNow = Math.min(hs.need, hs.covered + dedFilled);
+      var coverUnlocked = Math.min(hs.need, (hs.power - lockedPower) + (dedFilled - dedLocked));
+      var gap = coverNow - coverUnlocked;
+      if(!(gap > 0)) return null;
+      /* Who to add: eligible, holding Hauling, not already on a
+         post in this plan and not marked to Secure — ranked
+         exactly as a dedicated hauler is picked (the planner's
+         Hauling ranking), best first, enough of them to close
+         the gap when that many are free. */
+      var used = {};
+      (picks.posts || []).forEach(function(p){ if(p.animal >= 0) used[p.animal] = true; });
+      var cands = ROSTER.filter(function(a){
+        return rosterEligible(a) && !used[a.idx] && !locked[a.idx] && animalAbility(a, "Hauling") >= 1;
+      });
+      cands.sort(function(x, y){ return rankCompareT(x, y, "Hauling", []); });
+      var add = [], addPower = 0;
+      for(var i = 0; i < cands.length && addPower < gap; i++){
+        var w = haulingWeightForLevel(animalAbility(cands[i], "Hauling"));
+        add.push({ animal:cands[i], weight:w });
+        addPower += w;
+      }
+      var moreHaulers = add.length + Math.ceil(Math.max(0, gap - addPower));
+      return { gap:gap, need:hs.need, coverUnlocked:coverUnlocked,
+        moreHaulers:moreHaulers, candidates:add, addPower:addPower };
+    }
+    function secureShortfallLine(sf){
+      return "⚠ With the Aniimo above locked, hauling cover falls to " + fmtHaulPower(sf.coverUnlocked) + " of the " + fmtHaulPower(sf.need) + " this plan needs — add " + sf.moreHaulers + " more hauler" + (sf.moreHaulers === 1 ? "" : "s") + ".";
+    }
+    function secureShortfallHtml(picks){
+      var sf = secureHaulingShortfall(picks);
+      if(!sf) return "";
+      var out = '<br /><span class="secure-conflict">' + esc(secureShortfallLine(sf)) + "</span>";
+      if(!sf.candidates.length){
+        out += '<br /><span class="secure-conflict">No eligible Aniimo is left free to add — one of the locked Aniimo has to stay unlocked, or fewer buildings go out.</span>';
+      } else {
+        out += sf.candidates.map(function(c){
+          return '<br /><span class="secure-conflict">Add: ' + esc(animalLabel(c.animal, "Hauling")) + " — adds " + fmtHaulPower(c.weight) + "</span>";
+        }).join("");
+        if(sf.addPower < sf.gap) out += '<br /><span class="secure-conflict">That is every eligible Aniimo left free — they still leave ' + fmtHaulPower(sf.gap - sf.addPower) + " uncovered.</span>";
+      }
+      return out;
+    }
+
     /* ============ Speed check: Common vs E-Mode, facility by facility (player's ask, Dec 25, 2026) ============
        The call above decides Aniimo counts; it never raced the modes
        on speed. This panel does, per facility, on the only speed
@@ -3306,10 +3482,26 @@
               : 'Both run at plain 100% here — no personality match on your best Aniimo, and no spare-power bonus left on the grid — so speed alone cannot split them. ') + why;
           }
         }
+        /* ---- 🏎️ guidance line (Dec 27, 2026): one plain call per
+           card, read off the same verdicts above — Common Mode when
+           it is faster (naming the card's best Aniimo), E-Mode when
+           it is faster (with the trains-nobody clause), a tie line,
+           or the nobody-to-run-it line. No new numbers: it speaks
+           only for the race this card already ran. */
+        var guide = "";
+        if(info && info.animal && !eBand){
+          guide = "🏎️ If speed is your concern: Common Mode — staff " + esc(info.animal.species) + " here.";
+        } else if(info && !info.animal && eBand){
+          guide = "🏎️ If speed is your concern: Common Mode has nobody to run this post — the timer (E-Mode) is the only way it runs.";
+        } else if(info && info.animal && eBand){
+          if(eCat > cCat) guide = "🏎️ If speed is your concern: E-Mode — it's the faster run here. It trains nobody, though.";
+          else if(cCat > eCat) guide = "🏎️ If speed is your concern: Common Mode — staff " + esc(info.animal.species) + " here.";
+          else guide = "🏎️ If speed is your concern: it's a tie — both modes run at the same speed here, so staff it in Common Mode if you want the Aniimo working (and hauling) too.";
+        }
         return '<div class="speed-card"><div class="speed-head"><h4>' + esc(c.f) + '</h4><span class="speed-meta">' + c.copies + (c.copies === 1 ? ' copy' : ' copies') + ' in this plan · facility Lv ' + c.lvl + ' · needs ' + esc(job || "—") + ' · ' + c.per + ' power a copy in E-Mode</span></div>' +
           '<div class="speed-cols">' + commonHtml + emodeHtml + '</div>' +
           '<div class="speed-verdict"><span class="speed-pill' + fasterCls + '">' + fasterTxt + '</span><span class="speed-pill' + dealCls + '">' + dealTxt + '</span></div>' +
-          '<p class="speed-why">' + why + '</p></div>';
+          '<p class="speed-why">' + why + '</p>' + (guide ? '<p class="speed-why">' + guide + '</p>' : '') + '</div>';
       }).join("");
       var gridLine = gridLive
         ? 'Your grid as it stands on your ticks: <strong>' + fmt(pp.demand) + ' drawn of ' + fmt(pp.supply) + ' supplied (' + pp.loadPct + '% loaded)</strong> — ' + powerHeadroomBand(pp.loadPct) + '. Every facility on it shares that one speed.'
@@ -3323,6 +3515,7 @@
         : '';
       el.innerHTML = '<div class="card"><h3>🏁 Speed check — Common vs E-Mode, facility by facility</h3>' +
         '<p style="margin-top:8px;font-weight:600">Every processing facility this plan runs, raced both ways with <strong>your own Aniimo</strong>: common mode is staffed by the best Aniimo you own for each facility\'s job, E-Mode runs on your grid. It rebuilds with your E-Mode ticks, your Step 1 setup and your plan, exactly like the call above.</p>' +
+        '<div class="note note-info" style="margin-top:10px"><h4>🎓 Leveling: E-Mode trains nobody</h4><p>E-Mode runs on a timer — no Aniimo works the post, so nobody gains anything toward leveling from it. When leveling your Aniimo is one of your goals, E-Mode is the wrong pick even where it wins on speed: staff the post in Common Mode so your Aniimo actually work.</p></div>' +
         '<p style="margin-top:8px">' + gridLine + '</p>' + tallyLine +
         '<div class="speed-grid">' + cards + '</div>' +
         '<p class="src" style="margin-top:12px">How to read a card: the Aniimo named is your best for that job <strong>per facility, on its own</strong> — two facilities can name the same Aniimo, and <a href="#team">Step 6</a> settles who actually gets them in this plan\'s crew. Job levels are shown because they pick the worker and set how much work one Aniimo covers: in a 🪶 Minimum crew one Aniimo covers several facilities by taking turns, so shared posts run slower than a dedicated ⭐ Best post — in words, because the checked data gives sharing no number. The only percentages counted anywhere here are the verified ones: the personality match\'s +20% in common mode, and the grid\'s spare-power bonus up to 120% in E-Mode. Mines, Wells, Aniipod Makers, Dance Pad Polishers, gather posts and climate units never switch, so they get no card — the call above says why each keeps its Aniimo.</p></div>';
@@ -4514,7 +4707,7 @@
       section("Craft (deepest ingredients first in the app):", "craft");
       Object.keys(plan.facAssign || {}).sort().forEach(function(f){
         var a = plan.facAssign[f];
-        lines.push("- " + f + ", one type of thing at a time: " + a.perCopy.map(function(n, i){ return "Copy " + (i + 1) + ": " + n; }).join("; ") + (a.queued.length ? ". Takes turns on those copies: " + a.queued.join(", ") + " (their per-hour rates above are the shared, taking-turns rates)" : ""));
+        lines.push("- " + f + ", one type of thing at a time: " + a.perCopy.map(function(n, i){ return "Copy " + (i + 1) + ": " + n; }).join("; ") + (a.queued.length ? ". Takes turns on those copies: " + a.queued.join(", ") + " (their per-hour rates above are the shared, taking-turns rates)" : "") + secureText(f) + ". " + RECIPE_LOCK_WARN);
       });
       lines.push("");
       /* Mines wait for the strategy (player's workflow fix, Oct 29,
@@ -6932,7 +7125,7 @@
         var c = alwaysCount(f);
         var job = alwaysJob(f);
         return '<div class="fac-item"><span><span class="nm">' + esc(f) + '</span><span class="kd">' +
-          (job ? esc(job) + " Aniimo" : "job not checked yet") + (isClimateMachine(f) ? " · any level" : "") + " · you own " + owned + (owned === 1 ? " copy" : " copies") + " (Step 1)" + facSizeNote(f) +
+          (job ? esc(job) + " Aniimo" : "job not checked yet") + (isClimateMachine(f) ? " · any level" : "") + " · you own " + owned + (owned === 1 ? " copy" : " copies") + " (Step 1)" + facSizeNote(f) + secureText(f) +
           '</span></span>' +
           '<span class="fac-ctl"><span class="src">Pinned</span> <span class="count-step">' +
           '<button type="button" class="cnt-btn" data-always-dec="' + escA(f) + '" aria-label="One fewer pinned ' + escA(f) + '"' + (c <= 0 ? " disabled" : "") + '>−</button>' +
@@ -8243,6 +8436,7 @@
       } else {
         where = assignHtml({ facility:p.facility, items:facilityPlanItems(p.facility) }, p.job, a ? animalAbility(a, p.job) : null);
       }
+      if(p.facility && (p.kind === "fac" || p.kind === "placed" || p.kind === "always")) where += secureBadgeHtml(p.facility);
       if(p.paired && a){
         var others = (picks.byAnimal[p.animal] || []).filter(function(x){ return x !== p && x.facility; });
         where += " · covered by " + esc(a.species) + ", also on " + (others.length ? esc(others[0].facility) : "another post") + " — counted once";
@@ -8281,7 +8475,7 @@
       slotPosts.forEach(function(p){
         if(p.animal < 0){
           lines.push('<tr data-heads="1" tabindex="0" data-tip="' + escA(unfilledTip(p, picks)) + '"><td>' + abilityMarker(p.job, false) + "<strong>" + esc(p.job) + ' Aniimo</strong><br />' + pickSubHtml(p, picks) + "</td><td>" + PUTOUT_SHARED_TRAIT + "</td><td>" +
-            p.assigns.map(function(bf){ return assignHtml(bf, p.job, null); }).join("") + "</td></tr>");
+            p.assigns.map(function(bf){ return assignHtml(bf, p.job, null) + secureBadgeHtml(bf.facility); }).join("") + "</td></tr>");
           return;
         }
         if(seen[p.animal]) return;
@@ -8309,7 +8503,7 @@
         var extraNote = (mine.length > 1 || assigns.length > 4)
           ? '<br /><span class="src"><strong>Extra workers on this job</strong>: one worker\'s load passes 80% here, so more hands join (Aniiland\'s rule) — the extra hands are this job\'s other rows in this list.</span>' : "";
         lines.push('<tr data-heads="1" tabindex="0" data-tip="' + escA(tip) + '"><td>' + marks + "<strong>" + esc(jobs.join(" + ")) + ' Aniimo</strong><br /><span class="src">' + sub + "</span>" + extraNote + "</td><td>" + PUTOUT_SHARED_TRAIT + "</td><td>" +
-          assigns.map(function(bf){ return assignHtml(bf, bf.job, animalAbility(a, bf.job)); }).join("") +
+          assigns.map(function(bf){ return assignHtml(bf, bf.job, animalAbility(a, bf.job)) + secureBadgeHtml(bf.facility); }).join("") +
           (plantCover === p.animal ? " · also does the planting" : "") + "</td></tr>");
       });
       return lines;
@@ -8339,7 +8533,9 @@
       var sub = hs.dedicated > 0
         ? "dedicated: " + dedLabels.map(function(s){ return esc(s); }).join(" · ")
         : "covered by your crew — no dedicated haulers to put out";
-      return '<tr data-heads="' + hs.dedicated + '" tabindex="0" data-tip="' + escA(tip) + '"><td>' + abilityMarker("Hauling", false) + "<strong>Hauling Aniimo ×" + (hs.coverDetails.length + hs.dedicated) + '</strong><br /><span class="src">' + sub + "</span></td><td>" + PUTOUT_NO_MATCH_GENERIC + "</td><td>Hauling · carries finished things to storage · needs " + hs.need + " hauling power for " + hs.facilities + " buildings out · " + coverTxt + " · " + hs.dedicated + " extra to put out" + (hs.dedicated > 0 ? ": " + dedLabels.map(function(s){ return esc(s); }).join(" · ") : "") + "</td></tr>";
+      var conflictHtml = secureHaulingConflicts(picks).map(function(c){ return '<br /><span class="secure-conflict">' + esc(secureConflictLine(c)) + "</span>"; }).join("");
+      var shortfallHtml = secureShortfallHtml(picks);
+      return '<tr data-heads="' + hs.dedicated + '" tabindex="0" data-tip="' + escA(tip) + '"><td>' + abilityMarker("Hauling", false) + "<strong>Hauling Aniimo ×" + (hs.coverDetails.length + hs.dedicated) + '</strong><br /><span class="src">' + sub + "</span></td><td>" + PUTOUT_NO_MATCH_GENERIC + "</td><td>Hauling · carries finished things to storage · needs " + hs.need + " hauling power for " + hs.facilities + " buildings out · " + coverTxt + " · " + hs.dedicated + " extra to put out" + (hs.dedicated > 0 ? ": " + dedLabels.map(function(s){ return esc(s); }).join(" · ") : "") + conflictHtml + shortfallHtml + "</td></tr>";
     }
     /* Assignment-table rows (Best and fitted): one row per named
        Aniimo covering facility posts, plus one row per post no
@@ -8349,7 +8545,7 @@
       var facPosts = picks.posts.filter(function(p){ return p.kind === "fac"; });
       facPosts.forEach(function(p){
         if(p.animal < 0){
-          rows.push("<tr><td>" + abilityMarker(p.job, !!p.trait) + "<strong>" + esc(p.job) + ' Aniimo</strong><br />' + pickSubHtml(p, picks) + "</td><td>" + pickMatchHtml(null, p.trait || null, p.facility) + "</td><td>" + assignHtml(p.bf, p.job, null) + "</td></tr>");
+          rows.push("<tr><td>" + abilityMarker(p.job, !!p.trait) + "<strong>" + esc(p.job) + ' Aniimo</strong><br />' + pickSubHtml(p, picks) + "</td><td>" + pickMatchHtml(null, p.trait || null, p.facility) + "</td><td>" + assignHtml(p.bf, p.job, null) + secureBadgeHtml(p.facility) + "</td></tr>");
           return;
         }
         if(seen[p.animal]) return;
@@ -8370,7 +8566,7 @@
           (picks.plantingCovered && picks.plantingAnimal === p.animal ? " · also covers Planting (Grass Lv " + animalAbility(a, "Grass") + ")" : "") + "</span>";
         var traitCell = mine.map(function(x){ return esc(x.facility) + ": " + (x.trait ? (traitMatch(a, x.trait) ? "✓ " + x.trait.letter + " · " + esc(x.trait.name) + " (+20%)" : "✗ no match (wants " + x.trait.letter + " · " + esc(x.trait.name) + "; " + esc(a.species) + " is " + esc(a.personality) + ")") : (traitUnverified(x.facility) ? "personality match not verified yet — no +20% counted" : "no verified +20% match")); }).join("<br />");
         rows.push("<tr><td>" + workerCell + "</td><td>" + traitCell + "</td><td>" +
-          mine.map(function(x){ return assignHtml(x.bf, x.job, animalAbility(a, x.job)); }).join("") + "</td></tr>");
+          mine.map(function(x){ return assignHtml(x.bf, x.job, animalAbility(a, x.job)) + secureBadgeHtml(x.facility); }).join("") + "</td></tr>");
       });
       return rows.join("");
     }
@@ -8381,7 +8577,7 @@
       slotPosts.forEach(function(p){
         if(p.animal < 0){
           rows.push("<tr><td>" + abilityMarker(p.job, false) + "<strong>Any " + esc(p.job) + ' Aniimo</strong><br />' + pickSubHtml(p, picks) + "</td><td>" + PUTOUT_SHARED_TRAIT + "</td><td>" +
-            p.assigns.map(function(bf){ return assignHtml(bf, p.job, null); }).join("") + "</td></tr>");
+            p.assigns.map(function(bf){ return assignHtml(bf, p.job, null) + secureBadgeHtml(bf.facility); }).join("") + "</td></tr>");
           return;
         }
         if(seen[p.animal]) return;
@@ -8398,7 +8594,7 @@
         if(mine.length > 1 || assigns.length > 4) workerCell += '<br /><span class="src"><strong>Extra workers on this job</strong>: one worker\'s load passes 80% here, so more hands join (Aniiland\'s rule). How many is in the Put out list.</span>';
         var traitCell = '<span class="src">One worker carries one personality, so it can only match one of these facilities at a time. Each assignment below lists its own match.</span>';
         rows.push("<tr><td>" + workerCell + "</td><td>" + traitCell + "</td><td>" +
-          assigns.map(function(bf){ return assignHtml(bf, bf.job, animalAbility(a, bf.job)); }).join("") + "</td></tr>");
+          assigns.map(function(bf){ return assignHtml(bf, bf.job, animalAbility(a, bf.job)) + secureBadgeHtml(bf.facility); }).join("") + "</td></tr>");
       });
       return rows.join("");
     }
@@ -8819,11 +9015,11 @@
       var lines = [];
       var order = ["Farmland", "Woodland"];
       order.forEach(function(f){
-        if(uncounted[f]) lines.push("<tr><td><strong>1 Aniimo</strong></td><td>" + PUTOUT_JOB_NOT_CHECKED + "</td><td>" + putOutPlainPill(f) + "</td></tr>");
+        if(uncounted[f]) lines.push("<tr><td><strong>1 Aniimo</strong></td><td>" + PUTOUT_JOB_NOT_CHECKED + "</td><td>" + putOutPlainPill(f) + secureBadgeHtml(f) + "</td></tr>");
       });
       if(includeAll){
         Object.keys(uncounted).sort().forEach(function(f){
-          if(order.indexOf(f) === -1) lines.push("<tr><td><strong>1 Aniimo</strong></td><td>" + PUTOUT_JOB_NOT_CHECKED + "</td><td>" + putOutPlainPill(f) + "</td></tr>");
+          if(order.indexOf(f) === -1) lines.push("<tr><td><strong>1 Aniimo</strong></td><td>" + PUTOUT_JOB_NOT_CHECKED + "</td><td>" + putOutPlainPill(f) + secureBadgeHtml(f) + "</td></tr>");
         });
       }
       return lines;
@@ -8904,7 +9100,7 @@
       picks.posts.forEach(function(p){
         if(p.kind !== "always") return;
         if(p.noJob || !p.job){
-          lines.push('<tr data-heads="1"><td><strong>Aniimo</strong></td><td>' + PUTOUT_JOB_NOT_CHECKED + "</td><td>" + putOutPlainPill(p.facility) + badge + "</td></tr>");
+          lines.push('<tr data-heads="1"><td><strong>Aniimo</strong></td><td>' + PUTOUT_JOB_NOT_CHECKED + "</td><td>" + putOutPlainPill(p.facility) + secureBadgeHtml(p.facility) + badge + "</td></tr>");
           return;
         }
         lines.push(postRowHtml(p, picks, badge));
@@ -13010,7 +13206,7 @@
             ["Facility", esc(z.building) + " · footprint " + buildingLabel(z.building)],
             ["Count", z.plots + (z.plots === 1 ? " plot" : " plots") + " in this zone (" + farmIn + " Farmland · " + woodIn + " Woodland) · zone " + zoneNums[z.building] + " of " + zTotal + " for this building"],
             ["Producing", prodLine(z.crops, z)],
-            ["Aniimo", (function(){ var zj = FAC_JOB[z.building]; if(!zj) return "1 " + esc(z.building) + ' Aniimo · type <span class="verdict v-mix">not verified yet</span>'; var zTip = zj + " · any level · " + z.building + " needs " + zj + " Aniimo · the level of the Aniimo running a climate machine does not matter"; return anyLevelMarker(zj, zTip) + "1 " + zj + " Aniimo · any level" + (z.building === "Cooling Unit" ? " (cooling units need Ice Aniimo)" : ""); })()]
+            ["Aniimo", (function(){ var zj = FAC_JOB[z.building]; if(!zj) return "1 " + esc(z.building) + ' Aniimo · type <span class="verdict v-mix">not verified yet</span>'; var zTip = zj + " · any level · " + z.building + " needs " + zj + " Aniimo · the level of the Aniimo running a climate machine does not matter"; return anyLevelMarker(zj, zTip) + "1 " + zj + " Aniimo · any level" + (z.building === "Cooling Unit" ? " (cooling units need Ice Aniimo)" : "") + secureBadgeHtml(z.building); })()]
           ].concat(growRow, [["Why", esc(why)]])) + "</div></div>");
       });
       f.entries.forEach(function(e){
@@ -13266,7 +13462,8 @@
           (facSizeText(fa.facility) ? '<div class="zb-row"><span class="zb-k">Size</span><span>' + facSizeText(fa.facility) + ' tiles each</span></div>' : "") +
           '<div class="zb-row"><span class="zb-k">Deploy</span><span>' + facStepperHtml(fa.facility, working, floorC, ownedC) + '</span></div>' +
           '<div class="zb-row"><span class="zb-k">Producing</span><span>' + esc(namedProd) + '</span></div>' +
-          '<div class="zb-row"><span class="zb-k">Aniimo</span><span' + (fa.job ? ' tabindex="0" data-tip="' + escA(isClimateMachine(fa.facility) ? (fa.job + " · any level · 1 Aniimo per building this plan uses (" + working + " working for this plan) · the level of the Aniimo running a climate machine does not matter — any " + fa.job + " Aniimo runs it") : (fa.job + " Lv." + BEST_WORKERS[fa.job].lvl + " · strongest known species: " + BEST_WORKERS[fa.job].name + " Lv." + BEST_WORKERS[fa.job].lvl + " (guide data, not your roster) · 1 Aniimo per building this plan uses (" + working + " working for this plan)")) + '"' : "") + '>' + (fa.job ? (isClimateMachine(fa.facility) ? anyLevelMarker(fa.job, null) + "1 " + fa.job + " Aniimo each, " + working + " in all · any level" : abilityMarker(fa.job, !!FAC_TRAIT[fa.facility]) + "1 " + fa.job + " Aniimo each, " + working + " in all") : "1 Aniimo each, " + working + ' in all · type <span class="verdict v-mix">not verified yet</span>') + '</span></div>' +
+          (namedProd ? recipeLockWarnRowHtml() : "") +
+          '<div class="zb-row"><span class="zb-k">Aniimo</span><span' + (fa.job ? ' tabindex="0" data-tip="' + escA(isClimateMachine(fa.facility) ? (fa.job + " · any level · 1 Aniimo per building this plan uses (" + working + " working for this plan) · the level of the Aniimo running a climate machine does not matter — any " + fa.job + " Aniimo runs it") : (fa.job + " Lv." + BEST_WORKERS[fa.job].lvl + " · strongest known species: " + BEST_WORKERS[fa.job].name + " Lv." + BEST_WORKERS[fa.job].lvl + " (guide data, not your roster) · 1 Aniimo per building this plan uses (" + working + " working for this plan)")) + '"' : "") + '>' + (fa.job ? (isClimateMachine(fa.facility) ? anyLevelMarker(fa.job, null) + "1 " + fa.job + " Aniimo each, " + working + " in all · any level" : abilityMarker(fa.job, !!FAC_TRAIT[fa.facility]) + "1 " + fa.job + " Aniimo each, " + working + " in all") : "1 Aniimo each, " + working + ' in all · type <span class="verdict v-mix">not verified yet</span>') + secureBadgeHtml(fa.facility) + '</span></div>' +
           eModeRowHtml(fa.facility) +
           '<div class="zb-row"><span class="zb-k">Why</span><span>' + esc(pinC > 0 && planC <= 0 ? "Pinned in Always staffed in Step 1: it stays out and staffed even when no recipe uses it" : planC > 0 ? (why[fa.facility] || "This plan uses it, so it is out: only as many copies as the plan needs, plus any you add") : "You put this out yourself from the add-a-facility list below; the plan does not need it") + '</span></div>' +
           queueRowsHtml(fa.facility, isGatherPickFac(fa.facility)) +
@@ -13339,7 +13536,8 @@
           (facSizeText(f) ? '<div class="zb-row"><span class="zb-k">Size</span><span>' + facSizeText(f) + ' tiles each</span></div>' : "") +
           '<div class="zb-row"><span class="zb-k">Deploy</span><span>' + facStepperHtml(f, working, floorC, ownedC) + '</span></div>' +
           '<div class="zb-row"><span class="zb-k">Producing</span><span>' + esc(prodTxt) + '</span></div>' +
-          '<div class="zb-row"><span class="zb-k">Aniimo</span><span>' + (emodeFullBlock ? "⚡ <strong>None — every copy out is in E-Mode on your picks:</strong> it runs on the timer inside the generator area, so there is no Aniimo post for it in your crew below — it stands there as a ⚡ E-Mode row at 0 heads" : (worker ? (planC > 0 ? "1 " + esc(worker) + " Aniimo post for this facility in your crew below" + (extra > 0 ? "; added copies with a job pick share that post and count in your crew and power" : "") : "Its job pick below puts a " + esc(worker) + " Aniimo post for this facility in your crew, and the copy counts in your power and totals") : 'Worker <span class="verdict v-mix">not verified yet</span>')) + '</span></div>' +
+          ((!emodeFullBlock && (facList.some(function(m){ return m !== "__off__"; }) || itemsHere.length)) ? recipeLockWarnRowHtml() : "") +
+          '<div class="zb-row"><span class="zb-k">Aniimo</span><span>' + (emodeFullBlock ? "⚡ <strong>None — every copy out is in E-Mode on your picks:</strong> it runs on the timer inside the generator area, so there is no Aniimo post for it in your crew below — it stands there as a ⚡ E-Mode row at 0 heads" : (worker ? (planC > 0 ? "1 " + esc(worker) + " Aniimo post for this facility in your crew below" + (extra > 0 ? "; added copies with a job pick share that post and count in your crew and power" : "") : "Its job pick below puts a " + esc(worker) + " Aniimo post for this facility in your crew, and the copy counts in your power and totals") : 'Worker <span class="verdict v-mix">not verified yet</span>')) + (emodeFullBlock ? "" : secureBadgeHtml(f)) + '</span></div>' +
           eModeRowHtml(f) +
           '<div class="zb-row"><span class="zb-k">Why</span><span>' + (pinC > 0 && planC <= 0 ? "Pinned in Always staffed in Step 1: it stays out and staffed even when no recipe uses it" : planC > 0 ? "This plan uses it, so it is out: only as many copies as the plan needs, plus any you add" : "You put this out yourself from the add-a-facility list below; the plan does not need it") + '</span></div>' +
           queueRowsHtml(f, false) +
@@ -14530,7 +14728,7 @@
          the Starfrost Ode set), and Next Level reads the RV
          ladder row for her next level, so all three re-aim
          themselves when the data moves on. */
-      { id:"eventrecipes", name:"Event Recipes", desc:"Builds the event set like a basket: every recipe carrying the current event tag in the data that your gates allow — today the Starfrost Ode set — chains and all. Locked event recipes are named in Plan Check with the exact gate that blocks them" },
+      { id:"eventrecipes", name:"Event Recipes", desc:"Builds the event set like a basket: every recipe carrying the current event tag in the data that your gates allow — today the Starfrost Ode set — chains and all. Both-crop recipes come first, so Frostpine and Baby Ginger run down together. Locked event recipes are named in Plan Check with the exact gate that blocks them" },
       { id:"joy", name:"Joy Points", desc:"❄️ Starfrost Ode (Dec 10 to Jan 20): the event recipes earn Joy Points. Facilities fill with the event recipes worth the most Joy Points each — Pine Needle Ginger Candy, Pine Needle Ginger Tea and Pine Needle Wreath at +20 first — and spare plots on each event crop's own land grow the event crops, worth +1 each raw. Values from your screenshots, Dec 10, 2026" },
       { id:"maxcrops", name:"Max Event Crops", desc:"Plants the event-tagged crops at maximum: spare fields fill with them in the proportions the plan's event recipes drink (feeding those recipes first when Event Recipes is also on), the rest for stockpile value. Plan Check names the seed spend in Frostbell Fruit before you commit" },
       { id:"nextlevel", name:"Next Level", desc:"Collects the upgrade resources for your next RV level: the full bill from the RV ladder — its component items and the coin price. The chains that make the components run as this goal's picks; a gate-blocked component is named in Plan Check with its gate, never silently skipped. The coin part is a target the money fill works toward — the planner does not know your coin balance" },
@@ -14979,12 +15177,47 @@
          as the rest of the strategy pass: nothing silent. */
       var mixReport = {};
       var nlBill = null;
+      /* Both-crop preference (player's ask, Dec 27, 2026): she
+         prefers the event recipes that use BOTH event crops at
+         the same time, so the two crops deplete at the same
+         speed. A recipe uses both when its whole chain — dyes,
+         bases and all — drinks some of each event crop, read off
+         the planner's own chain expansion one batch at a time,
+         so the test is exactly the draw the plan itself plants
+         for. In the Event Recipes pass below, those recipes
+         rank first (ahead of the set's Joy Points order), and
+         the leftover-copy fill keeps a running tally of the
+         plan's whole event-crop draw — her basket and the goals
+         ranked above included — and hands each spare copy to
+         the recipe that pulls the two crops closest back into
+         line, so neither crop's planting runs far ahead of the
+         other. Only this goal's own picks move; her basket,
+         her pins and her numbers are never touched. */
+      function evBatchDraw(name){
+        var it = ITEMS[name];
+        var seed = {}; seed[name] = it.yld || 1;
+        var g = expandChosen(seed).gross;
+        var draw = {};
+        eventTaggedCrops().forEach(function(c){ if(g[c] > 0) draw[c] = g[c]; });
+        return draw;
+      }
+      function evDrawSpread(tally){
+        var lo = null, hi = 0;
+        eventTaggedCrops().forEach(function(c){
+          var v = tally[c] || 0;
+          if(lo === null || v < lo) lo = v;
+          if(v > hi) hi = v;
+        });
+        return hi - (lo || 0);
+      }
       /* Event Recipes: build the basket from the event-tagged
          recipes that pass her gates — every one of them, tier-1
          recipes included, the way her hand-built event basket ran
-         all twelve — one batch apiece first, then each facility's
-         leftover copies filled with its best event recipe (most
-         Joy Points first, the set's own ranking). A locked
+         all twelve — one batch apiece first, both-crop recipes
+         leading (the preference above), then each facility's
+         leftover copies filled copy by copy with the event
+         recipe that best rebalances the two crops' draw, the
+         set's Joy Points order breaking ties. A locked
          event recipe is noteDrop'd with its exact gate, so Plan
          Check names it; it is never silently skipped. */
       function eventRecipesPass(){
@@ -15015,17 +15248,76 @@
           goalNotes.push("Event Recipes is on, but no event-tagged recipe can be made at your setup yet: each locked event recipe is named in Plan Check with the exact gate that blocks it.");
           return;
         }
-        cands.sort(function(a, b){ var d = (ITEMS[b].joy || 0) - (ITEMS[a].joy || 0); return d !== 0 ? d : a.localeCompare(b); });
+        /* Both-crop recipes first (the preference above): a
+           recipe whose chain drinks both event crops outranks
+           every single-crop recipe, whatever its Joy Points;
+           inside each group the set's own order stands — most
+           Joy Points first, then the name. */
+        var draws = {};
+        cands.forEach(function(n){ draws[n] = evBatchDraw(n); });
+        var bothRank = function(n){ return Object.keys(draws[n]).length >= 2 ? 0 : 1; };
+        cands.sort(function(a, b){
+          var d = bothRank(a) - bothRank(b);
+          if(d !== 0) return d;
+          d = (ITEMS[b].joy || 0) - (ITEMS[a].joy || 0);
+          return d !== 0 ? d : a.localeCompare(b);
+        });
+        /* The running event-crop tally the fill below balances:
+           seeded with everything the plan has already chosen —
+           her basket's chains and the goals ranked above this
+           one — counted through the same chain expansion, so
+           the fill evens out the plan's real draw, not just
+           this goal's own picks. */
+        var tally = {};
+        Object.keys(chosen).forEach(function(n){
+          var it = ITEMS[n];
+          if(!it || it.kind !== "craft") return;
+          var b = (chosen[n] || 0) / (it.yld || 1);
+          if(!(b > 0)) return;
+          var d = evBatchDraw(n);
+          Object.keys(d).forEach(function(c){ tally[c] = (tally[c] || 0) + d[c] * b; });
+        });
+        var addToTally = function(n, batches){
+          Object.keys(draws[n]).forEach(function(c){ tally[c] = (tally[c] || 0) + draws[n][c] * batches; });
+        };
         cands.forEach(function(n){
           if(chosen[n]){ rep.notes.push(n + " was already in this plan from your basket's chains or a goal ranked above this one — Event Recipes leaves it exactly as it stands."); return; }
-          if(assign(n, "eventrecipes", 1) > 0) rep.added.push(n);
+          var got = assign(n, "eventrecipes", 1);
+          if(got > 0){ rep.added.push(n); addToTally(n, got); }
         });
+        /* Leftover copies, filled one at a time: each spare copy
+           goes to the event recipe at that facility whose next
+           batch leaves the two event crops closest to level —
+           both-crop recipes, then Joy Points, then the name
+           break ties — so the plan's Frostpine and Baby Ginger
+           planting runs down together instead of one crop's
+           batches piling up on the fill. */
         BP_PROC.forEach(function(f){
-          if(!(free[f] > 0)) return;
-          var best = null;
-          cands.forEach(function(n){ if(ITEMS[n].facility === f && (!best || (ITEMS[n].joy || 0) > (ITEMS[best].joy || 0))) best = n; });
-          if(best && assign(best, "eventrecipes", free[f]) > 0 && rep.added.indexOf(best) === -1) rep.added.push(best);
+          while(free[f] > 0){
+            var best = null, bestSpread = null;
+            cands.forEach(function(n){
+              if(ITEMS[n].facility !== f) return;
+              var t2 = {};
+              Object.keys(tally).forEach(function(c){ t2[c] = tally[c]; });
+              Object.keys(draws[n]).forEach(function(c){ t2[c] = (t2[c] || 0) + draws[n][c]; });
+              var sp = evDrawSpread(t2);
+              var better = best === null || sp < bestSpread;
+              if(!better && sp === bestSpread){
+                var bn = bothRank(n), bb = bothRank(best);
+                better = bn < bb || (bn === bb && ((ITEMS[n].joy || 0) > (ITEMS[best].joy || 0) ||
+                  ((ITEMS[n].joy || 0) === (ITEMS[best].joy || 0) && n.localeCompare(best) < 0)));
+              }
+              if(better){ best = n; bestSpread = sp; }
+            });
+            if(!best) break;
+            var gotF = assign(best, "eventrecipes", 1);
+            if(!(gotF > 0)) break;
+            addToTally(best, gotF);
+            if(rep.added.indexOf(best) === -1) rep.added.push(best);
+          }
         });
+        var bothNames = cands.filter(function(n){ return bothRank(n) === 0; });
+        if(bothNames.length) rep.notes.push("Event recipes: both-crop recipes first, so Frostpine and Baby Ginger run down together — " + bothNames.join(", ") + " lead the set, and spare copies go to whichever recipe pulls the two crops back into line.");
         if(rep.added.length) goalNotes.push("Event Recipes is on: the plan builds the event set — " + rep.added.join(", ") + " — from the event tags in the data, chains and all, the way a basket pick would.");
       }
       /* Next Level: read the RV ladder row for HER next level and
@@ -16739,7 +17031,8 @@
       if(!facGroupsTxt.length) lines.push("- None: this plan works no facility.");
       facGroupsTxt.forEach(function(g){
         lines.push("- " + g.facility + ": " + fmt(g.working) + " working" + (g.out > 0 ? " of your " + g.out + (g.isField ? " plots" : " out") + " (Step 1)" : "") + " — making " + g.items.join(", ") + "." +
-          (!g.isField && g.items.length > 1 ? " One type at a time per copy: " + assignText(g.items, g.working) + "." : ""));
+          (!g.isField && g.items.length > 1 ? " One type at a time per copy: " + assignText(g.items, g.working) + "." : "") +
+          (g.isField ? "" : secureText(g.facility) + ". " + RECIPE_LOCK_WARN));
       });
       lines.push("");
       lines.push("Seeds to plant:");
@@ -16905,12 +17198,13 @@
       if(facGroups.length){
         html += '<div class="tbl-wrap"><table><thead><tr><th>Facility</th><th class="num">Working</th><th>Making</th></tr></thead><tbody>' +
           facGroups.map(function(g){
-            return "<tr><td><strong>" + esc(g.facility) + "</strong>" +
+            return "<tr><td><strong>" + esc(g.facility) + "</strong>" + (g.isField ? "" : secureBadgeHtml(g.facility)) +
               (facSizeText(g.facility) ? '<br /><span class="src">Size ' + facSizeText(g.facility) + "</span>" : "") +
               (g.out > 0 ? '<br /><span class="src">' + (g.isField ? fmt(g.out) + " plots in Step 1" : fmt(g.out) + " out in Step 1") + "</span>" : "") +
               '</td><td class="num">' + fmt(g.working) + "</td><td>" +
               g.items.map(function(n){ return esc(n) + (n === "Star" ? unverifiedFlagHtml("Star") : ""); }).join(", ") +
               (!g.isField && g.items.length > 1 ? '<br /><span class="src">One type at a time per copy: ' + esc(assignText(g.items, g.working)) + "</span>" : "") +
+              (!g.isField ? '<br /><span class="src">' + RECIPE_LOCK_WARN + "</span>" : "") +
               "</td></tr>";
           }).join("") + "</tbody></table></div>";
       } else {
